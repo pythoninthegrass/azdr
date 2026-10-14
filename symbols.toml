@@ -2,10 +2,345 @@
 # Discover → label here → manipulate via PSX_FN_* (tools/sync_symbols.py).
 # Gate emit=true only when the entry is safe to own for AOT / host hooks.
 # See psxrecomp/docs/SYMBOLS.md.
+#
+# status vocabulary for entries ported from azure-dreams-remake (task-004):
+# confirmed (confirmed-local / identified-local-sdk / confirmed-runtime-capture
+# in the source), partial (inferred-local), candidate (external-candidate /
+# candidate). Entries predating that import keep the guessed/hot vocabulary
+# from psxrecomp/docs/SYMBOLS.md -- status is a free string, not an enum.
+
+[[func]]
+pc = 0x80012D58
+name = "town_persistent_gold"
+emit = false
+status = "partial"
+note = "overlays.json r2 symbol (inferred-local): likely persistent gold counter"
+
+[[func]]
+pc = 0x80012D5C
+name = "lifetime_gold_total_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: lifetime gold total candidate (data word, not a function)"
+
+[[func]]
+pc = 0x800133C4
+name = "town_minigame_gate_byte_a_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: minigame gate byte A (data byte, not a function)"
+
+[[func]]
+pc = 0x800133C8
+name = "town_minigame_gate_byte_b_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: minigame gate byte B (data byte, not a function)"
+
+[[func]]
+pc = 0x800133E2
+name = "town_minigame_id_byte_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: minigame id byte (data byte, not a function)"
+
+[[func]]
+pc = 0x80018A70
+name = "dungeon_floor_transition"
+emit = false
+status = "partial"
+note = "symbol_addrs.txt (inferred-local): floor-transition routine candidate, DUNGEON.BIN low bank; prologue loads seed mirror 0x80013710"
 
 [[func]]
 pc = 0x80033930
-name = "BootEntry"
+name = "psx_startup"
 emit = false
-status = "guessed"
-note = "SYSTEM.CNF / EXE entry PC (probe seed)"
+status = "confirmed"
+note = "symbol_addrs.txt (confirmed-local): EXE entry point. AKA BootEntry -- renamed from the prior guessed-status probe-seed entry now that symbol_addrs.txt confirms it (task-004)."
+
+[[func]]
+pc = 0x8003C9F8
+name = "game_main_loop"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (confirmed-local): subsystem init + persistent update loop"
+
+[[func]]
+pc = 0x8003E39C
+name = "cd_request_enqueue"
+emit = false
+status = "partial"
+note = "symbol_addrs.txt (inferred-local): async CD request-ring enqueuer"
+
+[[func]]
+pc = 0x8003E4FC
+name = "cd_command_enqueue"
+emit = false
+status = "partial"
+note = "symbol_addrs.txt + overlays.json agree (inferred-local): CD request queue convenience wrapper"
+
+[[func]]
+pc = 0x8003E758
+name = "cd_dispatch_update"
+emit = false
+status = "partial"
+note = "symbol_addrs.txt (inferred-local): CD command dispatcher, cmd 6 issues CdlReadN"
+
+[[func]]
+pc = 0x8003F320
+name = "cd_wait_for_queue"
+emit = false
+status = "partial"
+note = "symbol_addrs.txt (inferred-local): update loop that waits for CD queue drain"
+
+[[func]]
+pc = 0x8003F6D4
+name = "make_cd_read_descriptor"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt + overlays.json agree (confirmed-local): packed CD read descriptor layout"
+
+[[func]]
+pc = 0x8003F80C
+name = "image_clut_upload"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (confirmed-local): image CLUT coordinate builder/upload"
+
+[[func]]
+pc = 0x8004068C
+name = "image_backref_decompress"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (confirmed-local): custom image back-reference decoder"
+
+[[func]]
+pc = 0x80041284
+name = "execute_cd_read_descriptor"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (confirmed-local): resolve allocation, queue+wait CD read, dispatch. overlays.json tags the same address inferred-local -- kept confirmed on the richer local evidence (task-004 collision)."
+
+[[func]]
+pc = 0x80041344
+name = "image_record_dispatch"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (confirmed-local): image record dispatcher, types 1-9"
+
+[[func]]
+pc = 0x800438E4
+name = "item_price_getter"
+emit = false
+status = "partial"
+note = "overlays.json r2 symbol (inferred-local): item price getter"
+
+[[func]]
+pc = 0x8006124C
+name = "PsyQ_CdIntToPos"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (identified-local-sdk): Sony PsyQ CdIntToPos"
+
+[[func]]
+pc = 0x80063224
+name = "PsyQ_CdRead"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (identified-local-sdk): Sony PsyQ CdRead"
+
+[[func]]
+pc = 0x80063328
+name = "PsyQ_CdReadSync"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (identified-local-sdk): Sony PsyQ CdReadSync"
+
+[[func]]
+pc = 0x80064CF0
+name = "PsyQ_SetRotMatrix_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): PsyQ SetRotMatrix candidate"
+
+[[func]]
+pc = 0x80065420
+name = "PsyQ_RotTransPers_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): PsyQ RotTransPers candidate"
+
+[[func]]
+pc = 0x800654B0
+name = "PsyQ_GTE_load_three_points_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): GTE three-point loader called from the town random-prim-colour draw routine"
+
+[[func]]
+pc = 0x80066460
+name = "PsyQ_GetTPage_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): PsyQ GetTPage candidate"
+
+[[func]]
+pc = 0x8006649C
+name = "PsyQ_GetClut_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): PsyQ GetClut candidate"
+
+[[func]]
+pc = 0x8006658C
+name = "PsyQ_AddPrim_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): PsyQ AddPrim candidate"
+
+[[func]]
+pc = 0x80066640
+name = "PsyQ_prim_byte7_toggle_bit1_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): prim byte7 bit1 toggle helper candidate"
+
+[[func]]
+pc = 0x80066758
+name = "PsyQ_SetSprt_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): PsyQ SetSprt candidate"
+
+[[func]]
+pc = 0x80066844
+name = "PsyQ_prim_set_byte3_9_byte7_5C_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): prim byte3/byte7 setter candidate"
+
+[[func]]
+pc = 0x80067014
+name = "PsyQ_DrawSync_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): PsyQ DrawSync candidate"
+
+[[func]]
+pc = 0x800672D8
+name = "PsyQ_LoadImage"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt + overlays.json agree (identified-local-sdk): Sony PsyQ LoadImage wrapper"
+
+[[func]]
+pc = 0x80067F20
+name = "PsyQ_prim_set_byte3_2_external_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol (external-candidate): prim byte3 setter candidate"
+
+[[func]]
+pc = 0x80069EF8
+name = "rand_bios_stub"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (confirmed-runtime-capture): resident stub for BIOS A0 call 0x2f rand. overlays.json names the same address PsyQ_rand_external_candidate (external-candidate) -- kept rand_bios_stub on the stronger runtime-capture evidence (task-004 collision)."
+
+[[func]]
+pc = 0x80069F08
+name = "srand_bios_stub"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (confirmed-runtime-capture): resident stub for BIOS A0 call 0x30 srand"
+
+[[func]]
+pc = 0x8006A144
+name = "Krom2RawAdd"
+emit = false
+status = "confirmed"
+note = "symbol_addrs.txt (identified-local-sdk): BIOS trampoline (AD-002.14)"
+
+[[func]]
+pc = 0x800814A8
+name = "hero_run_state_pointer"
+emit = false
+status = "partial"
+note = "overlays.json r2 symbol (inferred-local): hero run-state pointer"
+
+[[func]]
+pc = 0x80089600
+name = "town_minigame_dispatch_jtbl_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: minigame dispatch jump table (data, not a function)"
+
+[[func]]
+pc = 0x800B7A6C
+name = "town_facility_pattern_blit_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: town facility pattern blit candidate"
+
+[[func]]
+pc = 0x800B8E08
+name = "town_minigame_event_handler_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: town minigame event handler candidate"
+
+[[func]]
+pc = 0x800B8F0C
+name = "town_minigame_desc_dispatch_tail_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: town minigame descriptor dispatch tail candidate"
+
+[[func]]
+pc = 0x800B9034
+name = "town_minigame_id_getter_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: town minigame id getter candidate"
+
+[[func]]
+pc = 0x800B9044
+name = "town_minigame_gate_byte_getter_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: town minigame gate byte getter candidate"
+
+[[func]]
+pc = 0x800E3D7C
+name = "hero_actor_pointer"
+emit = false
+status = "partial"
+note = "overlays.json r2 symbol (inferred-local): hero actor pointer"
+
+[[func]]
+pc = 0x80126704
+name = "town_facility_state_dispatch_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: town facility state dispatch candidate"
+
+[[func]]
+pc = 0x80126B34
+name = "town_facility_state_handler_table_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: facility state handler table (data, not a function)"
+
+[[func]]
+pc = 0x80126B74
+name = "town_facility_state_handler_table2_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: facility state handler table 2 (data, not a function)"
+
+[[func]]
+pc = 0x80129728
+name = "town_facility_runtime_ptr_array_candidate"
+emit = false
+status = "candidate"
+note = "overlays.json r2 symbol: facility runtime pointer array (data, not a function)"
