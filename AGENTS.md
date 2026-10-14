@@ -1,3 +1,22 @@
+# AGENTS.md
+
+This file provides guidance to AI agents when working with code in this repository.
+
+## Context7
+
+Always use Context7 MCP for library/API documentation, code generation, and setup or configuration steps, without being explicitly asked.
+
+### Libraries
+
+- amoffat/sh
+- decompollaborate/rabbitizer
+- godotengine/godot-docs
+- j178/prek
+- mrlesk/backlog.md
+- retroportingtoolkit/psxrecomp
+- websites/libretro
+- websites/psx-spx_consoledev_net
+- websites/taskfile_dev
 
 <!-- BACKLOG.MD MCP GUIDELINES START -->
 <!-- backlog.md-instructions-version: 1.48.0 -->
