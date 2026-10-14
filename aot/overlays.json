@@ -1,0 +1,180 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SLUS-00614",
+  "disc_hashes": {
+    "sha256": "2d6843c42ca595687b3780e20ab8c8873705ccead5c8bbc0b69d1fa70bc00a90"
+  },
+  "static_output": "generated/overlays_static.c",
+  "images": [
+    {
+      "id": "main.shared-bank",
+      "method": "fixed_address_extents",
+      "confidence": "confirmed-static-runtime",
+      "evidence": "Boot descriptor 0x80080c48 fixes the 14-sector load (MAIN sectors 67-80); byte-exact in the title-screen savestate.",
+      "extents": [
+        {
+          "file": "MAIN/MAIN.BIN",
+          "file_offset": "0x21800",
+          "base": "0x80088760",
+          "address": "0x80088760",
+          "size": "0x7000",
+          "sha256": "0a49a59b0d18e05f666c94f756bf8abcd4ef36689053e6456b4b3a7e894a08b9",
+          "load_addr": "0x80088760"
+        }
+      ],
+      "allow_missing": true,
+      "entries": [
+        "0x80088bd0"
+      ]
+    },
+    {
+      "id": "town.low-window",
+      "method": "fixed_address_extents",
+      "confidence": "confirmed-static-runtime",
+      "evidence": "TOWN sectors 41-46 matched live RAM at this address in two sessions.",
+      "extents": [
+        {
+          "file": "TOWN/TOWN.BIN",
+          "file_offset": "0x14800",
+          "base": "0x80081f60",
+          "address": "0x80081f60",
+          "size": "0x3000",
+          "sha256": "2fc44ce5866e95e4433d38aecc2997f544aab4566c3c95ca74fb6dd7a5cd7133",
+          "load_addr": "0x80081f60"
+        }
+      ],
+      "allow_missing": true,
+      "entries": [
+        "0x80081f64",
+        "0x80082b50"
+      ]
+    },
+    {
+      "id": "town.core",
+      "method": "fixed_address_extents",
+      "confidence": "confirmed-static-runtime",
+      "evidence": "TOWN sectors 22-163 (file 0xB000-0x52000); live RAM matched sector anchors 22/41/53/163 at a constant file-to-RAM delta. Subsumes town.shared-copy (TOWN sector 53, file 0x1A800-0x1B000): that sector is a byte-identical, strict subset of this same file/address range, confirmed separately only because a partial-load RAM snapshot during the household-intro phase happened to have no more than this one sector resident yet. Declaring it as its own fixed_address_extents image breaks static compilation (its last branch's delay slot falls one word past its 1-sector boundary -- real control flow continues into the rest of this town.core extent), so it is folded in here rather than kept as a separate, redundant, and uncompilable entry.",
+      "extents": [
+        {
+          "file": "TOWN/TOWN.BIN",
+          "file_offset": "0xb000",
+          "base": "0x80088760",
+          "address": "0x80088760",
+          "size": "0x47000",
+          "sha256": "ca6d52433d11b11d5f7e8138a61e35c4af69bb64d00c88a27121950d27a3e12c",
+          "load_addr": "0x80088760"
+        }
+      ],
+      "allow_missing": true,
+      "entries": [
+        "0x8008b4b0",
+        "0x800970fc"
+      ]
+    },
+    {
+      "id": "dungeon.core",
+      "method": "fixed_address_extents",
+      "confidence": "confirmed-static-runtime",
+      "evidence": "DUNGEON sectors 326-512 (file 0xA3000-0x100800); boot descriptor 0x80080c40 fixes the 187-sector shared-bank load, sector 358 matched live RAM. Boot call to 0x800894a0 at 0x80041d7c after CD queue drain and descriptor setup.",
+      "extents": [
+        {
+          "file": "DUNGEON/DUNGEON.BIN",
+          "file_offset": "0xa3000",
+          "base": "0x80088760",
+          "address": "0x80088760",
+          "size": "0x5d800",
+          "sha256": "97e9ffbbaf07763620510f01ea3ab68376bd73cd2b3f04108da230d287893f64",
+          "load_addr": "0x80088760"
+        }
+      ],
+      "entries": [
+        "0x800894a0",
+        "0x80089588"
+      ],
+      "allow_missing": true
+    },
+    {
+      "id": "dungeon.low-bank",
+      "method": "fixed_address_extents",
+      "confidence": "static-corroborated",
+      "evidence": "DUNGEON sectors 1350-1395 (file 0x2A3000-0x2BA000), shared swap slot with town.low-bank-candidate; statically corroborated, not runtime-confirmed. Entry 0x800165b8 is a single addiu-sp-prologue scan done for this profile (no jal-sweep cross-check like the other candidates here) -- weaker evidence than every other entry in this file; treat as a placeholder root for static discovery, not a verified function start.",
+      "extents": [
+        {
+          "file": "DUNGEON/DUNGEON.BIN",
+          "file_offset": "0x2a3000",
+          "base": "0x80016000",
+          "address": "0x80016000",
+          "size": "0x17000",
+          "sha256": "a4e44938dd615ca39b61aa4fbcede6706252a9f02f59e6e87d93825c28f0ce46",
+          "load_addr": "0x80016000"
+        }
+      ],
+      "allow_missing": true,
+      "entries": [
+        "0x800165b8"
+      ]
+    },
+    {
+      "id": "town.sn-gym-tasklet-candidate",
+      "method": "fixed_address_extents",
+      "confidence": "static-candidate",
+      "evidence": "AD-003.15.05: TOWN sectors 3863-3907. KUSEG-mirror alias of physical 0x80126400 (RAM wraps mod 0x200000 on retail hardware). Prologue-consistency sweep: best shifted base 9/12 absolute call targets, 27/27 in-window jal sites resolve on prologues, absolute self-pointers pin the base. Not runtime-confirmed; no static CD-read descriptor names the destination (loader computes it at runtime).",
+      "extents": [
+        {
+          "file": "TOWN/TOWN.BIN",
+          "file_offset": "0x78b800",
+          "base": "0x80526400",
+          "address": "0x80526400",
+          "size": "0x16800",
+          "sha256": "8359cf16b5b652c4121e834347f62ca5262a323edf2acb4099edd27a0a4f97e9",
+          "load_addr": "0x80526400"
+        }
+      ],
+      "allow_missing": true,
+      "entries": [
+        "0x805267e0",
+        "0x80526bfc"
+      ]
+    }
+  ],
+  "expected_records": 6,
+  "deferred_regions": [
+    {
+      "id": "town.shared-copy",
+      "bundle": "town",
+      "confidence": "confirmed-runtime-partial",
+      "status": "folded-into-town.core",
+      "load_addr": "0x80088760",
+      "file": "TOWN/TOWN.BIN",
+      "file_offset": "0x1a800",
+      "size": "0x800",
+      "evidence": "TOWN sector 53 was byte-exact at the shared-bank base during the household-intro phase; only this one sector was runtime-confirmed. This is a byte-identical subset of town.core's own extent (same file/address, sectors 22-163 includes sector 53), not an independent overlay. Not declared as its own images[] entry: psxrecomp-game's static compiler failed it with 'cannot emit control flow at 0x80088F5C: mandatory delay slot 0x80088F60 is outside the input image' -- its last branch's delay slot falls one word past the 1-sector boundary because real code continues into the rest of town.core. Coverage for this address range comes from the town.core image above."
+    },
+    {
+      "id": "town.low-bank-candidate",
+      "bundle": "town",
+      "confidence": "static-candidate",
+      "status": "deferred-unsupported-instructions",
+      "load_addr": "0x80016000",
+      "file": "TOWN/TOWN.BIN",
+      "file_offset": "0x2ab800",
+      "size": "0x9800",
+      "sha256": "9a4680ae7e4b9cca20dc80fec243bd2c8ee58d12bb8b1a30a9c704cd1cf283b6",
+      "candidate_entry": "0x80016748",
+      "evidence": "AD-003.15.03 density scan: TOWN sectors 1367-1385 (file 0x2AB800-0x2B5000), jal-sweep base histogram winner 0x80016000, 159 on-prologue internal resolutions vs <=57 for any shifted base. Not runtime-confirmed; shares the swap slot with dungeon.low-bank. New finding from this profile's static-compile attempt: walking static discovery from entry 0x80016748 reaches 28 unsupported-instruction decodes starting at 0x8001DE04 through 0x8001F260+ -- the real code/data boundary inside this candidate is narrower than the full declared extent, or the discovery walk crosses into an adjacent, differently-based region. Excluded from aot/overlays.json's images[] until that boundary is established; do not guess an excluded_ranges cut without re-deriving it from evidence."
+    },
+    {
+      "id": "town.sn-manager-candidate",
+      "bundle": "town",
+      "confidence": "static-candidate",
+      "status": "deferred-rejected-as-data",
+      "load_addr": "0x8070200c",
+      "file": "TOWN/TOWN.BIN",
+      "file_offset": "0x7f0000",
+      "size": "0x1800",
+      "sha256": "b1cd73689c23d49b66ffc3c894cc8ff3dcdfbe97fee0a2a65c135aa40e61e9e4",
+      "candidate_entry": "0x80702930",
+      "evidence": "AD-003.15.05: TOWN sectors 4064-4066. KUSEG-mirror alias of physical 0x10200C. Link base from a jal-anchor prologue sweep, 19/19 call sites resolve. Not runtime-confirmed. New finding from this profile's static-compile attempt: psxrecomp-game rejected the declared entry 0x80702930 as data (0 function definitions, 0 exact identities, 'Static fragments rejected as data in their image: 1'), and audit_aot_cache.py then hard-fails the whole profile with 'No guarded native entries for input image' when this image produces zero coverage -- so this candidate cannot be included in images[] until its entry point (or the sn-command-dispatch-register read itself) is re-derived. Excluded from aot/overlays.json's images[] for now."
+    }
+  ]
+}
