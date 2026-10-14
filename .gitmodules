@@ -1,0 +1,4 @@
+[submodule "psxrecomp"]
+	path = psxrecomp
+	url = /Users/lance/git/psxrecomp
+	branch = master
