@@ -14,6 +14,7 @@ Always use Context7 MCP for library/API documentation, code generation, and setu
 - j178/prek
 - mrlesk/backlog.md
 - retroportingtoolkit/psxrecomp
+- retroportingtoolkit/retro-launcher
 - websites/libretro
 - websites/psx-spx_consoledev_net
 - websites/taskfile_dev
