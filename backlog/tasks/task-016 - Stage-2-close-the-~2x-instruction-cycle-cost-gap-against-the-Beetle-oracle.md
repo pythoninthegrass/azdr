@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - claude
 created_date: '2026-10-15 07:32'
-updated_date: '2026-10-15 10:29'
+updated_date: '2026-10-15 14:55'
 labels: []
 dependencies:
   - TASK-015
@@ -70,4 +70,6 @@ User decision (2026-10-15): hunt for a gap first, because the task's premise (na
 Measured here, region mode on live ports (native PSX_BIOS_HLE=0, stock Beetle), 12 regions in Azure Dreams: 10 give identical per-pass cycle values on both ports (57, 22, 16/24, 12, 19/42, 60, 27, 33, 82/50, 3), 2 are inconclusive because the ports took different branch arms in their windows. No native-vs-Beetle gap found. Full table in psxrecomp docs/CYC_WATCH_REGION.md. NOT exercised in-game: mult/div and GTE regions (no hits in window / no second block leader), so those components rest on the plan's test-ROM log and were not re-measured today.
 
 All eight ACs left unchecked: implementing components blind would contradict the measurements, and ACs #1-#4 describe work the plan log says is already done (not re-verified by this task). Status returned to To Do. Needs an owner decision: close as already-delivered (after a test-ROM re-run: tools/cycle_testrom needs a locally built psx-cyctest and a disc built from an owned license area), or rewrite around a measured residual. Tomba 2 isn't available here to re-measure the original anchor.
+
+2026-10-15 status update: still To Do, no ACs checked, no code changed. Blocked on an owner decision, not on tooling. The premise (native 46/56 vs Beetle 91 cycles at 0x80017FC4) is a Tomba 2 anchor absent from this build; FAITHFUL_TIMING_PLAN.md already logs the memory wait-state, I-cache, mult/div and GTE components as done and exact on the cycle test ROM. Region sweep in Azure Dreams (docs/CYC_WATCH_REGION.md): 10 of 12 regions identical to Beetle, 2 inconclusive, none showing a gap. Options: (a) close as already delivered after re-running tools/cycle_testrom against Beetle (needs a locally built psx-cyctest and a disc made from an owned license area), (b) re-target at a Tomba 2 build to re-measure 0x80017FC4, (c) rewrite the ACs around a measured residual. Region-mode tooling from TASK-015 is ready for whichever is chosen.
 <!-- SECTION:NOTES:END -->
