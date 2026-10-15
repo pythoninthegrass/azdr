@@ -136,6 +136,28 @@
       ]
     },
     {
+      "id": "town.sn-manager",
+      "method": "fixed_address_extents",
+      "confidence": "static-corroborated",
+      "evidence": "AD-003.15.05 candidate, re-derived by TASK-009. The deferred entry used file 0x7F0000 (TOWN sectors 4064-4066) and base 0x8070200C; those sectors hold Shift-JIS script text (no jr ra, no stack prologue, 37% SJIS lead bytes), which is why static discovery rejected 0x80702930 as data. The module is TOWN.BIN sector 4080 (file 0x7F8000) linked at 0x80702000: the eleven \\\\vx035\\\\data\\\\sn\\\\SENGEInn.BIN strings sit at file 0x7F877C + 0x1C*k, and the pointer table at 0x80702BA8 holds 0x80702894, 0x80702878, 0x8070285C, 0x80702840 ... which are exactly those strings under this base (base 0x8070200C or 0x80701FFC makes none of them match). Under this base 12 of the in-window jal targets land on stack prologues and the leaf entries 0x80702670/0x807026C0/0x80702714 take 6/5/9 calls. The old entry 0x80702930 is mid-function: the function starts at 0x80702924 (addiu sp,sp,-0x18 right after the 'tobjs.c' string), loads the command byte via 0x80702C00, indexes the 8-byte-stride table at 0x80702BA8 and registers through the library vtable [0x807030B8]->0x64(6, entry, 0). The vtable pointer is zero in the file, so it is filled at runtime. Static compile of this extent with entries 0x80702924 and 0x8070207C builds 122 audited variants. Not runtime-confirmed: the SN scene manager was not reached in play.",
+      "extents": [
+        {
+          "file": "TOWN/TOWN.BIN",
+          "file_offset": "0x7f8000",
+          "base": "0x80702000",
+          "address": "0x80702000",
+          "size": "0x1800",
+          "sha256": "26ee09b05084a3fc6167a7eb8c991c2fb104595aa0fd324609e7a297900ef10a",
+          "load_addr": "0x80702000"
+        }
+      ],
+      "allow_missing": true,
+      "entries": [
+        "0x80702924",
+        "0x8070207c"
+      ]
+    },
+    {
       "id": "town.sn-gym-tasklet-candidate",
       "method": "fixed_address_extents",
       "confidence": "static-candidate",
@@ -158,7 +180,7 @@
       ]
     }
   ],
-  "expected_records": 7,
+  "expected_records": 8,
   "deferred_regions": [
     {
       "id": "town.shared-copy",
@@ -170,19 +192,6 @@
       "file_offset": "0x1a800",
       "size": "0x800",
       "evidence": "TOWN sector 53 was byte-exact at the shared-bank base during the household-intro phase; only this one sector was runtime-confirmed. This is a byte-identical subset of town.core's own extent (same file/address, sectors 22-163 includes sector 53), not an independent overlay. Not declared as its own images[] entry: psxrecomp-game's static compiler failed it with 'cannot emit control flow at 0x80088F5C: mandatory delay slot 0x80088F60 is outside the input image' -- its last branch's delay slot falls one word past the 1-sector boundary because real code continues into the rest of town.core. Coverage for this address range comes from the town.core image above."
-    },
-    {
-      "id": "town.sn-manager-candidate",
-      "bundle": "town",
-      "confidence": "static-candidate",
-      "status": "deferred-rejected-as-data",
-      "load_addr": "0x8070200c",
-      "file": "TOWN/TOWN.BIN",
-      "file_offset": "0x7f0000",
-      "size": "0x1800",
-      "sha256": "b1cd73689c23d49b66ffc3c894cc8ff3dcdfbe97fee0a2a65c135aa40e61e9e4",
-      "candidate_entry": "0x80702930",
-      "evidence": "AD-003.15.05: TOWN sectors 4064-4066. KUSEG-mirror alias of physical 0x10200C. Link base from a jal-anchor prologue sweep, 19/19 call sites resolve. Not runtime-confirmed. New finding from this profile's static-compile attempt: psxrecomp-game rejected the declared entry 0x80702930 as data (0 function definitions, 0 exact identities, 'Static fragments rejected as data in their image: 1'), and audit_aot_cache.py then hard-fails the whole profile with 'No guarded native entries for input image' when this image produces zero coverage -- so this candidate cannot be included in images[] until its entry point (or the sn-command-dispatch-register read itself) is re-derived. Excluded from aot/overlays.json's images[] for now."
     }
   ]
 }
