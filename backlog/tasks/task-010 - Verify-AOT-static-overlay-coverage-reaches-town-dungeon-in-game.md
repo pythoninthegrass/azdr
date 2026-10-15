@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - claude
 created_date: '2026-10-14 20:25'
-updated_date: '2026-10-15 14:23'
+updated_date: '2026-10-15 15:03'
 labels: []
 milestone: m-0
 dependencies:
@@ -46,4 +46,6 @@ Dungeon scene (the dungeon scene that appeared after pressing DOWN/CROSS at the 
 NOT exercised: town.sn-gym-tasklet-candidate (0 hits in both the 0x80526400 range, which as a physical range lies beyond the 2 MB of RAM, and its KUSEG alias 0x80126400); the real dungeon via the tower from town (walking there blind was not completed). Therefore AC#1 is not met (no player-driven dungeon, no town.low-window or sn-gym hit) and AC#2 is not actionable: no label was changed, and aot/overlays.json was deliberately left untouched because it is hashed into generated/AOT_STATIC_AUDIT.json (profile_sha256; full_static_coverage_proven is false there).
 
 Open measurement facts for whoever resumes: overall dispatch_interp_fallback grows far faster than static_hits (218.5M vs 61.7M at frame 272599; 76M vs 6.4M early) and static_address_misses is 545M; that is outside the per-image ranges above and was not investigated. Remaining work: drive the player to the tower entrance and into floor 1 (or find a save with a dungeon in progress), find what loads town.low-window, and read the per-range static vs interpreted counters in each state.
+
+2026-10-15 SESSION 2 (still not complete). Repeated the new-game recipe and ran two more 100 s random-walk sessions in the house (frame ~95k). Result: town.low-window 0 hits, sn-gym 0 hits (checked both 0x80526400 and 0x80126400 ranges), dungeon-only addresses 0 hits (fresh process), town.core 21.5M static hits with 0 interpreted PCs. The walk bot ended in room changes ('NOW LOADING') and an item/safe menu, i.e. it does not leave the house reliably; blind input cannot reach the tower. Needs a map-aware route (or a savestate taken at the tower entrance) to finish AC#1. After TASK-008 the 0x80016000 range now has the town.low-bank variants registered (2,383 entries); in this run it showed 653 static hits on 84 entries and 71 interpreted PCs (978 dispatches), not yet attributed to a specific image.
 <!-- SECTION:NOTES:END -->
