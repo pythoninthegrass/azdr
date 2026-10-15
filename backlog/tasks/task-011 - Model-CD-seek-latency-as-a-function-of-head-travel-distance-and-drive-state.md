@@ -4,8 +4,10 @@ title: Model CD seek latency as a function of head travel distance and drive sta
 status: To Do
 assignee: []
 created_date: '2026-10-15 07:01'
+updated_date: '2026-10-15 07:25'
 labels: []
-dependencies: []
+dependencies:
+  - TASK-014
 priority: high
 ordinal: 11000
 ---
