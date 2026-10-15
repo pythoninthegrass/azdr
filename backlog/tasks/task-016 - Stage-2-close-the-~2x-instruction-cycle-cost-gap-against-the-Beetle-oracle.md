@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - claude
 created_date: '2026-10-15 07:32'
-updated_date: '2026-10-15 14:55'
+updated_date: '2026-10-15 15:18'
 labels: []
 dependencies:
   - TASK-015
@@ -42,24 +42,23 @@ A known approximation already accepted: no scratchpad-free, region, or load-dela
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Memory access wait-states are charged by address region in both the interpreter memory path and the recompiler-emitted read/write, sourced from the in-tree Beetle cpu.cpp ReadMemory timing and psx-spx rather than asserted, with the per-component delta re-measured and recorded before moving on
-- [ ] #2 Instruction fetch / I-cache cost is modelled, as a per-block fetch constant for the recompiler, with its delta measured and recorded
-- [ ] #3 Mult/div latency including the stall on HI/LO read is encoded in psx_instr_base_cycles, with its delta measured and recorded
-- [ ] #4 GTE/COP2 per-command costs are encoded from the Beetle GTE_Instruction table, with its delta measured and recorded
-- [ ] #5 Every component is validated on a fully disassembled region with no control flow crossing out of it, using the TASK-015 two-anchor region mode, and each component's before/after native-vs-Beetle delta is recorded rather than only the final figure
-- [ ] #6 The native per-iteration delta at the plan's reference anchor 0x80017FC4 reaches parity with Beetle's 91 cycles, or the residual is stated with the component it is attributed to
-- [ ] #7 A regression check confirms FMV still streams and no previously passing title regresses into a visible stall, since every title's timing shifts
-- [ ] #8 FAITHFUL_TIMING_PLAN.md section 3c's Stage-2 progress log and docs/internal/ACCURACY_BURNDOWN.md's cycle axis are updated per component, not only at the end
+- [ ] #1 The cycle test ROM ruler (tools/cycle_testrom) is re-run on the current build against Beetle, native compiled path and the PSX_FORCE_INTERP interpreted path, and every loop's per-iteration delta is recorded; any non-zero delta is attributed to a named cost component (memory wait-state, I-cache, mult/div, GTE) or marked unknown
+- [ ] #2 Mult/div and GTE regions in Azure Dreams are exercised in-game with TASK-015 region mode (candidates 0x800477F4, 0x8004C010, 0x8004C730, 0x80068B84 need a second block leader or a game phase that runs them) and native-vs-Beetle per-pass costs are recorded, parity or not
+- [ ] #3 The original 0x80017FC4 measurement is either re-taken on a Tomba 2 build or recorded as unavailable here, so the 46/56-vs-91 figure is no longer an unverified premise
+- [ ] #4 If any region or loop shows a native-vs-Beetle gap, it is sized, attributed to one component and fixed in the shared cost model with before/after deltas on the same region; if none does, the task states that no gap was found and closes
+- [ ] #5 FAITHFUL_TIMING_PLAN.md section 3c and ACCURACY_BURNDOWN.md's cycle axis are updated with the results, including correcting the stale 'remaining ~35 cycles' text if the measurements do not support it
+- [ ] #6 A regression check confirms FMV still streams and the title screen renders on native after any cost-model change (screenshot), or that no model change was made
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-User decision (2026-10-15): hunt for a gap first, because the task's premise (native 56 vs Beetle 91 at 0x80017FC4) is a Tomba 2 measurement and the Azure Dreams regions measured so far (func_80045310 27/35 vs 27/35, func_8006388C 22 vs 22) are at parity.
-1. Region sweep: for a set of hot Azure Dreams functions (from pc_probe on native) arm region mode (A=entry, B=next block leader or join) on both ports via cycle_compare.py; compare the per-pass cost multisets, not hit indices.
-2. Prefer regions with loads/stores (wait-states), mult/div, GTE, to exercise each TASK-016 component; disassemble each with the `disasm` command.
-3. Record every region's native and Beetle costs in docs/CYC_WATCH_REGION.md, including parity ones.
-4. If a gap is found: size it, attribute it by component against Beetle cpu.cpp / psx-spx, then implement components one at a time with before/after deltas (task ACs 1-5). If no gap exists on any measured region: record that, leave component ACs unchecked, and report instead of implementing blind.
+Rewritten 2026-10-15 at the owner's request, from the region-sweep findings: the component work (wait-states, I-cache, mult/div, GTE) is already logged as done in FAITHFUL_TIMING_PLAN.md, and 10 of 12 measured Azure Dreams regions match Beetle.
+1. Build psx-cyctest and the test disc (needs a disc you own for the license area) and run tools/cycle_testrom/measure.py against Beetle (4380) on the compiled and PSX_FORCE_INTERP paths.
+2. Find in-game mult/div and GTE regions with both ports in the same phase; use cycle_compare.py region mode and compare per-pass cost sets.
+3. Re-measure 0x80017FC4 if a Tomba 2 build is available; otherwise record it unavailable.
+4. Fix only a measured gap, one component at a time; otherwise close with the no-gap statement.
+5. Update the plan and burndown docs.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
