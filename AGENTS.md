@@ -22,6 +22,10 @@ Always use Context7 MCP for library/API documentation, code generation, and setu
 <!-- BACKLOG.MD MCP GUIDELINES START -->
 <!-- backlog.md-instructions-version: 1.48.0 -->
 
+## Searching gitignored files
+
+Pass `--no-ignore` to `rg` (and `-I` to `fd`) when searching this repo. BIOS dumps (`disc/SCPH1001.BIN`, `psxrecomp/bios/*.BIN`), generated sources, and build output are gitignored, so a default search silently skips them and reports them as missing.
+
 <CRITICAL_INSTRUCTION>
 
 ## BACKLOG WORKFLOW INSTRUCTIONS
