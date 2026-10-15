@@ -2,6 +2,14 @@
 
 This file provides guidance to AI agents when working with code in this repository.
 
+## Community walkthrough reference
+
+[`docs/walkthrough.md`](docs/walkthrough.md) is a reformatted GameFAQs FAQ (item effects, per-floor monsters, fusing, town builds, quest items). It is community knowledge, not verified disc fact. Don't `Read` it whole (about 128 KB): `rg -n '^#{2,5} ' docs/walkthrough.md` for headings, or grep a name, then `Read` with `offset`/`limit`. Details: [`docs/development.md#community-walkthrough`](docs/development.md#community-walkthrough).
+
+## TCP debug servers (native and Beetle)
+
+Live introspection goes through the native (`4370`) and Beetle (`4380`) JSON TCP servers via `psxrecomp/tools/debug_client.py`, not RetroArch. Ports are per-run, so take them from the task notes. Don't `Read` `psxrecomp/docs/TCP_COMMANDS.md` whole; `rg` it. If a server can't answer a question, add a command instead of using `printf`. Command groups, client usage, divergence hunts: [`docs/development.md#tcp-debug-servers-native-and-beetle`](docs/development.md#tcp-debug-servers-native-and-beetle).
+
 ## Context7
 
 Always use Context7 MCP for library/API documentation, code generation, and setup or configuration steps, without being explicitly asked.
