@@ -1,11 +1,11 @@
 ---
 id: TASK-016
 title: 'Stage 2: close the ~2x instruction cycle-cost gap against the Beetle oracle'
-status: To Do
+status: In Progress
 assignee:
   - claude
 created_date: '2026-10-15 07:32'
-updated_date: '2026-10-15 15:18'
+updated_date: '2026-10-15 15:19'
 labels: []
 dependencies:
   - TASK-015
@@ -44,21 +44,19 @@ A known approximation already accepted: no scratchpad-free, region, or load-dela
 <!-- AC:BEGIN -->
 - [ ] #1 The cycle test ROM ruler (tools/cycle_testrom) is re-run on the current build against Beetle, native compiled path and the PSX_FORCE_INTERP interpreted path, and every loop's per-iteration delta is recorded; any non-zero delta is attributed to a named cost component (memory wait-state, I-cache, mult/div, GTE) or marked unknown
 - [ ] #2 Mult/div and GTE regions in Azure Dreams are exercised in-game with TASK-015 region mode (candidates 0x800477F4, 0x8004C010, 0x8004C730, 0x80068B84 need a second block leader or a game phase that runs them) and native-vs-Beetle per-pass costs are recorded, parity or not
-- [ ] #3 The original 0x80017FC4 measurement is either re-taken on a Tomba 2 build or recorded as unavailable here, so the 46/56-vs-91 figure is no longer an unverified premise
-- [ ] #4 If any region or loop shows a native-vs-Beetle gap, it is sized, attributed to one component and fixed in the shared cost model with before/after deltas on the same region; if none does, the task states that no gap was found and closes
-- [ ] #5 FAITHFUL_TIMING_PLAN.md section 3c and ACCURACY_BURNDOWN.md's cycle axis are updated with the results, including correcting the stale 'remaining ~35 cycles' text if the measurements do not support it
-- [ ] #6 A regression check confirms FMV still streams and the title screen renders on native after any cost-model change (screenshot), or that no model change was made
+- [ ] #3 If any region or loop shows a native-vs-Beetle gap, it is sized, attributed to one component and fixed in the shared cost model with before/after deltas on the same region; if none does, the task states that no gap was found and closes
+- [ ] #4 FAITHFUL_TIMING_PLAN.md section 3c and ACCURACY_BURNDOWN.md's cycle axis are updated with the results, including correcting the stale 'remaining ~35 cycles' text if the measurements do not support it
+- [ ] #5 A regression check confirms FMV still streams and the title screen renders on native after any cost-model change (screenshot), or that no model change was made
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Rewritten 2026-10-15 at the owner's request, from the region-sweep findings: the component work (wait-states, I-cache, mult/div, GTE) is already logged as done in FAITHFUL_TIMING_PLAN.md, and 10 of 12 measured Azure Dreams regions match Beetle.
-1. Build psx-cyctest and the test disc (needs a disc you own for the license area) and run tools/cycle_testrom/measure.py against Beetle (4380) on the compiled and PSX_FORCE_INTERP paths.
+Rewritten 2026-10-15 at the owner's request; Tomba 2 is out of scope (owner: not used for anything), so the 0x80017FC4 figure stays an unverified historical note and is not a criterion.
+1. Build the cycle test ROM disc and run tools/cycle_testrom/measure.py against Beetle and native (compiled and PSX_FORCE_INTERP paths).
 2. Find in-game mult/div and GTE regions with both ports in the same phase; use cycle_compare.py region mode and compare per-pass cost sets.
-3. Re-measure 0x80017FC4 if a Tomba 2 build is available; otherwise record it unavailable.
-4. Fix only a measured gap, one component at a time; otherwise close with the no-gap statement.
-5. Update the plan and burndown docs.
+3. Fix only a measured gap, one component at a time; otherwise close with the no-gap statement.
+4. Update the plan and burndown docs.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
