@@ -1,11 +1,11 @@
 ---
 id: TASK-016
 title: 'Stage 2: close the ~2x instruction cycle-cost gap against the Beetle oracle'
-status: In Progress
+status: To Do
 assignee:
   - claude
 created_date: '2026-10-15 07:32'
-updated_date: '2026-10-15 15:19'
+updated_date: '2026-10-15 15:58'
 labels: []
 dependencies:
   - TASK-015
@@ -69,4 +69,6 @@ Measured here, region mode on live ports (native PSX_BIOS_HLE=0, stock Beetle), 
 All eight ACs left unchecked: implementing components blind would contradict the measurements, and ACs #1-#4 describe work the plan log says is already done (not re-verified by this task). Status returned to To Do. Needs an owner decision: close as already-delivered (after a test-ROM re-run: tools/cycle_testrom needs a locally built psx-cyctest and a disc built from an owned license area), or rewrite around a measured residual. Tomba 2 isn't available here to re-measure the original anchor.
 
 2026-10-15 status update: still To Do, no ACs checked, no code changed. Blocked on an owner decision, not on tooling. The premise (native 46/56 vs Beetle 91 cycles at 0x80017FC4) is a Tomba 2 anchor absent from this build; FAITHFUL_TIMING_PLAN.md already logs the memory wait-state, I-cache, mult/div and GTE components as done and exact on the cycle test ROM. Region sweep in Azure Dreams (docs/CYC_WATCH_REGION.md): 10 of 12 regions identical to Beetle, 2 inconclusive, none showing a gap. Options: (a) close as already delivered after re-running tools/cycle_testrom against Beetle (needs a locally built psx-cyctest and a disc made from an owned license area), (b) re-target at a Tomba 2 build to re-measure 0x80017FC4, (c) rewrite the ACs around a measured residual. Region-mode tooling from TASK-015 is ready for whichever is chosen.
+
+HANDOFF 2026-10-15 (supersedes the 'blocked on owner decision' notes above). Owner decisions made: ACs rewritten (this task now has 5 ACs, all unchecked); Tomba 2 is out of scope and removed as a criterion. Nothing in the cost model has been changed. State of AC#1: the cycle test ROM and disc are built locally (psxrecomp/tools/cycle_testrom/cycle_testrom.exe, disc/cyctest.{bin,cue}, anchors json; all gitignored, rebuild with the README commands: gen_testrom.py, then mkdisc.py --license-from ../../../disc/azure-dreams.bin). The Beetle run was NOT done: the owner interrupted the first launch attempt (psx-beetle on ../../bios/openbios.bin, --disc disc/cyctest.cue --port 4382, then measure.py --port 4382) and has not said why; ask before relaunching. Native side of AC#1 is not built: it needs `psxrecomp-game --config game.toml --project-root ../..` then cmake -S . -B build in tools/cycle_testrom and ninja psx-cyctest (README), run with --debug-port 4600, plus PSX_FORCE_INTERP=1 for the interpreter path; none of that has been attempted. AC#2: region-mode tooling works (docs/CYC_WATCH_REGION.md, cycle_compare.py --max-cycles); mult/div candidates 0x800477F4, 0x8004C010, 0x80068B84 and GTE 0x8004C730 had no hits in the windows tried or no second block leader (single-block functions), so a region with an in-function second leader or a game phase that runs them is needed. Machines: a second Mac reachable as `ssh mbp` (same user, ~/git/azure_dreams_recomp at the same commit, submodule pinned, build-verify and psx-beetle built there, disc/BIOS/saves synced); ports 4370/4380 are per-machine.
 <!-- SECTION:NOTES:END -->

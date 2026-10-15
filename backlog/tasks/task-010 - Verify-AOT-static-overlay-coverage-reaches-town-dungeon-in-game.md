@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - claude
 created_date: '2026-10-14 20:25'
-updated_date: '2026-10-15 15:03'
+updated_date: '2026-10-15 15:58'
 labels: []
 milestone: m-0
 dependencies:
@@ -48,4 +48,6 @@ NOT exercised: town.sn-gym-tasklet-candidate (0 hits in both the 0x80526400 rang
 Open measurement facts for whoever resumes: overall dispatch_interp_fallback grows far faster than static_hits (218.5M vs 61.7M at frame 272599; 76M vs 6.4M early) and static_address_misses is 545M; that is outside the per-image ranges above and was not investigated. Remaining work: drive the player to the tower entrance and into floor 1 (or find a save with a dungeon in progress), find what loads town.low-window, and read the per-range static vs interpreted counters in each state.
 
 2026-10-15 SESSION 2 (still not complete). Repeated the new-game recipe and ran two more 100 s random-walk sessions in the house (frame ~95k). Result: town.low-window 0 hits, sn-gym 0 hits (checked both 0x80526400 and 0x80126400 ranges), dungeon-only addresses 0 hits (fresh process), town.core 21.5M static hits with 0 interpreted PCs. The walk bot ended in room changes ('NOW LOADING') and an item/safe menu, i.e. it does not leave the house reliably; blind input cannot reach the tower. Needs a map-aware route (or a savestate taken at the tower entrance) to finish AC#1. After TASK-008 the 0x80016000 range now has the town.low-bank variants registered (2,383 entries); in this run it showed 653 static hits on 84 entries and 71 interpreted PCs (978 dispatches), not yet attributed to a specific image.
+
+HANDOFF 2026-10-15. Still To Do, no code changes pending, ACs unchecked. Tooling to resume: scratchpad scripts are NOT in the repo; the working recipe is in SESSION 1 notes above (title: DOWN then CROSS = New Game; never press START, it opens the card manager; CROSS confirms, CIRCLE cancels; press buttons are active-low masks with frames>=6). Per-range counters: overlay_static_entries (physical range, segment bits ignored) and dirty_ram_stats per_pc lo/hi; sn-gym runs at its KUSEG alias 0x80126400 in RAM, not 0x80526400. Blocker for AC#1: the player must reach the tower entrance (dungeon) and whatever loads town.low-window; blind random walking only reaches room changes and the item/safe menu. Fastest unblock: a savestate (debug-server `savestate` command) taken at the tower entrance, or hand-play to it once and save, then run the counters from there. Side effects to know: TASK-008/009 changed aot/overlays.json (now 8 images, expected_records 8) and regenerated generated/overlays_static*.c, so counters in the 0x80016000-0x8002D000 and 0x80702000 ranges now include the town.low-bank and town.sn-manager variants; the town house scene had a different TOWN.BIN image (file 0x3E5800, sectors 1995+) resident at 0x80016000 that is not in the AOT profile. A second Mac is reachable as `ssh mbp` with disc, BIOS, saves and builds in place.
 <!-- SECTION:NOTES:END -->
