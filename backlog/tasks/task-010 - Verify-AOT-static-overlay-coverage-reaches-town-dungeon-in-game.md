@@ -5,11 +5,12 @@ status: In Progress
 assignee:
   - '@openai'
 created_date: '2026-10-14 20:25'
-updated_date: '2026-10-15 22:27'
+updated_date: '2026-10-15 23:13'
 labels: []
-milestone: m-0
+milestone: m-1
 dependencies:
   - TASK-005
+  - TASK-018
 priority: medium
 ordinal: 16000
 ---
@@ -22,8 +23,9 @@ task-005 built azure_dreams/aot/overlays.json and confirmed via the live TCP deb
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 overlay_loader_status/overlay_static_entries confirm static_hits (not interpreter fallback) for dungeon.core, dungeon.low-bank, town.low-window, and town.sn-gym-tasklet-candidate's address ranges while the game is actually running in town and in a dungeon
+- [ ] #1 overlay_loader_status/overlay_static_entries confirm static_hits (not interpreter fallback) for dungeon.core, dungeon.low-bank, and town.low-window's address ranges while the game is actually running in town and in a dungeon, reached via the reachable-state anchors task's scripted route rather than ad hoc navigation
 - [ ] #2 aot/overlays.json's confidence fields are updated if runtime evidence upgrades or contradicts any region's current confirmed/candidate label
+- [ ] #3 town.sn-gym-tasklet-candidate's coverage check is deferred to the late-game anchor (Gym-built town) produced by the reachable-state anchors task; this task states explicitly that it is not exercised here rather than leaving it silently unaddressed
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -84,4 +86,6 @@ Tested the AC#3 hypothesis from task-017 (whether an explicit clear_input betwee
 3. Positive control: press 0xffef (UP, back into the room) from the stuck position immediately moved Z back down (876->740), confirming input handling is NOT generally locked up -- only this specific DOWN-at-the-threshold case is stuck. This points to a game-side boundary condition (likely the house/street doorway requiring exact X alignment or a scripted transition trigger not satisfied by a plain directional hold) rather than an input-plumbing bug.
 
 Conclusion for AC#3 (task-017): clear_input does not resolve the movement-stall task-010 observed; the stall at this specific spot is a door/transition boundary condition, not a stuck-latch symptom. Recommend investigating the doorway trigger condition (X-alignment window, a room/map-ID write, or an interact/confirm press needed at the threshold) instead of retrying clear_input elsewhere. Left the process running, reloaded slot 0 to the documented baseline (X=942,Z=607) before ending the session -- no on-disk state was modified.
+
+2026-10-15 REALIGNMENT (Lance-requested backlog review): split in two. The seven sessions of hand-steered navigation in this task's notes (blind directional walking, position-table probing, a house/street doorway stall never resolved) are a reusable capability, not verification work specific to overlay coverage -- pulled out into a new task, 'Reachable game-state anchors for scripted verification' (T-A), which this task now depends on via a documented blocker rather than re-attempting navigation inline. Also pulled out: the much larger unaddressed finding in this task's own notes that overall dispatch_interp_fallback (218.5M) dwarfs static_hits (61.7M) and static_address_misses is 545M outside the four named image ranges -- that is now a separate task, 'Attribute interpreter fallback during normal play' (T-B), since it is a different question (how much of ordinary play is still interpreted, and why) from this task's narrow per-image hit check. Moved AC#1's sn-gym-tasklet requirement to a dedicated AC#3 that explicitly defers to T-A's late-game (Gym-built) anchor rather than requiring a fresh save to exercise a 30000g-gated room, which was never possible under the original AC#1. Moved to milestone m-1 (Playable end-to-end); m-0 is complete. Dependency changed from TASK-005 only to also needing T-A's anchors in practice -- recorded here in notes since T-A's task ID is assigned at creation time in this same session; whoever picks this task up next should also add T-A as a formal dependency once its ID is known. No prior session notes were removed; this is additive.
 <!-- SECTION:NOTES:END -->

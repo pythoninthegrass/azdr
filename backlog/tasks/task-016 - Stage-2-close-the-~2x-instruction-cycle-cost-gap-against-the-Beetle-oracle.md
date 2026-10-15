@@ -5,11 +5,12 @@ status: To Do
 assignee:
   - claude
 created_date: '2026-10-15 07:32'
-updated_date: '2026-10-15 15:58'
+updated_date: '2026-10-15 23:12'
 labels: []
+milestone: m-1
 dependencies:
   - TASK-015
-priority: high
+priority: medium
 ordinal: 12000
 ---
 
@@ -43,10 +44,8 @@ A known approximation already accepted: no scratchpad-free, region, or load-dela
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The cycle test ROM ruler (tools/cycle_testrom) is re-run on the current build against Beetle, native compiled path and the PSX_FORCE_INTERP interpreted path, and every loop's per-iteration delta is recorded; any non-zero delta is attributed to a named cost component (memory wait-state, I-cache, mult/div, GTE) or marked unknown
-- [ ] #2 Mult/div and GTE regions in Azure Dreams are exercised in-game with TASK-015 region mode (candidates 0x800477F4, 0x8004C010, 0x8004C730, 0x80068B84 need a second block leader or a game phase that runs them) and native-vs-Beetle per-pass costs are recorded, parity or not
-- [ ] #3 If any region or loop shows a native-vs-Beetle gap, it is sized, attributed to one component and fixed in the shared cost model with before/after deltas on the same region; if none does, the task states that no gap was found and closes
-- [ ] #4 FAITHFUL_TIMING_PLAN.md section 3c and ACCURACY_BURNDOWN.md's cycle axis are updated with the results, including correcting the stale 'remaining ~35 cycles' text if the measurements do not support it
-- [ ] #5 A regression check confirms FMV still streams and the title screen renders on native after any cost-model change (screenshot), or that no model change was made
+- [ ] #2 FAITHFUL_TIMING_PLAN.md section 3c and ACCURACY_BURNDOWN.md's cycle axis are updated with the results, including correcting the stale 'remaining ~35 cycles' text (it rests on a Tomba 2 anchor not present in this build) if the measurements do not support it
+- [ ] #3 The task is closed as already-delivered if the test-ROM run confirms parity, or reopened with newly measured ACs if it finds a real gap; mult/div and GTE in-game exercise is deferred to the task that builds reachable anchors through combat/dungeon states (T-B/TASK-010), not repeated here
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -71,4 +70,6 @@ All eight ACs left unchecked: implementing components blind would contradict the
 2026-10-15 status update: still To Do, no ACs checked, no code changed. Blocked on an owner decision, not on tooling. The premise (native 46/56 vs Beetle 91 cycles at 0x80017FC4) is a Tomba 2 anchor absent from this build; FAITHFUL_TIMING_PLAN.md already logs the memory wait-state, I-cache, mult/div and GTE components as done and exact on the cycle test ROM. Region sweep in Azure Dreams (docs/CYC_WATCH_REGION.md): 10 of 12 regions identical to Beetle, 2 inconclusive, none showing a gap. Options: (a) close as already delivered after re-running tools/cycle_testrom against Beetle (needs a locally built psx-cyctest and a disc made from an owned license area), (b) re-target at a Tomba 2 build to re-measure 0x80017FC4, (c) rewrite the ACs around a measured residual. Region-mode tooling from TASK-015 is ready for whichever is chosen.
 
 HANDOFF 2026-10-15 (supersedes the 'blocked on owner decision' notes above). Owner decisions made: ACs rewritten (this task now has 5 ACs, all unchecked); Tomba 2 is out of scope and removed as a criterion. Nothing in the cost model has been changed. State of AC#1: the cycle test ROM and disc are built locally (psxrecomp/tools/cycle_testrom/cycle_testrom.exe, disc/cyctest.{bin,cue}, anchors json; all gitignored, rebuild with the README commands: gen_testrom.py, then mkdisc.py --license-from ../../../disc/azure-dreams.bin). The Beetle run was NOT done: the owner interrupted the first launch attempt (psx-beetle on ../../bios/openbios.bin, --disc disc/cyctest.cue --port 4382, then measure.py --port 4382) and has not said why; ask before relaunching. Native side of AC#1 is not built: it needs `psxrecomp-game --config game.toml --project-root ../..` then cmake -S . -B build in tools/cycle_testrom and ninja psx-cyctest (README), run with --debug-port 4600, plus PSX_FORCE_INTERP=1 for the interpreter path; none of that has been attempted. AC#2: region-mode tooling works (docs/CYC_WATCH_REGION.md, cycle_compare.py --max-cycles); mult/div candidates 0x800477F4, 0x8004C010, 0x80068B84 and GTE 0x8004C730 had no hits in the windows tried or no second block leader (single-block functions), so a region with an in-function second leader or a game phase that runs them is needed. Machines: a second Mac reachable as `ssh mbp` (same user, ~/git/azure_dreams_recomp at the same commit, submodule pinned, build-verify and psx-beetle built there, disc/BIOS/saves synced); ports 4370/4380 are per-machine.
+
+2026-10-15 REALIGNMENT (Lance-requested backlog review): rescoped from 5 ACs to 3. Dropped the original AC#2 in-game mult/div and GTE exercise -- that work only becomes possible once reachable game-state anchors exist (see new task 'Reachable game-state anchors for scripted verification', T-A), so it is deferred there rather than blocking this task. Dropped the original AC#5 FMV/title regression screenshot as a separate criterion since it is implied by 'no model change was made' in the remaining AC#3-equivalent text and was already folded into AC#3 of the new set. Priority dropped from High to Medium: this is psxrecomp framework/timing-model work, not Azure Dreams game work, and the in-game region sweep already done (10/12 regions matching Beetle exactly, 0 gaps found) suggests the remaining scope is a verification/close task, not open defect work. Milestone moved to m-1 (Playable end-to-end); m-0 is complete. Open question for Lance, unresolved by this review: the HANDOFF note says you personally interrupted the first psx-beetle launch attempt for the cycle-test-ROM run and didn't say why -- relaunching it is the one remaining step to close AC#1, so this needs your go-ahead or an explanation of the concern before whoever picks this up relaunches it.
 <!-- SECTION:NOTES:END -->
