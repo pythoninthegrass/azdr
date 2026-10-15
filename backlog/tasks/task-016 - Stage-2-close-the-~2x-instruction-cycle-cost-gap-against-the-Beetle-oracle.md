@@ -2,9 +2,10 @@
 id: TASK-016
 title: 'Stage 2: close the ~2x instruction cycle-cost gap against the Beetle oracle'
 status: To Do
-assignee: []
+assignee:
+  - claude
 created_date: '2026-10-15 07:32'
-updated_date: '2026-10-15 07:33'
+updated_date: '2026-10-15 10:29'
 labels: []
 dependencies:
   - TASK-015
@@ -50,3 +51,23 @@ A known approximation already accepted: no scratchpad-free, region, or load-dela
 - [ ] #7 A regression check confirms FMV still streams and no previously passing title regresses into a visible stall, since every title's timing shifts
 - [ ] #8 FAITHFUL_TIMING_PLAN.md section 3c's Stage-2 progress log and docs/internal/ACCURACY_BURNDOWN.md's cycle axis are updated per component, not only at the end
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+User decision (2026-10-15): hunt for a gap first, because the task's premise (native 56 vs Beetle 91 at 0x80017FC4) is a Tomba 2 measurement and the Azure Dreams regions measured so far (func_80045310 27/35 vs 27/35, func_8006388C 22 vs 22) are at parity.
+1. Region sweep: for a set of hot Azure Dreams functions (from pc_probe on native) arm region mode (A=entry, B=next block leader or join) on both ports via cycle_compare.py; compare the per-pass cost multisets, not hit indices.
+2. Prefer regions with loads/stores (wait-states), mult/div, GTE, to exercise each TASK-016 component; disassemble each with the `disasm` command.
+3. Record every region's native and Beetle costs in docs/CYC_WATCH_REGION.md, including parity ones.
+4. If a gap is found: size it, attribute it by component against Beetle cpu.cpp / psx-spx, then implement components one at a time with before/after deltas (task ACs 1-5). If no gap exists on any measured region: record that, leave component ACs unchecked, and report instead of implementing blind.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-10-15: GAP HUNT RESULT (user-approved 'hunt first'). The task premise is stale. FAITHFUL_TIMING_PLAN.md Status/Log (2026-06-27 entries, ~lines 1588-1665) already records all four components as DONE and validated EXACT against Beetle on the cycle test ROM: device-region read waits (memory.c psx_cyc_readmem, size-aware), I-cache fetch in both emitters (psx_icache.c, default-on), mult/div latency and GTE per-command costs (psx_cycles.c), interp path EXACT on 12 components. The 46/56-vs-91 figures are a Tomba 2 anchor (0x80017FC4), which is not in this Azure Dreams build.
+
+Measured here, region mode on live ports (native PSX_BIOS_HLE=0, stock Beetle), 12 regions in Azure Dreams: 10 give identical per-pass cycle values on both ports (57, 22, 16/24, 12, 19/42, 60, 27, 33, 82/50, 3), 2 are inconclusive because the ports took different branch arms in their windows. No native-vs-Beetle gap found. Full table in psxrecomp docs/CYC_WATCH_REGION.md. NOT exercised in-game: mult/div and GTE regions (no hits in window / no second block leader), so those components rest on the plan's test-ROM log and were not re-measured today.
+
+All eight ACs left unchecked: implementing components blind would contradict the measurements, and ACs #1-#4 describe work the plan log says is already done (not re-verified by this task). Status returned to To Do. Needs an owner decision: close as already-delivered (after a test-ROM re-run: tools/cycle_testrom needs a locally built psx-cyctest and a disc built from an owned license area), or rewrite around a measured residual. Tomba 2 isn't available here to re-measure the original anchor.
+<!-- SECTION:NOTES:END -->
