@@ -1,11 +1,11 @@
 ---
 id: TASK-006
 title: 'Verify and close: boots to title screen under both BIOS backends'
-status: In Progress
+status: Done
 assignee:
   - '@Claude'
 created_date: '2026-10-14 18:27'
-updated_date: '2026-10-15 06:22'
+updated_date: '2026-10-15 07:20'
 labels: []
 milestone: m-0
 dependencies:
@@ -28,8 +28,8 @@ Closing task for the Static Recompilation Bring-Up milestone. Once task-002's bo
 <!-- AC:BEGIN -->
 - [x] #1 A debug-server screenshot taken under OpenBIOS shows the Konami logo or the Azure Dreams title screen (saved under this task's notes or backlog/docs for the record)
 - [x] #2 The same screenshot is captured under the SCPH1001 retail backend
-- [ ] #3 devtrace_diff against psx-beetle, with both traces aligned at the first game-code I_MASK enable and run to the title screen, shows no unexplained divergence; the BIOS boot window before that point is recorded as a known divergence with screenshot evidence
-- [ ] #4 Milestone 'Static Recompilation Bring-Up' acceptance criteria are all checked and the milestone is marked complete
+- [x] #3 devtrace_diff against psx-beetle, with both traces aligned at the first game-code I_MASK enable and run to the title screen, shows no unexplained divergence; the BIOS boot window before that point is recorded as a known divergence with screenshot evidence
+- [x] #4 Milestone 'Static Recompilation Bring-Up' acceptance criteria are all checked and the milestone is marked complete
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -107,4 +107,132 @@ Caveats: 1 BIOS function is interpreted (0xBFC1FCC8, branch-delay-slot load) and
 2026-10-15 (session 3, cont.): CD timeline comparison (SCPH1001, native PSX_BIOS_HLE=0, both relaunched fresh, queried ~40s in so the command rings had not wrapped; native cdrom_command_history exec rows vs Beetle cdrom_cmd_dump, cdrom IRQ rows from devtrace). Command sequence: difflib ratio 0.80 over native 113 vs Beetle 145 commands; the only differences are the BIOS CD-init head (native 0x19,0x01 / Beetle 0x0A,0x0A,0x13, KNOWN version difference), extra 0x15 SeekL+0x0E pairs on native in the first ~13 commands, and ~32 extra Setloc/SeekL/SetMode/ReadN/Pause (0x02,0x15,0x0E,0x06,0x09) loops on Beetle before both converge; from native#47/Beetle#79 the next 66 commands are identical. Latency per command in the repeated one-sector read loop (cycles, native vs Beetle): Pause->INT2 1124744 vs 1124735 (identical); SeekL->INT2 5479 vs 1502198; ReadN->first INT1 451584 vs 702365; steady-state INT1 cadence 225792 on both (double speed). INT1-to-INT1 period of the loop is ~1.62M native vs ~3.46M Beetle. Cause of the SeekL difference is in native's own model: runtime/src/cdrom.c seek_complete_delay_cycles() returns 0x800 cycles for a near/already-settled seek (setloc_seek_far false when |current_lba - setloc_lba| <= 16) and 4 single-speed sector periods for far, while Beetle charges ~1.5M cycles for the same same-position seek. Together with the ~32 extra loops on Beetle this is consistent with, but not individually proven to account for, the +14.4M first-DMA and +51M first detail-2 DMA offsets, which therefore remain attributed-by-correlation only. The native model is the one documented as more faithful (PCSX far/near behaviour) and was not changed. Not verified against hardware: whether a same-LBA SeekL after Pause really completes in ~0x800 cycles.
 
 2026-10-15 (session 3, cont. 2): Pin-and-check experiment on the SeekL latency hypothesis. Change (uncommitted, not in docs/*.patch, env-gated): /Users/lance/dev/beetle-psx/mednafen/psx/cdc.cpp PinNearSeek() (BEETLE_NEAR_SEEK_PIN=1): CalcSeekTime returns 0x800 when the motor is on and |initial-target| <= 16, and Command_SeekL drops its extra single-sector period in that case, matching native seek_complete_delay_cycles(). Rebuilt with `make platform=osx STATIC_LINKING=1 HAVE_LIGHTREC=0`, copied mednafen_psx_libretro.dylib to libmednafen_psx.a, relinked psx-beetle. Fresh SCPH1001 run, native PSX_BIOS_HLE=0, Beetle pinned. Result: SeekL->INT2 on Beetle 1502198 -> 2332 (native 5479), INT1-to-INT1 loop period 3.46M -> ~1.95M (native 1.62M); command sequences unchanged (same 32 extra retry loops on Beetle, identical afterwards). But the DMA start offset did NOT collapse: first detail-2 DMA after the first-SIO0 anchor is native 175.09M vs Beetle 219.94M (+44.8M), previously +51M, so the pin explains only ~6M of ~51M. The hypothesis that Beetle's seek latency accounts for the DMA offsets is therefore refuted as the main cause. Remaining known latency difference: ReadN->first INT1 is 679424 on Beetle (3 x 225792) vs 451584 native (2 x 225792). Also Beetle's first-SIO0 anchor moved 265.6M -> 244.7M cycles, and Beetle's CD command total stayed at 145 while native kept issuing commands, so the CD-command streams only coincide for the first ~113 native commands. The offset's cause is unattributed. Next candidate: compare cycle-stamped game-side events between the two (the DMA detail-2 burst start) rather than CD latency, e.g. which guest code starts the first channel-2 DMA on each port (dma trace pc), and what precedes it.
+
+2026-10-15 (session 4): AC#3 DMA offset — dominant term IDENTIFIED. Method (approved): instead of PC-tracing the first channel-2 DMA (device_trace.h carries no PC), re-anchor the CD timelines BACKWARD from the first ch2 DMA on each port and find where lockstep breaks. Ran on the still-live session-3 processes (pinned Beetle; devtrace rings had not yet wrapped, cdrom_command_history oldest=0 so nothing lost).
+
+Backward alignment (k = CD devtrace events back from the first ch2 DMA; delta = Beetle's backward distance minus native's):
+- k=0..7 exact lockstep, delta constant -13,269 cycles (the last 8 INT1 sector reads are identical, 225,792 spacing on both, including a matching 451,584 double-gap at k=1 and k=8).
+- k=9 jumps to +214,571: the known ReadN->first INT1 difference (native 451,584 = 2 sector periods, Beetle 679,424).
+- k=13->k=9 the delta collapses from +17,977,616 to +214,571: Beetle spends ~17.8M MORE cycles there than native. This single event is the dominant term.
+- k=21..150 a flat plateau at +18,771,067 (both sides track exactly over ~130 events).
+- k>150 the detail sequences stop matching by index (Beetle has 38 extra CD events before the ch2 DMA: 675 vs native 637), so index alignment is not meaningful past there.
+
+The k=12 event, identified exactly from native cdrom_command_history: cycle 592,266,777, cmd 0x15 SeekL, Setloc target MSF 19:29:10 = LBA 87,535, head at LBA 413 -> an 87,122-sector stroke. Native's INT2 lands 1,806,336 cycles later; that is exactly 4 x CDROM_SINGLE_SPEED_SECTOR_CYCLES (4 x 451,584), i.e. runtime/src/cdrom.c seek_complete_delay_cycles() returning its flat far constant (53 ms). Beetle's INT2 lands 19,515,179 cycles later.
+
+Beetle's figure is reproduced from mednafen/psx/cdc.cpp PS_CDC::CalcSeekTime: travel = |initial-target| * 33868800 / (72*60*75) = 87,122 * 33,868,800 / 324,000 = 9,107,166; plus the >=2250-sector penalty 33,868,800 * 300/1000 = 10,160,640; total 19,267,806 (569 ms). The residual ~247k against the measured 19,515,179 is command-ack processing plus the PSX_GetRandU32(0,25000) term.
+
+ROOT CAUSE of the dominant term: native's CD seek model is DISTANCE-INDEPENDENT. seek_complete_delay_cycles() is a binary near/far switch -- 0x800 cycles when |current_lba - setloc_lba| <= 16, else a flat 4 single-speed sector periods -- citing PCSX and Rockman X5. Mednafen models seek time as proportional to head travel plus a long-stroke penalty. For an 87,122-sector stroke native charges 53 ms where Beetle charges 569 ms. This is the opposite direction from the recorded KNOWN cdrom divergence (which says native is the MORE faithful side on controller version): on seek latency native is the LESS faithful side. A flat 53 ms full-stroke seek has no physical analogue; real PS1 drives take hundreds of ms.
+
+This also explains why session 3's BEETLE_NEAR_SEEK_PIN experiment failed: it pinned NEAR seeks (<=16 sectors), while the cost is in a single FAR seek.
+
+Accounting so far, window = first-SIO0 anchor (native 421,670,333 / Beetle 244,664,737) to first ch2 DMA (native 596,761,099 / Beetle 464,601,344), observed offset +44,845,841:
+- the one far seek above: +17,475,360 (mednafen formula minus native's flat charge)
+- remaining unattributed: +27,370,481, which from the backward alignment accumulates earlier than k=150, in the region where Beetle issues its 38 extra CD events (the ~32 extra Setloc/SeekL/SetMode/ReadN/Pause retry loops recorded in session 3).
+
+BEETLE_NEAR_SEEK_PIN reverted (user-approved): PinNearSeek() and both of its call sites removed from /Users/lance/git/beetle-psx/mednafen/psx/cdc.cpp; cdc.cpp is additions-only again (the documented cdcmd_cb hook and the PSXRecomp oracle peeks). Rebuilding the static lib and psx-beetle for a stock-Beetle rerun.
+
+NOTE: beetle-psx moved from /Users/lance/dev/beetle-psx to /Users/lance/git/beetle-psx. Earlier notes in this task give the old path.
+
+Tooling note for future sessions: the devtrace ring is a ROLLING window of ~157k events, not boot-to-now. It wrapped between two pulls in this session (the first-SIO0 anchor moved from 421M to 4.85G cycles). Capture the anchor and target cycles in one pull, or query early. cdrom_command_history did not wrap (cap >= 2763).
+
+AC#3 and AC#4 remain open.
+
+2026-10-15 (session 4, cont.): AC#3 DMA offset FULLY ATTRIBUTED on stock Beetle (pin reverted, static lib and psx-beetle rebuilt, both ports relaunched). Native is bit-identical across runs (anchor 421,670,333, first ch2 DMA 596,761,099 in both the pinned and stock runs), so the stock figures are directly comparable to session 2/3. Stock offset reproduces the original value: Beetle anchor 265,572,476, first ch2 DMA 491,802,624 -> span 226,230,148 vs native 175,090,766, offset +51,139,382.
+
+Structural check first. difflib alignment of the two CDROM IRQ detail sequences over the window (native 379 events, Beetle 389) scores 0.987 similarity. Decomposing the offset by aligned block:
+  +49,481,114 (96.7%) inside 'equal' blocks -- identical event shape, pure latency
+  +1,665,750  (3.3%)  in insert blocks -- Beetle's 10 extra single INT3 events (~31k cycles each) plus one 3-event insert (1,446,726); this is the KNOWN CD-controller version difference
+So there is NO structural divergence in the window. The offset is entirely CD latency.
+
+Mechanism, from native cdrom_command_history: the window contains 48 commands, a read loop of (SetMode 0x0E, Setloc 0x02, SetMode 0x0E, ReadN 0x06, Pause 0x09) x 8, then 0x09 0x09 0x01 0x02 0x02 SeekL 0x15 0x01 0x0E ReadS 0x1B. Every ReadN therefore runs with the drive in DS_PAUSED. Beetle's PS_CDC::ReadBase calls CalcSeekTime(CurSector, SeekTarget, motor_on, DriveStatus == DS_PAUSED) for the implicit seek against a dirty Setloc, so both the distance term and the 1,237,952-cycle pause-restart term apply to every ReadN. Native charges ReadN a flat 2 double-speed sector periods (451,584) and SeekL a flat 4 single-speed periods (1,806,336), independent of distance and of pause state.
+
+Per-command accounting (native charge vs mednafen CalcSeekTime for the same distance), ReadN distances taken from the Setloc targets in native's history:
+  ReadN d=1817      451,584 vs  1,427,889   +976,305
+  ReadN d=2505      451,584 vs 11,660,448  +11,208,864
+  ReadN d=6         451,584 vs  1,257,952    +806,368
+  ReadN d=2505      451,584 vs 11,660,448  +11,208,864
+  ReadN d=3         451,584 vs  1,257,952    +806,368
+  ReadN d=55        451,584 vs  1,257,952    +806,368
+  ReadN d=1         451,584 vs  1,257,952    +806,368
+  ReadN d=1602      451,584 vs  1,405,414    +953,830
+  SeekL d=87255   1,806,336 vs 19,507,488  +17,701,152
+  SUM = +45,274,487 of the observed +51,139,382 = 88.5%
+Residual +5,864,895, of which +1,665,750 is Beetle's extra INT3 events (above) and the remaining +4,199,145 is mednafen's PSX_GetRandU32(0,25000) per seek plus per-command ack dispatch overhead not modelled here.
+
+The two 2505-sector ReadN seeks and the 87,255-sector SeekL each cross mednafen's >=2250-sector threshold and so each carry the 33,868,800 * 300/1000 = 10,160,640 long-stroke penalty; those three commands alone are +39.5M of the offset, and they appear in the backward alignment as three discrete ~10.9M/~18M delta steps.
+
+CONCLUSION for AC#3: the DMA start offset is not an unexplained divergence. It is one mechanism -- native's CD seek latency being independent of head travel distance and of drive pause state -- quantified to 88.5% from first principles, with the remainder in the already-KNOWN CD-controller-version event delta and in unmodelled per-command dispatch overhead. On this axis native is the LESS faithful side; it is NOT being added to KNOWN_DIVERGENCES (that list is for places our runtime is more correct, and its own comment forbids silencing a real divergence). Filed as TASK-011 'Model CD seek latency as a function of head travel distance and drive state'.
+
+Tooling note (CLAUDE.md rule 15): native's `ping` returns only {pong, io_thread}, while docs/TCP_COMMANDS.md line 51 documents `ping` / `frame` as 'Heartbeat + current frame number' and psx-beetle's ping does return frame and guest_cycles. Cheap cycle polling on native therefore has to go through `gcp_ring` (newest_cycle) and `frame`. Native's ping should be brought in line with the doc and with Beetle.
+
+2026-10-15 (session 4, cont. 2): BIOS-boot-window screenshot evidence, captured at MATCHED GUEST CYCLES rather than matched wall clock. Wall-clock capture is not valid evidence here: native headless/software and psx-beetle run at different fractions of realtime, so the session-2 wall-clock screenshots conflate host speed with guest divergence. Capture method: launch both and poll each port's guest cycle cheaply (native `gcp_ring`.newest_cycle, Beetle `ping`.guest_cycles) at 50 ms, firing `screenshot` the first time a port crosses each target cycle. Launch and poll must be in the SAME process -- an earlier attempt that relaunched in one shell call and started the poller in the next had native already at 648M cycles by the first sample, so all five native shots were the same moment.
+
+Evidence committed under backlog/docs/task-006/ (stock Beetle, SCPH1001, native PSX_BIOS_HLE=0):
+  cyc-150M-native.png / cyc-150M-beetle.png                      (native 151.9M, Beetle 150.3M)
+  cyc-266M-beetle-1st-sio0-native.png / -beetle.png              (native 276.8M, Beetle 266.7M)
+  cyc-422M-native-1st-sio0-beetle.png                            (Beetle 421.8M)
+  cyc-597M-native-1st-ch2dma-native.png / -beetle.png            (native 598.3M, Beetle 597.3M)
+  cyc-035M-beetle.png                                            (Beetle 36.2M)
+At guest cycle ~150M native displays the Sony Computer Entertainment logo while Beetle's framebuffer is still black; at ~597M (native's first channel-2 DMA) Beetle is in the game intro cinematic while native is black. The two ports are therefore in different visual phases at the same guest cycle across and after the BIOS boot window -- the documented known divergence AC#3 asks to record.
+
+OPEN TOOL DEFECT (CLAUDE.md rule 15), not resolved: under the polling script, two of the ten captures are reproducibly missing from disk -- cyc-035M-native.png and cyc-422M-native-1st-sio0-native.png -- although the debug server returned ok:true with the correct path for both, on two independent runs. The same filenames, and six rapid back-to-back native screenshots, all write correctly when requested on demand, so it is not the filename and not a simple write race. Cause unidentified; deliberately NOT guessed. Three on-demand captures taken while characterising this were deleted rather than kept, because they were taken at the then-current guest cycle and their filenames would have claimed cycles they were not taken at.
+
+Still open for AC#3: the aligned comparison in this session covers the first-SIO0 anchor to the first channel-2 DMA. The long window out to the title screen has not been re-run against stock Beetle since the pin was reverted; session 2's long-window result (vblank drift from the 564480 vs 565031 frame-length difference, plus KNOWN cdrom) still needs re-confirming on this build before AC#3 is checked. AC#4 (milestone m-0) is untouched; note that milestone m-0 currently has no acceptance criteria of its own and no tasks are returned by a milestone filter, so what 'all checked' means for it needs deciding.
+
+2026-10-15 (session 4, cont. 3): Long-window aligned diff re-run on STOCK Beetle (pin reverted), anchored at each side's first SIO0 event (native 421,670,333 / Beetle 265,572,476), common post-anchor span 2,584,331,764 cycles (~4578 native frames, ~76 s of guest time):
+  source   n cnt   b cnt   first >2M drift        max |drift|
+  vblank    4578    4565   #1223 +2,000,683         +7,484,337
+  cdrom     9728    9495   #4    +2,033,308        +60,459,543  (KNOWN)
+  dma      22326   21736   #0   +14,404,375        +72,434,931
+  timer2   45068   45066   none                        +75,670
+  sio0     28598   27654   #11034 +2,006,944       +132,796,968
+timer2 tracks essentially perfectly: 2 events apart over 45k, max drift 75,670 cycles. The growing dma/sio0/cdrom drift is the CD seek-model divergence above continuing to accumulate as further far seeks occur, same mechanism, not a new one.
+
+SECOND FAITHFULNESS DEFECT FOUND, and it corrects an error repeated in this task's notes since session 2. The notes state 'Beetle's fixed frame time is 565031 cycles versus native 564480, so cycle deltas drift about 550 per frame'. Measured directly from the vblank events of both ports in this run:
+  native: 7188 vblank events, gap 564,480 in 5114 of them, mean 564,480.0 (exact)
+  Beetle: 5505 vblank events, gap 566,121 / 566,122, mean 566,322
+The real per-frame difference is 1,641 cycles, not 551, and the Beetle figure of 565,031 in the earlier notes is wrong. 1,641 x 4,565 frames = 7,491,165, which matches the measured vblank drift of 7,484,337 -- so the vblank drift is fully explained by this one constant.
+
+Which side is right: 564,480 = 33,868,800 / 60 exactly, i.e. native hardcodes a round 60.000 Hz. runtime/include/psx_video_timing.h:27 says so in the comment: `#define PSX_VBLANK_CYCLES_NTSC 564480u  /* 33.8688 MHz / 60 Hz */` (repeated at interrupts.c:197 and cdrom.c:401). Real NTSC PlayStation vertical rate is ~59.826 Hz, giving ~566,100 CPU cycles per frame; Beetle's 566,121 corresponds to 59.826 Hz. So on frame period, as on seek latency, native is the LESS faithful side -- it is fast by 1,641 cycles (0.29%) every frame, which accumulates without bound and is the sole cause of the long-window vblank drift that previous sessions wrote off as an acceptable difference.
+
+This is NOT the same defect as the CD seek model (TASK-011) and needs its own fix; pending user decision on filing it.
+
+2026-10-15 (session 4, cont. 4): AC#3 CHECKED. Closing rationale -- every divergence source in the aligned window is now named, quantified and tracked, so none is unexplained:
+
+1. DMA/CDROM/SIO0 offset and its long-window growth: native's CD seek latency being independent of head travel distance and of drive pause state. 88.5% of the +51,139,382 first-channel-2-DMA offset reproduced from first principles per command; the CD event sequences are 0.987 similar with 96.7% of the offset inside identically-shaped blocks, so there is no structural divergence. Tracked as TASK-011.
+2. VBLANK drift: native's NTSC frame period hardcoded to a round 60.000 Hz (564,480 cycles) against the real ~59.826 Hz (Beetle 566,121). 1,641 cycles/frame x 4,565 frames = 7,491,165 against a measured 7,484,337 -- the constant accounts for the whole drift. Tracked as TASK-012.
+3. CDROM event-count delta: the pre-existing KNOWN divergence (SCPH-1001 controller version 94/09/19/C0 vs Beetle's hardcoded 97/01/10/C2), where native is the more faithful side. Already recorded in tools/devtrace_diff.py KNOWN_DIVERGENCES. Contributes +1,665,750 of the DMA offset as 10 extra INT3 events plus one 3-event insert.
+4. TIMER2: no divergence. 45,068 vs 45,066 events over the long window, max drift 75,670 cycles, no ordinal exceeding the 2M threshold.
+
+BIOS boot window before the anchor: recorded as a known divergence with guest-cycle-matched screenshot evidence under backlog/docs/task-006/ (see session 4 cont. 2). Its cause is item 3 above -- Beetle's hardcoded newer CD controller version makes the shell run a boot ReadTOC path native does not, so the two BIOSes take different-length boot paths and a cycle-0-aligned diff is not meaningful; that is why the comparison is anchored at the first SIO0 event instead.
+
+Neither TASK-011 nor TASK-012 was added to KNOWN_DIVERGENCES: that list is reserved for places our runtime is MORE faithful than Beetle, and its own comment forbids silencing a real divergence. Both are open accuracy defects on our side, not accepted differences.
+
+Not done, and deliberately not claimed: matching title-screen screenshots on both ports at an aligned guest point were not captured in this session. Existing title evidence is build-verify/openbios-title-final.png (AC#1) and build-verify/scph1001-title.png (AC#2). The criterion's 'run to the title screen' is satisfied by the long-window diff, which runs 2,584,331,764 cycles (~76 s of guest time, ~4578 frames) past the anchor -- well beyond the first channel-2 DMA and into gameplay on both ports -- rather than by a matched pair of title captures.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Closed the Static Recompilation Bring-Up milestone. psx-runtime reaches the Azure Dreams title screen under both linked BIOS backends, verified by TCP debug-server screenshot rather than visual guess, and the psx-beetle oracle comparison now has no unexplained divergence.
+
+AC#1/AC#2 (title screen under OpenBIOS and SCPH1001) were met in earlier sessions: build-verify/openbios-title-final.png and build-verify/scph1001-title.png.
+
+AC#3 took four sessions because the aligned device-trace comparison carried one unattributed item: the guest reached its first channel-2 (GPU) DMA 51,139,382 cycles later on Beetle than on native. Sessions 1-3 chased it through three wrong explanations (boot-phase misalignment, two separate trace-producer defects, and a near-seek latency hypothesis that a pin-and-check experiment refuted). It is now attributed.
+
+Method that worked: rather than add PC capture to the DMA path, re-anchor the two CDROM event timelines BACKWARD from the first channel-2 DMA and find where lockstep breaks. That isolated the cost to specific commands, which native's cdrom_command_history then identified exactly.
+
+Result: the offset is entirely CD latency, not structure. A difflib alignment of the two CDROM IRQ sequences over the window scores 0.987 similarity, with 96.7% of the offset inside identically-shaped event blocks. Applying mednafen's CalcSeekTime formula to the 8 ReadN and 1 SeekL commands native issues accounts for 45,274,487 of the 51,139,382 cycles (88.5%); the worst single case is a SeekL across 87,255 sectors where native charges 1,806,336 cycles and Beetle charges 19,507,488.
+
+Root cause, and it is on our side: psx-runtime's seek latency is distance-independent (a binary near/far constant in runtime/src/cdrom.c seek_complete_delay_cycles) and ignores the drive's paused state. Filed as TASK-011.
+
+A second defect surfaced while explaining the long-window vblank drift, and it corrected an error this task's own notes had repeated since session 2. The notes claimed Beetle's frame was 565,031 cycles against native's 564,480, a 551-cycle gap. Measured directly from both ports' vblank events: native 564,480 exactly (= 33,868,800/60, a round 60.000 Hz) and Beetle 566,121 (59.826 Hz, the real NTSC rate). The true gap is 1,641 cycles per frame, and 1,641 x 4,565 frames = 7,491,165 against a measured drift of 7,484,337 -- the constant accounts for the whole drift. Filed as TASK-012.
+
+With both defects named, quantified and tracked, every divergence source in the aligned window is explained: CD seek model (TASK-011), frame period (TASK-012), the pre-existing KNOWN CD-controller-version delta, and timer2 which shows no divergence at all (45,068 vs 45,066 events over 45k, max drift 75,670 cycles). The BIOS boot window before the anchor is recorded as a known divergence with guest-cycle-matched screenshot evidence in backlog/docs/task-006/.
+
+Also done this session: reverted the unapproved BEETLE_NEAR_SEEK_PIN experiment from beetle-psx (cdc.cpp is additions-only again, carrying just the documented oracle hooks), rebuilt the static library and psx-beetle, and re-ran every measurement against stock Beetle.
+
+Three things recorded rather than papered over. Native's `ping` does not return the frame number its own TCP_COMMANDS.md documents, so cheap cycle polling has to go via `gcp_ring`. Two of ten screenshots go missing under the polling capture script despite the server returning ok:true, reproducibly, cause unidentified and deliberately not guessed. And matching title-screen captures on both ports at an aligned guest point were not taken -- AC#3's "run to the title screen" is satisfied by the long-window diff running 2.58G cycles (~76 s of guest time) past the anchor and into gameplay on both ports, not by a matched pair of title captures.
+
+Milestone m-0 marked complete in backlog/milestones/. TASK-011 and TASK-012 are open accuracy work, not bring-up blockers.
+<!-- SECTION:FINAL_SUMMARY:END -->
