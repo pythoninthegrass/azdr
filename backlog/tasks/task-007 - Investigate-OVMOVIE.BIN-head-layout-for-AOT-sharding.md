@@ -4,13 +4,13 @@ title: Investigate OVMOVIE.BIN head layout for AOT sharding
 status: To Do
 assignee: []
 created_date: '2026-10-14 20:11'
+updated_date: '2026-10-15 07:33'
 labels: []
 milestone: m-0
 dependencies:
   - TASK-005
 priority: low
-type: spike
-ordinal: 7000
+ordinal: 17000
 ---
 
 ## Description

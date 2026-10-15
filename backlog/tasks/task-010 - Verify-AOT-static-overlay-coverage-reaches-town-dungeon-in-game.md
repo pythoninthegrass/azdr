@@ -4,13 +4,13 @@ title: Verify AOT static overlay coverage reaches town/dungeon in-game
 status: To Do
 assignee: []
 created_date: '2026-10-14 20:25'
+updated_date: '2026-10-15 07:33'
 labels: []
 milestone: m-0
 dependencies:
   - TASK-005
 priority: medium
-type: task
-ordinal: 10000
+ordinal: 16000
 ---
 
 ## Description

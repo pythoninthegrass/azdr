@@ -4,13 +4,13 @@ title: Re-derive town.sn-manager-candidate's entry point
 status: To Do
 assignee: []
 created_date: '2026-10-14 20:25'
+updated_date: '2026-10-15 07:33'
 labels: []
 milestone: m-0
 dependencies:
   - TASK-005
 priority: low
-type: spike
-ordinal: 9000
+ordinal: 19000
 ---
 
 ## Description

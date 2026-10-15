@@ -4,13 +4,13 @@ title: Re-derive town.low-bank-candidate's code/data boundary
 status: To Do
 assignee: []
 created_date: '2026-10-14 20:25'
+updated_date: '2026-10-15 07:33'
 labels: []
 milestone: m-0
 dependencies:
   - TASK-005
 priority: low
-type: spike
-ordinal: 8000
+ordinal: 18000
 ---
 
 ## Description
