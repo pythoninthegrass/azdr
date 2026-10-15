@@ -115,6 +115,27 @@
       ]
     },
     {
+      "id": "town.low-bank",
+      "method": "fixed_address_extents",
+      "confidence": "static-corroborated",
+      "evidence": "AD-003.15.03 density scan plus boot descriptor 0x800812F8 = {19 sectors, LBA 4444 = TOWN sector 1367, dest 0x80016000}; jal-sweep base 0x80016000 (159 on-prologue internal resolutions vs <=57 for any shifted base). TASK-008 boundary: code is [0x80016000,0x8001DDCC) = file 0x2AB800-0x2B35CC; the last jr ra is 0x8001DDC4 (delay slot 0x8001DDC8) and 0x8001DDCC onward is a data table (invalid decodes such as 0x8001DDDC, a jal to 0x85DD0400 at 0x8001DDF4); the code's lui/addiu pairs form 33 addresses inside that tail (some may be non-pointer constants). Between the last long function (jr ra 0x8001B1E4) and the three small functions at 0x8001DD6C-0x8001DDC4, 0x8001B800-0x8001D7FF is almost entirely zero words. The original 0x9800 extent includes that data and fails static compile (28 unsupported-instruction decodes from 0x8001DE04); this 0x7DCC extent compiles clean. Not runtime-confirmed: in a new-game house scene the slot held a different TOWN.BIN image (file 0x3E5800 at 0x80016800, sectors 1995+), so this one was not resident.",
+      "extents": [
+        {
+          "file": "TOWN/TOWN.BIN",
+          "file_offset": "0x2ab800",
+          "base": "0x80016000",
+          "address": "0x80016000",
+          "size": "0x7dcc",
+          "sha256": "9bc4c8a92fc909941587875d6bac4fcb491e6c5e11de4e37d5ce33e7542b5906",
+          "load_addr": "0x80016000"
+        }
+      ],
+      "allow_missing": true,
+      "entries": [
+        "0x80016748"
+      ]
+    },
+    {
       "id": "town.sn-gym-tasklet-candidate",
       "method": "fixed_address_extents",
       "confidence": "static-candidate",
@@ -137,7 +158,7 @@
       ]
     }
   ],
-  "expected_records": 6,
+  "expected_records": 7,
   "deferred_regions": [
     {
       "id": "town.shared-copy",
@@ -149,19 +170,6 @@
       "file_offset": "0x1a800",
       "size": "0x800",
       "evidence": "TOWN sector 53 was byte-exact at the shared-bank base during the household-intro phase; only this one sector was runtime-confirmed. This is a byte-identical subset of town.core's own extent (same file/address, sectors 22-163 includes sector 53), not an independent overlay. Not declared as its own images[] entry: psxrecomp-game's static compiler failed it with 'cannot emit control flow at 0x80088F5C: mandatory delay slot 0x80088F60 is outside the input image' -- its last branch's delay slot falls one word past the 1-sector boundary because real code continues into the rest of town.core. Coverage for this address range comes from the town.core image above."
-    },
-    {
-      "id": "town.low-bank-candidate",
-      "bundle": "town",
-      "confidence": "static-candidate",
-      "status": "deferred-unsupported-instructions",
-      "load_addr": "0x80016000",
-      "file": "TOWN/TOWN.BIN",
-      "file_offset": "0x2ab800",
-      "size": "0x9800",
-      "sha256": "9a4680ae7e4b9cca20dc80fec243bd2c8ee58d12bb8b1a30a9c704cd1cf283b6",
-      "candidate_entry": "0x80016748",
-      "evidence": "AD-003.15.03 density scan: TOWN sectors 1367-1385 (file 0x2AB800-0x2B5000), jal-sweep base histogram winner 0x80016000, 159 on-prologue internal resolutions vs <=57 for any shifted base. Not runtime-confirmed; shares the swap slot with dungeon.low-bank. New finding from this profile's static-compile attempt: walking static discovery from entry 0x80016748 reaches 28 unsupported-instruction decodes starting at 0x8001DE04 through 0x8001F260+ -- the real code/data boundary inside this candidate is narrower than the full declared extent, or the discovery walk crosses into an adjacent, differently-based region. Excluded from aot/overlays.json's images[] until that boundary is established; do not guess an excluded_ranges cut without re-deriving it from evidence."
     },
     {
       "id": "town.sn-manager-candidate",
