@@ -4,11 +4,11 @@ title: Promote the anchored two-port devtrace comparison to a committed tool
 status: To Do
 assignee: []
 created_date: '2026-10-15 07:25'
-updated_date: '2026-10-15 07:33'
+updated_date: '2026-10-15 07:38'
 labels: []
 dependencies: []
 priority: high
-ordinal: 11000
+ordinal: 10000
 ---
 
 ## Description
