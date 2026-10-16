@@ -5,6 +5,7 @@
 # dependencies = [
 #     "mcp>=2.3.0,<3",
 #     "python-decouple>=3.8",
+#     "sh>=2.2.2",
 #     "pytest>=8.3.0",
 # ]
 # [tool.uv]
@@ -14,7 +15,7 @@
 # pyright: reportMissingImports=false
 
 """Tests scripts/debug_mcp.py against a fake in-process TCP server: connection
-lifecycle, param formatting, error propagation, reconnect-after-drop."""
+lifecycle, param formatting, error-dict handling, reconnect-after-drop, launch."""
 
 import json
 import socket
@@ -26,7 +27,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import debug_mcp
 import pytest
-from debug_tcp import DebugServerError
 
 
 class FakeDebugServer:
@@ -269,10 +269,17 @@ def test_call_passthrough_sends_arbitrary_cmd_and_params(fake_native):
     assert req["count"] == 65536
 
 
-def test_error_propagation_raises_debug_server_error(fake_native):
+def test_error_returns_structured_error_dict_instead_of_raising(fake_native):
     fake_native.responses["ping"] = {"ok": False, "error": "boom"}
-    with pytest.raises(DebugServerError, match="boom"):
-        debug_mcp.ping(target="native")
+    resp = debug_mcp.ping(target="native")
+    assert resp == {"ok": False, "error": "ping: boom", "error_type": "DebugServerError"}
+
+
+def test_unknown_target_returns_structured_error_dict():
+    resp = debug_mcp.ping(target="duckstation")
+    assert resp["ok"] is False
+    assert resp["error_type"] == "ValueError"
+    assert "duckstation" in resp["error"]
 
 
 def test_reconnect_after_drop_retries_once(fake_native):
@@ -281,6 +288,63 @@ def test_reconnect_after_drop_retries_once(fake_native):
     resp = debug_mcp.ping(target="native")
     assert resp["frame"] == 99
     assert len([c for c in fake_native.calls if c["cmd"] == "ping"]) == 2
+
+
+class FakeProc:
+    pid = 4242
+
+
+class FakeCommand:
+    """Stand-in for sh.Command: records invocation args, spawns nothing."""
+
+    def __init__(self, path):
+        self.path = path
+        self.calls = []
+
+    def __call__(self, *args, **kwargs):
+        self.calls.append((args, kwargs))
+        return FakeProc()
+
+
+def test_launch_rejects_beetle_target():
+    resp = debug_mcp.launch(target="beetle")
+    assert resp == {
+        "ok": False,
+        "error": "launch is not implemented for target='beetle' (beetle runs under RetroArch)",
+        "error_type": "NotImplementedError",
+    }
+
+
+def test_launch_native_waits_for_debug_server_and_returns_pid_and_log(fake_native, monkeypatch, tmp_path):
+    fake_command = FakeCommand(debug_mcp.PSX_BINARY)
+    monkeypatch.setattr(debug_mcp.sh, "Command", lambda path: fake_command)
+    monkeypatch.setattr(debug_mcp, "REPO_ROOT", tmp_path)
+    fake_native.responses["ping"] = {"frame": 7}
+
+    resp = debug_mcp.launch(target="native", timeout_s=5, poll_s=0.05)
+
+    assert resp["ok"] is True
+    assert resp["pid"] == 4242
+    assert resp["port"] == fake_native.port
+    assert resp["frame"] == 7
+    assert resp["log"] == str(tmp_path / "native_debug.log")
+    args, kwargs = fake_command.calls[-1]
+    assert "--debug-port" in args
+    assert kwargs["_bg"] is True
+    assert kwargs["_out"] == str(tmp_path / "native_debug.log")
+
+
+def test_launch_native_times_out_if_server_never_answers(monkeypatch, tmp_path):
+    debug_mcp._clients.clear()
+    debug_mcp.NATIVE_HOST, debug_mcp.NATIVE_PORT = "127.0.0.1", 1
+    monkeypatch.setattr(debug_mcp.sh, "Command", lambda path: FakeCommand(path))
+    monkeypatch.setattr(debug_mcp, "REPO_ROOT", tmp_path)
+
+    resp = debug_mcp.launch(target="native", timeout_s=0.2, poll_s=0.05)
+
+    assert resp["ok"] is False
+    assert resp["error_type"] == "RuntimeError"
+    debug_mcp._clients.clear()
 
 
 def test_parse_command_index_reads_generated_table():

@@ -5,6 +5,7 @@
 # dependencies = [
 #     "mcp>=2.3.0,<3",
 #     "python-decouple>=3.8",
+#     "sh>=2.2.2",
 # ]
 # [tool.uv]
 # exclude-newer = "2026-10-15T00:00:00Z"
@@ -30,14 +31,22 @@ Note:
 
     Each tool takes `target` ("native" or "beetle"); connections are opened
     lazily on first use and kept open across calls, one per target.
+
+    Every tool catches its own exceptions and returns {"ok": False, "error",
+    "error_type"} instead of raising, so a failure (dead process, dropped
+    connection, bad params) is visible to the caller instead of surfacing as
+    a contentless tool-call failure (TASK-018 session 4).
 """
 
 from __future__ import annotations
 
+import functools
 import os
 import re
+import sh
 import sys
 import tempfile
+import time
 from decouple import config
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Image
@@ -56,6 +65,12 @@ NATIVE_HOST = config("DEBUG_MCP_NATIVE_HOST", default="127.0.0.1")
 NATIVE_PORT = config("DEBUG_MCP_NATIVE_PORT", default=4370, cast=int)
 BEETLE_HOST = config("DEBUG_MCP_BEETLE_HOST", default="127.0.0.1")
 BEETLE_PORT = config("DEBUG_MCP_BEETLE_PORT", default=4380, cast=int)
+
+# Shared with scripts/anchors.py's config (same .env), so one BIOS/disc/binary
+# setup serves both tools.
+PSX_BIOS = config("PSX_BIOS", default="disc/SCPH1001.BIN")
+PSX_DISC = config("PSX_DISC", default="disc/azure-dreams.cue")
+PSX_BINARY = config("PSX_BINARY", default="build-verify/Azure_Dreams")
 
 _clients: dict[tuple[str, int], DebugClient] = {}
 
@@ -118,9 +133,21 @@ mcp = MCPServer("psxdebug")
 
 
 def _tool(fn):
-    """Register `fn` as an MCP tool and return the plain function (so tests can call it directly)."""
-    mcp.tool()(fn)
-    return fn
+    """Register `fn` as an MCP tool, catching exceptions into a structured
+    error dict instead of letting them surface as a contentless tool-call
+    failure. Returns the wrapped function (so tests exercise the same error
+    handling real calls get).
+    """
+
+    @functools.wraps(fn)
+    def wrapped(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except Exception as e:
+            return {"ok": False, "error": str(e), "error_type": type(e).__name__}
+
+    mcp.tool()(wrapped)
+    return wrapped
 
 
 @_tool
@@ -259,6 +286,51 @@ def screenshot(target: Target = "native"):
     finally:
         Path(path).unlink(missing_ok=True)
     return Image(data=data, format="png")
+
+
+@_tool
+def launch(target: Target = "native", timeout_s: float = 50.0, poll_s: float = 0.5) -> dict:
+    """Cold-boot the backing process for `target` and wait for its debug server to answer.
+
+    native only -- beetle runs under RetroArch/libretro and has no launch
+    recipe here. Redirects the process's stdout/stderr to
+    <repo>/<target>_debug.log (overwritten each launch) so a crash leaves a
+    paper trail instead of vanishing silently (TASK-018 session 4 hit an
+    unexplained native-process death with nothing captured).
+    """
+    if target != "native":
+        raise NotImplementedError(f"launch is not implemented for target={target!r} (beetle runs under RetroArch)")
+
+    host, port = _default_endpoint(target)
+    log_path = REPO_ROOT / f"{target}_debug.log"
+    binary = sh.Command(str(REPO_ROOT / PSX_BINARY))
+    proc = binary(
+        "--headless",
+        "--renderer",
+        "software",
+        "--bios",
+        PSX_BIOS,
+        "--disc",
+        PSX_DISC,
+        "--debug-port",
+        str(port),
+        _bg=True,
+        _out=str(log_path),
+        _err=str(log_path),
+        _env={"PSX_BIOS_HLE": "0"},
+        _cwd=str(REPO_ROOT),
+    )
+    client = get_client(target)
+    client.close()
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        try:
+            resp = client.ping()
+            return {"ok": True, "pid": proc.pid, "host": host, "port": port, "log": str(log_path), **resp}
+        except (ConnectionRefusedError, OSError):
+            client.close()
+            time.sleep(poll_s)
+    raise RuntimeError(f"debug server for {target!r} did not come up within {timeout_s}s (see {log_path})")
 
 
 @_tool

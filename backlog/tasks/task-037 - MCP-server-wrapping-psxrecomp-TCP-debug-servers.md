@@ -4,7 +4,7 @@ title: MCP server wrapping psxrecomp TCP debug servers
 status: Done
 assignee: []
 created_date: '2026-10-16 16:17'
-updated_date: '2026-10-16 16:25'
+updated_date: '2026-10-16 16:47'
 labels: []
 dependencies: []
 references:
@@ -57,6 +57,12 @@ Add a dedicated MCP server that wraps the existing psxrecomp TCP debug protocol 
 3. TDD: scripts/test_debug_mcp.py spins a real in-process fake TCP server per test (threaded socket, JSON-over-newline) to cover connection laziness/persistence, param formatting (hex addrs, optional-field omission), error propagation (DebugServerError), and reconnect-after-drop (ConnectionDropped simulated by closing the socket mid-request once).
 4. Wire it up: .mcp.json.example gets a psxrecomp-debug entry; docs/development.md and AGENTS.md (CLAUDE.md symlink target) note the MCP server as the preferred path, with the raw debug_client.py/debug_tcp.py route as fallback.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-10-16 follow-up (surfaced by TASK-018 session 4 live usage): two gaps fixed. (1) Every tool raised unhandled exceptions straight through, which surfaced to MCP callers as a bare contentless "Error executing tool X" -- no way to distinguish a dead backing process from the known debug_tcp.py ConnectionDropped hiccup from a bad param. `_tool()` now wraps every registered tool so it returns `{"ok": false, "error", "error_type"}` instead of raising; tests updated (test_error_returns_structured_error_dict_instead_of_raising, test_unknown_target_returns_structured_error_dict) in place of the old raise-based assertion. (2) Added a `launch` tool (native only) that cold-boots build-verify/Azure_Dreams and waits for its debug server, redirecting stdout/stderr to <repo>/native_debug.log -- TASK-018 session 4 hit an unexplained native-process death mid-session with nothing captured and had to relaunch via raw Bash/nohup. New tests mock sh.Command (FakeCommand/FakeProc) to cover the happy path and the timeout path without spawning the real binary. scripts/debug_mcp.py's script block now declares `sh` as a dependency (shared with scripts/anchors.py); docs/development.md's MCP-server section updated to mention `launch` and the error-dict contract.
+<!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
