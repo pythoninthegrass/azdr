@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "backlog": {
+      "command": "backlog",
+      "args": [
+        "mcp",
+        "start"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "ghidra": {
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.13",
+        "--from",
+        "ghidra-mcp[headless] @ git+https://github.com/LaurieWired/GhidraMCP@2.0",
+        "ghidra-mcp",
+        "--headless",
+        "--binary",
+        "disc/SLUS_006.14",
+        "--project",
+        "ghidra/projects",
+        "--project-name",
+        "AzureDreams",
+        "--no-analyze",
+        "--discard"
+      ],
+      "env": {
+        "GHIDRA_INSTALL_DIR": "${GHIDRA_INSTALL_DIR:-/opt/homebrew/opt/ghidra/libexec}",
+        "GHIDRA_MCP_EXTENSION_JAR": "ghidra/mcp-extension/GhidraMCP/lib/GhidraMCP.jar"
+      }
+    }
+  }
+}
