@@ -1,10 +1,10 @@
 ---
 id: TASK-020
 title: psxrecomp coupling inventory and removal order
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-10-15 23:14'
-updated_date: '2026-10-16 01:04'
+updated_date: '2026-10-16 03:25'
 labels: []
 milestone: m-1
 dependencies: []
@@ -31,10 +31,10 @@ Output a removal order: for each class-(c) item and any easy class-(b) replaceme
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every touchpoint between this repo and the psxrecomp submodule (build integration, tooling imports, branding/scaffold files, the recomp-ui dependency) is listed and classified as (a) core-until-1.0, (b) tooling-we-could-own, or (c) scaffold-removable-now, with the classification reasoning stated for each
-- [ ] #2 The .gitmodules local-path issue for the psxrecomp submodule is documented as a named blocker for CI (cross-referenced to the cross-platform CI task), separate from the dependency-reduction classification
-- [ ] #3 A removal order is proposed, each item having a one-paragraph follow-up task description and how it would be verified (screenshot, anchor replay) if removed, without performing any removal in this task
-- [ ] #4 The inventory and removal order are written up as a tracked doc (docs/ or backlog task notes) and presented to Lance for approval of which class-(c) items to actually schedule for removal; no removal tasks are created until that approval is given
+- [x] #1 Every touchpoint between this repo and the psxrecomp submodule (build integration, tooling imports, branding/scaffold files, the recomp-ui dependency) is listed and classified as (a) core-until-1.0, (b) tooling-we-could-own, or (c) scaffold-removable-now, with the classification reasoning stated for each
+- [x] #2 The .gitmodules local-path issue for the psxrecomp submodule is documented as a named blocker for CI (cross-referenced to the cross-platform CI task), separate from the dependency-reduction classification
+- [x] #3 A removal order is proposed, each item having a one-paragraph follow-up task description and how it would be verified (screenshot, anchor replay) if removed, without performing any removal in this task
+- [x] #4 The inventory and removal order are written up as a tracked doc (docs/ or backlog task notes) and presented to Lance for approval of which class-(c) items to actually schedule for removal; no removal tasks are created until that approval is given
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -49,4 +49,8 @@ Covers all four ACs:
 - AC#4: nothing removed. AWAITING LANCE'S APPROVAL of which class-(c) items to schedule before any removal task is created.
 
 Findings worth flagging: launcher_assets/ named in the task/README does not exist in the repo (nothing to remove). sync_symbols.py is already owned in ./tools/ and has no psxrecomp/tools/ copy \u2014 it is the precedent, not a target. framework_pins.txt is already stale (pins psxrecomp=54abcb70 vs real gitlink c443bb9f). .recomp.json and catalog_identity.json are referenced only by psxrecomp/tools/new_project_layout/, not psxrecomp/runtime/ \u2014 confirmed not build/runtime inputs.
+
+Lance approved Removal Orders 1-4 as proposed in docs/psxrecomp-coupling.md. Order 5 (icon) approved with one adjustment: scoped to dropping APP_ICON rather than replacing the icon, since no Azure Dreams icon asset exists in this repo to replace it with. Class-(b) tooling (debug_client.py, devtrace_anchor.py, cycle_compare.py) and codegen_setup.{c,h} are not scheduled, per the doc's own recommendation -- revisit at the 1.0 cut or if the submodule tools/server ever diverge.
+
+Follow-up tasks created: TASK-028 (framework_pins.txt), TASK-029 (retcomm README blocks + Discord badge), TASK-030 (.recomp.json + catalog_identity.json), TASK-031 (recomp-ui vestige, depends on TASK-028), TASK-032 (drop APP_ICON, adjusted scope).
 <!-- SECTION:NOTES:END -->
