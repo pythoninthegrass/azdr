@@ -11,9 +11,14 @@ vars:
   GHIDRA_BUILD: "20260921"
   GHIDRA_SHA256: "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db"
   GHIDRA_ROOT: '$HOME/.local/opt/ghidra/ghidra_{{.GHIDRA_VERSION}}_PUBLIC'
-  GHIDRA_HEADLESS: '{{if eq OS "darwin"}}/opt/homebrew/opt/ghidra/libexec/support/analyzeHeadless{{else}}{{.GHIDRA_ROOT}}/support/analyzeHeadless{{end}}'
+  # resolved by scripts/ghidra_install_dir.py (python-decouple overrides via .env/env); also feeds .mcp.json's ghidra server env
+  GHIDRA_INSTALL_DIR:
+    sh: "uv run scripts/ghidra_install_dir.py {{.GHIDRA_VERSION}}"
+  GHIDRA_HEADLESS: "{{.GHIDRA_INSTALL_DIR}}/support/analyzeHeadless"
   # java is pinned in .tool-versions, so plain `mise exec --` activates it.
   GHIDRA_RUN: "mise exec --"
+  GHIDRA_MCP_REF: "2.0"
+  GHIDRA_MCP_EXT_DIR: "ghidra/mcp-extension"
   EXE_ARGS:
     sh: "uv run scripts/ghidra_labels.py header {{.EXE}}"
 
@@ -132,3 +137,29 @@ tasks:
         if [ -n "{{.CLI_ARGS}}" ]; then
           cat {{.OUT}}/decompiled/*.c 2>/dev/null || true
         fi
+
+  _build-ghidra-mcp:
+    internal: true
+    desc: "Build the GhidraMCP.jar extension (pinned to {{.GHIDRA_MCP_REF}}) into {{.GHIDRA_MCP_EXT_DIR}}/ for headless use"
+    deps: [_install-ghidra, _install-java]
+    cmds:
+      - |
+        src="$(mktemp -d)"
+        git clone --quiet --depth 1 --branch {{.GHIDRA_MCP_REF}} https://github.com/LaurieWired/GhidraMCP.git "$src/GhidraMCP"
+        (cd "$src/GhidraMCP/extension" && GHIDRA_INSTALL_DIR={{.GHIDRA_INSTALL_DIR}} {{.GHIDRA_RUN}} "{{.GHIDRA_INSTALL_DIR}}/support/gradle/gradlew" buildExtension)
+        mkdir -p {{.GHIDRA_MCP_EXT_DIR}}
+        unzip -oq "$src"/GhidraMCP/extension/dist/*.zip -d {{.GHIDRA_MCP_EXT_DIR}}
+        rm -rf "$src"
+    status:
+      - test -f {{.GHIDRA_MCP_EXT_DIR}}/GhidraMCP/lib/GhidraMCP.jar
+
+  mcp:
+    desc: "Run the Ghidra MCP server headless (stdio) against the persistent project, for ad hoc testing outside the .mcp.json-managed one"
+    deps: [import, _build-ghidra-mcp]
+    cmds:
+      - |
+        uvx --python 3.13 --from "ghidra-mcp[headless] @ git+https://github.com/LaurieWired/GhidraMCP@{{.GHIDRA_MCP_REF}}" ghidra-mcp \
+          --headless --binary {{.EXE}} --project {{.PROJ_DIR}} --project-name {{.PROJ}} \
+          --no-analyze --discard \
+          --ghidra-install-dir {{.GHIDRA_INSTALL_DIR}} \
+          --extension-jar {{.GHIDRA_MCP_EXT_DIR}}/GhidraMCP/lib/GhidraMCP.jar

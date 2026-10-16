@@ -111,6 +111,7 @@ settings.toml
 
 # Ghidra / local analysis
 /ghidra/projects/
+/ghidra/mcp-extension/
 *.gpr
 *.rep/
 *.lock
