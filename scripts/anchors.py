@@ -78,6 +78,10 @@ SETTLE_LEN = 8
 ROOM_LOADED_ADDR = 0x8008333C
 ROOM_LOADED_LEN = 4
 
+# Door-trigger-fired signal, fires before ROOM_LOADED_ADDR; see docs/development.md#task-018-room-loaded-signal.
+DOOR_PENDING_ROOM_ADDR = 0x80082E68
+DOOR_PENDING_FLAG_ADDR = 0x80082E6E
+
 # Buttons are active-low bitmasks (press/set_input): 0xFFFF idle, clear the
 # bit to press. Standard PS1 digital-pad bit layout, confirmed against
 # TASK-010 SESSION 1/7 (0xffbf=DOWN, 0xffef=UP both reproduced live).
@@ -160,6 +164,17 @@ def wait_for_room_load(client: DebugClient, timeout_s: float = 5.0, poll_s: floa
             return
         time.sleep(poll_s)
     raise RuntimeError(f"room-loaded flag did not cycle within {timeout_s}s")
+
+
+def wait_for_door_pending(client: DebugClient, timeout_s: float = 5.0, poll_s: float = 0.02) -> int | None:
+    """Poll DOOR_PENDING_FLAG_ADDR; return the staged destination room id once it fires, else None.
+    Fires the instant a door's trigger volume is touched, see docs/development.md#task-018-room-loaded-signal."""
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        if int.from_bytes(client.read_ram(DOOR_PENDING_FLAG_ADDR, 1), "little"):
+            return int.from_bytes(client.read_ram(DOOR_PENDING_ROOM_ADDR, 2), "little")
+        time.sleep(poll_s)
+    return None
 
 
 def wait_for_input_route(client: DebugClient, timeout_s: float = 10.0, poll_s: float = 0.02) -> None:
