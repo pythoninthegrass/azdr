@@ -190,17 +190,25 @@ def wait_for_input_route(client: DebugClient, timeout_s: float = 10.0, poll_s: f
 
 
 def step_through_house_doorway(client: DebugClient) -> None:
-    """Drive the house doorway approach (TASK-018 AC#4/AC#6) from slot 0's spawn,
+    """Drive the house doorway crossing (TASK-018 AC#4/AC#6) from slot 0's spawn,
     frame-exact via input_route_* pinned to a post-load frame.
 
-    Deterministically reaches (785, 605), just short of the doorway's trigger --
-    crossing it is not yet reproducible this way, see docs/development.md#task-018-room-loaded-signal.
+    SESSION 3's open bug (diagonal BTN_RIGHT & BTN_UP masks don't reliably
+    produce diagonal movement -- confirmed live, one run moves only X, another
+    only Z) is why the old diagonal-hold route never crossed deterministically.
+    Replaced with discrete cardinal steps: DOWN, LEFT x3, UP walks around the
+    plant-pot obstruction to the doorway's approach corridor; RIGHT caps
+    against a wall at local (825, 607); UP from that exact wall position
+    reliably fires the transition (reproduced from a fresh slot-0 load twice
+    in SESSION 4, cardinal-only, no diagonal masks). See
+    docs/development.md#task-018-room-loaded-signal for the room topology
+    this reaches (it is NOT the exterior street -- it enters the opening
+    flashback sequence; further navigation from there is still open).
     """
     frame = client.ping()["frame"]
-    btn_right_up = BTN_RIGHT & BTN_UP
     route = (
         (BTN_DOWN, 20), (BTN_LEFT, 20), (BTN_LEFT, 20), (BTN_LEFT, 20),
-        (BTN_UP, 20), (btn_right_up, 90),
+        (BTN_UP, 20), (BTN_RIGHT, 10), (BTN_RIGHT, 10), (BTN_UP, 6),
     )
     client.input_route_clear()
     for mask, frames in route:

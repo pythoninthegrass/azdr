@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-10-15 23:13'
-updated_date: '2026-10-16 16:08'
+updated_date: '2026-10-16 16:38'
 labels: []
 milestone: m-1
 dependencies:
@@ -120,4 +120,16 @@ AC#4 status: the real synchronous structural signal is now identified, verified 
 Also discussed with Lance: a dedicated MCP server wrapping scripts/debug_tcp.py's typed methods (vs. the current python-subprocess-per-call pattern used throughout this session's live investigation) would reduce round-trip overhead for future live-debugging sessions, similar to the existing Ghidra MCP. Recommended as a separate backlog task, not folded into TASK-018's scope.
 
 Native process relaunched this session; check for a live pid/port before assuming continuity (session 2's pid 8734 had already died by the start of this session). Slots 0-2 untouched; no anchor slots (3-7) populated yet.
+
+2026-10-16 SESSION 4 (AC#4/AC#6 continued, picks up session 3's cardinal-stepping recommendation). Native process from session 3 had died; relaunched via `./build-verify/Azure_Dreams --headless --renderer software ...` directly (anchors.py's `launch` subcommand also works but its spawned process died unexplained mid-session once -- relaunched a second time with output redirected to a log for next time; no crash evidence in the log, cause not identified, not chased further this session).
+
+Confirmed and fixed session 3's root cause directly: the diagonal input `BTN_RIGHT & BTN_UP` (ANDing two active-low masks) does not reliably produce diagonal movement -- verified live via `mcp__psxdebug__press`/`read_ram` on the position mirror, one run moved only X, the next only Z. This fully explains the AC#6 non-determinism chase across sessions 2-3: it was never a timing/frame-pinning problem, the diagonal hold itself is unreliable. Replaced it with discrete cardinal presses.
+
+Working, reproduced-twice-from-a-fresh-slot-0-load recipe (cardinal only, no diagonal masks): from spawn (942,607) -- DOWN 20f -> (942,703); LEFT 20f x3 -> (721,703); UP 20f -> (721,607); RIGHT 10f x2 -> (825,607) [wall cap, reliably the same position each time]; UP 6f -> fires a real room transition (confirmed via screenshot + DOOR_PENDING_FLAG_ADDR/ROOM_LOADED_ADDR both behaving correctly across it). Encoded into `step_through_house_doorway()` in scripts/anchors.py (replacing the old diagonal-hold version) and documented in docs/development.md#task-018-room-loaded-signal.
+
+Scope-correcting finding: this doorway does NOT lead to the exterior street. Cross-checked against docs/walkthrough.md's 'Begining' section (angel scene, then a childhood-home flashback with the father disappearing, before the hero sets out for the tower) at Lance's suggestion last session -- the destination is that flashback sequence, implemented as free-roam rooms rather than a scripted cutscene. Mapped the topology this session, same cardinal-input style throughout: spawn room -> (recipe above) -> a pentagram-floor 'heaven/angel' room -> (UP) -> a bedroom room where the hero's family is visible but behind a wall with no reachable path, CROSS-interact, or button-mash-through-dialogue found from the walkable side. This resolves session 3's open 'pentagram-floor room' screenshot discrepancy: it is a real, correctly-reached room, not a misread.
+
+AC#4 status: the structural signal (DOOR_PENDING_FLAG_ADDR) and now a fully deterministic cardinal input recipe to trigger it are both confirmed solid and reusable -- this closes the input-determinism half of AC#4/AC#6 that spanned sessions 2-3. What's still open: the recipe crosses into the OPENING FLASHBACK sequence, not the street anchor from AC#1. The actual street is reached later, after this flashback concludes and the hero sets out for the tower per the walkthrough -- its route/trigger has not been explored yet.
+
+Next session should: (1) from the bedroom room, try approaching the family NPCs from a different angle/room connection (there may be a second door into their side not yet found, or the trigger needs an exact tile alignment rather than wall-adjacent proximity), since per the walkthrough a father-disappearing beat must still fire here; (2) if the family-NPC beat is unreachable by walking, consider it may auto-advance via a scripted camera/dialogue sequence not gated on hero position at all, and re-examine whether 'crossing into this room' itself was already the trigger (check for an in-progress dialogue/textbox flag rather than more movement); (3) once the flashback concludes, continue mapping forward toward the literal street per AC#1's anchor 1 definition. Native process left running (relaunched this session, check liveness before assuming continuity); slots 0-2 untouched; no anchor slots (3-7) populated yet; scripts/anchors.py and docs/development.md committed-ready changes from this session not yet committed to git.
 <!-- SECTION:NOTES:END -->
