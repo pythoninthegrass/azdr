@@ -1,0 +1,224 @@
+#!/usr/bin/env -S uv run --script
+
+# /// script
+# requires-python = ">=3.13,<3.14"
+# dependencies = [
+#     "python-decouple>=3.8",
+#     "sh>=2.2.2",
+# ]
+# [tool.uv]
+# exclude-newer = "2026-10-15T00:00:00Z"
+# ///
+
+# pyright: reportMissingImports=false
+
+"""
+Usage:
+    anchors.py <launch|goto|verify|run-all|doorway-probe> [args...]
+
+Args:
+    launch                  Cold-boot the native runtime (headless, software
+                             renderer) and wait for the debug server to answer.
+    goto <anchor>            Drive from the nearest prior anchor (or boot) to
+                             <anchor> and save a debug-server savestate for it.
+                             Anchors: street, tower1, towermid, boss1, gymtown.
+    verify <anchor>          Load <anchor>'s savestate, run the settle guard,
+                             and write a Rule-5 screenshot to confirm it.
+    run-all                  Cold boot through all five anchors in order.
+    doorway-probe            Diagnostic only (TASK-018 AC#4): reload the
+                             house savestate and wtrace the house/street
+                             transition to find the structural signal the
+                             blind-walking approach in TASK-010 missed.
+
+Note:
+    TASK-018 PEP 723 script: drives psxrecomp's native debug server from a
+    cold boot to a fixed set of named savestate anchors (see ANCHORS below),
+    instead of TASK-010's seven sessions of ad hoc hand-steered navigation.
+
+    Config (python-decouple, .env or environment):
+        DEBUG_PORT      default 4370
+        PSX_BIOS        default disc/SCPH1001.BIN
+        PSX_DISC        default disc/azure-dreams.cue
+        PSX_BINARY      default build-verify/Azure_Dreams
+
+    Settle-guard pattern (reusable for any anchor consumer, TASK-018 AC#5):
+    after a savestate load (async: applied at the next block boundary) or a
+    scene transition, re-read a small RAM range (the hero position table,
+    SETTLE_ADDR/SETTLE_LEN below) repeatedly until two consecutive reads
+    agree, before sending any further input. See settle_guard() below.
+
+    Hero position: 0x80083218, s16 X at bytes 4-5, s16 Z at bytes 6-7 of an
+    8-byte read (TASK-010 SESSION 3). Relocates across scene transitions, so
+    it is only used as a settle signal, not a cross-scene coordinate.
+"""
+
+import sys
+import time
+from pathlib import Path
+
+from decouple import config
+from sh import ErrorReturnCode
+
+sys.path.insert(0, str(Path(__file__).parent))
+from debug_tcp import DebugClient  # noqa: E402
+
+DEBUG_PORT = config("DEBUG_PORT", default=4370, cast=int)
+PSX_BIOS = config("PSX_BIOS", default="disc/SCPH1001.BIN")
+PSX_DISC = config("PSX_DISC", default="disc/azure-dreams.cue")
+PSX_BINARY = config("PSX_BINARY", default="build-verify/Azure_Dreams")
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SAVES_DIR = REPO_ROOT / "saves" / "scph1001"
+SHOTS_DIR = REPO_ROOT / "saves" / "anchors"
+
+SETTLE_ADDR = 0x80083218
+SETTLE_LEN = 8
+
+# Buttons are active-low bitmasks (press/set_input): 0xFFFF idle, clear the
+# bit to press. Standard PS1 digital-pad bit layout, confirmed against
+# TASK-010 SESSION 1/7 (0xffbf=DOWN, 0xffef=UP both reproduced live).
+BTN_SELECT = 0xFFFF ^ (1 << 0)
+BTN_START = 0xFFFF ^ (1 << 3)
+BTN_UP = 0xFFFF ^ (1 << 4)
+BTN_RIGHT = 0xFFFF ^ (1 << 5)
+BTN_DOWN = 0xFFFF ^ (1 << 6)
+BTN_LEFT = 0xFFFF ^ (1 << 7)
+BTN_TRIANGLE = 0xFFFF ^ (1 << 12)
+BTN_CIRCLE = 0xFFFF ^ (1 << 13)
+BTN_CROSS = 0xFFFF ^ (1 << 14)
+BTN_SQUARE = 0xFFFF ^ (1 << 15)
+
+# Anchor order; each step is driven from the previous anchor's savestate
+# (or from a cold boot for the first). Slot numbers are debug-server
+# savestate slots (valid range 0..11, confirmed live 2026-10-16); slots 0-2
+# are TASK-010's house/street/garden checkpoints, so anchors start at 3.
+ANCHORS = ["street", "tower1", "towermid", "boss1", "gymtown"]
+ANCHOR_SLOTS = {name: 3 + i for i, name in enumerate(ANCHORS)}
+
+
+def launch_process():
+    """Cold-boot the native runtime headless and wait for the debug server."""
+    from sh import Command
+
+    binary = Command(str(REPO_ROOT / PSX_BINARY))
+    proc = binary(
+        "--headless",
+        "--renderer",
+        "software",
+        "--bios",
+        PSX_BIOS,
+        "--disc",
+        PSX_DISC,
+        "--debug-port",
+        str(DEBUG_PORT),
+        _bg=True,
+        _env={"PSX_BIOS_HLE": "0"},
+        _cwd=str(REPO_ROOT),
+    )
+    client = DebugClient(port=DEBUG_PORT)
+    for _ in range(100):
+        try:
+            client.connect().ping()
+            return proc, client
+        except (ConnectionRefusedError, OSError):
+            client.close()
+            time.sleep(0.5)
+    raise RuntimeError("debug server did not come up within 50s")
+
+
+def settle_guard(client: DebugClient, addr: int = SETTLE_ADDR, length: int = SETTLE_LEN,
+                  max_attempts: int = 200, poll_s: float = 0.05) -> bytes:
+    """Re-read `addr` until two consecutive reads agree; return the settled value.
+
+    Needed after a savestate load (applied asynchronously at the next block
+    boundary, per debug_server.c's handle_savestate comment) or a scene
+    transition, before sending any further input (TASK-017 AC#2 finding).
+    """
+    prev = client.read_ram(addr, length)
+    for _ in range(max_attempts):
+        time.sleep(poll_s)
+        cur = client.read_ram(addr, length)
+        if cur == prev:
+            return cur
+        prev = cur
+    raise RuntimeError(f"settle guard did not converge after {max_attempts} reads")
+
+
+def wait_savestate_applied(client: DebugClient, timeout_s: float = 5.0) -> dict:
+    deadline = time.time() + timeout_s
+    last = None
+    while time.time() < deadline:
+        last = client.savestate_status()
+        if last.get("last_ok"):
+            return last
+        time.sleep(0.05)
+    raise RuntimeError(f"savestate did not apply within {timeout_s}s: {last}")
+
+
+def verify_anchor(client: DebugClient, name: str) -> None:
+    slot = ANCHOR_SLOTS[name]
+    client.savestate_load(slot)
+    wait_savestate_applied(client)
+    settle_guard(client)
+    SHOTS_DIR.mkdir(parents=True, exist_ok=True)
+    shot_path = SHOTS_DIR / f"{name}.png"
+    client.screenshot_file(str(shot_path))
+    print(f"verified {name}: slot {slot}, screenshot {shot_path}")
+
+
+def doorway_probe(client: DebugClient) -> None:
+    """TASK-018 AC#4 diagnostic: identify the structural signal at the
+    house/street doorway TASK-010/017 found stuck at Z=876 (slot 0, house,
+    frame 769708). Not a committed anchor step -- this is a one-shot
+    investigation run manually, its findings get encoded into goto('street').
+    """
+    client.savestate_load(0)
+    wait_savestate_applied(client)
+    settle_guard(client)
+    before = client.read_ram(SETTLE_ADDR, SETTLE_LEN)
+    print(f"before: {before.hex()}")
+
+    client.wtrace_clear()
+    client.wtrace_range(0x80080000, 0x80090000)
+    client.press(BTN_DOWN, frames=15)
+    time.sleep(0.3)
+    after = client.read_ram(SETTLE_ADDR, SETTLE_LEN)
+    print(f"after first burst: {after.hex()}")
+
+    dump = client.wtrace_dump(addr_lo=0x80080000, addr_hi=0x80090000, count=4096)
+    print(f"wtrace entries: {len(dump.get('entries', []))}")
+    for e in dump.get("entries", [])[-50:]:
+        print(e)
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return
+    match sys.argv[1]:
+        case "launch":
+            proc, client = launch_process()
+            print(f"launched, pid={proc.pid}, debug port {DEBUG_PORT}")
+        case "doorway-probe":
+            client = DebugClient(port=DEBUG_PORT).connect()
+            doorway_probe(client)
+        case "verify":
+            if len(sys.argv) < 3:
+                print("usage: anchors.py verify <anchor>")
+                return
+            client = DebugClient(port=DEBUG_PORT).connect()
+            verify_anchor(client, sys.argv[2])
+        case "goto":
+            print("goto: not yet implemented (TASK-018 phases 2-6 in progress)")
+        case "run-all":
+            print("run-all: not yet implemented (TASK-018 phase 7)")
+        case _:
+            print(__doc__)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except ErrorReturnCode as e:
+        print(f"subprocess failed: {e}", file=sys.stderr)
+        sys.exit(1)
