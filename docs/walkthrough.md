@@ -239,7 +239,7 @@ of those eggs...
 Now we come to today.  It is the boy's 15th birthday ~ the day he
 becomes an adult!
 
-### Begining
+### Beginning
 
 When you start off, an Angle will ask you for your name before
 you fall from the heavens on your parents.  After that, a
