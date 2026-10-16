@@ -19,7 +19,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import pytest
-
 from ghidra_labels import ExeHeader, build_labels, parse_exe_header
 
 

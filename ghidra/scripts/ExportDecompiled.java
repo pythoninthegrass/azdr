@@ -1,9 +1,12 @@
 // Decompiles functions (all, or just those containing the given VAs) to <outdir>/*.c + index.tsv.
+// A VA is a bare hex VA for resident code, or "<overlay_block_name>::<hex va>" for overlay
+// code (see ghidra/scripts/ImportOverlays.java).
 // Usage: -postScript ExportDecompiled.java <outdir> [<va>[,<va>...]]
 
 import ghidra.app.decompiler.DecompInterface;
 import ghidra.app.decompiler.DecompileResults;
 import ghidra.app.script.GhidraScript;
+import ghidra.program.model.address.Address;
 import ghidra.program.model.listing.Function;
 import ghidra.program.model.listing.FunctionIterator;
 import java.nio.file.Files;
@@ -31,7 +34,12 @@ public class ExportDecompiled extends GhidraScript {
         if (args.length == 2) {
             Set<Function> seen = new LinkedHashSet<>();
             for (String va : args[1].split(",")) {
-                Function fn = getFunctionContaining(toAddr(Long.parseLong(va.trim().replace("0x", ""), 16)));
+                Address addr = parseVa(va.trim());
+                if (addr == null) {
+                    printerr("ERROR: unresolvable address: " + va);
+                    continue;
+                }
+                Function fn = getFunctionContaining(addr);
                 if (fn == null) {
                     printerr("ERROR: no function containing " + va);
                     continue;
@@ -52,20 +60,34 @@ public class ExportDecompiled extends GhidraScript {
         List<String> index = new ArrayList<>();
         int failures = 0;
         for (Function fn : targets) {
-            String va = String.format("%08x", fn.getEntryPoint().getOffset());
+            Address entry = fn.getEntryPoint();
+            String vaHex = String.format("%08x", entry.getOffset());
+            // Overlay functions can share an offset with resident code or another overlay,
+            // so prefix the filename with the (unique) overlay space name to avoid collisions.
+            String spacePrefix = entry.getAddressSpace().isOverlaySpace()
+                    ? entry.getAddressSpace().getName() + "_" : "";
             String name = fn.getName().replaceAll("[^A-Za-z0-9_.]", "_");
-            String file = va + "_" + name + ".c";
+            String file = spacePrefix + vaHex + "_" + name + ".c";
             DecompileResults res = decomp.decompileFunction(fn, TIMEOUT_SECONDS, monitor);
             if (!res.decompileCompleted() || res.getDecompiledFunction() == null) {
-                printerr("ERROR: decompile failed at 0x" + va + " " + fn.getName() + ": " + res.getErrorMessage());
+                printerr("ERROR: decompile failed at " + entry + " " + fn.getName() + ": " + res.getErrorMessage());
                 failures++;
                 continue;
             }
-            String body = "// 0x" + va + " " + fn.getName() + "\n" + res.getDecompiledFunction().getC();
+            String body = "// " + entry + " " + fn.getName() + "\n" + res.getDecompiledFunction().getC();
             Files.writeString(out.resolve(file), body);
-            index.add(va + "\t" + name + "\t" + file);
+            index.add(entry + "\t" + name + "\t" + file);
         }
         Files.write(out.resolve("index.tsv"), index);
         println("ExportDecompiled: wrote " + index.size() + " functions, " + failures + " failures");
+    }
+
+    // "ovl_80002000_0::800027b4" addresses an overlay space; a bare hex string addresses
+    // the default (resident) space.
+    private Address parseVa(String va) throws Exception {
+        if (va.contains("::")) {
+            return toAddr(va);
+        }
+        return toAddr(Long.parseLong(va.replace("0x", ""), 16));
     }
 }

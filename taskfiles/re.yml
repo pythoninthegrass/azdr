@@ -46,9 +46,10 @@ tasks:
       - test -x "{{.GHIDRA_HEADLESS}}"
 
   test:
-    desc: "Run the ghidra_labels.py unit tests (synthetic EXE headers, no disc files needed)"
+    desc: "Run the ghidra_labels.py/ghidra_overlays.py unit tests (synthetic fixtures, no disc files needed)"
     cmds:
       - uv run scripts/test_ghidra_labels.py
+      - uv run scripts/test_ghidra_overlays.py
 
   labels:
     desc: "Regenerate {{.OUT}}/labels.csv from symbols.toml + seeds/ghidra_funcs.txt"
@@ -61,9 +62,15 @@ tasks:
     generates:
       - "{{.OUT}}/labels.csv"
 
+  overlays:
+    desc: "Decode overlay_captures.json into {{.OUT}}/overlays/*.bin + manifest.csv (empty manifest if no captures exist yet)"
+    cmds:
+      - mkdir -p {{.OUT}}/overlays
+      - uv run scripts/ghidra_overlays.py manifest overlay_captures.json {{.OUT}}/overlays > {{.OUT}}/overlays/manifest.csv
+
   import:
     desc: "Import {{.EXE}} into the persistent Ghidra project {{.PROJ_DIR}}/{{.PROJ}}.gpr (run once; `task re:import -- -overwrite` to rebuild)"
-    deps: [labels, _install-ghidra, _install-java]
+    deps: [labels, overlays, _install-ghidra, _install-java]
     cmds:
       - |
         mkdir -p {{.PROJ_DIR}}
@@ -75,8 +82,9 @@ tasks:
           -scriptPath ghidra/scripts \
           -preScript SetupPsxMemory.java {{.EXE_ARGS}} \
           -preScript ApplyLabels.java {{.OUT}}/labels.csv \
+          -preScript ImportOverlays.java {{.OUT}}/overlays/manifest.csv \
           </dev/null 2>&1)" || { echo "$out"; exit 1; }
-        echo "$out" | rg "SetupPsxMemory:|ApplyLabels:|ERROR"
+        echo "$out" | rg "SetupPsxMemory:|ApplyLabels:|ImportOverlays:|ERROR"
         echo "$out" | rg -q "ERROR" && exit 1 || true
     status:
       - test -f {{.PROJ_DIR}}/{{.PROJ}}.gpr

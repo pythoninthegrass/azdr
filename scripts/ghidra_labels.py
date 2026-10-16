@@ -50,9 +50,7 @@ def _parse_int(value) -> int:
     return int(str(value), 0)
 
 
-def build_labels(
-    symbols: list[dict], seeds: list[int], header: ExeHeader
-) -> list[tuple[int, str, str]]:
+def build_labels(symbols: list[dict], seeds: list[int], header: ExeHeader) -> list[tuple[int, str, str]]:
     rows: dict[int, tuple[str, str]] = {pc: ("", "func") for pc in seeds}
     in_image_end = header.t_addr + header.t_size
     for sym in symbols:
