@@ -36,6 +36,17 @@
         "GHIDRA_INSTALL_DIR": "${GHIDRA_INSTALL_DIR:-/opt/homebrew/opt/ghidra/libexec}",
         "GHIDRA_MCP_EXTENSION_JAR": "ghidra/mcp-extension/GhidraMCP/lib/GhidraMCP.jar"
       }
+    },
+    "psxdebug": {
+      "command": "uv",
+      "args": [
+        "run",
+        "scripts/debug_mcp.py"
+      ],
+      "env": {
+        "DEBUG_MCP_NATIVE_PORT": "4370",
+        "DEBUG_MCP_BEETLE_PORT": "4380"
+      }
     }
   }
 }

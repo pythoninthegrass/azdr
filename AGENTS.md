@@ -8,7 +8,7 @@ This file provides guidance to AI agents when working with code in this reposito
 
 ## TCP debug servers (native and Beetle)
 
-Live introspection goes through the native (`4370`) and Beetle (`4380`) JSON TCP servers via `psxrecomp/tools/debug_client.py`, not RetroArch. Ports are per-run, so take them from the task notes. Don't `Read` `psxrecomp/docs/TCP_COMMANDS.md` whole; `rg` it. If a server can't answer a question, add a command instead of using `printf`. Command groups, client usage, divergence hunts: [`docs/development.md#tcp-debug-servers-native-and-beetle`](docs/development.md#tcp-debug-servers-native-and-beetle).
+Live introspection goes through the native (`4370`) and Beetle (`4380`) JSON TCP servers, not RetroArch. Prefer the `psxdebug` MCP server (`scripts/debug_mcp.py`, `.mcp.json.example`) over shelling out to `psxrecomp/tools/debug_client.py`/`scripts/debug_tcp.py`, which remain a fallback. Ports are per-run, so take them from the task notes. Don't `Read` `psxrecomp/docs/TCP_COMMANDS.md` whole; `rg` it. If a server can't answer a question, add a command instead of using `printf`. Command groups, client usage, divergence hunts: [`docs/development.md#tcp-debug-servers-native-and-beetle`](docs/development.md#tcp-debug-servers-native-and-beetle).
 
 ## Ghidra
 
