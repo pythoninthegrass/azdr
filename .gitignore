@@ -120,6 +120,9 @@ settings.toml
 # Taskfile's local checksum cache for `sources`/`generates` tracking
 /.task/
 
+# Third-party downloaded tooling, never commit (docs/development.md#psyq-signature-matching-ghidra_psx_ldr)
+/.tools/*
+
 # Editor / cache
 .vs/
 .vscode/
