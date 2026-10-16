@@ -29,7 +29,7 @@ Classification key:
 ### 1a. Build integration
 
 | Touchpoint | Where | Class | Reasoning |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `PSXRECOMP_ROOT` + `runtime/runtime.cmake` include | `CMakeLists.txt` (11 references) | **(a)** | `runtime.cmake` defines the entire build: targets, runtime library, mod staging. The `FATAL_ERROR` guard and `include()` are the spine of the project. Core until 1.0. |
 | `psxrecomp_add_game_runtime(psx-runtime ...)` | `CMakeLists.txt` | **(a)** | The function that produces the one shipped target `psx-runtime`, defined in `psxrecomp/runtime/`. Named explicitly in the task as core. |
 | `generated/` (42 files: `overlays_static_*.c`, dispatch/full C, `AOT_STATIC_AUDIT.json`) | repo root, committed | **(a)** | The committed recompiled game C. Releases are compiled from this tree by CI. Core — this *is* the port. |
@@ -41,7 +41,7 @@ Classification key:
 ### 1b. Tooling this repo could own
 
 | Touchpoint | Where | Class | Reasoning |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `debug_client.py` | invoked from `psxrecomp/tools/` by `docs/development.md` (lines 46-48, 74) and `AGENTS.md` | **(b)** | The TCP debug-server client. Referenced by relative path into the submodule in this repo's own docs. Could be vendored to `./scripts/`, but it tracks the server command set in `psxrecomp/runtime/src/*debug_server.c`; owning a copy means re-syncing it when commands are added. The AGENTS.md rule "add a command instead of using printf" means the server and client co-evolve — a strong reason to keep calling the submodule copy rather than fork it. Low-value to own now. |
 | `devtrace_anchor.py` | `psxrecomp/tools/devtrace_anchor.py` (added by TASK-014) | **(b)** | The committed anchored two-port devtrace comparison. It imports `query/pull/SRC/KNOWN_DIVERGENCES/by_source` from `psxrecomp/tools/devtrace_diff.py` — vendoring it would mean vendoring that dependency too, or breaking the no-duplication design TASK-014 chose. Owning it is more expensive than it looks. Keep in-submodule for now. |
 | `cycle_compare.py` | `psxrecomp/tools/cycle_compare.py` | **(b)** | The cyc_watch region-mode comparison tool (TASK-015/016). Coupled to the `cyc_watch_region.h` state machine shared by `debug_server.c` and `beetle_libretro.cpp` in the submodule. Same drift argument as `debug_client.py`: it only means anything paired with the exact server build. Keep. |
@@ -54,7 +54,7 @@ that existing location, or consolidate `./tools/` and `./scripts/` first.
 ### 1c. Scaffold / branding removable now
 
 | Touchpoint | Where | Class | Reasoning |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `retcomm` README marker blocks | `README.md` lines 3-7 (`retcomm-readme-metrics`), 25-46 (`retcomm-readme-launcher`), 94-104 (`retcomm-readme-raid`) | **(c)** | HTML-comment-delimited scaffold blocks: download-count badges pointing at `RetroPortingToolKit/azure_dreams` (not this repo's actual release home), a Retro Launcher promo with two remote screenshot embeds, and a R.A.I.D. Discord footer. Pure presentation; the runtime reads none of it. The badges point at a repo slug that may not match where this ships. Removable now. |
 | `assets/psxrecomp.ico` / `.png` / `.svg` | `assets/` | **(c), with one wire** | The default app icon. The `.svg` is literally labelled `aria-label="PSXRecomp"` — it is the framework's controller mark, not an Azure Dreams icon. `CMakeLists.txt` wires `APP_ICON "${...}/assets/psxrecomp.ico"` into Windows builds, so removal is not zero-touch: it needs either a replacement icon or dropping the `APP_ICON` line. Branding, not runtime; removable once the `APP_ICON` reference is repointed or dropped. |
 | `catalog_identity.json` | repo root | **(c), verify first** | Scaffold catalog manifest (disc fingerprint, EXE header, marketing blurb). Not `include()`d or referenced by `CMakeLists.txt`. Its disc-identity facts are duplicated in `disc_probe.json` and `.recomp.json`. Appears to be generator output consumed by the external Retro catalog, not the local build — but confirm nothing in `psxrecomp/runtime/` reads it at configure time before removal. Likely removable. |
@@ -73,9 +73,9 @@ hard CI blocker regardless of what gets shed:
 
 ```
 [submodule "psxrecomp"]
-	path = psxrecomp
-	url = /Users/lance/git/psxrecomp
-	branch = master
+ path = psxrecomp
+ url = /Users/lance/git/psxrecomp
+ branch = master
 ```
 
 The submodule `url` is a **local filesystem path** (`/Users/lance/git/psxrecomp`).
@@ -93,6 +93,12 @@ inventory-only, and this touchpoint is class (a) (the submodule is core), so the
 fix is a URL change, not a removal.
 
 Cross-reference: `backlog/tasks/task-025 - Cross-platform-CI-build-and-release-zip-smoke-test.md`.
+
+### Working clone on another machine (until TASK-025)
+
+Until TASK-025 lands, a clone on another machine (for example the Linux host `mf`) can initialize the submodule without touching `.gitmodules`, by overriding the URL in that clone's local git config: `git config submodule.psxrecomp.url mini:/Users/lance/git/psxrecomp`, then `git submodule update --init psxrecomp`. The pinned commit may not be on GitHub: when this was set up (2026-10-16) `c443bb9` existed only on `mini`'s unpushed `task-006-devtrace-edge` branch, and the public `https://github.com/pythoninthegrass/psxrecomp.git` had only `master` at `aaf9db0`, so cloning from the public URL fails until that branch is pushed.
+
+The gitignored files (`disc/`, `overlays/`, `saves/`, the BIOS and generated files) are not in git and have to be copied from `mini`: run `git ls-files -z --others --ignored --exclude-standard` on `mini` once in the repo root and once inside `psxrecomp/`, and use each list with `rsync -a --from0 --files-from=<list>`. Skip the macOS build output (`build-verify/`, `build-release/`, `build-recompiler/`, `psxrecomp/runtime/build-beetle/`, `psxrecomp/recompiler/build/`, `psxrecomp/tools/cycle_testrom/build/`, `__pycache__/`): rsync preserves mtimes, so a CMake build on Linux would treat the Mach-O objects as current and fail at link. Initialize the submodule before copying into it, because `git submodule update --init` refuses a non-empty `psxrecomp/`.
 
 ---
 
