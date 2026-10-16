@@ -6,7 +6,7 @@ Expanded conventions and lookup recipes for this repo. [`AGENTS.md`](../AGENTS.m
 
 [`docs/walkthrough.md`](walkthrough.md) is the BSauls GameFAQs FAQ (v3.0, updated 1999-06-23), reformatted into headed markdown so one section can be loaded without the rest. It covers item effects, per-floor monster threats, familiar raising and fusing, town build order, girlfriends, quest items, weapon and shield progression, and known game bugs. Imported from the sister `azure-dreams-remake` repo.
 
-It is player-facing community knowledge, not a verified source of disc or executable facts. Treat a figure from it as a lead, and confirm anything load-bearing against the running game through the [TCP debug servers](#tcp-debug-servers-native-and-beetle) or against the Beetle oracle.
+It is player-facing community knowledge, not a verified source of disc or executable facts. Treat a figure from it as a lead, and confirm anything load-bearing against the running game through the [TCP debug servers](mcp.md) or against the Beetle oracle.
 
 ### Looking things up
 
@@ -23,63 +23,9 @@ The source's ASCII logo, font notice, and revision-history changelog were stripp
 
 The file's original cross-references pointed at the sister repo's RetroArch tooling and `docs/reverse-engineering.md`, which do not exist here. The equivalent verification path in this repo is the TCP debug servers below.
 
-## TCP debug servers (native and Beetle)
+## MCP debug server and TCP protocol
 
-Live introspection goes through the two TCP debug servers in the `psxrecomp` submodule. Both speak newline-delimited JSON and share a core command set with parallel field names, so a tool written against one works on the other by changing the port.
-
-- Request: `{"id": N, "cmd": "<command>", ...params}`
-- Success: `{"id": N, "ok": true, ...data}`
-- Failure: `{"id": N, "ok": false, "error": "<msg>"}`
-
-| Server | Default port | Source |
-| --- | --- | --- |
-| Native (recompiled runtime) | `4370`, set with `--debug-port` | `psxrecomp/runtime/src/debug_server.c` |
-| Beetle PSX (hardware oracle) | `4380`, set with `--port` | `psxrecomp/runtime/src/beetle_debug_server.c` |
-
-Ports are per-run, not fixed. Tasks in this repo run Beetle on `4382` and the cycle test ROM on `4600`, and paired comparison runs use other ports (see task-016), so take the port from the task notes or the process you launched.
-
-DuckStation (`4371`) was retired as the oracle on 2026-05-05. Ignore the `--ds` flag, the `D` column, and the `pc_*` breakpoint rows in the curated inventory; they are historical. Neither live server has a mid-function PC breakpoint, because the native runtime dispatches whole recompiled functions.
-
-### MCP server (preferred)
-
-`scripts/debug_mcp.py` (TASK-037) wraps `scripts/debug_tcp.py`'s `DebugClient` as MCP tools (`.mcp.json.example`'s `psxdebug` entry — copy it into `.mcp.json`), so an agent can call typed tools (`ping`, `read_ram`, `write_ram`, `press`/`set_input`/`clear_input`, `input_route_*`, `savestate_*`, `wtrace_*`, `screenshot`, `overlay_*`, `launch`) plus a generic `call` pass-through and a `list_commands` discovery tool, instead of shelling out per command. Each tool takes `target` (`"native"` or `"beetle"`); the connection per target is lazy and persists across calls, preserving `DebugClient`'s `ConnectionDropped` retry-once behavior. Ports are per-run (see above), so set `DEBUG_MCP_NATIVE_PORT`/`DEBUG_MCP_BEETLE_PORT` (and `_HOST` variants) in `.mcp.json`'s `env` block or the environment before starting a session. `launch` (native only) cold-boots `build-verify/Azure_Dreams` and waits for its debug server, logging stdout/stderr to `<repo>/native_debug.log` instead of discarding them. Every tool returns `{"ok": false, "error", "error_type"}` on failure instead of raising, so a dead process or a dropped connection is visible to the caller rather than surfacing as a contentless tool-call failure. The raw `debug_client.py`/`debug_tcp.py` route below remains a fallback — e.g. for shell scripting outside an agent session, or commands the MCP server's pass-through doesn't cover.
-
-### Client (fallback)
-
-```bash
-python psxrecomp/tools/debug_client.py <cmd> [key=value ...]        # native, 4370
-python psxrecomp/tools/debug_client.py --port 4382 <cmd>            # Beetle on the port you launched it with
-python psxrecomp/tools/debug_client.py compare <cmd>                # run on both and diff
-```
-
-Commands with no bespoke CLI mapping take `key=value` arguments, which become JSON fields (integers when numeric, else strings). Every server command is reachable this way, e.g. `gpu_frame_dump frame=14528 count=65536`.
-
-### Reference document
-
-[`psxrecomp/docs/TCP_COMMANDS.md`](../psxrecomp/docs/TCP_COMMANDS.md) is the reference (upstream: [RetroPortingToolKit/psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp/blob/master/docs/TCP_COMMANDS.md#command-inventory)). It is about 880 lines, so search it rather than reading it whole.
-
-- Sections: `rg -n '^#{2,3} ' psxrecomp/docs/TCP_COMMANDS.md`
-- One command's row: ``rg -n '^\| `<cmd>' psxrecomp/docs/TCP_COMMANDS.md``
-- Coverage: the generated "Complete command index" at the bottom is the authoritative native-vs-Beetle list. The curated inventory table is hand-written and incomplete.
-
-### Command groups
-
-- **State:** `ping`, `get_registers`, `gpu_state`, `irq_state`, `dma_state`, `sio_state` (richer on native), `history`, `get_frame`, `frame_range` and `frame_timeseries` (max 200 frames per call).
-- **Memory:** `read_ram` (up to 2 MB per response, alias `dump_ram`), `write_ram` (one byte per call, parameter `val`), `read_frame_ram` (RAM as of a past frame), `watch` and `unwatch`, `vram_peek` and `read_vram` (max 128x128).
-- **Trace rings:** `wtrace_range`, `wtrace_dump`, `wtrace_clear`, `mmio_dump`, `gp1_dump` (display history), `gcp_ring` (guest-cycle profile), `devtrace_dump` (both servers), `frame_fingerprint`. Always pass `addr_lo` and `addr_hi` to `wtrace_dump`: the filter runs server-side over the full ring, and without it you see only the oldest entries of the whole ring. The MMIO ring rolls over in under a minute of gameplay, so use `gp1_dump` for display history.
-- **Input:** `set_input` (PS1 inverted bitmask, 0 = pressed; holds until `clear_input`; `frames=N` auto-releases on Beetle), `press`, `clear_input`, and `input_route_*` for frame-exact replay.
-- **Capture:** `screenshot` (native 15-bit VRAM, blind to effects that exist only in the hi-res mirror), `screenshot_hires` (the surface the player sees), `present_shot` (composed present surface; poll `present_shot_seq`), and `savestate` with `savestate_status` (native only).
-- **Native only:** `read_scratch`, `overlay_state`, `overlay_static_entries` (which static overlay images ran), `hle_dump`, `callret_watch`, `s3_smear_watch`, `dirty_ram_stats`, `render_pass_*`, the live renderer toggles (`pgxp`, `bloom`, `scanline`, `dithering`), and `quit`.
-- **Removed, still registered, always erroring:** `pause`, `continue`, `step`, `run_to_frame`. Query a ring buffer over the window of interest instead.
-
-### Divergence hunts
-
-1. Sync the two servers on PC and registers, not frame number. Frames drift after a single timing glitch.
-2. Dump both sides over the same regions and compare `get_frame`, `gpu_state`, `irq_state`, and `read_ram`. `debug_client.py compare <cmd>` diffs automatically.
-3. Find the earliest mismatch, not a later symptom. `frame_range` and `read_frame_ram` locate which frame went wrong.
-4. Trace the divergent store with `watch` or `wtrace_dump`.
-5. Classify it: codegen, runtime (MMIO or kernel simulation), timing (IRQ cadence), or BIOS (a hardware quirk not modeled).
-6. Fix it in the correct subsystem. Beetle is the arbiter of real hardware behavior; two backends agreeing with each other proves nothing.
+See [`docs/mcp.md`](mcp.md): the native/Beetle TCP wire protocol, the `psxdebug` MCP server (`scripts/debug_mcp.py`) including its compact-tabular-JSON-vs-TOON output-encoding decision, the `debug_client.py` fallback, `TCP_COMMANDS.md`, command groups, divergence hunts, and how to extend a server when it can't answer a question.
 
 ## Ghidra
 
@@ -115,22 +61,13 @@ Stock Ghidra ships zero PSX/MIPS FID (`.fidb`) databases (only MSVC ones under `
 
 ### Overlay import
 
-`task re:overlays` (a dependency of `task re:import`) decodes `overlay_captures.json` (gitignored, written by the native/Beetle debug servers — see [`docs/development.md#tcp-debug-servers-native-and-beetle`](docs/development.md#tcp-debug-servers-native-and-beetle)) via `scripts/ghidra_overlays.py` (tested by `task re:test`) into `analysis/ghidra/overlays/`: one raw `.bin` per capture plus a `manifest.csv` of `block_name,load_addr,size,bin_path,seeds`. If `overlay_captures.json` doesn't exist yet (nothing captured this session), the manifest is empty and `re:import` proceeds with resident code only.
+`task re:overlays` (a dependency of `task re:import`) decodes `overlay_captures.json` (gitignored, written by the native/Beetle debug servers — see [`docs/mcp.md`](mcp.md)) via `scripts/ghidra_overlays.py` (tested by `task re:test`) into `analysis/ghidra/overlays/`: one raw `.bin` per capture plus a `manifest.csv` of `block_name,load_addr,size,bin_path,seeds`. If `overlay_captures.json` doesn't exist yet (nothing captured this session), the manifest is empty and `re:import` proceeds with resident code only.
 
 `ImportOverlays.java` (the third pre-script in `re:import`) turns each manifest row into its own Ghidra **overlay memory block** — which Ghidra implements as its own address space, not a second block at the same address — and seeds a function at each of that capture's `seeds` addresses, the same disassemble-then-createFunction step `ApplyLabels.java` does for resident code. One space per *capture* (not per `load_addr`) is deliberate: `psxrecomp/tools/overlay_xref.py`'s own capture history shows different overlay bodies can land at the same `load_addr` across runs (e.g. two distinct bodies at one VA in Tomba 2's capture set), and a shared space would let the second import silently overwrite the first's bytes and analysis. Block names are `ovl_<load_addr>_<capture_index>` (e.g. `ovl_80002000_0`), so a `load_addr` collision just gets two differently-numbered blocks instead of one clobbering the other.
 
 Because overlay code lives in its own address space, it isn't addressable as a bare hex VA from `task re:disasm`/`task re:decompile` — use the overlay-qualified form `<block_name>::<hex va>` instead (e.g. `task re:disasm -- ovl_80002000_0::800027b4`); see `analysis/ghidra/overlays/manifest.csv` for the block name a given `load_addr` maps to. `ExportDecompiled.java` prefixes exported filenames and `index.tsv` entries with the block name for overlay functions to avoid filename collisions with resident code or another overlay at the same offset.
 
 **Limits:** this only covers what a capture session actually executed and recorded — the same "a lead, not a complete map" caveat `overlay_xref.py`'s own docs carry. An overlay body nobody has triggered yet during a capture run has no entry in `overlay_captures.json` and will not appear in the Ghidra project until it's captured and `re:import` is rerun.
-
-### When the servers can't answer
-
-Don't fall back to `printf` or log files. `psxrecomp/CLAUDE.md` forbids `fprintf(stderr, ...)` in source outright. Instead:
-
-1. Add a handler in `psxrecomp/runtime/src/debug_server.c`.
-2. Add the matching handler in `beetle_debug_server.c` when the question needs a hardware cross-check.
-3. Keep field names parallel between the two.
-4. From `psxrecomp`, run `python tools/gen_tcp_commands.py` to refresh the generated index, and add a curated-inventory row if the command needs explaining.
 
 ### TASK-018: room-loaded signal
 
