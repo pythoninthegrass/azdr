@@ -74,6 +74,10 @@ SHOTS_DIR = REPO_ROOT / "saves" / "anchors"
 SETTLE_ADDR = 0x80083218
 SETTLE_LEN = 8
 
+# Room-loaded gate (TASK-018 AC#4 structural signal); see docs/development.md#task-018-room-loaded-signal.
+ROOM_LOADED_ADDR = 0x8008333C
+ROOM_LOADED_LEN = 4
+
 # Buttons are active-low bitmasks (press/set_input): 0xFFFF idle, clear the
 # bit to press. Standard PS1 digital-pad bit layout, confirmed against
 # TASK-010 SESSION 1/7 (0xffbf=DOWN, 0xffef=UP both reproduced live).
@@ -142,6 +146,53 @@ def settle_guard(client: DebugClient, addr: int = SETTLE_ADDR, length: int = SET
             return cur
         prev = cur
     raise RuntimeError(f"settle guard did not converge after {max_attempts} reads")
+
+
+def wait_for_room_load(client: DebugClient, timeout_s: float = 5.0, poll_s: float = 0.05) -> None:
+    """Block until ROOM_LOADED_ADDR clears then goes nonzero again (TASK-018 AC#4)."""
+    deadline = time.time() + timeout_s
+    saw_clear = False
+    while time.time() < deadline:
+        val = int.from_bytes(client.read_ram(ROOM_LOADED_ADDR, ROOM_LOADED_LEN), "little")
+        if val == 0:
+            saw_clear = True
+        elif saw_clear:
+            return
+        time.sleep(poll_s)
+    raise RuntimeError(f"room-loaded flag did not cycle within {timeout_s}s")
+
+
+def wait_for_input_route(client: DebugClient, timeout_s: float = 10.0, poll_s: float = 0.02) -> None:
+    """Block until a started input_route finishes (TASK-018 AC#6: press() used
+    wall-clock frame durations, which raced the room-load boundary nondeterministically;
+    input_route_* is frame-exact, see docs/development.md#task-018-room-loaded-signal."""
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        if not client.input_route_status().get("active"):
+            return
+        time.sleep(poll_s)
+    raise RuntimeError(f"input route did not finish within {timeout_s}s")
+
+
+def step_through_house_doorway(client: DebugClient) -> None:
+    """Drive the house doorway approach (TASK-018 AC#4/AC#6) from slot 0's spawn,
+    frame-exact via input_route_* pinned to a post-load frame.
+
+    Deterministically reaches (785, 605), just short of the doorway's trigger --
+    crossing it is not yet reproducible this way, see docs/development.md#task-018-room-loaded-signal.
+    """
+    frame = client.ping()["frame"]
+    btn_right_up = BTN_RIGHT & BTN_UP
+    route = (
+        (BTN_DOWN, 20), (BTN_LEFT, 20), (BTN_LEFT, 20), (BTN_LEFT, 20),
+        (BTN_UP, 20), (btn_right_up, 90),
+    )
+    client.input_route_clear()
+    for mask, frames in route:
+        client.input_route_append(mask, frames)
+    client.input_route_start(at_frame=frame + 30)
+    wait_for_input_route(client)
+    settle_guard(client)
 
 
 def wait_savestate_applied(client: DebugClient, timeout_s: float = 5.0) -> dict:

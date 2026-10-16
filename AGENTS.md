@@ -14,6 +14,10 @@ Live introspection goes through the native (`4370`) and Beetle (`4380`) JSON TCP
 
 `task re:import` builds a persistent, gitignored Ghidra project at `ghidra/projects/AzureDreams.gpr` from `disc/SLUS_006.14` plus `symbols.toml`/`seeds/ghidra_funcs.txt`, importing the boot EXE and a RAM-sized memory map so static analysis can reach resident code `psxrecomp/tools/overlay_xref.py` can't (it only indexes captured overlay bodies). `task re:disasm -- <va>` and `task re:decompile -- <va>` query it; the project can also be opened in the Ghidra GUI. Details: [`docs/development.md#ghidra`](docs/development.md#ghidra).
 
+## Code comments
+
+Keep code comments to one-liners. Investigation findings, root causes, and other long-form context go in the owning Backlog task's notes or a `docs/*.md` file, with a short pointer comment in the code (e.g. `# see docs/development.md#some-anchor`), not a multiline comment block.
+
 ## Context7
 
 Always use Context7 MCP for library/API documentation, code generation, and setup or configuration steps, without being explicitly asked.

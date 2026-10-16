@@ -167,6 +167,22 @@ class DebugClient:
         kwargs = {} if port is None else {"port": port}
         return self.call("clear_input", **kwargs)
 
+    def input_route_clear(self) -> dict:
+        return self.call("input_route_clear")
+
+    def input_route_append(self, buttons: int, frames: int) -> dict:
+        return self.call("input_route_append", buttons=buttons, frames=frames)
+
+    def input_route_start(self, at_frame: int | None = None) -> dict:
+        kwargs = {} if at_frame is None else {"at_frame": at_frame}
+        return self.call("input_route_start", **kwargs)
+
+    def input_route_status(self) -> dict:
+        return self.call("input_route_status")
+
+    def input_route_stop(self) -> dict:
+        return self.call("input_route_stop")
+
     def savestate_save(self, slot: int) -> dict:
         return self.call("savestate", op="save", slot=slot)
 
