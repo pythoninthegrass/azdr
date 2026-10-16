@@ -77,6 +77,18 @@ Commands with no bespoke CLI mapping take `key=value` arguments, which become JS
 5. Classify it: codegen, runtime (MMIO or kernel simulation), timing (IRQ cadence), or BIOS (a hardware quirk not modeled).
 6. Fix it in the correct subsystem. Beetle is the arbiter of real hardware behavior; two backends agreeing with each other proves nothing.
 
+## Ghidra
+
+Static analysis for resident main-program code that `psxrecomp/tools/overlay_xref.py` can't reach — it only indexes captured overlay bodies, so a question about always-resident code (the common case) is a dead end there. `taskfiles/re.yml` (included from `taskfile.yml` as `re`) drives headless Ghidra against a persistent, gitignored project.
+
+- `task re:labels` regenerates `analysis/ghidra/labels.csv` from `symbols.toml` and `seeds/ghidra_funcs.txt` (`scripts/ghidra_labels.py`, tested by `task re:test`). A `symbols.toml` entry inside the boot EXE's text range becomes a `func` row (labeled, disassembled, turned into a function) unless it carries `kind = "data"`; an entry outside that range, or marked `kind = "data"`, becomes a label-only `data` row. Seeds (`seeds/ghidra_funcs.txt`) become unnamed `func` rows.
+- `task re:import` creates `ghidra/projects/AzureDreams.gpr` by importing `disc/SLUS_006.14` with Ghidra's generic `BinaryLoader` (Ghidra has no PS-X EXE loader) at the EXE's declared load address, processor `MIPS:LE:32:default`, then runs two pre-scripts before auto-analysis: `SetupPsxMemory.java` (renames the loaded block, adds uninitialized RAM blocks for the rest of the 2 MB window plus the scratchpad at `0x1F800000`, and recovers `$gp` — see below) and `ApplyLabels.java` (applies `labels.csv`). Only the boot EXE and the RAM map are imported; overlay bodies are not (see `overlay_captures.json` / TASK-020 inventory for a future pass).
+- `task re:relabel` re-runs `ApplyLabels.java` as a post-script against the existing project after a `symbols.toml` edit, re-triggering auto-analysis.
+- `task re:disasm -- <va>[,<va>...]` and `task re:decompile -- [<va>[,<va>...]]` (no args decompiles every function) query the project read-only, with `-noanalysis` so they don't re-run auto-analysis.
+- The project is also a normal Ghidra GUI project — open `ghidra/projects/AzureDreams.gpr` directly, or point a Ghidra MCP server at it. `re:disasm`/`re:decompile` run `-readOnly` and work fine alongside an open GUI (verified: two concurrent headless `-readOnly` runs don't contend). `re:import`/`re:relabel` write to the project, so they take an exclusive lock; if the GUI already holds it, Ghidra refuses with `ghidra.framework.store.LockException: Unable to lock project!` and a non-zero exit — close the GUI first.
+- `$gp`: the EXE header's `gp0` field is 0 in this image, so `SetupPsxMemory.java` recovers it by scanning from the entry point for the one-time `lui $gp,hi` / `addiu $gp,$gp,lo` (or `ori`) pair (`0x800339AC` in this build, `$gp = 0x80080994`) and sets it as a program-wide register value. Without this, the 1184+ gp-relative loads/stores in the image (base register 28) decompile as `gp + offset` instead of the real global addresses.
+- Ghidra and its pinned JDK (`.tool-versions`: `java temurin-21.0.12+101.0.LTS`) install via `task re:_install-ghidra`/`_install-java` (Homebrew on macOS, a checksum-pinned upstream zip on Linux), both pulled in automatically as task dependencies.
+
 ### When the servers can't answer
 
 Don't fall back to `printf` or log files. `psxrecomp/CLAUDE.md` forbids `fprintf(stderr, ...)` in source outright. Instead:

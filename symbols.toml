@@ -266,6 +266,7 @@ pc = 0x800814A8
 name = "hero_run_state_pointer"
 emit = false
 status = "partial"
+kind = "data"
 note = "overlays.json r2 symbol (inferred-local): hero run-state pointer"
 
 [[func]]

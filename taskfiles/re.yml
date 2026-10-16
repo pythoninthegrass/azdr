@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  EXE: '{{.EXE | default "disc/SLUS_006.14"}}'
+  PROJ_DIR: "ghidra/projects"
+  PROJ: "AzureDreams"
+  OUT: "analysis/ghidra"
+  GHIDRA_VERSION: "12.1.4"
+  GHIDRA_BUILD: "20260921"
+  GHIDRA_SHA256: "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db"
+  GHIDRA_ROOT: '$HOME/.local/opt/ghidra/ghidra_{{.GHIDRA_VERSION}}_PUBLIC'
+  GHIDRA_HEADLESS: '{{if eq OS "darwin"}}/opt/homebrew/opt/ghidra/libexec/support/analyzeHeadless{{else}}{{.GHIDRA_ROOT}}/support/analyzeHeadless{{end}}'
+  # java is pinned in .tool-versions, so plain `mise exec --` activates it.
+  GHIDRA_RUN: "mise exec --"
+  EXE_ARGS:
+    sh: "uv run scripts/ghidra_labels.py header {{.EXE}}"
+
+tasks:
+  _install-java:
+    internal: true
+    desc: "Install the JDK pinned in .tool-versions for Ghidra"
+    cmds:
+      - mise install java
+    status:
+      - mise where java >/dev/null 2>&1
+
+  _install-ghidra:
+    internal: true
+    desc: "Install Ghidra (Homebrew on macOS, pinned upstream zip on Linux) when missing; reverse-engineering prerequisite"
+    deps: [_install-java]
+    cmds:
+      - |
+        {{if eq OS "darwin"}}
+        brew install ghidra
+        {{else}}
+        zip="$(mktemp -d)/ghidra.zip"
+        curl -fsSL -o "$zip" "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_{{.GHIDRA_VERSION}}_build/ghidra_{{.GHIDRA_VERSION}}_PUBLIC_{{.GHIDRA_BUILD}}.zip"
+        echo "{{.GHIDRA_SHA256}}  $zip" | sha256sum -c -
+        mkdir -p "$(dirname "{{.GHIDRA_ROOT}}")"
+        unzip -q "$zip" -d "$(dirname "{{.GHIDRA_ROOT}}")"
+        rm -rf "$(dirname "$zip")"
+        {{end}}
+    status:
+      - test -x "{{.GHIDRA_HEADLESS}}"
+
+  test:
+    desc: "Run the ghidra_labels.py unit tests (synthetic EXE headers, no disc files needed)"
+    cmds:
+      - uv run scripts/test_ghidra_labels.py
+
+  labels:
+    desc: "Regenerate {{.OUT}}/labels.csv from symbols.toml + seeds/ghidra_funcs.txt"
+    cmds:
+      - mkdir -p {{.OUT}}
+      - uv run scripts/ghidra_labels.py labels {{.EXE}} symbols.toml seeds/ghidra_funcs.txt > {{.OUT}}/labels.csv
+    sources:
+      - symbols.toml
+      - seeds/ghidra_funcs.txt
+    generates:
+      - "{{.OUT}}/labels.csv"
+
+  import:
+    desc: "Import {{.EXE}} into the persistent Ghidra project {{.PROJ_DIR}}/{{.PROJ}}.gpr (run once; `task re:import -- -overwrite` to rebuild)"
+    deps: [labels, _install-ghidra, _install-java]
+    cmds:
+      - |
+        mkdir -p {{.PROJ_DIR}}
+        out="$(timeout 1800 {{.GHIDRA_RUN}} {{.GHIDRA_HEADLESS}} {{.PROJ_DIR}} {{.PROJ}} \
+          -import {{.EXE}} {{.CLI_ARGS}} \
+          -loader BinaryLoader -loader-baseAddr 0x{{index (splitList " " .EXE_ARGS) 0}} \
+          -loader-fileOffset 0x800 -loader-length 0x{{index (splitList " " .EXE_ARGS) 1}} \
+          -processor MIPS:LE:32:default \
+          -scriptPath ghidra/scripts \
+          -preScript SetupPsxMemory.java {{.EXE_ARGS}} \
+          -preScript ApplyLabels.java {{.OUT}}/labels.csv \
+          </dev/null 2>&1)" || { echo "$out"; exit 1; }
+        echo "$out" | rg "SetupPsxMemory:|ApplyLabels:|ERROR"
+        echo "$out" | rg -q "ERROR" && exit 1 || true
+    status:
+      - test -f {{.PROJ_DIR}}/{{.PROJ}}.gpr
+
+  relabel:
+    desc: "Re-apply labels.csv to the existing project after a symbols.toml edit (re-runs auto-analysis)"
+    deps: [labels, import]
+    cmds:
+      - |
+        out="$(timeout 1800 {{.GHIDRA_RUN}} {{.GHIDRA_HEADLESS}} {{.PROJ_DIR}} {{.PROJ}} \
+          -process {{base .EXE}} \
+          -scriptPath ghidra/scripts \
+          -postScript ApplyLabels.java {{.OUT}}/labels.csv \
+          </dev/null 2>&1)" || { echo "$out"; exit 1; }
+        echo "$out" | rg "ApplyLabels:|ERROR"
+        echo "$out" | rg -q "ERROR" && exit 1 || true
+
+  disasm:
+    desc: "Print disassembly of functions by hex VA, e.g. task re:disasm -- 80033930,8004d6c8"
+    deps: [import]
+    cmds:
+      - |
+        out="$(timeout 600 {{.GHIDRA_RUN}} {{.GHIDRA_HEADLESS}} {{.PROJ_DIR}} {{.PROJ}} \
+          -process {{base .EXE}} -noanalysis -readOnly \
+          -scriptPath ghidra/scripts \
+          -postScript DumpListing.java {{.CLI_ARGS}} \
+          </dev/null 2>&1)" || { echo "$out"; exit 1; }
+        echo "$out" | rg "ERROR" && exit 1
+        echo "$out" | rg "^INFO  DumpListing.java> LISTING" | sed -E 's/^INFO  DumpListing.java> LISTING //; s/ \(GhidraScript\) *$//'
+
+  decompile:
+    desc: "Decompile every function (or a comma-separated VA list) into {{.OUT}}/decompiled/, e.g. task re:decompile -- 8004d0ac"
+    deps: [import]
+    cmds:
+      - |
+        rm -rf {{.OUT}}/decompiled
+        out="$(timeout 1800 {{.GHIDRA_RUN}} {{.GHIDRA_HEADLESS}} {{.PROJ_DIR}} {{.PROJ}} \
+          -process {{base .EXE}} -noanalysis -readOnly \
+          -scriptPath ghidra/scripts \
+          -postScript ExportDecompiled.java {{.OUT}}/decompiled {{.CLI_ARGS}} \
+          </dev/null 2>&1)" || { echo "$out"; exit 1; }
+        echo "$out" | rg "ExportDecompiled:|ERROR"
+        echo "$out" | rg -q "ERROR" && exit 1 || true
+        # exported filenames use each function's own entry point, not the queried VA
+        if [ -n "{{.CLI_ARGS}}" ]; then
+          cat {{.OUT}}/decompiled/*.c 2>/dev/null || true
+        fi

@@ -10,6 +10,10 @@ This file provides guidance to AI agents when working with code in this reposito
 
 Live introspection goes through the native (`4370`) and Beetle (`4380`) JSON TCP servers via `psxrecomp/tools/debug_client.py`, not RetroArch. Ports are per-run, so take them from the task notes. Don't `Read` `psxrecomp/docs/TCP_COMMANDS.md` whole; `rg` it. If a server can't answer a question, add a command instead of using `printf`. Command groups, client usage, divergence hunts: [`docs/development.md#tcp-debug-servers-native-and-beetle`](docs/development.md#tcp-debug-servers-native-and-beetle).
 
+## Ghidra
+
+`task re:import` builds a persistent, gitignored Ghidra project at `ghidra/projects/AzureDreams.gpr` from `disc/SLUS_006.14` plus `symbols.toml`/`seeds/ghidra_funcs.txt`, importing the boot EXE and a RAM-sized memory map so static analysis can reach resident code `psxrecomp/tools/overlay_xref.py` can't (it only indexes captured overlay bodies). `task re:disasm -- <va>` and `task re:decompile -- <va>` query it; the project can also be opened in the Ghidra GUI. Details: [`docs/development.md#ghidra`](docs/development.md#ghidra).
+
 ## Context7
 
 Always use Context7 MCP for library/API documentation, code generation, and setup or configuration steps, without being explicitly asked.

@@ -116,6 +116,9 @@ settings.toml
 *.lock
 *.lock~
 
+# Taskfile's local checksum cache for `sources`/`generates` tracking
+/.task/
+
 # Editor / cache
 .vs/
 .vscode/

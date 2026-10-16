@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+set: ["e", "u", "pipefail"]
+
+env:
+  PATH: "$HOME/.local/share/mise/shims:{{.PATH}}"
+
+includes:
+  re: taskfiles/re.yml
+
+tasks:
+  default:
+    desc: "List available tasks"
+    cmds:
+      - task --list
