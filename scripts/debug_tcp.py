@@ -202,6 +202,10 @@ class DebugClient:
         self,
         addr_lo: int | None = None,
         addr_hi: int | None = None,
+        pc_lo: int | None = None,
+        pc_hi: int | None = None,
+        frame_lo: int | None = None,
+        frame_hi: int | None = None,
         count: int | None = None,
         newest: int | None = None,
     ) -> dict:
@@ -210,6 +214,14 @@ class DebugClient:
             kwargs["addr_lo"] = f"0x{addr_lo:08X}"
         if addr_hi is not None:
             kwargs["addr_hi"] = f"0x{addr_hi:08X}"
+        if pc_lo is not None:
+            kwargs["pc_lo"] = f"0x{pc_lo:08X}"
+        if pc_hi is not None:
+            kwargs["pc_hi"] = f"0x{pc_hi:08X}"
+        if frame_lo is not None:
+            kwargs["frame_lo"] = frame_lo
+        if frame_hi is not None:
+            kwargs["frame_hi"] = frame_hi
         if count is not None:
             kwargs["count"] = count
         if newest is not None:

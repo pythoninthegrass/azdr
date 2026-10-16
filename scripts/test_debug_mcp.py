@@ -140,14 +140,14 @@ def test_get_client_rejects_unknown_target():
 
 def test_ping_round_trip(fake_native):
     fake_native.responses["ping"] = {"frame": 10, "guest_cycles": 123}
-    resp = debug_mcp.ping(target="native")
+    resp = json.loads(debug_mcp.ping(target="native"))
     assert resp["frame"] == 10
     assert resp["guest_cycles"] == 123
 
 
 def test_read_ram_formats_addr_as_hex_and_decodes_reply(fake_native):
     fake_native.responses["read_ram"] = {"hex": "0a0b"}
-    resp = debug_mcp.read_ram(addr=0x80010000, length=2, target="native")
+    resp = json.loads(debug_mcp.read_ram(addr=0x80010000, length=2, target="native"))
     assert resp["hex"] == "0a0b"
     assert fake_native.calls[-1]["addr"] == "0x80010000"
     assert fake_native.calls[-1]["len"] == 2
@@ -261,7 +261,7 @@ def test_screenshot_returns_image_content_and_cleans_up_temp_file(fake_native):
 
 def test_call_passthrough_sends_arbitrary_cmd_and_params(fake_native):
     fake_native.responses["gpu_frame_dump"] = {"frames": 1}
-    resp = debug_mcp.call(cmd="gpu_frame_dump", params={"frame": 14528, "count": 65536}, target="native")
+    resp = json.loads(debug_mcp.call(cmd="gpu_frame_dump", params={"frame": 14528, "count": 65536}, target="native"))
     assert resp["frames"] == 1
     req = fake_native.calls[-1]
     assert req["cmd"] == "gpu_frame_dump"
@@ -271,12 +271,12 @@ def test_call_passthrough_sends_arbitrary_cmd_and_params(fake_native):
 
 def test_error_returns_structured_error_dict_instead_of_raising(fake_native):
     fake_native.responses["ping"] = {"ok": False, "error": "boom"}
-    resp = debug_mcp.ping(target="native")
+    resp = json.loads(debug_mcp.ping(target="native"))
     assert resp == {"ok": False, "error": "ping: boom", "error_type": "DebugServerError"}
 
 
 def test_unknown_target_returns_structured_error_dict():
-    resp = debug_mcp.ping(target="duckstation")
+    resp = json.loads(debug_mcp.ping(target="duckstation"))
     assert resp["ok"] is False
     assert resp["error_type"] == "ValueError"
     assert "duckstation" in resp["error"]
@@ -285,7 +285,7 @@ def test_unknown_target_returns_structured_error_dict():
 def test_reconnect_after_drop_retries_once(fake_native):
     fake_native.drop_once.add("ping")
     fake_native.responses["ping"] = {"frame": 99}
-    resp = debug_mcp.ping(target="native")
+    resp = json.loads(debug_mcp.ping(target="native"))
     assert resp["frame"] == 99
     assert len([c for c in fake_native.calls if c["cmd"] == "ping"]) == 2
 
@@ -307,7 +307,7 @@ class FakeCommand:
 
 
 def test_launch_rejects_beetle_target():
-    resp = debug_mcp.launch(target="beetle")
+    resp = json.loads(debug_mcp.launch(target="beetle"))
     assert resp == {
         "ok": False,
         "error": "launch is not implemented for target='beetle' (beetle runs under RetroArch)",
@@ -321,7 +321,7 @@ def test_launch_native_waits_for_debug_server_and_returns_pid_and_log(fake_nativ
     monkeypatch.setattr(debug_mcp, "REPO_ROOT", tmp_path)
     fake_native.responses["ping"] = {"frame": 7}
 
-    resp = debug_mcp.launch(target="native", timeout_s=5, poll_s=0.05)
+    resp = json.loads(debug_mcp.launch(target="native", timeout_s=5, poll_s=0.05))
 
     assert resp["ok"] is True
     assert resp["pid"] == 4242
@@ -340,7 +340,7 @@ def test_launch_native_times_out_if_server_never_answers(monkeypatch, tmp_path):
     monkeypatch.setattr(debug_mcp.sh, "Command", lambda path: FakeCommand(path))
     monkeypatch.setattr(debug_mcp, "REPO_ROOT", tmp_path)
 
-    resp = debug_mcp.launch(target="native", timeout_s=0.2, poll_s=0.05)
+    resp = json.loads(debug_mcp.launch(target="native", timeout_s=0.2, poll_s=0.05))
 
     assert resp["ok"] is False
     assert resp["error_type"] == "RuntimeError"
@@ -379,8 +379,67 @@ def test_list_commands_filters_by_name_substring(tmp_path, monkeypatch):
         "| `ping` | ✓ | ✓ | ✓ |\n"
     )
     monkeypatch.setattr(debug_mcp, "TCP_COMMANDS_MD", fixture)
-    rows = debug_mcp.list_commands(name="wtrace")
-    assert [r["name"] for r in rows] == ["wtrace_range"]
+    resp = json.loads(debug_mcp.list_commands(name="wtrace"))
+    assert resp["cols"] == ["name", "native", "beetle", "documented"]
+    assert resp["rows"] == [["wtrace_range", True, False, True]]
+
+
+def test_tabularize_rewrites_uniform_dict_list_to_cols_rows():
+    obj = [{"a": 1, "b": 2}, {"a": 3, "b": 4}]
+    assert debug_mcp.tabularize(obj) == {"cols": ["a", "b"], "rows": [[1, 2], [3, 4]]}
+
+
+def test_tabularize_leaves_non_uniform_dict_list_alone():
+    obj = [{"a": 1, "b": 2}, {"a": 3}]
+    assert debug_mcp.tabularize(obj) == obj
+
+
+def test_tabularize_leaves_empty_list_alone():
+    assert debug_mcp.tabularize([]) == []
+
+
+def test_tabularize_recurses_into_dict_values():
+    obj = {"entries": [{"a": 1, "b": 2}, {"a": 3, "b": 4}], "ok": True}
+    assert debug_mcp.tabularize(obj) == {
+        "entries": {"cols": ["a", "b"], "rows": [[1, 2], [3, 4]]},
+        "ok": True,
+    }
+
+
+def test_tabularize_leaves_scalars_and_plain_lists_alone():
+    assert debug_mcp.tabularize(42) == 42
+    assert debug_mcp.tabularize([1, 2, 3]) == [1, 2, 3]
+
+
+def test_encode_result_produces_compact_json_with_tabular_lists():
+    obj = {"entries": [{"a": 1, "b": 2}, {"a": 3, "b": 4}]}
+    assert debug_mcp.encode_result(obj) == '{"entries":{"cols":["a","b"],"rows":[[1,2],[3,4]]}}'
+
+
+def test_wtrace_dump_projects_requested_fields(fake_native):
+    fake_native.responses["wtrace_dump"] = {
+        "entries": [
+            {"seq": 1, "addr": "0x80010000", "new": "0x00000001", "ra": "0x80020000", "frame": 5},
+            {"seq": 2, "addr": "0x80010004", "new": "0x00000002", "ra": "0x80020004", "frame": 6},
+        ]
+    }
+    resp = json.loads(debug_mcp.wtrace_dump(fields=["addr", "new", "ra", "frame"], target="native"))
+    assert resp["entries"] == {
+        "cols": ["addr", "new", "ra", "frame"],
+        "rows": [
+            ["0x80010000", "0x00000001", "0x80020000", 5],
+            ["0x80010004", "0x00000002", "0x80020004", 6],
+        ],
+    }
+
+
+def test_wtrace_dump_passes_pc_and_frame_filters(fake_native):
+    debug_mcp.wtrace_dump(pc_lo=0x80010000, pc_hi=0x80020000, frame_lo=5, frame_hi=10, target="native")
+    req = fake_native.calls[-1]
+    assert req["pc_lo"] == "0x80010000"
+    assert req["pc_hi"] == "0x80020000"
+    assert req["frame_lo"] == 5
+    assert req["frame_hi"] == 10
 
 
 if __name__ == "__main__":
