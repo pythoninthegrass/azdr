@@ -1,0 +1,182 @@
+# psxrecomp coupling inventory and removal order
+
+This repo was scaffolded from the psxrecomp New Project Layout and still carries
+that framework's abstractions. This document inventories every touchpoint between
+this repo and the `psxrecomp` submodule, classifies each one, names the CI
+blocker in `.gitmodules`, and proposes a removal order.
+
+It is an inventory and a plan, **not** a set of removals. Nothing here has been
+removed or changed. Lance reviews and approves which class-(c) items to schedule
+before any removal task is created (TASK-020 AC#4).
+
+Classification key:
+
+- **(a) core-until-1.0** — the recompiler, runtime, `psxrecomp_add_game_runtime`,
+  and the committed recompiled C. Keep until a 1.0.0 release; removing or
+  reimplementing these is the whole point of depending on psxrecomp.
+- **(b) tooling-we-could-own** — scripts this repo invokes out of
+  `psxrecomp/tools/` that it could instead vendor into `./scripts/` (or `./tools/`,
+  where it already keeps one). Cheap to own, but not free: owning a copy means
+  maintaining it against upstream drift.
+- **(c) scaffold-removable-now** — branding and scaffold left over from the
+  project generator that the runtime does not read. Removable without touching
+  the build or the game.
+
+---
+
+## 1. Inventory and classification
+
+### 1a. Build integration
+
+| Touchpoint | Where | Class | Reasoning |
+|---|---|---|---|
+| `PSXRECOMP_ROOT` + `runtime/runtime.cmake` include | `CMakeLists.txt` (11 references) | **(a)** | `runtime.cmake` defines the entire build: targets, runtime library, mod staging. The `FATAL_ERROR` guard and `include()` are the spine of the project. Core until 1.0. |
+| `psxrecomp_add_game_runtime(psx-runtime ...)` | `CMakeLists.txt` | **(a)** | The function that produces the one shipped target `psx-runtime`, defined in `psxrecomp/runtime/`. Named explicitly in the task as core. |
+| `generated/` (42 files: `overlays_static_*.c`, dispatch/full C, `AOT_STATIC_AUDIT.json`) | repo root, committed | **(a)** | The committed recompiled game C. Releases are compiled from this tree by CI. Core — this *is* the port. |
+| `aot/overlays.json` (`"schema": "psxrecomp AOT methods v1"`) | `aot/` | **(a)** | AOT sharding profile consumed to produce `generated/overlays_static.c`. Part of the recompile pipeline, not scaffold. Core. |
+| `codegen_setup.c` / `codegen_setup.h` | repo root | **(a)**, latent | Title config for `psxrecomp/host/psxrecomp_codegen_host` (the first-run setup-wizard host). Wired only under `-DPSX_SETUP_WIZARD=ON`, which is OFF and has no `CODEGEN_SETUP_SOURCES` entry in `CMakeLists.txt`. Load-bearing *if* the wizard is ever enabled; dead as currently configured. Keep with the runtime — it is part of the setup-host abstraction, which is a 1.0 question, not a scaffold one. Flag for review but do not group with class (c). |
+| `mods/preloaded/` catalog (`PSX_PRELOADED_MODS`) | `mods/` | **(a)** | Staged by the framework into `<exe-dir>/mods/bundled`. `CMakeLists.txt` warns that hand-copying it broke five other titles. Runtime-coupled; core. |
+| `game.toml`, `game_options.toml` staging | `CMakeLists.txt` POST_BUILD | **(a)** | Runtime config consumed by the runtime (`game_options.toml` cites "psxrecomp GameOptions / runtime game_options.c"). Core. |
+
+### 1b. Tooling this repo could own
+
+| Touchpoint | Where | Class | Reasoning |
+|---|---|---|---|
+| `debug_client.py` | invoked from `psxrecomp/tools/` by `docs/development.md` (lines 46-48, 74) and `AGENTS.md` | **(b)** | The TCP debug-server client. Referenced by relative path into the submodule in this repo's own docs. Could be vendored to `./scripts/`, but it tracks the server command set in `psxrecomp/runtime/src/*debug_server.c`; owning a copy means re-syncing it when commands are added. The AGENTS.md rule "add a command instead of using printf" means the server and client co-evolve — a strong reason to keep calling the submodule copy rather than fork it. Low-value to own now. |
+| `devtrace_anchor.py` | `psxrecomp/tools/devtrace_anchor.py` (added by TASK-014) | **(b)** | The committed anchored two-port devtrace comparison. It imports `query/pull/SRC/KNOWN_DIVERGENCES/by_source` from `psxrecomp/tools/devtrace_diff.py` — vendoring it would mean vendoring that dependency too, or breaking the no-duplication design TASK-014 chose. Owning it is more expensive than it looks. Keep in-submodule for now. |
+| `cycle_compare.py` | `psxrecomp/tools/cycle_compare.py` | **(b)** | The cyc_watch region-mode comparison tool (TASK-015/016). Coupled to the `cyc_watch_region.h` state machine shared by `debug_server.c` and `beetle_libretro.cpp` in the submodule. Same drift argument as `debug_client.py`: it only means anything paired with the exact server build. Keep. |
+| `sync_symbols.py` | **already owned** at `tools/sync_symbols.py`; **no** copy in `psxrecomp/tools/` | **(b), done** | The symbols pipeline (`symbols.toml` → `tools/sync_symbols.py` → `psx_symbols.h`), invoked by README and `psxrecomp/docs/SYMBOLS.md`. This repo already owns it in `./tools/`, and the submodule no longer ships one. The "already duplicated once" note in the task is accurate: this is the pattern the other three could follow. No action needed — it is the precedent, not a target. |
+
+Note: the task description lists these under `./scripts/`, but this repo's one
+owned tool lives in `./tools/` (`sync_symbols.py`). Any vendoring should follow
+that existing location, or consolidate `./tools/` and `./scripts/` first.
+
+### 1c. Scaffold / branding removable now
+
+| Touchpoint | Where | Class | Reasoning |
+|---|---|---|---|
+| `retcomm` README marker blocks | `README.md` lines 3-7 (`retcomm-readme-metrics`), 25-46 (`retcomm-readme-launcher`), 94-104 (`retcomm-readme-raid`) | **(c)** | HTML-comment-delimited scaffold blocks: download-count badges pointing at `RetroPortingToolKit/azure_dreams` (not this repo's actual release home), a Retro Launcher promo with two remote screenshot embeds, and a R.A.I.D. Discord footer. Pure presentation; the runtime reads none of it. The badges point at a repo slug that may not match where this ships. Removable now. |
+| `assets/psxrecomp.ico` / `.png` / `.svg` | `assets/` | **(c), with one wire** | The default app icon. The `.svg` is literally labelled `aria-label="PSXRecomp"` — it is the framework's controller mark, not an Azure Dreams icon. `CMakeLists.txt` wires `APP_ICON "${...}/assets/psxrecomp.ico"` into Windows builds, so removal is not zero-touch: it needs either a replacement icon or dropping the `APP_ICON` line. Branding, not runtime; removable once the `APP_ICON` reference is repointed or dropped. |
+| `catalog_identity.json` | repo root | **(c), verify first** | Scaffold catalog manifest (disc fingerprint, EXE header, marketing blurb). Not `include()`d or referenced by `CMakeLists.txt`. Its disc-identity facts are duplicated in `disc_probe.json` and `.recomp.json`. Appears to be generator output consumed by the external Retro catalog, not the local build — but confirm nothing in `psxrecomp/runtime/` reads it at configure time before removal. Likely removable. |
+| `.recomp.json` | repo root | **(c), verify first** | `recomp.fyi` catalog descriptor (`"toolchain": "psxrecomp"`, `"status": "exploring"`). External catalog metadata, not a build input. Likely removable; confirm no tooling reads it. |
+| `framework_pins.txt` | repo root | **(c)** | "Optional scaffold snapshot" per README — release CI logs real SHAs with `record_pins.sh` and builds whatever the gitlinks resolve to. Already stale: it pins `psxrecomp=54abcb70` while the actual gitlink is `c443bb9f`, and lists `recomp-ui=<missing>` and a `retcomm-rbengine` the repo does not use. A snapshot that disagrees with the authoritative gitlinks is worse than none. Removable now. |
+| `recomp-ui` dependency | `CMakeLists.txt` (`PSX_RECOMP_UI OFF ... FORCE`), `README.md`, `framework_pins.txt` (`recomp-ui=<missing>`) | **(c), not load-bearing** | There is no `recomp-ui` submodule (not in `.gitmodules`, `framework_pins` says `<missing>`), and `PSX_RECOMP_UI` is forced OFF. The runtime builds without it. The coupling is vestigial: a forced-OFF flag, a commented netplay block, and README prose/screenshots advertising it. Not load-bearing for the runtime — the README claim can be trimmed and the dead flag left or removed. Removable now (prose + stale pin line); the commented CMake blocks are harmless but can go with it. |
+| `.github/raid-discord.png` | `.github/` | **(c)** | The R.A.I.D. Discord badge image, used only by the `retcomm-readme-raid` README block. Removable with that block. |
+| `launcher_assets/` | **does not exist** | n/a | Named in the task and README (`launcher_assets/img/boxart.tga`, commented `LAUNCHER_BOXART`), but there is no such directory in the repo. Nothing to remove; the commented `LAUNCHER_BOXART` line in `CMakeLists.txt` and the README's optional-boxart paragraph are the only residue, both inert. |
+
+---
+
+## 2. CI blocker — `.gitmodules` local filesystem path
+
+Separate from the dependency-reduction classification above, one touchpoint is a
+hard CI blocker regardless of what gets shed:
+
+```
+[submodule "psxrecomp"]
+	path = psxrecomp
+	url = /Users/lance/git/psxrecomp
+	branch = master
+```
+
+The submodule `url` is a **local filesystem path** (`/Users/lance/git/psxrecomp`).
+No CI runner — and no second developer — can clone it; `git submodule update
+--init` resolves it against a path that exists only on Lance's machine. Because
+the runtime, the build (`runtime.cmake`), and the class-(b) tooling all live
+inside this submodule, a runner that cannot clone it cannot build or test
+anything.
+
+This is tracked as **TASK-025 AC#1** ("The psxrecomp submodule's `.gitmodules`
+URL points to a remote a CI runner can clone, not a local filesystem path").
+TASK-025 is the cross-platform CI build-and-release task and is the correct home
+for the fix. It is named here as a blocker, not fixed here — TASK-020 is
+inventory-only, and this touchpoint is class (a) (the submodule is core), so the
+fix is a URL change, not a removal.
+
+Cross-reference: `backlog/tasks/task-025 - Cross-platform-CI-build-and-release-zip-smoke-test.md`.
+
+---
+
+## 3. Proposed removal order
+
+Ordered cheapest/lowest-risk first. Each item is a follow-up task sketch with
+what changes and how it is verified. **No removal is performed in TASK-020.**
+Verification baseline for every item is a boot-to-title-screen check (a Rule-5
+screenshot, or the native debug server's screenshot/state check) before and
+after; the T-A reachable-state anchors from TASK-018 are added to the replay
+once they exist. Pure-docs/metadata items that the build never reads need only a
+clean `cmake` configure + build to prove nothing regressed.
+
+**Order 1 — `framework_pins.txt` (class c).** Delete the stale snapshot file.
+It already disagrees with the authoritative gitlinks (`psxrecomp=54abcb70` vs the
+real `c443bb9f`) and references a `recomp-ui` and `retcomm-rbengine` the repo
+does not carry. The README already states the gitlinks are authoritative and
+this file is optional. Change: remove the file; trim the README "Framework pins"
+paragraph's reference to it. Verify: `cmake` configure + build succeeds (the
+build never reads it); no screenshot needed since nothing runtime-facing changes.
+
+**Order 2 — `retcomm` README marker blocks + `.github/raid-discord.png` (class
+c).** Remove the three HTML-comment-delimited scaffold blocks (metrics badges,
+Retro Launcher promo, R.A.I.D. footer) and the Discord badge image they use.
+Replace with a short, accurate project description and real links if any. Change:
+edit `README.md`, delete `.github/raid-discord.png`. Verify: README renders;
+`cmake` build unaffected. Docs-only, no screenshot required.
+
+**Order 3 — `.recomp.json` + `catalog_identity.json` (class c, verify-first).**
+A grep of the submodule during this inventory found both filenames referenced
+**only** under `psxrecomp/tools/new_project_layout/` (the scaffold generator that
+wrote them) and **not** anywhere under `psxrecomp/runtime/` — so the build and
+runtime do not read them. Re-confirm that grep at removal time in case the
+submodule has moved, then remove them; their disc-identity facts survive in
+`disc_probe.json`. Change: delete both files after
+the grep. Verify: full `cmake` configure + build, then a boot-to-title screenshot
+to confirm the runtime still identifies the disc (disc identity is the one thing
+these files touch, so a successful boot is the meaningful check).
+
+**Order 4 — `recomp-ui` vestige + README claim (class c).** Trim the README's
+"built on … recomp-ui" line and the Retro-Launcher recomp-ui screenshot alt-text
+to match reality (no recomp-ui here), and remove the stale `recomp-ui=<missing>`
+line (folded into Order 1 if `framework_pins.txt` is already gone). Optionally
+delete the commented netplay/`PSX_RECOMP_UI` blocks in `CMakeLists.txt`. Change:
+`README.md`, optionally `CMakeLists.txt` comments. Verify: `cmake` configure +
+build (PSX_RECOMP_UI is already forced OFF, so behaviour is unchanged); boot-to-
+title screenshot as a safety net since `CMakeLists.txt` is touched.
+
+**Order 5 — `assets/psxrecomp.*` icon rename/replace (class c, one wire).** This
+is last because it is the only class-(c) item the build reads. Either (a) replace
+the three `psxrecomp.{ico,png,svg}` with an Azure Dreams icon under a new name and
+repoint `APP_ICON` in `CMakeLists.txt`, or (b) drop the `APP_ICON` line and let
+the runtime use its default. Change: `assets/`, `CMakeLists.txt` `APP_ICON`.
+Verify: a **Windows** build (the only target that embeds `APP_ICON`) plus a boot-
+to-title screenshot on at least one platform; confirm the window/app icon is the
+new asset and the build does not error on a missing icon path. T-A anchor replay
+once available, to confirm no runtime regression from the asset swap.
+
+**Class-(b) items — not scheduled.** `debug_client.py`, `devtrace_anchor.py`,
+and `cycle_compare.py` are left calling into `psxrecomp/tools/` deliberately:
+each is tightly coupled to the exact debug-server build in the submodule and
+re-syncs with it (the AGENTS.md "add a command, don't printf" rule depends on
+that co-evolution). Owning a copy trades a submodule path for a maintenance
+burden with no boot-facing payoff. `sync_symbols.py` is already owned in
+`./tools/` and needs nothing. Revisit class (b) only if the submodule is ever
+pinned far enough back that the tools and server diverge, or at the 1.0 cut.
+
+**`codegen_setup.{c,h}` — not scheduled (class a, latent).** The setup-wizard
+host config is dead as configured (`PSX_SETUP_WIZARD` OFF, no
+`CODEGEN_SETUP_SOURCES`) but belongs to the runtime/setup-host abstraction, which
+is a 1.0 decision, not scaffold. Leave until the wizard's fate is decided.
+
+---
+
+## 4. Status and approval gate
+
+This document satisfies TASK-020 AC#1 (inventory + classification), AC#2 (the
+`.gitmodules` blocker, cross-referenced to TASK-025), and AC#3 (removal order
+with per-item verification). Per AC#4, **no removal task is created until Lance
+approves which class-(c) items to schedule.**
+
+Recommended for approval as cheap and safe: Orders 1-4 (pure docs/metadata +
+stale-pin cleanup, each verified by a configure/build and, where a runtime file
+is touched, a boot screenshot). Order 5 (icon) is also cheap but is the only one
+that changes a build input, so it warrants the explicit Windows-build + screenshot
+check before it is scheduled. Class-(b) tooling and `codegen_setup.*` are
+recommended to stay until 1.0.

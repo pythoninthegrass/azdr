@@ -4,6 +4,7 @@ title: psxrecomp coupling inventory and removal order
 status: To Do
 assignee: []
 created_date: '2026-10-15 23:14'
+updated_date: '2026-10-16 01:04'
 labels: []
 milestone: m-1
 dependencies: []
@@ -35,3 +36,17 @@ Output a removal order: for each class-(c) item and any easy class-(b) replaceme
 - [ ] #3 A removal order is proposed, each item having a one-paragraph follow-up task description and how it would be verified (screenshot, anchor replay) if removed, without performing any removal in this task
 - [ ] #4 The inventory and removal order are written up as a tracked doc (docs/ or backlog task notes) and presented to Lance for approval of which class-(c) items to actually schedule for removal; no removal tasks are created until that approval is given
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Inventory and removal order written to docs/psxrecomp-coupling.md.
+
+Covers all four ACs:
+- AC#1: every psxrecomp touchpoint (build integration, tooling, scaffold/branding, recomp-ui) listed and classified (a) core-until-1.0 / (b) tooling-we-could-own / (c) scaffold-removable-now, with reasoning per item.
+- AC#2: the .gitmodules local-path blocker (url = /Users/lance/git/psxrecomp) documented as a named CI blocker, cross-referenced to TASK-025 (owns the fix), kept separate from the dependency-reduction classification.
+- AC#3: a 5-step removal order (framework_pins.txt -> README retcomm blocks + raid png -> .recomp.json/catalog_identity.json -> recomp-ui vestige -> assets/psxrecomp.* icon), each with a follow-up task sketch and verification (configure/build + boot-to-title screenshot, T-A anchor replay once TASK-018 lands). Class-(b) tooling and codegen_setup.* recommended to stay until 1.0.
+- AC#4: nothing removed. AWAITING LANCE'S APPROVAL of which class-(c) items to schedule before any removal task is created.
+
+Findings worth flagging: launcher_assets/ named in the task/README does not exist in the repo (nothing to remove). sync_symbols.py is already owned in ./tools/ and has no psxrecomp/tools/ copy \u2014 it is the precedent, not a target. framework_pins.txt is already stale (pins psxrecomp=54abcb70 vs real gitlink c443bb9f). .recomp.json and catalog_identity.json are referenced only by psxrecomp/tools/new_project_layout/, not psxrecomp/runtime/ \u2014 confirmed not build/runtime inputs.
+<!-- SECTION:NOTES:END -->
