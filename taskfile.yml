@@ -4,6 +4,8 @@ version: "3"
 
 set: ["e", "u", "pipefail"]
 
+dotenv: [".env"]
+
 env:
   PATH: "$HOME/.local/share/mise/shims:{{.PATH}}"
 
@@ -15,3 +17,8 @@ tasks:
     desc: "List available tasks"
     cmds:
       - task --list
+
+  run:
+    desc: "Launch the native runtime windowed with the debug server on :4370, logging to native_debug.log (reads .env, e.g. PSX_DEV_INPUT)"
+    cmds:
+      - PSX_BIOS_HLE=0 build-verify/Azure_Dreams --no-launcher --renderer software --bios disc/SCPH1001.BIN --disc disc/azure-dreams.cue --debug-port 4370 > native_debug.log 2>&1
