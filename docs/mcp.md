@@ -23,6 +23,24 @@ DuckStation (`4371`) was retired as the oracle on 2026-05-05. Ignore the `--ds` 
 
 `scripts/debug_mcp.py` (TASK-037) wraps `scripts/debug_tcp.py`'s `DebugClient` as MCP tools (`.mcp.json.example`'s `psxdebug` entry — copy it into `.mcp.json`), so an agent can call typed tools (`ping`, `read_ram`, `write_ram`, `press`/`set_input`/`clear_input`, `input_route_*`, `savestate_*`, `wtrace_*`, `screenshot`, `overlay_*`, `launch`) plus a generic `call` pass-through and a `list_commands` discovery tool, instead of shelling out per command. Each tool takes `target` (`"native"` or `"beetle"`); the connection per target is lazy and persists across calls, preserving `DebugClient`'s `ConnectionDropped` retry-once behavior. Ports are per-run (see above), so set `DEBUG_MCP_NATIVE_PORT`/`DEBUG_MCP_BEETLE_PORT` (and `_HOST` variants) in `.mcp.json`'s `env` block or the environment before starting a session. `launch` (native only) cold-boots `build-verify/Azure_Dreams` and waits for its debug server, logging stdout/stderr to `<repo>/native_debug.log` instead of discarding them. Every tool returns `{"ok": false, "error", "error_type"}` on failure instead of raising, so a dead process or a dropped connection is visible to the caller rather than surfacing as a contentless tool-call failure. The raw `debug_client.py`/`debug_tcp.py` route below remains a fallback — e.g. for shell scripting outside an agent session, or commands the MCP server's pass-through doesn't cover.
 
+### opencode config schema: not the same as `.mcp.json`
+
+`.mcp.json` and `opencode.jsonc` describe the same servers in **different schemas**. Copying a `.mcp.json` entry verbatim into `opencode.jsonc` produces a server that opencode silently drops — no error, just an absent tool list, which reads as "opencode didn't load the file".
+
+| field | `.mcp.json` (Claude) | `opencode.jsonc` |
+| --- | --- | --- |
+| `type` | absent | required, `"local"` — **omitting it drops the server** |
+| `command` | string + separate `args` | one flat array (`["uv", "run", "scripts/debug_mcp.py"]`) |
+| env vars | `env` | `environment` |
+
+A string `command` plus a separate `args` array is ignored by opencode: it runs the bare command with no arguments. `env` is ignored the same way, so the server starts but with no environment. `timeout` (ms) defaults to 5000; raise it for servers that boot slowly (the ghidra server takes ~3.5s to start the Ghidra JVM).
+
+`opencode.jsonc` also does not expand shell-style `${VAR:-default}` in values — that string arrives literally. Use opencode's `{env:VAR}` syntax, or hardcode a stable path.
+
+Current registrations: `ghidra` (persistent `AzureDreams` Ghidra project at `ghidra/projects`) and `psxdebug` (this server). `ghidra` needs `GHIDRA_INSTALL_DIR` and `GHIDRA_MCP_EXTENSION_JAR`; `psxdebug` needs the port vars below.
+
+The short rule for which debug path to prefer is in [`AGENTS.md`](../AGENTS.md#tcp-debug-servers-native-and-beetle); the Ghidra project and its locking caveats are in [`AGENTS.md`](../AGENTS.md#ghidra) and [`docs/development.md`](development.md#ghidra).
+
 ### Output encoding: compact tabular JSON, not TOON
 
 Every `psxdebug` tool returns compact JSON **text**, not a Python dict (`encode_result` in `scripts/debug_mcp.py`). A list of uniform dicts (`wtrace_dump` entries, `list_commands` rows) is rewritten `tabularize`-side into `{"cols": [...], "rows": [[...]]}` so field names appear once instead of once per entry, then serialized with `json.dumps(..., separators=(",", ":"))`.

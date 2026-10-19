@@ -11,16 +11,16 @@ vars:
   GHIDRA_BUILD: "20260921"
   GHIDRA_SHA256: "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db"
   GHIDRA_ROOT: '$HOME/.local/opt/ghidra/ghidra_{{.GHIDRA_VERSION}}_PUBLIC'
-  # resolved by scripts/ghidra_install_dir.py (python-decouple overrides via .env/env); also feeds .mcp.json's ghidra server env
+  # Platform defaults and .env/environment overrides live in scripts/ghidra_install_dir.py.
   GHIDRA_INSTALL_DIR:
-    sh: "uv run scripts/ghidra_install_dir.py {{.GHIDRA_VERSION}}"
+    sh: 'uv run "{{.ROOT_DIR}}/scripts/ghidra_install_dir.py" {{.GHIDRA_VERSION}}'
   GHIDRA_HEADLESS: "{{.GHIDRA_INSTALL_DIR}}/support/analyzeHeadless"
   # java is pinned in .tool-versions, so plain `mise exec --` activates it.
   GHIDRA_RUN: "mise exec --"
   GHIDRA_MCP_REF: "2.0"
   GHIDRA_MCP_EXT_DIR: "ghidra/mcp-extension"
   EXE_ARGS:
-    sh: "uv run scripts/ghidra_labels.py header {{.EXE}}"
+    sh: 'uv run "{{.ROOT_DIR}}/scripts/ghidra_labels.py" header {{.EXE}}'
 
 tasks:
   _install-java:

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-10-15 23:13'
-updated_date: '2026-10-16 16:38'
+updated_date: '2026-10-19 17:50'
 labels: []
 milestone: m-1
 dependencies:
@@ -46,36 +46,29 @@ Required anchors, each as a debug-server savestate plus the committed script ste
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Phase 0 - scaffold (AC#2, AC#3):
-- Build scripts/debug_tcp.py: minimal JSON-over-newline TCP client for the native debug server (port from config, python-decouple), exposing read_ram/write_ram/press/set_input/clear_input/savestate/savestate_status/screenshot_file/wtrace_range/wtrace_dump/overlay_loader_status/overlay_static_entries/ping as typed methods. Not psxrecomp/tools/debug_client.py -- a new, small client owned here.
-- Build scripts/anchors.py: PEP 723 script (uv run --script shebang, requires-python + bounded deps with exclude-newer, python-decouple for BIOS/disc/port config, sh for subprocess launch of build-verify/Azure_Dreams, match-based subcommand dispatch) matching ~/git/hello_pep_723/hello's shape. Subcommands: launch (cold boot), goto <anchor> (replay from nearest prior anchor or boot), verify <anchor> (load savestate + settle-guard + screenshot), run-all (cold boot through all 5, twice for determinism check).
-- settle-guard helper: re-read a fixed small RAM range (position-table bytes, e.g. 0x80083218 len 8) after every savestate load or scene transition until two consecutive reads agree, before sending further input. Documented in scripts/anchors.py docstring as the reusable pattern (AC#5).
+Re-scoped 2026-10-19 (session 5). The original plan assumed 'street anchor' was a short navigation step; sessions 3-4 showed it is the entire opening sequence (name-entry angel -> flashback rooms -> father-disappearing beat). New plan: try to skip the opening by scripting room loads instead of walking it, re-prioritize anchors by downstream value, and split the Gym-built-town anchor (30000g + Barry's late offer) off as a separate effort.
 
-Phase 1 - root-cause the doorway stall (AC#4), blocks every anchor past "street":
-- Reuse existing savestate slot 0 (house, frame 769708, X=942 Z=607) from TASK-010/017 as the live test bed rather than re-walking from boot, since this is diagnosis, not a committed-script replay yet.
-- wtrace_range around the position-table/scene-state area, then press DOWN repeatedly through the known stall point (Z=876) and wtrace_dump filtered to the write window to find what, if anything, SHOULD write at the threshold but doesn't -- or what a successful transition writes elsewhere (candidate: a room/map-ID byte near 0x80083218, or a trigger-volume/flag table). Cross-reference against overlay_loader_status while straddling the threshold in case a scene-local overlay swap is involved.
-- Once a structural signal is identified (room-ID write, trigger flag, or required X-alignment window), encode the real fix into the script's house->street step (e.g. wait for the room-ID write, or approach the doorway at the required alignment) and confirm the street scene is reached deterministically, not by retrying blindly.
-- Document the root cause and fix in task notes and as a comment in anchors.py at the transition step (AC#4).
+Phase 0 - scaffold (DONE, session 1): scripts/debug_tcp.py (AC#3 owned client) + scripts/anchors.py (AC#2 PEP 723, decouple config, sh subprocess, match-dispatch, settle_guard per AC#5).
 
-Phase 2 - street anchor from cold boot (AC#1 anchor 1):
-- Encode title-screen recipe (DOWN, CROSS; never START) -> intro/dialogue skip -> house -> street using the Phase 1 fix, from a cold-launched process (not the reused slot 0), savestate + Rule-5 screenshot.
+Phase 1 - structural signals (DONE, sessions 2-4): DOOR_PENDING_FLAG_ADDR (0x80082E68/E6E, synchronous door-trigger write) and ROOM_LOADED_ADDR (0x8008333C, post-CD-stream room-loaded flag). AC#4 closed. Cardinal-only input recipe to trigger the flashback doorway is deterministic (reproduced 4/4). Note: that doorway leads into the OPENING FLASHBACK, not the street.
 
-Phase 3 - tower floor 1 post-Kewne (AC#1 anchor 2):
-- From street, navigate to the Monster Tower entrance per walkthrough.md's "Begining"/"The Monster Tower" sections, trigger the Kewne recruitment dialogue, enter floor 1. Use the same structural-signal approach (not blind walking) for any further doorway-like transitions found en route; if a new stall of the same class appears, resolve it the same way rather than retrying.
+Phase 2 - WARP EXPERIMENT (new, untried; biggest lever): instead of walking the opening, drive the room-load chain directly. FUN_80041094(room,x,y,z,facing) calls FUN_80040aa0, which stages DAT_80082E68=room and DAT_80082E6E=1, then the engine takes over. Try write_ram to stage DAT_80082E68 (destination room id) + DAT_80082E6E (pending flag) for the street room, then wait_for_room_load(). If the transition fires, anchors collapse to 'warp to room N + set position + settle_guard', including past the flashback. Fallback if flags/dialogue desync: warp only across already-mapped spans.
 
-Phase 4 - mid-tower floor (AC#1 anchor 3):
-- From tower floor 1, descend/ascend to a representative mid floor (walkthrough.md 3.A/3.D); exact floor number is an implementation detail, document which floor and why it's representative (distinct monster set or trap type per 3.D).
+Phase 3 - STREET anchor (AC#1 anchor 1): if the Phase 2 warp works, reach the street by warping (document the room id + coords). If it desyncs, script the flashback rooms cardinally from the known doorway recipe (docs/development.md#task-018-room-loaded-signal) until the flashback concludes at the street. Either way: savestate + Rule-5 screenshot.
 
-Phase 5 - first boss (AC#1 anchor 4):
-- From a tower anchor, reach the first boss encounter per walkthrough.md's tower section.
+Phase 4 - TOWER floor 1 post-Kewne (AC#1 anchor 2): from the street, follow walkthrough.md 'The Monster Tower' -> Kewne recruitment -> floor 1. Use the warp where a room-load is a straight line.
 
-Phase 6 - Gym-built town (AC#1 anchor 5):
-- From street/town, earn or force 30000g (write_ram to the gold field if a legitimate grind is impractical within this task's scope -- document which approach was used and why) and trigger Barry's Gym-build offer and completion.
+Phase 5 - MID-TOWER floor (AC#1 anchor 3): descend/ascend to a representative mid floor (walkthrough.md 3.A/3.D); document which floor and why it is representative.
 
-Phase 7 - determinism check (AC#6):
-- Run anchors.py run-all twice from cold boot; diff which anchors/savestates are reached and any RNG-sensitive divergence; document non-determinism if found rather than hiding it.
+Phase 6 - FIRST BOSS (AC#1 anchor 4): from a tower anchor, reach the first boss encounter per walkthrough.md's tower section.
 
-Checkpoints: report progress and flag early if any phase threatens to repeat TASK-010's multi-session stall pattern, rather than grinding silently. Phase 1 is the highest-risk/highest-value phase -- if it doesn't resolve this session, stop there and hand off with the same rigor as TASK-010's session notes (frame, slot, exact state) rather than leaving a partial undocumented attempt.
+Phase 7 - DETERMINISM CHECK (AC#6): run anchors.py run-all twice from cold boot; diff which anchors/savestates are reached; document any RNG-sensitive divergence (known source: wall-clock vs frame-exact input, already resolved by at_frame pinning).
+
+SPLIT OFF into a new task - GYM-BUILT TOWN (was AC#1 anchor 5 / Phase 6): the most remote anchor. Needs 30000g plus Barry the Blacksmith's late Gym-build offer, and town.sn-gym-tasklet-candidate cannot be exercised on a fresh save. Earn or force gold (write_ram to the gold field is sanctioned by the original Phase 6) and trigger Barry's offer + completion, reusing the street anchor as its launch point.
+
+Re-prioritization rationale: the street anchor unblocks TASK-010's town/overlay verification (this task's dependency), so it is highest value; tower anchors serve the dungeon checks; Gym-town is most remote and least blocking, so it is decoupled.
+
+Environment note: Ghidra MCP (TASK-033/034/035, persistent project at ghidra/projects/AzureDreams.gpr) and psxdebug MCP (TASK-037) are now available. Use them instead of subprocess-per-call, and use Ghidra for resident-code static analysis of the room-load chain instead of live trial-and-error movement.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
