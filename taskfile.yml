@@ -20,7 +20,6 @@ tasks:
 
   run:
     desc: "Launch the native runtime windowed with the debug server on :4370, logging to native_debug.log (PSX_BIOS_HLE and PSX_DEV_INPUT come from the shell, then .env, then defaults)"
-    # Task-level env sees dotenv values; a root-level env or vars entry is evaluated before .env loads.
     env:
       PSX_BIOS_HLE: '{{.PSX_BIOS_HLE | default "0"}}'
       PSX_DEV_INPUT: '{{.PSX_DEV_INPUT | default "1"}}'

@@ -27,6 +27,14 @@ The file's original cross-references pointed at the sister repo's RetroArch tool
 
 See [`docs/mcp.md`](mcp.md): the native/Beetle TCP wire protocol, the `psxdebug` MCP server (`scripts/debug_mcp.py`) including its compact-tabular-JSON-vs-TOON output-encoding decision, the `debug_client.py` fallback, `TCP_COMMANDS.md`, command groups, divergence hunts, and how to extend a server when it can't answer a question.
 
+## Running the native runtime
+
+`task run` launches `build-verify/Azure_Dreams` windowed with the debug server on `:4370` and logs to `native_debug.log` (gitignored, overwritten each launch). The `psxdebug` MCP's `launch` tool and `scripts/anchors.py` start it headless instead.
+
+`taskfile.yml` loads `.env` with `dotenv`, and the `run` task sets `PSX_BIOS_HLE` (default `0`: recompiled BIOS and the real boot intro) and `PSX_DEV_INPUT` (default `1`: the keyboard and every connected gamepad drive P1) through a task-level `env` with template fallbacks. Precedence is the shell, then `.env`, then the default. The `env` must be task-level: a root-level `env` or `vars` entry is evaluated before `.env` loads and ignores it.
+
+`PSX_DEV_INPUT` is needed because this build does not define `PSX_DEBUG_TOOLS`, so P1 defaults to the keyboard alone with exclusive per-port routing, and `--no-launcher` skips the launcher step that would otherwise assign a gamepad. Without it a paired controller does nothing. It is a runtime env var, so no rebuild is needed. Do not set `[controller] p1_device = "auto"` in `game.toml`: that makes routing controller-only for every user.
+
 ## Ghidra
 
 Static analysis for resident main-program code that `psxrecomp/tools/overlay_xref.py` can't reach — it only indexes captured overlay bodies, so a question about always-resident code (the common case) is a dead end there. `taskfiles/re.yml` (included from `taskfile.yml` as `re`) drives headless Ghidra against a persistent, gitignored project.
