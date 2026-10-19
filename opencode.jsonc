@@ -56,43 +56,46 @@
     }
   },
   "mcp": {
-    "ghidra": {
-      "type": "local",
-      "enabled": true,
-      "command": [
-        "uvx",
-        "--python",
-        "3.13",
-        "--from",
-        "ghidra-mcp[headless] @ git+https://github.com/LaurieWired/GhidraMCP@2.0",
-        "ghidra-mcp",
-        "--headless",
-        "--binary",
-        "disc/SLUS_006.14",
-        "--project",
-        "ghidra/projects",
-        "--project-name",
-        "AzureDreams",
-        "--no-analyze",
-        "--discard"
-      ],
-      "environment": {
-        "GHIDRA_INSTALL_DIR": "/opt/homebrew/opt/ghidra/libexec",
-        "GHIDRA_MCP_EXTENSION_JAR": "ghidra/mcp-extension/GhidraMCP/lib/GhidraMCP.jar"
+    "servers": {
+      "ghidra": {
+        "type": "local",
+        "command": [
+          "uv",
+          "run",
+          "scripts/ghidra_mcp_env.py",
+          "uvx",
+          "--python",
+          "3.13",
+          "--from",
+          "ghidra-mcp[headless] @ git+https://github.com/LaurieWired/GhidraMCP@2.0",
+          "ghidra-mcp",
+          "--headless",
+          "--binary",
+          "disc/SLUS_006.14",
+          "--project",
+          "ghidra/projects",
+          "--project-name",
+          "AzureDreams",
+          "--no-analyze",
+          "--discard"
+        ],
+        "timeout": {
+          "startup": 30000,
+          "catalog": 30000,
+          "execution": 30000
+        }
       },
-      "timeout": 30000
-    },
-    "psxdebug": {
-      "type": "local",
-      "enabled": true,
-      "command": [
-        "uv",
-        "run",
-        "scripts/debug_mcp.py"
-      ],
-      "environment": {
-        "DEBUG_MCP_NATIVE_PORT": "4370",
-        "DEBUG_MCP_BEETLE_PORT": "4380"
+      "psxdebug": {
+        "type": "local",
+        "command": [
+          "uv",
+          "run",
+          "scripts/debug_mcp.py"
+        ],
+        "environment": {
+          "DEBUG_MCP_NATIVE_PORT": "4370",
+          "DEBUG_MCP_BEETLE_PORT": "4380"
+        }
       }
     }
   }

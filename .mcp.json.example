@@ -15,8 +15,11 @@
       ]
     },
     "ghidra": {
-      "command": "uvx",
+      "command": "uv",
       "args": [
+        "run",
+        "scripts/ghidra_mcp_env.py",
+        "uvx",
         "--python",
         "3.13",
         "--from",
@@ -31,11 +34,7 @@
         "AzureDreams",
         "--no-analyze",
         "--discard"
-      ],
-      "env": {
-        "GHIDRA_INSTALL_DIR": "${GHIDRA_INSTALL_DIR:-/opt/homebrew/opt/ghidra/libexec}",
-        "GHIDRA_MCP_EXTENSION_JAR": "ghidra/mcp-extension/GhidraMCP/lib/GhidraMCP.jar"
-      }
+      ]
     },
     "psxdebug": {
       "command": "uv",

@@ -29,17 +29,44 @@ DuckStation (`4371`) was retired as the oracle on 2026-05-05. Ignore the `--ds` 
 
 | field | `.mcp.json` (Claude) | `opencode.jsonc` |
 | --- | --- | --- |
+| server map | `mcpServers` | `mcp.servers` |
 | `type` | absent | required, `"local"` — **omitting it drops the server** |
 | `command` | string + separate `args` | one flat array (`["uv", "run", "scripts/debug_mcp.py"]`) |
 | env vars | `env` | `environment` |
 
-A string `command` plus a separate `args` array is ignored by opencode: it runs the bare command with no arguments. `env` is ignored the same way, so the server starts but with no environment. `timeout` (ms) defaults to 5000; raise it for servers that boot slowly (the ghidra server takes ~3.5s to start the Ghidra JVM).
+A string `command` plus a separate `args` array is not the OpenCode command format. Use `environment`, not Claude's `env`. OpenCode V2 timeouts are objects with positive integer millisecond fields: `startup`, `catalog`, and `execution`. Startup and catalog default to 30000; execution defaults to 12 hours. Servers connect by default; use `disabled: true` to disable one.
 
-`opencode.jsonc` also does not expand shell-style `${VAR:-default}` in values — that string arrives literally. Use opencode's `{env:VAR}` syntax, or hardcode a stable path.
+`opencode.jsonc` also does not expand shell-style `${VAR:-default}` in values — that string arrives literally. OpenCode's `{env:VAR}` syntax reads the service environment, replacing unset variables with empty strings; it is not a portable dotenv loader.
 
 Current registrations: `ghidra` (persistent `AzureDreams` Ghidra project at `ghidra/projects`) and `psxdebug` (this server). `ghidra` needs `GHIDRA_INSTALL_DIR` and `GHIDRA_MCP_EXTENSION_JAR`; `psxdebug` needs the port vars below.
 
+### Shared Ghidra `.env` settings
+
+Copy `.env.example` to `.env` and `.mcp.json.example` to `.mcp.json` for Claude. OpenCode uses the checked-in `opencode.jsonc`. Both Ghidra entries run `scripts/ghidra_mcp_env.py` before the server command, so neither client needs to load `.env` or interpolate its values. `.env` and `.mcp.json` are gitignored.
+
+The launcher reuses `scripts/ghidra_install_dir.py`: shell environment overrides `.env`, which overrides platform defaults (Homebrew on macOS, `~/.local/opt/ghidra/ghidra_12.1.4_PUBLIC` on Linux). The extension defaults to `ghidra/mcp-extension/GhidraMCP/lib/GhidraMCP.jar`. Values are literal strings: use absolute install paths, not `$HOME` or `~`. This `.env` configures Ghidra only; psxdebug ports remain in each client's MCP config. Do not add client-side Ghidra `env`/`environment` values unless you intend to override `.env`.
+
+The launcher does not install Ghidra, import the project, or build the extension. Run `task re:mcp:setup` once to prepare prerequisites without starting a server. This also fixes an "Extension jar not found" startup error. Reconnect the Ghidra server after changing `.env`. Do not connect both clients simultaneously: Ghidra holds an exclusive project lock.
+
 The short rule for which debug path to prefer is in [`AGENTS.md`](../AGENTS.md#tcp-debug-servers-native-and-beetle); the Ghidra project and its locking caveats are in [`AGENTS.md`](../AGENTS.md#ghidra) and [`docs/development.md`](development.md#ghidra).
+
+### Recovering a failed Ghidra connection in OpenCode
+
+OpenCode V2's shared background service can retain a failed MCP connection after its underlying cause is fixed. Starting a new chat session does not necessarily restart the server or retry that connection. In particular, an "Extension jar not found" error can remain visible after `task re:mcp:setup` has successfully built the JAR.
+
+1. Fix the actual prerequisite failure first: run `task re:mcp:setup` with Ghidra disconnected, and confirm `ghidra/mcp-extension/GhidraMCP/lib/GhidraMCP.jar` exists.
+2. In `/mcps`, select `ghidra` and reconnect it (disconnect first if necessary). This retries the process in the existing service; a new chat alone is not sufficient.
+3. Alternatively, explicitly reconnect through the API from this repository's root:
+
+   ```sh
+   opencode api post "/api/experimental/mcp/ghidra/connect?location%5Bdirectory%5D=$PWD"
+   opencode mcp list
+   ```
+
+   The query parameter is `location[directory]`, with brackets URL-encoded. Include the project directory: omitting it can target a different location and return `McpServerNotFoundError` even though this project's `ghidra` entry exists. URL-encode the directory value too if the checkout path contains spaces or other URL-special characters.
+4. Confirm `ghidra` reports `connected`, then call `get_program_info` to verify the target is `SLUS_006.14`. A successful standalone launcher test only proves that process works; it does not repair the shared service's failed connection.
+
+The API reconnect above recovered the stale missing-JAR failure on this project without restarting the whole service. Use `opencode service restart` only if targeted reconnection fails and broader service recovery is needed; it affects other sessions and MCP connections too.
 
 ### Output encoding: compact tabular JSON, not TOON
 
