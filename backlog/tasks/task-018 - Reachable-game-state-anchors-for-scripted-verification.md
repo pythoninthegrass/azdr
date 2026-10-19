@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-10-15 23:13'
-updated_date: '2026-10-19 17:50'
+updated_date: '2026-10-19 21:34'
 labels: []
 milestone: m-1
 dependencies:
@@ -38,7 +38,7 @@ Required anchors, each as a debug-server savestate plus the committed script ste
 - [ ] #1 A committed PEP 723 script under ./scripts/ drives the native debug server from a cold boot to each of the five named anchors (street, tower floor 1 post-Kewne, a mid-tower floor, the first boss, Gym-built town), saving a debug-server savestate at each and verified by a Rule-5 screenshot at each anchor
 - [ ] #2 The script follows this repo's PEP 723 script convention: uv run --script shebang, a requires-python and bounded-dependency script block with an exclude-newer cutoff, python-decouple for config (ports, BIOS/disc paths), sh for subprocesses, and a Usage/Args/Note docstring with match-based subcommand dispatch, matching ~/git/hello_pep_723/hello's shape
 - [ ] #3 The script talks to the debug server through a small TCP client owned in ./scripts/, not through psxrecomp/tools/debug_client.py
-- [ ] #4 The house/street doorway stall (TASK-017 session 7) is root-caused and resolved (not merely avoided) using a structural signal such as a room/map-ID variable or wtrace on scene-transition writes, and the fix is documented
+- [ ] #4 The doorway-stall findings and structural signals (door-pending staging at 0x80082E68/0x80082E6E and room-loaded flag at 0x8008333C) are documented. Anchors may bypass navigation via verified scripted room-load staging (teleport), with cardinal input as fallback. Document each anchor's room ID, coordinates, required story/party flags, and staged versus naturally played state; verify the resulting state, not location alone.
 - [ ] #5 Each anchor's savestate load is followed by the settle-guard pattern (re-read a small RAM range until two consecutive reads agree) before any further input is sent, and this is documented as the reusable pattern for anchor consumers
 - [ ] #6 Running the script twice from a cold boot reaches the same five anchors both times (determinism check), or any non-determinism found is documented with its cause
 <!-- AC:END -->
@@ -125,4 +125,6 @@ Scope-correcting finding: this doorway does NOT lead to the exterior street. Cro
 AC#4 status: the structural signal (DOOR_PENDING_FLAG_ADDR) and now a fully deterministic cardinal input recipe to trigger it are both confirmed solid and reusable -- this closes the input-determinism half of AC#4/AC#6 that spanned sessions 2-3. What's still open: the recipe crosses into the OPENING FLASHBACK sequence, not the street anchor from AC#1. The actual street is reached later, after this flashback concludes and the hero sets out for the tower per the walkthrough -- its route/trigger has not been explored yet.
 
 Next session should: (1) from the bedroom room, try approaching the family NPCs from a different angle/room connection (there may be a second door into their side not yet found, or the trigger needs an exact tile alignment rather than wall-adjacent proximity), since per the walkthrough a father-disappearing beat must still fire here; (2) if the family-NPC beat is unreachable by walking, consider it may auto-advance via a scripted camera/dialogue sequence not gated on hero position at all, and re-examine whether 'crossing into this room' itself was already the trigger (check for an in-progress dialogue/textbox flag rather than more movement); (3) once the flashback concludes, continue mapping forward toward the literal street per AC#1's anchor 1 definition. Native process left running (relaunched this session, check liveness before assuming continuity); slots 0-2 untouched; no anchor slots (3-7) populated yet; scripts/anchors.py and docs/development.md committed-ready changes from this session not yet committed to git.
+
+2026-10-19 USER-APPROVED AC#4 RESCOPE: teleport-based anchor routes are permitted. Use docs/walkthrough.md for intended gameplay beats, not as evidence of room IDs or memory layout. Verify the game's room-load staging and required story/party state before treating a warp as a representative anchor. AC#4 wording updated; warp validation remains unperformed, so the criterion remains unchecked despite the earlier plan's 'AC#4 closed' statement.
 <!-- SECTION:NOTES:END -->
