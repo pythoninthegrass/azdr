@@ -1,4 +1,4 @@
 [submodule "psxrecomp"]
 	path = psxrecomp
-	url = /Users/lance/git/psxrecomp
+	url = git@github.com:pythoninthegrass/psxrecomp.git
 	branch = master
