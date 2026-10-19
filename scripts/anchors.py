@@ -82,6 +82,9 @@ ROOM_LOADED_LEN = 4
 DOOR_PENDING_ROOM_ADDR = 0x80082E68
 DOOR_PENDING_FLAG_ADDR = 0x80082E6E
 
+# Destination coords (s16 X, Z, height) staged by FUN_80041094; the word after them is a shared flags word, see docs/development.md#task-018-room-loaded-signal
+WARP_COORDS_ADDR = 0x80082E70
+
 # Buttons are active-low bitmasks (press/set_input): 0xFFFF idle, clear the
 # bit to press. Standard PS1 digital-pad bit layout, confirmed against
 # TASK-010 SESSION 1/7 (0xffbf=DOWN, 0xffef=UP both reproduced live).
@@ -215,6 +218,16 @@ def step_through_house_doorway(client: DebugClient) -> None:
         client.input_route_append(mask, frames)
     client.input_route_start(at_frame=frame + 30)
     wait_for_input_route(client)
+    settle_guard(client)
+
+
+def warp_to_room(client: DebugClient, room: int, x: int, z: int, height: int = 0) -> None:
+    """Stage a room load without walking: coords, then room, then the pending flag last."""
+    coords = b"".join((v & 0xFFFF).to_bytes(2, "little") for v in (x, z, height))
+    client.write_ram(WARP_COORDS_ADDR, coords)
+    client.write_ram(DOOR_PENDING_ROOM_ADDR, (room & 0xFFFF).to_bytes(2, "little"))
+    client.write_ram(DOOR_PENDING_FLAG_ADDR, b"\x01\x00")
+    wait_for_room_load(client)
     settle_guard(client)
 
 

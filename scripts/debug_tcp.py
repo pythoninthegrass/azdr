@@ -154,6 +154,11 @@ class DebugClient:
     def write_ram_byte(self, addr: int, val: int) -> None:
         self.call("write_ram", addr=f"0x{addr:08X}", val=val)
 
+    def write_ram(self, addr: int, data: bytes) -> None:
+        """Write a run of bytes one byte at a time (write_ram is single-byte)."""
+        for i, b in enumerate(data):
+            self.call("write_ram", addr=f"0x{addr + i:08X}", val=b)
+
     def press(self, buttons: int, frames: int = 6, port: int = 1) -> dict:
         return self.call("press", buttons=buttons, frames=frames, port=port)
 
