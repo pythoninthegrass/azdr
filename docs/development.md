@@ -114,3 +114,26 @@ Warping to room ids 1, 2 and 3 from slot 0 never completes (`0x8008333C` does no
 - Resulting state (identical across cold boots): staging region `0x80082E60` = `...0211...05` (bank `0x02`, room `0x11`, shell `0x05`), `0x8008333C` = `0x800EA000`, position mirror bytes `2006e008`, the Kewne record at `0x800E3E78` populated, LV 1, HP 8/16, money 0, floor 2F.
 - Determinism: the staging region, loaded flag, position mirror, Kewne record and visible map matched across repeated cold boots (3 runs on the clean card, plus a slot reload after each of two `goto` runs). The saved frame is not identical across boots, because readiness is polled on wall-clock time, so the "The Monster Tower 2F" banner is at a different point in its animation. Anchor consumers should compare state words, not screenshot bytes.
 - Consumers relaunch with `--memcard-dir saves/anchors/card`, load slot 4 through `load_savestate()` (which waits for the savestate generation counter), then run `settle_guard()`.
+
+### TASK-018: street warp
+
+`anchors.warp_to_street()` reaches the street (shell `0x0B`, real room `0x16`, hero at (`0xE00`, `0xE20`)) from a state whose room module is running, by writing the descriptor state `FUN_8003baf8` would have set and then staging the shell-room warp. It replaces the earlier 64-byte copy from a street dump.
+
+`FUN_8003baf8(descriptor)` records the door it is processing in a small block at `0x8006ADE0`. Of the 16 words there, 9 differ between the house and the natural street. A bisect (load the house, copy a subset from the street state, stage the same warp, judge by the hero landing at (`0xE00`, `0xE20`) in room `0x16`) shows only three words matter, and the minimal set was confirmed on a second run:
+
+| Address | Value | Meaning |
+| --- | --- | --- |
+| `0x8006ADF0` | `0x800812F8` | Callback pointer; the function sets this default for any shell other than `0x0C` |
+| `0x8006ADFC` | `0x800D2670` | Pointer to this door's entry in the per-room door table (`0x800D2650 + index * 0x20` for shell `0x0B`, so index 1); the table base is `0x800D2FC0` for other shells |
+| `0x8006AE00` | `0x03200180` | Descriptor X/Z offsets, s16 `0x0180` and `0x0320` |
+
+With none of the three, room `0x16` loads and `0x8008333C` cycles, but the hero stays at the old position (the NOW LOADING stall). Each value matters, not only being nonzero: zeroing any word stalls, and pointing `0x8006ADFC` at table index 0 (`0x800D2650`) stalls. Why index 1 and the exact offsets matter is not understood.
+
+Verified live (`warp_to_street`, state words compared with the natural street in exploration slot 7, same staging region, loaded flag `0x80162004` and position mirror): from the post-angel-scene house states (slots 5 and 6, slot 6 twice). The loaded screen matches the natural street.
+
+Limits:
+
+- It needs a running room module. From the name-entry state (slot 3) the hero position and room byte read as success, but the screen is corrupted video garbage. Location alone is not proof, so check the screen too.
+- It is a staged state. Story and party flag parity with the natural street is not established. Slot 6 comes from after the scripted exit, so the warp inherits that story state.
+- Savestate slot 4 (exploration) never applied in repeated attempts (`pending` stayed set past 5 s); this is a load issue, not a warp issue.
+- A cold-boot street anchor still needs a scripted New Game to the first walkable room. Measured so far, with the first CROSS at boot frame 2000 and the route in [`TASK-018: tower 2F anchor`](#task-018-tower-2f-anchor): New Game loads for about 470 frames after the menu, the angel scene opens on "Oh, you're awake.", and a name-entry grid appears after the angel asks "Have you decided on a name?" (about 1700 frames after the load). Pressing CROSS blindly types into the grid, so the name needs a deliberate route.
