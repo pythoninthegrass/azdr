@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-10-15 23:13'
-updated_date: '2026-10-20 01:30'
+updated_date: '2026-10-20 02:17'
 labels: []
 milestone: m-1
 dependencies:
@@ -172,4 +172,12 @@ DETERMINISM (AC#6, tower 2F only): staging region, 0x8008333C (0x800EA000), posi
 STATE: AC#1 and AC#6 stay unchecked (1 of 4 anchors, street/towermid/boss1 not built). AC#5 stays unchecked until a second anchor consumes the load + settle pattern. Also this session: task run accepts PSX_MEMCARD1 (card copied to saves/run), PSX_TURBO_KEY (generated config.ini [KeyMap] Turbo; a bare '~' cannot work because turbo hold needs a scancode, use the backtick key) and PSX_FAST_FORWARD_SPEED (default 16). ANCHORS now street, tower2f, towermid, boss1; slot 7 reserved for TASK-040.
 
 NEXT: (a) street anchor: bisect the 64-byte descriptor copy (0x8006ADE0..0x8006AE20) and read the shell-to-real-room table (0x8006CE80, stride 12), then attempt the street warp from a cold-boot new game. (b) mid-tower floor and first boss: need Lance to reach them (card saves only at elevators), then card-save and copy the card as another pre-Continue fixture. (c) run-all and a determinism subcommand once more anchors exist.
+
+2026-10-19 SESSION 8 continued (street anchor). `anchors.py goto street` now cold-boots New Game (default name Koh, END), plays the opening with one frame-pinned input_route (about 13,100 frames of CROSS presses from the first CROSS until control returns in the opening house, room 0x17), runs warp_to_street(), and saves slot 3 plus saves/anchors/street.png. Verified on 2 cold boots with a slot-3 reload after each: staging region ...0116...0b, 0x8008333C = 0x80162004, position mirror 000e200e, screen matches the natural street (exploration slot 7). Details in docs/development.md#task-018-street-warp and #task-018-street-anchor.
+
+FINDINGS: (1) The 64-byte descriptor copy bisects to three words, all set by FUN_8003BAF8: 0x8006ADF0 = 0x800812F8 (callback pointer, default for any shell except 0x0C), 0x8006ADFC = 0x800D2670 (this door's entry in the per-room door table at 0x800D2650 + index*0x20; index 1), 0x8006AE00 = 0x03200180 (descriptor X/Z offsets 0x0180/0x0320). Zeroing any one stalls, and pointing ADFC at index 0 stalls, so each value matters; why index 1 and these offsets is not understood. (2) The warp needs a running room module: from the name-entry state (slot 3 exploration) position and room byte read as success but the screen is corrupted video garbage, so verify the screen, not location alone. Works from the post-angel house states (slots 5 and 6) and from the cold-boot opening house. (3) The warp is staged: the story state is whatever the opening leaves; story and party flag parity with the natural street was not compared. (4) Name entry: the ABC grid opens with the cursor on A (rows ABCDEFGH / IJKLMNOPQ / RSTUVWXYZ then lowercase), typing replaces in place and advances, CLR clears, CIRCLE closes the grid, L1/R1 move the position; typed T from A with DOWN DOWN RIGHT RIGHT, but after a letter the cursor ring appears to snap left and a later RIGHT then CROSS typed A, so the cursor model is unresolved. Lance chose to keep the default name Koh. (5) Exploration savestate slot 4 (saves/scph1001) never applies (savestate status stays pending past 5 s). (6) After the intro skip, a CROSS at any point during the intro cutscene works, not only at frame 2000.
+
+STATE: AC#1 is 2 of 4 anchors (street, tower2f). AC#4 stays unchecked: room id, coords and staged-vs-natural are documented for both, but flag parity with natural play is not established. AC#5 and AC#6 stay unchecked until the other two anchors exist; tower2f and street each matched across cold boots.
+
+NEXT: (a) mid-tower floor and first boss: need Lance to play to them and card-save at an elevator, then add the card as another pre-Continue fixture (copy it before any Continue). (b) compare story/party state of the warped street against a natural street (the card save payload approach from session 7, or the Kewne/hero records) if AC#4 needs flag parity. (c) run-all and a determinism subcommand once all four anchors exist. (d) debug_tcp.py fails ruff format --check (not touched here).
 <!-- SECTION:NOTES:END -->
