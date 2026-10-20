@@ -136,4 +136,18 @@ Limits:
 - It needs a running room module. From the name-entry state (slot 3) the hero position and room byte read as success, but the screen is corrupted video garbage. Location alone is not proof, so check the screen too.
 - It is a staged state. Story and party flag parity with the natural street is not established. Slot 6 comes from after the scripted exit, so the warp inherits that story state.
 - Savestate slot 4 (exploration) never applied in repeated attempts (`pending` stayed set past 5 s); this is a load issue, not a warp issue.
-- A cold-boot street anchor still needs a scripted New Game to the first walkable room. Measured so far, with the first CROSS at boot frame 2000 and the route in [`TASK-018: tower 2F anchor`](#task-018-tower-2f-anchor): New Game loads for about 470 frames after the menu, the angel scene opens on "Oh, you're awake.", and a name-entry grid appears after the angel asks "Have you decided on a name?" (about 1700 frames after the load). Pressing CROSS blindly types into the grid, so the name needs a deliberate route.
+- It is only part of a cold-boot anchor; `anchors.py goto street` supplies the rest, below.
+
+### TASK-018: street anchor
+
+`anchors.py goto street` cold-boots headless on `saves/anchors/card` (the tower fixture card is copied in, which the route tolerates), plays the opening with one frame-pinned `input_route` started at boot frame 2000, then runs `warp_to_street()` and saves slot 3 plus `saves/anchors/street.png`. It is a staged state: the story state is whatever the opening cutscenes leave, then a warp, not a walk out of the front door.
+
+Route, built by `new_game_route()` (frames relative to the first CROSS, which skips the intro cutscene):
+
+- CROSS skips the cutscene; the menu is fully drawn about 600 frames later; DOWN then CROSS selects New Game (the same menu timing as the Continue route).
+- NOW LOADING lasts about 470 frames, then the angel scene opens ("Oh, you're awake.").
+- Nine CROSS presses 90 frames apart carry the angel dialogue to "Have you decided on a name?", and a name panel (ABC / 123 / DIC / CLR / END) opens with the default name "Koh" and its cursor on ABC. END is four DOWN presses and a CROSS, then CROSS answers "Is that okay? [Yes.] [No.]" with Yes (the default). The route keeps the default name on purpose: the ABC grid's cursor behaviour could not be modelled reliably (after a letter is typed the ring appears to snap to the left of its row, and the name field lags), and the hero name does not affect the warp or the anchor state.
+- The angel scene, the birth scene with Wreath ("His name is Koh"), an outdoor scene with Nico and Guy, and scenes in the house with Wreath and Jorda all advance on CROSS. Control returns in the opening house about 13,100 frames after the first CROSS (room `0x17`, bank `0x01`, hero near (`0x0280`, `0x0300`)). CROSS presses in the free room do nothing visible, so the route keeps pressing for a 1,500 frame margin.
+- The route is cold-boot deterministic only because every press is frame-pinned: headless frames are exact, so the same press lands on the same dialogue state every boot.
+
+Verified live: two cold boots, then a relaunch on the same dir and a load of slot 3 after each. Both restored the natural street values: staging region `...0116...0b` (bank `0x01`, room `0x16`, shell `0x0B`), `0x8008333C` = `0x80162004`, position mirror bytes `000e200e`. The screen matches the natural street (exploration slot 7).
