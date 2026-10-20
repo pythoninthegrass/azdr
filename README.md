@@ -12,9 +12,6 @@ A native PC port of the 1998 PlayStation roguelike, built by static recompilatio
 | Publisher | Konami |
 | Year | 1998 |
 
-Scaffolded with the New Project Layout. See
-`psxrecomp/docs/GAME_PROJECT_SETUP.md` for the full flow.
-
 ## Legal
 
 You must own the original game. Disc images under `disc/` are gitignored and
@@ -43,10 +40,7 @@ cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release --target psx-runtime
 ```
 
-Releases: tag `vX.Y.Z` (or run the *Release builds* workflow). CI builds the
-committed `generated/` C on Linux, Windows and macOS and attaches
-`azuredreams-<version>-<platform>.zip`, the compiled game. Locally:
-`scripts/package_release.sh build-release linux-x64`.
+Package a release zip locally with `scripts/package_release.sh build-release linux-x64`.
 
 ## Symbols
 
@@ -55,4 +49,4 @@ Progressive map: `symbols.toml` → `python3 tools/sync_symbols.py` →
 
 ## Framework pins
 
-Submodule gitlinks (`psxrecomp`, optional `recomp-ui`, nested `recomp-net`) are authoritative. Release CI logs SHAs with `record_pins.sh` but builds whatever the gitlinks resolve to. Bump submodules deliberately — do not float on `main`/`master` in release CI.
+Submodule gitlinks (`psxrecomp` and its nested `recomp-net` and `retcomm-rbengine`) are authoritative. Bump submodules deliberately — do not float on `main`/`master`.
