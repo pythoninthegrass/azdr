@@ -52,6 +52,7 @@ Note:
     it is only used as a settle signal, not a cross-scene coordinate.
 """
 
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -70,6 +71,8 @@ PSX_BINARY = config("PSX_BINARY", default="build-verify/Azure_Dreams")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SAVES_DIR = REPO_ROOT / "saves" / "scph1001"
 SHOTS_DIR = REPO_ROOT / "saves" / "anchors"
+CARD_DIR = SHOTS_DIR / "card"
+TOWER2F_CARD = REPO_ROOT / "scripts" / "fixtures" / "card1_tower2f.mcd"
 
 SETTLE_ADDR = 0x80083218
 SETTLE_LEN = 8
@@ -107,12 +110,33 @@ ANCHORS = ["street", "tower1", "towermid", "boss1", "gymtown"]
 ANCHOR_SLOTS = {name: 3 + i for i, name in enumerate(ANCHORS)}
 
 
-def launch_process():
+def prepare_card_dir(fixture: Path, dest: Path) -> None:
+    """Reset `dest` to hold `fixture` as card1.mcd so every boot starts from the same card."""
+    dest.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(fixture, dest / "card1.mcd")
+
+
+def stop_debug_port_holder() -> None:
+    """Kill any process already listening on DEBUG_PORT so a cold boot owns the port."""
+    from sh import lsof, kill
+
+    try:
+        pids = lsof("-ti", f"tcp:{DEBUG_PORT}", "-sTCP:LISTEN").split()
+    except ErrorReturnCode:
+        return
+    for pid in pids:
+        kill(pid)
+    time.sleep(1.0)
+
+
+def launch_process(memcard_dir: Path | None = None):
     """Cold-boot the native runtime headless and wait for the debug server."""
     from sh import Command
 
     binary = Command(str(REPO_ROOT / PSX_BINARY))
+    memcard_args = ("--memcard-dir", str(memcard_dir)) if memcard_dir else ()
     proc = binary(
+        *memcard_args,
         "--headless",
         "--renderer",
         "software",
@@ -137,8 +161,9 @@ def launch_process():
     raise RuntimeError("debug server did not come up within 50s")
 
 
-def settle_guard(client: DebugClient, addr: int = SETTLE_ADDR, length: int = SETTLE_LEN,
-                  max_attempts: int = 200, poll_s: float = 0.05) -> bytes:
+def settle_guard(
+    client: DebugClient, addr: int = SETTLE_ADDR, length: int = SETTLE_LEN, max_attempts: int = 200, poll_s: float = 0.05
+) -> bytes:
     """Re-read `addr` until two consecutive reads agree; return the settled value.
 
     Needed after a savestate load (applied asynchronously at the next block
@@ -210,8 +235,14 @@ def step_through_house_doorway(client: DebugClient) -> None:
     """
     frame = client.ping()["frame"]
     route = (
-        (BTN_DOWN, 20), (BTN_LEFT, 20), (BTN_LEFT, 20), (BTN_LEFT, 20),
-        (BTN_UP, 20), (BTN_RIGHT, 10), (BTN_RIGHT, 10), (BTN_UP, 6),
+        (BTN_DOWN, 20),
+        (BTN_LEFT, 20),
+        (BTN_LEFT, 20),
+        (BTN_LEFT, 20),
+        (BTN_UP, 20),
+        (BTN_RIGHT, 10),
+        (BTN_RIGHT, 10),
+        (BTN_UP, 6),
     )
     client.input_route_clear()
     for mask, frames in route:
@@ -231,21 +262,49 @@ def warp_to_room(client: DebugClient, room: int, x: int, z: int, height: int = 0
     settle_guard(client)
 
 
-def wait_savestate_applied(client: DebugClient, timeout_s: float = 5.0) -> dict:
+def load_savestate(client: DebugClient, slot: int, timeout_s: float = 5.0) -> int:
+    """Load `slot` and block until savestate_status's generation advances; return the new generation.
+
+    last_ok stays 1 across consecutive loads, so only the generation counter proves this load applied."""
+    before = client.savestate_status()["generation"]
+    client.savestate_load(slot)
     deadline = time.time() + timeout_s
-    last = None
-    while time.time() < deadline:
-        last = client.savestate_status()
-        if last.get("last_ok"):
-            return last
+    while True:
+        status = client.savestate_status()
+        if status["generation"] > before and not status.get("pending"):
+            return status["generation"]
+        if time.time() >= deadline:
+            raise RuntimeError(f"savestate slot {slot} did not apply within {timeout_s}s: {status}")
         time.sleep(0.05)
-    raise RuntimeError(f"savestate did not apply within {timeout_s}s: {last}")
+
+
+# Boot-relative frame of the first CROSS: late enough to land on the intro cutscene (the Konami logo ends near 1600), which it skips.
+TITLE_SKIP_FRAME = 2000
+# Idle frames between CROSS presses on the title-to-Continue path; the first covers the skip to a fully drawn menu (measured near 600).
+CONTINUE_MENU_IDLE_FRAMES = 650
+# Continue to a ready slot picker (black screen until about +130, picker by +175), then slot confirm to a drawn save list (card read "Please wait" ends near +120).
+CONTINUE_PICKER_IDLE_FRAMES = 220
+CONTINUE_LIST_IDLE_FRAMES = 200
+CROSS_HOLD_FRAMES = 6
+
+
+def continue_from_card_route() -> list[tuple[int, int]]:
+    """input_route steps for title -> Continue -> Slot 1 -> first save entry (see docs/playtests.md)."""
+    idle = 0xFFFF
+    return [
+        (BTN_CROSS, CROSS_HOLD_FRAMES),
+        (idle, CONTINUE_MENU_IDLE_FRAMES),
+        (BTN_CROSS, CROSS_HOLD_FRAMES),
+        (idle, CONTINUE_PICKER_IDLE_FRAMES),
+        (BTN_CROSS, CROSS_HOLD_FRAMES),
+        (idle, CONTINUE_LIST_IDLE_FRAMES),
+        (BTN_CROSS, CROSS_HOLD_FRAMES),
+    ]
 
 
 def verify_anchor(client: DebugClient, name: str) -> None:
     slot = ANCHOR_SLOTS[name]
-    client.savestate_load(slot)
-    wait_savestate_applied(client)
+    load_savestate(client, slot)
     settle_guard(client)
     SHOTS_DIR.mkdir(parents=True, exist_ok=True)
     shot_path = SHOTS_DIR / f"{name}.png"
@@ -259,8 +318,7 @@ def doorway_probe(client: DebugClient) -> None:
     frame 769708). Not a committed anchor step -- this is a one-shot
     investigation run manually, its findings get encoded into goto('street').
     """
-    client.savestate_load(0)
-    wait_savestate_applied(client)
+    load_savestate(client, 0)
     settle_guard(client)
     before = client.read_ram(SETTLE_ADDR, SETTLE_LEN)
     print(f"before: {before.hex()}")

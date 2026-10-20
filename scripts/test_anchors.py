@@ -74,5 +74,81 @@ def test_warp_stages_room_before_flag():
     assert dict(client.writes)[anchors.DOOR_PENDING_ROOM_ADDR] == (0x0C).to_bytes(2, "little")
 
 
+class SavestateClient:
+    """Fake whose savestate_status generation advances `lag` polls after a load."""
+
+    def __init__(self, lag: int = 2):
+        self.generation = 5
+        self.lag = lag
+        self.loads: list[int] = []
+        self._polls_since_load: int | None = None
+
+    def savestate_load(self, slot: int) -> dict:
+        self.loads.append(slot)
+        self._polls_since_load = 0
+        return {}
+
+    def savestate_status(self) -> dict:
+        if self._polls_since_load is not None:
+            self._polls_since_load += 1
+            if self._polls_since_load > self.lag:
+                self.generation += 1
+                self._polls_since_load = None
+        return {"generation": self.generation, "pending": False, "last_ok": 1, "last_slot": 0}
+
+
+def test_load_savestate_waits_for_generation_to_advance():
+    client = SavestateClient(lag=3)
+    gen = anchors.load_savestate(client, 6)
+    assert client.loads == [6]
+    assert gen == 6
+
+
+def test_load_savestate_times_out_when_generation_never_advances():
+    client = SavestateClient(lag=10**9)
+    with pytest.raises(RuntimeError):
+        anchors.load_savestate(client, 6, timeout_s=0.0)
+
+
+def test_continue_route_uses_only_cross_and_idle():
+    route = anchors.continue_from_card_route()
+    assert {mask for mask, _ in route} <= {anchors.BTN_CROSS, 0xFFFF}
+
+
+def test_continue_route_holds_every_cross_at_least_six_frames():
+    route = anchors.continue_from_card_route()
+    assert all(frames >= 6 for mask, frames in route if mask == anchors.BTN_CROSS)
+
+
+def test_continue_route_presses_cross_four_times():
+    route = anchors.continue_from_card_route()
+    assert sum(1 for mask, _ in route if mask == anchors.BTN_CROSS) == 4
+
+
+def test_prepare_card_dir_copies_fixture_as_card1(tmp_path):
+    fixture = tmp_path / "fixture.mcd"
+    fixture.write_bytes(b"card-bytes")
+    dest = tmp_path / "run"
+    anchors.prepare_card_dir(fixture, dest)
+    assert (dest / "card1.mcd").read_bytes() == b"card-bytes"
+
+
+def test_prepare_card_dir_resets_a_previously_modified_card(tmp_path):
+    fixture = tmp_path / "fixture.mcd"
+    fixture.write_bytes(b"original")
+    dest = tmp_path / "run"
+    dest.mkdir()
+    (dest / "card1.mcd").write_bytes(b"modified-by-a-game-save")
+    anchors.prepare_card_dir(fixture, dest)
+    assert (dest / "card1.mcd").read_bytes() == b"original"
+
+
+def test_prepare_card_dir_leaves_fixture_untouched(tmp_path):
+    fixture = tmp_path / "fixture.mcd"
+    fixture.write_bytes(b"original")
+    anchors.prepare_card_dir(fixture, tmp_path / "run")
+    assert fixture.read_bytes() == b"original"
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
