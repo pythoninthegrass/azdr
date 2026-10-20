@@ -145,16 +145,14 @@ psx_freeze_heartbeat.json
 .psxrecomp_write_probe
 starvation_dump.jsonl
 
-# Diagnostic dumps (root-level) — keep catalog / probe trackable
+# Diagnostic dumps (root-level) — keep probe trackable
 /*.json
 /*.bmp
 /*.png
-!/catalog_identity.json
 !/disc_probe.json
 # Multi-disc sets (update_disc_set.py): per-disc probes + the set verdict.
 !/disc_probe.*.json
 !/disc_set.json
-!/.recomp.json
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
