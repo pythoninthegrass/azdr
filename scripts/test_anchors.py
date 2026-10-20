@@ -304,5 +304,108 @@ def test_warp_to_street_fails_when_the_real_street_room_never_loads():
         anchors.warp_to_street(client, timeout_s=0.0)
 
 
+def test_new_game_route_uses_only_cross_down_and_idle():
+    route = anchors.new_game_route()
+    assert {mask for mask, _ in route} <= {anchors.BTN_CROSS, anchors.BTN_DOWN, 0xFFFF}
+
+
+def test_new_game_route_holds_every_press_at_least_six_frames():
+    route = anchors.new_game_route()
+    assert all(frames >= 6 for mask, frames in route if mask != 0xFFFF)
+
+
+def test_new_game_route_selects_new_game_then_end_with_five_downs():
+    route = anchors.new_game_route()
+    assert sum(1 for mask, _ in route if mask == anchors.BTN_DOWN) == 5
+
+
+def test_new_game_route_outlasts_the_measured_wait_for_player_control():
+    route = anchors.new_game_route()
+    assert sum(frames for _, frames in route) >= anchors.NEW_GAME_CONTROL_FRAMES
+
+
+def test_route_end_frame_adds_the_pinned_start_to_the_route_length():
+    route = [(anchors.BTN_CROSS, 6), (0xFFFF, 10)]
+    assert anchors.route_end_frame(route) == anchors.TITLE_SKIP_FRAME + 16
+
+
+class StreetGotoClient(RecordingClient):
+    """Fake boot for goto_street: frames jump forward on every ping; the room flips to the street once the warp flag is written."""
+
+    HOUSE_POS = b"\x00\x00\x00\x00\x80\x02\x00\x03"
+    STREET_POS = b"\x00\x00\x00\x00\x00\x0e\x20\x0e"
+
+    def __init__(self, frame: int = 170, house_room: int = 0x17):
+        super().__init__()
+        self.frame = frame
+        self.house_room = house_room
+        self.calls: list[tuple] = []
+        self._warped_loaded_reads = 0
+
+    def _warped(self) -> bool:
+        return any(a == anchors.DOOR_PENDING_FLAG_ADDR for a, _ in self.writes)
+
+    def ping(self) -> dict:
+        frame = self.frame
+        self.frame += 5000
+        return {"frame": frame}
+
+    def input_route_clear(self) -> None:
+        self.calls.append(("route_clear",))
+
+    def input_route_append(self, buttons: int, frames: int) -> None:
+        self.calls.append(("route_append", buttons, frames))
+
+    def input_route_start(self, at_frame: int | None = None) -> None:
+        self.calls.append(("route_start", at_frame))
+
+    def read_ram(self, addr: int, length: int) -> bytes:
+        if addr == anchors.ROOM_LOADED_ADDR:
+            if not self._warped():
+                return (1).to_bytes(length, "little")
+            self._warped_loaded_reads += 1
+            return (0 if self._warped_loaded_reads == 1 else 1).to_bytes(length, "little")
+        if addr == anchors.ROOM_ID_ADDR:
+            return bytes([0x16 if self._warped() else self.house_room])
+        if addr == anchors.SETTLE_ADDR:
+            return (self.STREET_POS if self._warped() else self.HOUSE_POS)[:length]
+        return super().read_ram(addr, length)
+
+    def savestate_save(self, slot: int) -> dict:
+        self.calls.append(("save", slot, self._warped()))
+        return {}
+
+    def screenshot_file(self, path: str) -> dict:
+        self.calls.append(("shot", path))
+        return {}
+
+
+def test_goto_street_pins_route_start_to_title_skip_frame():
+    client = StreetGotoClient()
+    anchors.goto_street(client, shot_dir=Path("/nonexistent"))
+    assert ("route_start", anchors.TITLE_SKIP_FRAME) in client.calls
+
+
+def test_goto_street_refuses_when_boot_is_already_past_the_pinned_frame():
+    client = StreetGotoClient(frame=anchors.TITLE_SKIP_FRAME)
+    with pytest.raises(RuntimeError):
+        anchors.goto_street(client, shot_dir=Path("/nonexistent"))
+
+
+def test_goto_street_does_not_warp_unless_the_opening_house_loaded():
+    client = StreetGotoClient(house_room=0x01)
+    with pytest.raises(RuntimeError):
+        anchors.goto_street(client, shot_dir=Path("/nonexistent"), timeout_s=0.0)
+    assert client.writes == []
+
+
+def test_goto_street_saves_the_street_slot_after_the_warp_then_screenshots():
+    client = StreetGotoClient()
+    anchors.goto_street(client, shot_dir=Path("/nonexistent"))
+    names = [c[0] for c in client.calls]
+    assert ("save", anchors.ANCHOR_SLOTS["street"], True) in client.calls
+    assert names.index("save") < names.index("shot")
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

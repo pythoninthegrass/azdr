@@ -21,8 +21,11 @@ Args:
                              renderer) and wait for the debug server to answer.
     goto <anchor>            Drive from the nearest prior anchor (or boot) to
                              <anchor> and save a debug-server savestate for it.
-                             Anchors: street, tower2f, towermid, boss1; only tower2f is
-                             implemented. tower2f cold-boots on a fresh copy of
+                             Anchors: street, tower2f, towermid, boss1; street and
+                             tower2f are implemented. street cold-boots New Game
+                             with the default name, plays the opening cutscenes
+                             with frame-pinned CROSS presses, then warps (slot 3).
+                             tower2f cold-boots on a fresh copy of
                              scripts/fixtures/card1_tower2f.mcd in saves/anchors/card
                              (--memcard-dir), frame-pins the title -> Continue
                              route, and saves slot 4 plus saves/anchors/tower2f.png.
@@ -124,6 +127,7 @@ STREET_Z = 0xE20
 # Real room id byte of the staging region (0x80082E6A is the bank); 0x11 is a tower floor.
 ROOM_ID_ADDR = 0x80082E6B
 TOWER_FLOOR_ROOM = 0x11
+OPENING_HOUSE_ROOM = 0x17
 
 
 def prepare_card_dir(fixture: Path, dest: Path) -> None:
@@ -318,6 +322,42 @@ def continue_from_card_route() -> list[tuple[int, int]]:
     ]
 
 
+# Frames from the first CROSS until the hero is controllable in the opening house, measured from screenshots; the dialogue and
+# cutscenes in between advance only on CROSS, and extra CROSS presses in the free room do nothing visible.
+NEW_GAME_CONTROL_FRAMES = 13100
+NEW_GAME_CONTROL_MARGIN = 1500
+NEW_GAME_LOAD_IDLE_FRAMES = 640
+ANGEL_DIALOGUE_PRESSES = 9
+DIALOGUE_PRESS_PERIOD_FRAMES = 90
+
+
+def new_game_route() -> list[tuple[int, int]]:
+    """input_route steps for title -> New Game -> default name "Koh" (END) -> opening cutscenes -> free control."""
+    idle = 0xFFFF
+    dialogue_press = [(BTN_CROSS, CROSS_HOLD_FRAMES), (idle, DIALOGUE_PRESS_PERIOD_FRAMES - CROSS_HOLD_FRAMES)]
+    route = [
+        (BTN_CROSS, CROSS_HOLD_FRAMES),
+        (idle, CONTINUE_MENU_IDLE_FRAMES),
+        (BTN_DOWN, CROSS_HOLD_FRAMES),
+        (idle, 30),
+        (BTN_CROSS, CROSS_HOLD_FRAMES),
+        (idle, NEW_GAME_LOAD_IDLE_FRAMES),
+    ]
+    route += dialogue_press * ANGEL_DIALOGUE_PRESSES
+    route.append((idle, 200))
+    route += [(BTN_DOWN, CROSS_HOLD_FRAMES), (idle, 14)] * 4
+    route += [(BTN_CROSS, CROSS_HOLD_FRAMES), (idle, 90)]
+    used = sum(frames for _, frames in route)
+    remaining = NEW_GAME_CONTROL_FRAMES + NEW_GAME_CONTROL_MARGIN - used
+    route += dialogue_press * -(-remaining // DIALOGUE_PRESS_PERIOD_FRAMES)
+    return route
+
+
+def route_end_frame(route: list[tuple[int, int]]) -> int:
+    """Boot-relative frame at which a route started at TITLE_SKIP_FRAME finishes."""
+    return TITLE_SKIP_FRAME + sum(frames for _, frames in route)
+
+
 def wait_for_room(client: DebugClient, room: int, timeout_s: float = 120.0, poll_s: float = 0.05) -> None:
     """Block until the staging room byte is `room` and the room-loaded flag is nonzero."""
     deadline = time.time() + timeout_s
@@ -367,6 +407,33 @@ def warp_to_street(client: DebugClient, timeout_s: float = 30.0) -> None:
     warp_to_room(client, STREET_SHELL_ROOM, STREET_X, STREET_Z)
     wait_for_room(client, STREET_ROOM, timeout_s=timeout_s)
     wait_for_hero_at(client, STREET_X, STREET_Z, timeout_s=timeout_s)
+
+
+def goto_street(client: DebugClient, shot_dir: Path = SHOTS_DIR, timeout_s: float = 120.0) -> None:
+    """Cold-boot title -> New Game (default name) -> opening cutscenes -> warp to the street; save the anchor slot and a screenshot."""
+    if client.ping()["frame"] >= TITLE_SKIP_FRAME:
+        raise RuntimeError(f"boot is already past the pinned title-skip frame {TITLE_SKIP_FRAME}")
+    route = new_game_route()
+    client.input_route_clear()
+    for mask, frames in route:
+        client.input_route_append(mask, frames)
+    client.input_route_start(at_frame=TITLE_SKIP_FRAME)
+    end_frame = route_end_frame(route)
+    deadline = time.time() + timeout_s
+    while client.ping()["frame"] < end_frame:
+        if time.time() >= deadline:
+            raise RuntimeError(f"route did not reach frame {end_frame} within {timeout_s}s")
+        time.sleep(0.2)
+    wait_for_room(client, OPENING_HOUSE_ROOM, timeout_s=timeout_s)
+    wait_for_hero_placed(client, timeout_s=timeout_s)
+    settle_guard(client)
+    warp_to_street(client)
+    settle_guard(client)
+    slot = ANCHOR_SLOTS["street"]
+    client.savestate_save(slot)
+    shot_path = shot_dir / "street.png"
+    client.screenshot_file(str(shot_path))
+    print(f"street: slot {slot}, screenshot {shot_path}")
 
 
 def goto_tower2f(client: DebugClient, shot_dir: Path = SHOTS_DIR) -> None:
@@ -439,14 +506,15 @@ def main() -> None:
             client = DebugClient(port=DEBUG_PORT).connect()
             verify_anchor(client, sys.argv[2])
         case "goto":
-            if len(sys.argv) < 3 or sys.argv[2] != "tower2f":
-                print("usage: anchors.py goto tower2f (other anchors are not implemented yet)")
+            if len(sys.argv) < 3 or sys.argv[2] not in ("street", "tower2f"):
+                print("usage: anchors.py goto <street|tower2f> (other anchors are not implemented yet)")
                 return
             stop_debug_port_holder()
             prepare_card_dir(TOWER2F_CARD, CARD_DIR)
             SHOTS_DIR.mkdir(parents=True, exist_ok=True)
             _proc, client = launch_process(memcard_dir=CARD_DIR)
-            goto_tower2f(client)
+            goto = {"street": goto_street, "tower2f": goto_tower2f}[sys.argv[2]]
+            goto(client)
         case "run-all":
             print("run-all: not yet implemented (TASK-018 phase 7)")
         case _:
