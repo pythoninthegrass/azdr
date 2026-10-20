@@ -66,7 +66,7 @@ From the attract loop, `press` takes an active-low integer, so CROSS is `49151` 
 3. The save list shows the entry (here: E11z, money 0, time 0:48:25, "Continue quest from 2F"), and CROSS loads it.
 4. After the loading screens the game lands on tower 2F. The room-loaded flag reads `0x800EA000`, and the staging region reads bank `0x02`, last room `0x11`, shell `0x05`.
 
-The save is made at an elevator, so Continue restores a 2F start. Floors are probably randomly generated, and whether the same 2F layout comes back across cold boots has not been tested.
+The save is made at an elevator, so Continue restores a 2F start. The same 2F layout, hero position and party record came back across repeated cold boots, so the layout is stored in the save, not regenerated. `scripts/anchors.py goto tower2f` automates this recipe with frame-pinned input; see [`development.md`](development.md#task-018-tower-2f-anchor). A Continue rewrites the card, so a second Continue from the same file lands in the opening house instead of 2F.
 
 ## Debug-server gotchas
 
