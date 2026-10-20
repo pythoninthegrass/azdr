@@ -19,12 +19,13 @@ tasks:
       - task --list
 
   run:
-    desc: "Launch the native runtime windowed with the debug server on :4370, logging to native_debug.log (PSX_BIOS_HLE, PSX_DEV_INPUT, PSX_MEMCARD1 and PSX_TURBO_KEY come from the shell, then .env, then defaults)"
+    desc: "Launch the native runtime windowed with the debug server on :4370, logging to native_debug.log (PSX_BIOS_HLE, PSX_DEV_INPUT, PSX_MEMCARD1, PSX_TURBO_KEY and PSX_FAST_FORWARD_SPEED come from the shell, then .env, then defaults)"
     env:
       PSX_BIOS_HLE: '{{.PSX_BIOS_HLE | default "0"}}'
       PSX_DEV_INPUT: '{{.PSX_DEV_INPUT | default "1"}}'
       PSX_MEMCARD1: '{{.PSX_MEMCARD1 | default ""}}'
       PSX_TURBO_KEY: '{{.PSX_TURBO_KEY | default ""}}'
+      PSX_FAST_FORWARD_SPEED: '{{.PSX_FAST_FORWARD_SPEED | default "16"}}'
     cmds:
       - |
         if [ -n "$PSX_TURBO_KEY" ]; then
