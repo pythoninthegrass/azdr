@@ -378,3 +378,4 @@ __marimo__/
 # INCLUDE
 !**/*.example
 !**/.gitkeep
+!scripts/fixtures/*.mcd
