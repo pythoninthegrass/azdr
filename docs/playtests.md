@@ -74,3 +74,42 @@ The save is made at an elevator, so Continue restores a 2F start. The same 2F la
 - `press` takes a plain integer, while `set_input` takes a hex string.
 - Do not sweep room ids blindly. An earlier sweep crashed the native process with no crash log.
 - `savestate_status` reports `generation`, `pending`, `last_ok` and `last_slot`. Savestate slots run 0-11.
+
+## Anchor status and next playtest
+
+Run on the Mac mini on 2026-10-19. `scripts/anchors.py` has two committed anchors, each reproducible from a cold headless boot (`uv run --script scripts/anchors.py goto <anchor>`), and each verified by reloading its savestate in a fresh process and comparing the state words:
+
+| Anchor | Slot | How it is reached | State |
+| --- | --- | --- | --- |
+| `street` | 3 | New Game with the default name, frame-pinned CROSS presses through the opening, then `warp_to_street()` | Staged. Room `0x16`, hero (`0x0E00`, `0x0E20`). Story flag parity with a natural street is not compared |
+| `tower2f` | 4 | Frame-pinned Continue from `scripts/fixtures/card1_tower2f.mcd` | Natural game load. Room `0x11`, bank `0x02`, LV 1, HP 8/16 |
+| `towermid`, `boss1` | 5, 6 | Not built | Need a card save from a playtest, see below |
+
+Both anchors boot on `saves/anchors/card` (`--memcard-dir`), so their savestates live in `saves/anchors/card/scph1001/` and never touch the exploration slots in `saves/scph1001/`. Details and measured frame timelines are in [`development.md`](development.md#task-018-tower-2f-anchor), [`development.md`](development.md#task-018-street-warp) and [`development.md`](development.md#task-018-street-anchor).
+
+### Capturing a new tower anchor
+
+In-game saves only exist at elevators, so a card save can only anchor an elevator floor. Floors are stored in the save, not regenerated, so the same card gives the same floor layout on every boot.
+
+1. Run Claude on the Mac mini, because the `psxdebug` MCP connects to `localhost:4370` of the machine it runs on.
+2. Start the windowed game from the tower card with `PSX_MEMCARD1=scripts/fixtures/card1_tower2f.mcd task run`. The task copies the fixture to `saves/run/card1.mcd`, so the playtest never writes to the fixture. From the title, press CROSS to skip the intro cutscene, then CROSS on Continue, on the slot picker and on the save entry, waiting for each screen to draw (see Title screen to a loaded save above).
+3. Play to the target floor and save at that floor's elevator.
+4. Before relaunching or continuing from the card, copy `saves/run/card1.mcd` to `scripts/fixtures/card1_<name>.mcd`. A Continue rewrites the card (bytes at `0x2200`, `0x2204` and `0x2208`), and a Continue from a used card lands in the opening house, not the tower. Another `task run` with `PSX_MEMCARD1` also overwrites `saves/run/card1.mcd`.
+5. Read the state words once the floor is up and note them for the docs: the staging region `0x80082E60` (32 bytes), `0x8008333C`, the position mirror `0x80083218`, the hero record near `0x800834B8`, the Kewne record at `0x800E3E78`, and the single byte at `0x8008146C`, which went from 1 to 2 as the floor went from 1F to 2F (one sample so far; confirm on another floor).
+6. Add the anchor: generalise `goto_tower2f` in `scripts/anchors.py` to take a card fixture, a room id and an anchor name (tests first, in `scripts/test_anchors.py`), append the anchor to `ANCHORS`, and re-verify with two cold boots and a slot reload.
+
+The first boss is probably not at an elevator. If it cannot be card-saved, options are a card at the nearest elevator plus a frame-pinned walk (headless frames are exact, and the floor is fixed by the save, so a pinned route should replay), or a savestate taken after the encounter starts, documented as a savestate-only anchor.
+
+### Open questions
+
+- Warped-street flag parity: compare the story and party state of the warped street with a natural street, using the card-payload approach in the Persistent state section above.
+- Why the three descriptor words (`0x8006ADF0`, `0x8006ADFC`, `0x8006AE00`) need those exact values, in particular door-table index 1.
+- Exploration savestate slot 4 (`saves/scph1001`) never applies (`savestate_status` stays `pending`).
+- Name entry: the ABC grid's cursor model is unresolved (after a typed letter the ring appears to snap left and the name field lags). The anchors keep the default name "Koh".
+- `scripts/debug_tcp.py` fails `ruff format --check`.
+
+### Operational notes
+
+- Headless runs at about 350 frames per second, so waits in scripts are counted in frames, not seconds. `screenshot_file` errors with "display disabled" during fades and loads; that is the GPU display-off bit, not a failure.
+- The headless game exits when `anchors.py` exits. Savestates stay on disk; relaunch on `saves/anchors/card` and load the slot with `load_savestate()`, which waits for the generation counter.
+- `task run` reads `PSX_MEMCARD1`, `PSX_TURBO_KEY` (SDL key name; backtick works, a bare `~` cannot because turbo hold needs a scancode) and `PSX_FAST_FORWARD_SPEED` from the shell or `.env`; see `.env.example`.
