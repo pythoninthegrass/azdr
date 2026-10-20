@@ -18,10 +18,6 @@ project(Azure_Dreams LANGUAGES C CXX)
 # needs to generate or rebuild anything on a player's machine.
 set(PSX_RECOMP_UI OFF CACHE BOOL
     "No recomp-ui submodule in this scaffold" FORCE)
-# Full netplay UI — enable after adding recomp-ui + testing:
-# if(EXISTS "${PSXRECOMP_ROOT}/lib/recomp-net/CMakeLists.txt")
-#     set(PSX_NETPLAY ON CACHE BOOL "…" FORCE)
-# endif()
 # First-run setup wizard — enable after testing:
 # set(PSX_SETUP_WIZARD ON CACHE BOOL "…" FORCE)
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
@@ -39,9 +35,6 @@ endif()
 psxrecomp_add_game_runtime(psx-runtime
     GAME_OVERLAY_STATIC_C "${CMAKE_CURRENT_SOURCE_DIR}/generated/overlays_static.c"
     PRELOADED_MODS_DIR "${PSX_PRELOADED_MODS}"
-    # ENABLE_NETPLAY_IF_PRESENT
-    # NETPLAY_LOBBY_URL "ws://netplay.retcomm.net:8765"
-    # ENABLE_SETUP_WIZARD
     WINDOW_TITLE "Azure Dreams"
     DEFAULT_GAME_CONFIG_PATH "game.toml"
     MAX_PLAYERS 1

@@ -7,8 +7,7 @@
 <!-- /retcomm-readme-metrics -->
 
 Static recompilation of **Azure Dreams** built on
-[psxrecomp](https://github.com/mstan/psxrecomp) and
-[recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui).
+[psxrecomp](https://github.com/mstan/psxrecomp).
 
 _Add a short pitch in catalog_identity.json / README._
 
@@ -34,7 +33,7 @@ the Retro Compilation Manager hub for self-compiling recomps.
 [Full README & features](https://github.com/RetroPortingToolKit/Retro-Launcher#readme)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RetroPortingToolKit/Retro-Launcher/main/docs/screenshots/hub-and-game-launcher.png" alt="Retro hub with a background build, next to a title’s recomp-ui launcher" width="720">
+  <img src="https://raw.githubusercontent.com/RetroPortingToolKit/Retro-Launcher/main/docs/screenshots/hub-and-game-launcher.png" alt="Retro hub with a background build, next to a title’s launcher" width="720">
 </p>
 
 <p align="center">
