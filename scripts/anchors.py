@@ -21,10 +21,14 @@ Args:
                              renderer) and wait for the debug server to answer.
     goto <anchor>            Drive from the nearest prior anchor (or boot) to
                              <anchor> and save a debug-server savestate for it.
-                             Anchors: street, tower1, towermid, boss1, gymtown.
+                             Anchors: street, tower2f, towermid, boss1; only tower2f is
+                             implemented. tower2f cold-boots on a fresh copy of
+                             scripts/fixtures/card1_tower2f.mcd in saves/anchors/card
+                             (--memcard-dir), frame-pins the title -> Continue
+                             route, and saves slot 4 plus saves/anchors/tower2f.png.
     verify <anchor>          Load <anchor>'s savestate, run the settle guard,
                              and write a Rule-5 screenshot to confirm it.
-    run-all                  Cold boot through all five anchors in order.
+    run-all                  Cold boot through all four anchors in order.
     doorway-probe            Diagnostic only (TASK-018 AC#4): reload the
                              house savestate and wtrace the house/street
                              transition to find the structural signal the
@@ -103,11 +107,15 @@ BTN_CROSS = 0xFFFF ^ (1 << 14)
 BTN_SQUARE = 0xFFFF ^ (1 << 15)
 
 # Anchor order; each step is driven from the previous anchor's savestate
-# (or from a cold boot for the first). Slot numbers are debug-server
-# savestate slots (valid range 0..11, confirmed live 2026-10-16); slots 0-2
-# are TASK-010's house/street/garden checkpoints, so anchors start at 3.
-ANCHORS = ["street", "tower1", "towermid", "boss1", "gymtown"]
+# (or from a cold boot for the first). Slot numbers are debug-server savestate slots (valid range 0..11).
+# Anchor boots use the isolated CARD_DIR, so these slots never collide with the exploration slots in saves/scph1001.
+ANCHORS = ["street", "tower2f", "towermid", "boss1"]
 ANCHOR_SLOTS = {name: 3 + i for i, name in enumerate(ANCHORS)}
+GYMTOWN_RESERVED_SLOT = 7  # TASK-040
+
+# Real room id byte of the staging region (0x80082E6A is the bank); 0x11 is a tower floor.
+ROOM_ID_ADDR = 0x80082E6B
+TOWER_FLOOR_ROOM = 0x11
 
 
 def prepare_card_dir(fixture: Path, dest: Path) -> None:
@@ -302,6 +310,50 @@ def continue_from_card_route() -> list[tuple[int, int]]:
     ]
 
 
+def wait_for_room(client: DebugClient, room: int, timeout_s: float = 120.0, poll_s: float = 0.05) -> None:
+    """Block until the staging room byte is `room` and the room-loaded flag is nonzero."""
+    deadline = time.time() + timeout_s
+    while True:
+        loaded = int.from_bytes(client.read_ram(ROOM_LOADED_ADDR, ROOM_LOADED_LEN), "little")
+        if client.read_ram(ROOM_ID_ADDR, 1)[0] == room and loaded:
+            return
+        if time.time() >= deadline:
+            raise RuntimeError(f"room 0x{room:02X} did not finish loading within {timeout_s}s")
+        time.sleep(poll_s)
+
+
+def wait_for_hero_placed(client: DebugClient, timeout_s: float = 30.0, poll_s: float = 0.05) -> None:
+    """Block until the hero position mirror is nonzero.
+
+    The room byte and room-loaded flag go ready before the hero is placed, and settle_guard
+    passes trivially on a stable all-zero mirror, so a savestate taken then restores a half-loaded room."""
+    deadline = time.time() + timeout_s
+    while True:
+        if any(client.read_ram(SETTLE_ADDR, SETTLE_LEN)):
+            return
+        if time.time() >= deadline:
+            raise RuntimeError(f"hero was not placed within {timeout_s}s")
+        time.sleep(poll_s)
+
+
+def goto_tower2f(client: DebugClient, shot_dir: Path = SHOTS_DIR) -> None:
+    """Cold-boot title -> Continue -> tower 2F from the card in CARD_DIR; save the anchor slot and a screenshot."""
+    if client.ping()["frame"] >= TITLE_SKIP_FRAME:
+        raise RuntimeError(f"boot is already past the pinned title-skip frame {TITLE_SKIP_FRAME}")
+    client.input_route_clear()
+    for mask, frames in continue_from_card_route():
+        client.input_route_append(mask, frames)
+    client.input_route_start(at_frame=TITLE_SKIP_FRAME)
+    wait_for_room(client, TOWER_FLOOR_ROOM)
+    wait_for_hero_placed(client)
+    settle_guard(client)
+    slot = ANCHOR_SLOTS["tower2f"]
+    client.savestate_save(slot)
+    shot_path = shot_dir / "tower2f.png"
+    client.screenshot_file(str(shot_path))
+    print(f"tower2f: slot {slot}, screenshot {shot_path}")
+
+
 def verify_anchor(client: DebugClient, name: str) -> None:
     slot = ANCHOR_SLOTS[name]
     load_savestate(client, slot)
@@ -354,7 +406,14 @@ def main() -> None:
             client = DebugClient(port=DEBUG_PORT).connect()
             verify_anchor(client, sys.argv[2])
         case "goto":
-            print("goto: not yet implemented (TASK-018 phases 2-6 in progress)")
+            if len(sys.argv) < 3 or sys.argv[2] != "tower2f":
+                print("usage: anchors.py goto tower2f (other anchors are not implemented yet)")
+                return
+            stop_debug_port_holder()
+            prepare_card_dir(TOWER2F_CARD, CARD_DIR)
+            SHOTS_DIR.mkdir(parents=True, exist_ok=True)
+            _proc, client = launch_process(memcard_dir=CARD_DIR)
+            goto_tower2f(client)
         case "run-all":
             print("run-all: not yet implemented (TASK-018 phase 7)")
         case _:

@@ -150,5 +150,105 @@ def test_prepare_card_dir_leaves_fixture_untouched(tmp_path):
     assert fixture.read_bytes() == b"original"
 
 
+class GotoClient:
+    """Fake boot: the tower room and loaded flag appear after `ready_after` ROOM reads."""
+
+    def __init__(self, frame: int = 170, ready_after: int = 3, placed_after: int = 0):
+        self.frame = frame
+        self.ready_after = ready_after
+        self.placed_after = placed_after
+        self._room_reads = 0
+        self._pos_reads = 0
+        self.calls: list[tuple] = []
+
+    def ping(self) -> dict:
+        return {"frame": self.frame}
+
+    def input_route_clear(self) -> None:
+        self.calls.append(("route_clear",))
+
+    def input_route_append(self, buttons: int, frames: int) -> None:
+        self.calls.append(("route_append", buttons, frames))
+
+    def input_route_start(self, at_frame: int | None = None) -> None:
+        self.calls.append(("route_start", at_frame))
+
+    def read_ram(self, addr: int, length: int) -> bytes:
+        if addr == anchors.ROOM_ID_ADDR:
+            self._room_reads += 1
+            return bytes([0x11 if self._room_reads > self.ready_after else 0])
+        if addr == anchors.ROOM_LOADED_ADDR:
+            return (0x800EA000 if self._room_reads > self.ready_after else 0).to_bytes(length, "little")
+        if addr == anchors.SETTLE_ADDR:
+            self._pos_reads += 1
+            placed = self._pos_reads > self.placed_after
+            return (b"\x00\x00\x00\x00\x20\x06\xe0\x08" if placed else b"\x00" * 8)[:length]
+        return b"\x00" * length
+
+    def savestate_save(self, slot: int) -> dict:
+        self.calls.append(("save", slot))
+        return {}
+
+    def screenshot_file(self, path: str) -> dict:
+        self.calls.append(("shot", path))
+        return {}
+
+
+def test_wait_for_room_returns_once_room_and_loaded_flag_agree():
+    client = GotoClient(ready_after=3)
+    anchors.wait_for_room(client, 0x11)
+    assert client._room_reads > 3
+
+
+def test_wait_for_room_times_out_when_room_never_loads():
+    client = GotoClient(ready_after=10**9)
+    with pytest.raises(RuntimeError):
+        anchors.wait_for_room(client, 0x11, timeout_s=0.0)
+
+
+def test_goto_tower2f_pins_route_start_to_title_skip_frame():
+    client = GotoClient()
+    anchors.goto_tower2f(client, shot_dir=Path("/nonexistent"))
+    assert ("route_start", anchors.TITLE_SKIP_FRAME) in client.calls
+
+
+def test_goto_tower2f_refuses_when_boot_is_already_past_the_pinned_frame():
+    client = GotoClient(frame=anchors.TITLE_SKIP_FRAME + 1)
+    with pytest.raises(RuntimeError):
+        anchors.goto_tower2f(client, shot_dir=Path("/nonexistent"))
+
+
+def test_wait_for_hero_placed_ignores_an_all_zero_position():
+    client = GotoClient(placed_after=4)
+    anchors.wait_for_hero_placed(client)
+    assert client._pos_reads > 4
+
+
+def test_wait_for_hero_placed_times_out_when_position_stays_zero():
+    client = GotoClient(placed_after=10**9)
+    with pytest.raises(RuntimeError):
+        anchors.wait_for_hero_placed(client, timeout_s=0.0)
+
+
+def test_goto_tower2f_waits_for_hero_placement_before_saving():
+    client = GotoClient(placed_after=6)
+    anchors.goto_tower2f(client, shot_dir=Path("/nonexistent"))
+    assert client._pos_reads > 6
+    assert ("save", anchors.ANCHOR_SLOTS["tower2f"]) in client.calls
+
+
+def test_goto_tower2f_saves_anchor_slot_then_screenshots():
+    client = GotoClient()
+    anchors.goto_tower2f(client, shot_dir=Path("/nonexistent"))
+    names = [c[0] for c in client.calls]
+    assert names.index("save") < names.index("shot")
+    assert ("save", anchors.ANCHOR_SLOTS["tower2f"]) in client.calls
+
+
+def test_anchors_drop_gymtown_and_reserve_its_slot():
+    assert "gymtown" not in anchors.ANCHORS
+    assert anchors.GYMTOWN_RESERVED_SLOT not in anchors.ANCHOR_SLOTS.values()
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))
