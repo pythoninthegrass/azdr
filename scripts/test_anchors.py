@@ -250,5 +250,59 @@ def test_anchors_drop_gymtown_and_reserve_its_slot():
     assert anchors.GYMTOWN_RESERVED_SLOT not in anchors.ANCHOR_SLOTS.values()
 
 
+class StreetClient(RecordingClient):
+    """RecordingClient that also reports the real room byte and a placed hero."""
+
+    def __init__(self, room: int = 0x16, pos: bytes = b"\x00\x00\x00\x00\x00\x0e\x20\x0e"):
+        super().__init__()
+        self.room = room
+        self.pos = pos
+
+    def read_ram(self, addr: int, length: int) -> bytes:
+        if addr == anchors.ROOM_ID_ADDR:
+            return bytes([self.room])
+        if addr == anchors.SETTLE_ADDR:
+            return self.pos[:length]
+        return super().read_ram(addr, length)
+
+
+def test_street_descriptor_words_are_written_little_endian_at_their_addresses():
+    client = StreetClient()
+    anchors.warp_to_street(client)
+    written = dict(client.writes)
+    for addr, value in anchors.STREET_DOOR_DESCRIPTOR.items():
+        assert written[addr] == value.to_bytes(4, "little")
+
+
+def test_street_descriptor_is_staged_before_the_pending_flag():
+    client = StreetClient()
+    anchors.warp_to_street(client)
+    addrs = [a for a, _ in client.writes]
+    for addr in anchors.STREET_DOOR_DESCRIPTOR:
+        assert addrs.index(addr) < addrs.index(anchors.DOOR_PENDING_FLAG_ADDR)
+    assert addrs[-1] == anchors.DOOR_PENDING_FLAG_ADDR
+
+
+def test_warp_to_street_stages_shell_room_and_street_coords():
+    client = StreetClient()
+    anchors.warp_to_street(client)
+    written = dict(client.writes)
+    assert written[anchors.DOOR_PENDING_ROOM_ADDR] == (0x0B).to_bytes(2, "little")
+    assert written[anchors.WARP_COORDS_ADDR][:4] == (0xE00).to_bytes(2, "little") + (0xE20).to_bytes(2, "little")
+
+
+def test_warp_to_street_fails_when_the_hero_stays_at_the_old_position():
+    house_pos = b"\x00\x00\x00\x00\xe0\x04\x6c\x03"
+    client = StreetClient(pos=house_pos)
+    with pytest.raises(RuntimeError):
+        anchors.warp_to_street(client, timeout_s=0.0)
+
+
+def test_warp_to_street_fails_when_the_real_street_room_never_loads():
+    client = StreetClient(room=0x17)
+    with pytest.raises(RuntimeError):
+        anchors.warp_to_street(client, timeout_s=0.0)
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v"]))

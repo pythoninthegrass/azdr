@@ -113,6 +113,14 @@ ANCHORS = ["street", "tower2f", "towermid", "boss1"]
 ANCHOR_SLOTS = {name: 3 + i for i, name in enumerate(ANCHORS)}
 GYMTOWN_RESERVED_SLOT = 7  # TASK-040
 
+# Words FUN_8003baf8 sets from a door descriptor, all three needed for the street warp (bisected live, see
+# docs/development.md#task-018-street-warp): callback pointer, door-table entry pointer, descriptor X/Z offsets.
+STREET_DOOR_DESCRIPTOR = {0x8006ADF0: 0x800812F8, 0x8006ADFC: 0x800D2670, 0x8006AE00: 0x03200180}
+STREET_SHELL_ROOM = 0x0B
+STREET_ROOM = 0x16
+STREET_X = 0xE00
+STREET_Z = 0xE20
+
 # Real room id byte of the staging region (0x80082E6A is the bank); 0x11 is a tower floor.
 ROOM_ID_ADDR = 0x80082E6B
 TOWER_FLOOR_ROOM = 0x11
@@ -334,6 +342,31 @@ def wait_for_hero_placed(client: DebugClient, timeout_s: float = 30.0, poll_s: f
         if time.time() >= deadline:
             raise RuntimeError(f"hero was not placed within {timeout_s}s")
         time.sleep(poll_s)
+
+
+def wait_for_hero_at(client: DebugClient, x: int, z: int, timeout_s: float = 30.0, poll_s: float = 0.05) -> None:
+    """Block until the hero position mirror (s16 X, Z at bytes 4-7) equals the given coords.
+
+    A warp that skips descriptor state still cycles the room-loaded flag but leaves the hero at the old position."""
+    want = (x & 0xFFFF).to_bytes(2, "little") + (z & 0xFFFF).to_bytes(2, "little")
+    deadline = time.time() + timeout_s
+    while True:
+        if client.read_ram(SETTLE_ADDR, SETTLE_LEN)[4:8] == want:
+            return
+        if time.time() >= deadline:
+            raise RuntimeError(f"hero did not reach ({x:#x}, {z:#x}) within {timeout_s}s")
+        time.sleep(poll_s)
+
+
+def warp_to_street(client: DebugClient, timeout_s: float = 30.0) -> None:
+    """Warp to the street (shell 0x0B, real room 0x16) from a state whose room module is running.
+
+    Stages the three descriptor words FUN_8003baf8 would have set, then the shell-room warp."""
+    for addr, value in STREET_DOOR_DESCRIPTOR.items():
+        client.write_ram(addr, value.to_bytes(4, "little"))
+    warp_to_room(client, STREET_SHELL_ROOM, STREET_X, STREET_Z)
+    wait_for_room(client, STREET_ROOM, timeout_s=timeout_s)
+    wait_for_hero_at(client, STREET_X, STREET_Z, timeout_s=timeout_s)
 
 
 def goto_tower2f(client: DebugClient, shot_dir: Path = SHOTS_DIR) -> None:
