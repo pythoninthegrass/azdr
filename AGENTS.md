@@ -20,6 +20,10 @@ For stale OpenCode Ghidra failures, [reconnect the shared-service MCP connection
 
 [`docs/playtests.md`](docs/playtests.md) records what observed playtests (a person plays windowed while an agent watches through the debug server) found: the shell-room redirect behind every room change, the room-warp descriptor requirement, where persistent state lives, and the title-to-Continue recipe. Read it before scripting a route to a game state or staging a room warp.
 
+## Timing reference
+
+[`docs/timing.md`](docs/timing.md) holds the Azure Dreams timing numbers that were measured on this build (frame period, CPU cycle sweep against Beetle, CD seek model, boot frame timeline, interpreter fallback), each with its source and a list of what is not yet measured. Read it before touching timing code or scripting frame-counted input, and add new measurements there; do not quote the Tomba 2 figures in `psxrecomp/docs/internal/FAITHFUL_TIMING_PLAN.md` as Azure Dreams facts.
+
 ## Code comments
 
 Keep code comments to one-liners. Investigation findings, root causes, and other long-form context go in the owning Backlog task's notes or a `docs/*.md` file, with a short pointer comment in the code (e.g. `# see docs/development.md#some-anchor`), not a multiline comment block.
@@ -64,6 +68,7 @@ This project uses Backlog.md MCP for all task and project management activities.
 - **When to read it**: BEFORE creating tasks, or when you're unsure whether to track work
 
 These guides cover:
+
 - Decision framework for when to create tasks
 - Search-first workflow to avoid duplicates
 - Links to detailed guides for task creation, execution, and finalization

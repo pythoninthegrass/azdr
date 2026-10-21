@@ -10,6 +10,7 @@ milestone: m-1
 dependencies:
   - TASK-018
 documentation:
+  - docs/timing.md
   - >-
     backlog/tasks/task-010 -
     Verify-AOT-static-overlay-coverage-reaches-town-dungeon-in-game.md
@@ -38,7 +39,7 @@ Using the anchors from the reachable-state-anchors task (T-A), break down the in
 - [ ] #3 The OVMOVIE head (0x80176800, TASK-007's 0x0-0x19AC code region) is added to aot/overlays.json as a new image and the static pipeline (psxrecomp/tools/aot_overlay_pipeline.py) runs clean with it included
 - [ ] #4 Every other confirmed missing-overlay-candidate from this task is either added to aot/overlays.json with a passing static pipeline run, or recorded as deferred with a named blocker if adding it is not safe within this task's scope
 - [ ] #5 A committed PEP 723 script under ./scripts/ (not a scratchpad script) performs the per-anchor counter breakdown for every anchor name scripts/anchors.py knows, and can be re-run against a future build, including for towermid, boss1 and the Gym-built town once those anchors exist
-- [ ] #6 FAITHFUL_TIMING_PLAN.md (psxrecomp/docs/internal/) or an equivalent tracked doc in this repo records the interpreted-vs-static share found at each measured anchor, and lists mid-tower, first boss and Gym-built town as pending with the task that unblocks each, so the table is measurable progress over time rather than a one-off report
+- [ ] #6 docs/timing.md (this repo) gains a section recording the interpreted-vs-static share found at each measured anchor, replacing its current 'Interpreter fallback and timing' placeholder figures, and lists mid-tower, first boss and Gym-built town as pending with the task that unblocks each, so the table is measurable progress over time rather than a one-off report
 - [ ] #7 PENDING, blocked on TASK-018 building the towermid and boss1 anchors: the same breakdown and classification (#1, #2) for mid-tower and first boss. Leave unchecked; do not close this task without it or an explicit decision from Lance to descope
 - [ ] #8 PENDING, blocked on TASK-040 (Gym-built town anchor): the same breakdown and classification (#1, #2) for the Gym-built town. Leave unchecked; do not close this task without it or an explicit decision from Lance to descope
 <!-- AC:END -->
@@ -66,7 +67,7 @@ MEASUREMENT RECIPE (design intent, not yet exercised):
 
 AOT EDIT PATH (#3, #4). aot/overlays.json is the profile ("psxrecomp AOT methods v1", images[] with id, method, confidence, evidence, extents[]). The pipeline is psxrecomp/tools/aot_overlay_pipeline.py and regenerates generated/overlays_static*.c, which is committed, so a profile change means a regenerate, a build, and a boot-to-title screenshot before commit. Read an existing images[] entry for the exact extent fields before writing the OVMOVIE one, and cite TASK-007's findings as the evidence string.
 
-DOC TARGET (#6). psxrecomp/docs/internal/FAITHFUL_TIMING_PLAN.md is inside the submodule, so editing it means a fork commit and a pin bump. If that is not wanted, put the table in a new docs/*.md in this repo and link it from the plan; decide before starting and say which in the notes.
+DOC TARGET (#6). Decided: docs/timing.md in this repo, not psxrecomp/docs/internal/FAITHFUL_TIMING_PLAN.md (that plan is Tomba 2-centric and lives in the submodule). Update its 'Interpreter fallback and timing' section with the per-anchor table, move the entries from 'Not measured' as they get measured, and keep every figure sourced. Do not edit the fork's plan for this task.
 
 ENVIRONMENT NOTES. Use a git worktree if another agent is active in the main checkout; `task build` fails in a fresh worktree unless disc/ is present (untracked; symlink the main checkout's). Pick a debug port other than 4370 when another instance may be running. Task state: leave this task In Progress until #7 and #8 are done or descoped by Lance.
 <!-- SECTION:NOTES:END -->
