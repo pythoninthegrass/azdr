@@ -22,7 +22,7 @@ derived from one may be committed; releases run on the bundled MIT OpenBIOS.
 compiled game, built from that tree. Regenerate and commit it whenever
 seeds or the framework pin change.
 
-Default app icon: `assets/psxrecomp.ico` (and `.png` / `.svg`) — Retro-themed controller mark from `psxrecomp/assets/`. Windows builds embed it via `APP_ICON`.
+Default app icon: the psxrecomp runtime default (a Retro-themed controller mark from `psxrecomp/assets/`). Windows builds embed it via `APP_ICON`.
 
 Optional box art under `launcher_assets/img/` may come from
 [libretro-thumbnails](https://github.com/libretro-thumbnails/libretro-thumbnails)

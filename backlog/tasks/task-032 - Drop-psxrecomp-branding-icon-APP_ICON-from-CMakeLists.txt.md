@@ -1,9 +1,10 @@
 ---
 id: TASK-032
 title: Drop psxrecomp branding icon (APP_ICON) from CMakeLists.txt
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-10-16 03:21'
+updated_date: '2026-10-21 01:46'
 labels: []
 milestone: m-1
 dependencies:
@@ -11,7 +12,6 @@ dependencies:
 documentation:
   - docs/psxrecomp-coupling.md
 priority: low
-type: chore
 ordinal: 35000
 ---
 
@@ -25,8 +25,8 @@ The inventory offered two options: replace with a real Azure Dreams icon, or dro
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The APP_ICON line referencing assets/psxrecomp.ico is removed from CMakeLists.txt
-- [ ] #2 assets/psxrecomp.ico, assets/psxrecomp.png, and assets/psxrecomp.svg are deleted
-- [ ] #3 A Windows build (the only target that embeds APP_ICON) completes without error on the missing icon path
-- [ ] #4 A boot-to-title-screen screenshot is taken on at least one platform to confirm no runtime regression from the asset removal
+- [x] #1 The APP_ICON line referencing assets/psxrecomp.ico is removed from CMakeLists.txt
+- [x] #2 assets/psxrecomp.ico, assets/psxrecomp.png, and assets/psxrecomp.svg are deleted
+- [x] #3 A Windows build (the only target that embeds APP_ICON) completes without error on the missing icon path
+- [x] #4 A boot-to-title-screen screenshot is taken on at least one platform to confirm no runtime regression from the asset removal
 <!-- AC:END -->
