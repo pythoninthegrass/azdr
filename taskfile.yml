@@ -30,7 +30,7 @@ tasks:
       - generated/overlays_static_*.c
       - generated/SLUS_006.14_*.c
       - generated/SLUS_006.14_*.h
-      - psxrecomp/runtime/runtime.cmake
+      - psxrecomp/runtime/*.cmake
       - psxrecomp/runtime/src/**/*.{c,cpp,h}
       - psxrecomp/runtime/include/**/*.h
       - psxrecomp/recompiler/src/**/*.{cpp,hpp}
