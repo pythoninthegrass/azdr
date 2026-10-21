@@ -3,7 +3,7 @@ id: TASK-041
 title: >-
   Add a fingerprinted task build to taskfile.yml for the debug-tools runtime
   build
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-10-20 05:01'
 labels: []
@@ -54,3 +54,22 @@ Context a fresh implementer needs:
 - [ ] #6 `task --list` shows `build` with a description that states it enables the debug server for `task run` and the psxdebug tools
 - [ ] #7 README.md or docs/development.md documents `task build`, why PSX_DEBUG_TOOLS is ON and what PSX_REWIND=OFF is for (verified, not copied from older task notes), and that `task run` needs the build-verify binary this task produces
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-10-20 IMPLEMENTATION DONE. Added a fingerprinted `build` task to taskfile.yml.
+
+CONFIRMED: PSX_REWIND=OFF still required. runtime/runtime.cmake:644-675 declares `option(PSX_REWIND … ON)` and, when ON, requires a retcomm-rbengine snap-ring backend (FATAL_ERROR if none found). The submodule lib/retcomm-rbengine IS present now (rbe_snap_ring.c exists, checked 2026-10-20), so a fresh `-DPSX_REWIND=ON` would configure and build — the TASK-006/031 reason "submodule absent" is now stale. Correct reason: REWIND defaults ON and the verify build doesn't use it, so pin OFF. The option is still needed to pin it off.
+
+CONFIRMED: TASK-018 notes are correct — PSX_DEBUG_TOOLS CMake option does NOT define the PSX_DEBUG_TOOLS C macro. runtime/runtime.cmake:84-91: the option decides whether debug-server sources compile in; runtime/runtime.cmake:2178-2182 and runtime/CMakeLists.txt:2287-2291 set `PSX_NO_DEBUG_TOOLS` only when the option is OFF. The runtime macro that gates P1 pad routing (main.cpp:17451 `#if defined(PSX_DEBUG_TOOLS)`) is set by the title, NOT by CMake, so it is never -D-defined here. Hence: option ON + debug server compiles in fine, but pad routing falls to the Release branch (keyboard-only). Verified empirically: current build-verify answers ping (`{"ok":true}`). The pad-routing quirk (TASK-018 MAC MINI GAMEPAD FIX) still applies; task run's PSX_DEV_INPUT=1 default is what actually routes controllers.
+
+Build inputs (sources) determined from build-verify/build.ninja: psx-runtime links psxrecomp/bios/openbios.bin, compiles TUs from psxrecomp/runtime/src/, psxrecomp/recompiler/src/, psxrecomp/cmake/psx_*.c (psx_build_revision, psx_dependency_archive, psx_execution_profile, psx_runtime_ipo, psx_sha256_file, psx_windows_manifest), and the repo root generated/ (42 tracked files, NOT gitignored). runtime/include (215 headers) and recompiler/include (12 headers) are include dirs used by compiled TUs → binary inputs. host/ has zero compiled objects. Vulkan shaders (runtime/shaders) are NOT compiled (no vk_shaders target in build.ninja) → not inputs.
+
+Fingerprint gotcha: the build generates psxrecomp/runtime/include/overlay_codegen_hash.h on every run (gitignored, untracked) with a changing codegen hash. The `runtime/include/**/*.h` glob would include it → every build rewrites it → fingerprint changes → rebuild loop. Confirmed via `task build --status` looping. Excluded via Taskfile's `- exclude:` list-item form (matches the documented example at taskfile.dev/docs/guide "Combine sources and status checks").
+
+Verified against Taskfile 3.44.1: default method is `checksum` (per-file content checksum, NOT mtime — `touch` leaves up-to-date; only content edits force rebuild). `task --status [task]` exits 0 when up-to-date, non-zero otherwise. `task --list` shows the build desc. No `{{.HOME}}` or absolute-path template var in any var/dir field; no `home/` dir created at repo root (AC#5).
+
+ACs: #1 build produces working binary (ping answered), #2 second run skips + --status exits 0, #3 editing game.toml/generated/ forces rebuild + --status exits 1, #4 sources cover psxrecomp runtime+cmake + generated + headers; generates names build-verify/Azure_Dreams so deleting it forces rebuild, #5 no {{.HOME}}/home/ clone, #6 --list shows build desc. #7 README.md documents task build + reasons (verified, not copied from old notes).
+
+<!-- SECTION:NOTES:END -->

@@ -18,6 +18,34 @@ tasks:
     cmds:
       - task --list
 
+  build:
+    desc: "Configure and build the psx-runtime target into build-verify with the TCP debug server compiled in (PSX_DEBUG_TOOLS=ON) so `task run` and the psxdebug MCP tools can connect to :4370. PSX_REWIND=OFF pins rewind off (it defaults ON). Skips itself when build-verify/Azure_Dreams is up to date; editing a tracked build input (CMakeLists.txt, game config, generated/ C, psxrecomp sources, bios) forces a rebuild"
+    method: checksum
+    sources:
+      - CMakeLists.txt
+      - game.toml
+      - game_options.toml
+      - VERSION
+      - generated/overlays_static.c
+      - generated/overlays_static_*.c
+      - generated/SLUS_006.14_*.c
+      - generated/SLUS_006.14_*.h
+      - psxrecomp/runtime/runtime.cmake
+      - psxrecomp/runtime/src/**/*.{c,cpp,h}
+      - psxrecomp/runtime/include/**/*.h
+      - psxrecomp/recompiler/src/**/*.{cpp,hpp}
+      - psxrecomp/recompiler/include/**/*.h
+      - psxrecomp/cmake/psx_*.c
+      - psxrecomp/bios/{openbios.bin,OpenBIOS.BIN,SCPH1001.BIN}
+      - exclude: psxrecomp/runtime/include/overlay_codegen_hash.h
+    generates:
+      - build-verify/Azure_Dreams
+    status:
+      - test -x build-verify/Azure_Dreams
+    cmds:
+      - cmake -S . -B build-verify -G Ninja -DCMAKE_BUILD_TYPE=Debug -DPSX_DEBUG_TOOLS=ON -DPSX_REWIND=OFF
+      - cmake --build build-verify --target psx-runtime
+
   run:
     desc: "Launch the native runtime windowed with the debug server on :4370, logging to native_debug.log (PSX_BIOS_HLE, PSX_DEV_INPUT, PSX_MEMCARD1, PSX_TURBO_KEY and PSX_FAST_FORWARD_SPEED come from the shell, then .env, then defaults)"
     env:

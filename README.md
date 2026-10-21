@@ -42,6 +42,32 @@ cmake --build build-release --target psx-runtime
 
 Package a release zip locally with `scripts/package_release.sh build-release linux-x64`.
 
+## Debug build (`task build`)
+
+`task run` launches `build-verify/Azure_Dreams` with `--debug-port 4370`, but
+that binary is not produced by the Quick start above (which builds the lean
+`build-release`/Release binary with no TCP server). Run this once to build the
+debug server in:
+
+```bash
+task build
+```
+
+It configures and builds `psx-runtime` into `build-verify/` with
+`-DPSX_DEBUG_TOOLS=ON` (compiles in the TCP debug server + heartbeat + per-block
+recording that `task run` and the psxdebug MCP tools talk to) and
+`-DPSX_REWIND=OFF`. Rewind defaults ON in the framework and needs a
+retcomm-rbengine snap-ring backend; the verify build does not use rewind, so it
+is pinned OFF. The task is fingerprinted (`sources` + `generates`, checksum
+method): it skips when `build-verify/Azure_Dreams` is up to date, and
+`task build --status` reports whether a rebuild is needed. Tracking a tracked
+build input (CMakeLists.txt, game config, `generated/` C, `psxrecomp/` sources,
+bios) forces the next `task build` to rebuild.
+
+Note: the debug server compiles in with `PSX_DEBUG_TOOLS=ON`, but the runtime's
+P1 pad routing still defaults to keyboard-only (see `PSX_DEV_INPUT` in `.env`).
+`task run` sets `PSX_DEV_INPUT=1` to merge controllers into P1.
+
 ## Symbols
 
 Progressive map: `symbols.toml` → `python3 tools/sync_symbols.py` →
