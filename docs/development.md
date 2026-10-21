@@ -35,6 +35,18 @@ See [`docs/mcp.md`](mcp.md): the native/Beetle TCP wire protocol, the `psxdebug`
 
 `PSX_DEV_INPUT` is needed because this build does not define `PSX_DEBUG_TOOLS`, so P1 defaults to the keyboard alone with exclusive per-port routing, and `--no-launcher` skips the launcher step that would otherwise assign a gamepad. Without it a paired controller does nothing. It is a runtime env var, so no rebuild is needed. Do not set `[controller] p1_device = "auto"` in `game.toml`: that makes routing controller-only for every user.
 
+## AOT static overlays
+
+`aot/overlays.json` is the static-overlay profile for the AOT recompiler: it lists the overlay images whose code is known-good to compile at a fixed load address, so the runtime can dispatch to the static build instead of falling back to the interpreter. It is consumed by `psxrecomp/tools/aot_overlay_pipeline.py`, which regenerates `generated/overlays_static*.c` (committed) — a profile change therefore means regenerate, `task build`, and a boot-to-title screenshot before commit. The pipeline enforces one entry per image extent and one image per file, so a bad extent fails the build rather than silently miscompiling.
+
+Each `images[]` entry carries `id`, `method` (currently always `fixed_address_extents`), `confidence`, an `evidence` string, and `extents[]` (each with `file`, `file_offset`, `base`, `address`, `size`, `sha256`, `load_addr`); images that are reached from code can add an `entries[]` list of the addresses that must land inside the image. Confidence tiers: `confirmed-static-runtime` (verified live at runtime), `static-corroborated` (static evidence only), and `static-candidate` (not yet verified). `expected_records` in the profile header must equal the number of images; the pipeline treats a mismatch as a failure. The full cross-image audit (`full_static_coverage_proven`) is hashed into `generated/AOT_STATIC_AUDIT.json`, so any profile edit invalidates the audit and forces a regenerate.
+
+Current images (9): `main.shared-bank`, `town.low-window`, `town.core`, `dungeon.core` (`confirmed-static-runtime`); `dungeon.low-bank`, `town.low-bank`, `town.sn-manager` (`static-corroborated`); `town.sn-gym-tasklet-candidate` (`static-candidate`). The last is the Gym minigame module and is not exercised in normal play.
+
+`ovmovie.head` (added 2026-10-21, TASK-019 AC#3) is the head of `OVMOVIE.BIN` at `0x80176800` (file `OVMOVIE.BIN`, offset `0x0`, size `0x2000`, `confirmed-static-runtime`). It holds PsyQ libpress MDEC video code that TASK-007 found running 425M interpreted instructions during the intro FMV; it was never in the AOT profile. Its `entries[]` are `0x801768ac`, `0x80177844`, `0x80176f2c`. Live verification on the title screen: `overlay_static_entries(0x80176800, 0x80178800)` reports 31,672 native entries and 23M+ total `static_hits` in the range, including all three expected entries plus the interpreter-fallback entries at `0x80176F58`/`0x80176F68`. The boot-to-title screenshot is in commit `dc701f3`.
+
+To verify an image at runtime, boot with the native debug server (`task run`) and read `overlay_static_entries(addr_lo, addr_hi)` for the image's range: a nonzero `total_hits` with the image's `entries[]` present confirms static dispatch, while a gap in the same PC range shows up as `dirty_ram_stats per_pc` interpreter hits. This is the same check TASK-010 uses for the town/dungeon ranges.
+
 ## Ghidra
 
 Static analysis for resident main-program code that `psxrecomp/tools/overlay_xref.py` can't reach — it only indexes captured overlay bodies, so a question about always-resident code (the common case) is a dead end there. `taskfiles/re.yml` (included from `taskfile.yml` as `re`) drives headless Ghidra against a persistent, gitignored project.

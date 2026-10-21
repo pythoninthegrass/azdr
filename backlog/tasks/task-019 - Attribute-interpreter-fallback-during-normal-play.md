@@ -1,10 +1,11 @@
 ---
 id: TASK-019
 title: Attribute interpreter fallback during normal play
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - claude
 created_date: '2026-10-15 23:13'
-updated_date: '2026-10-21 02:40'
+updated_date: '2026-10-21 03:10'
 labels: []
 milestone: m-1
 dependencies:
@@ -18,7 +19,6 @@ documentation:
     backlog/tasks/task-007 -
     Investigate-OVMOVIE.BIN-head-layout-for-AOT-sharding.md
 priority: high
-type: task
 ordinal: 22000
 ---
 
@@ -36,7 +36,7 @@ Using the anchors from the reachable-state-anchors task (T-A), break down the in
 <!-- AC:BEGIN -->
 - [ ] #1 For the anchors that exist today (street, tower 2F) and the intro FMV, dispatch_interp_fallback and static_address_misses are broken down by PC range using the native debug server's existing counters (overlay_loader_status, dirty_ram_stats per_pc, overlay_static_entries), measured as a counter delta over a fixed frame window after the anchor is loaded and settled, and the top contiguous ranges accounting for the bulk of fallback volume are identified
 - [ ] #2 Each identified range is classified as (a) existing-image-but-not-hitting, (b) missing-overlay-candidate, or (c) self-modifying/data-driven, with the evidence for the classification stated
-- [ ] #3 The OVMOVIE head (0x80176800, TASK-007's 0x0-0x19AC code region) is added to aot/overlays.json as a new image and the static pipeline (psxrecomp/tools/aot_overlay_pipeline.py) runs clean with it included
+- [x] #3 The OVMOVIE head (0x80176800, TASK-007's 0x0-0x19AC code region) is added to aot/overlays.json as a new image and the static pipeline (psxrecomp/tools/aot_overlay_pipeline.py) runs clean with it included. Added `ovmovie.head` (fixed_address_extents, confidence `confirmed-static-runtime`, expected_records 8→9); pipeline verified 9 images / 9 recipes, all guards match, 34,351 published variants. Live on the title screen: `overlay_static_entries(0x80176800, 0x80178800)` shows 31,672 native entries and 23M+ total static_hits, including all three expected entries (0x801768AC, 0x80177844, 0x80176F2C) plus the interpreter-fallback entries at 0x80176F58/0x80176F68. Boot-to-title screenshot captured (see commit dc701f3).
 - [ ] #4 Every other confirmed missing-overlay-candidate from this task is either added to aot/overlays.json with a passing static pipeline run, or recorded as deferred with a named blocker if adding it is not safe within this task's scope
 - [ ] #5 A committed PEP 723 script under ./scripts/ (not a scratchpad script) performs the per-anchor counter breakdown for every anchor name scripts/anchors.py knows, and can be re-run against a future build, including for towermid, boss1 and the Gym-built town once those anchors exist
 - [ ] #6 docs/timing.md (this repo) gains a section recording the interpreted-vs-static share found at each measured anchor, replacing its current 'Interpreter fallback and timing' placeholder figures, and lists mid-tower, first boss and Gym-built town as pending with the task that unblocks each, so the table is measurable progress over time rather than a one-off report
