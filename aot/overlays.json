@@ -178,9 +178,32 @@
         "0x805267e0",
         "0x80526bfc"
       ]
+    },
+    {
+      "id": "ovmovie.head",
+      "method": "fixed_address_extents",
+      "confidence": "confirmed-static-runtime",
+      "evidence": "TASK-007: boot CD descriptor 0x80080C50 loads OVMOVIE sectors 0-132 (LBA 280) to 0x80176800; live RAM is byte-identical to file 0x0-0x19D0, all PsyQ libpress MDEC code ends at file 0x19AC, and the interpreter ran 425M instructions here during the intro FMV. Entries reached from SLUS 0x8003AFC0/0x8003B014/0x8004184C (0x801768AC), DecDCTin 0x80177844, and the hot function 0x80176F2C.",
+      "extents": [
+        {
+          "file": "OVMOVIE.BIN",
+          "file_offset": "0x0",
+          "base": "0x80176800",
+          "address": "0x80176800",
+          "size": "0x2000",
+          "sha256": "1d63fe5de479d28272a692eb432a0b646de487c8bd274a9831a63317e36e691d",
+          "load_addr": "0x80176800"
+        }
+      ],
+      "entries": [
+        "0x801768ac",
+        "0x80177844",
+        "0x80176f2c"
+      ],
+      "allow_missing": true
     }
   ],
-  "expected_records": 8,
+  "expected_records": 9,
   "deferred_regions": [
     {
       "id": "town.shared-copy",

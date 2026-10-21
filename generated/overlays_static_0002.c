@@ -353,7 +353,6 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_80094894(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800948DC(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80094910(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80094944(CPUState* cpu);
-void ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80094984(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800949C4(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80094A38(CPUState* cpu);
@@ -388,13 +387,9 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_8009593C(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095978(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095A94(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BC0(CPUState* cpu);
-void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BCC(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BF0(CPUState* cpu);
-void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BFC(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C20(CPUState* cpu);
-void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C2C(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C50(CPUState* cpu);
-void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C5C(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C80(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800961A8(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800961D8(CPUState* cpu);
@@ -912,7 +907,6 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAAA0(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAB20(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAC64(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD3C(CPUState* cpu);
-void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AADB0(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAE00(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAE20(CPUState* cpu);
@@ -1952,8 +1946,20 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_800CF5F0(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800CF638(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800CF680(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800CF6D8(CPUState* cpu);
+void ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(CPUState* cpu);
+void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BCC(CPUState* cpu);
+void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BFC(CPUState* cpu);
+void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C2C(CPUState* cpu);
+void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C5C(CPUState* cpu);
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800A652C(CPUState* cpu);
+void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(CPUState* cpu);
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80094944(CPUState* cpu, uint32_t entry);
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095BC0(CPUState* cpu, uint32_t entry);
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095BF0(CPUState* cpu, uint32_t entry);
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095C20(CPUState* cpu, uint32_t entry);
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095C50(CPUState* cpu, uint32_t entry);
 void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_800A64C0(CPUState* cpu, uint32_t entry);
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_800AAD3C(CPUState* cpu, uint32_t entry);
 
 void ov_00088000_5B9E4B00_8EAE9B2D_func_8008AC84(CPUState* cpu)
 {
@@ -122914,12 +122920,15 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_80094944(CPUState* cpu)
     if (cpu->pc != 0u) {
         uint32_t _cont = cpu->pc; cpu->pc = 0;
         switch (_cont) {
+            case 0x80094974u: goto block_80094974;
+            case 0x80094958u: goto block_80094958;
+            case 0x8009496Cu: goto block_8009496C;
             case 0x80094944u: break;  /* entry at prologue */
             default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80094944u, _cont); return;
         }
     }
     debug_server_log_call_entry(0x80094944u);
-    /* Address: 0x80094944, Size: 8 bytes, Blocks: 1 */
+    /* Address: 0x80094944, Size: 64 bytes, Blocks: 4 */
 
 block_80094944:
 #ifndef PSX_NO_DEBUG_TOOLS
@@ -122929,7 +122938,7 @@ block_80094944:
     cosim_block(0x80094944u);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80094944u, 2u, 0)) return;
+    if (psx_slice_block(cpu, 0x80094944u, 5u, 0)) return;
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_icache_fetch(cpu, 0x80094944u);
@@ -122955,45 +122964,6 @@ block_80094944:
     PGXP_ALU(0x00001010u, cpu->gpr[2], cpu->hi, 0u);  /* 0x80094948: 0x00001010 */
 #ifdef PSX_COSIM
     cosim_instr(0x80094948u);
-#endif
-    if (!psx_game_text_native_ok(0x8009494Cu)) { cpu->pc = 0x8009494Cu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(cpu); return;  /* fallthrough to split piece */
-    if (!psx_game_text_native_ok(0x8009494Cu)) { cpu->pc = 0x8009494Cu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(cpu);  /* fallthrough to next function */
-    ;  /* label compatibility: C requires a statement after the last label */
-}
-
-void ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(CPUState* cpu)
-{
-#if defined(PSX_ENABLE_BLOCK_CYCLES) && (defined(__GNUC__) || defined(__clang__))
-    __attribute__((cleanup(psx_cyc_bb_defer_cleanup))) int _psx_cyc_bb_guard = 1;
-    psx_cyc_bb_defer_begin();
-#endif
-    if (cpu->pc != 0u) {
-        uint32_t _cont = cpu->pc; cpu->pc = 0;
-        switch (_cont) {
-            case 0x80094974u: goto block_80094974;
-            case 0x80094958u: goto block_80094958;
-            case 0x8009496Cu: goto block_8009496C;
-            case 0x8009494Cu: break;  /* entry at prologue */
-            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x8009494Cu, _cont); return;
-        }
-    }
-    debug_server_log_call_entry(0x8009494Cu);
-    /* Address: 0x8009494C, Size: 56 bytes, Blocks: 4 */
-
-block_8009494C:
-#ifndef PSX_NO_DEBUG_TOOLS
-    debug_server_cyc_observe(0x8009494Cu);
-#endif
-#ifdef PSX_COSIM
-    cosim_block(0x8009494Cu);
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x8009494Cu, 3u, 0)) return;
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    psx_icache_fetch(cpu, 0x8009494Cu);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x20000000u);
@@ -138572,12 +138542,13 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BC0(CPUState* cpu)
     if (cpu->pc != 0u) {
         uint32_t _cont = cpu->pc; cpu->pc = 0;
         switch (_cont) {
+            case 0x80095BDCu: goto block_80095BDC;
             case 0x80095BC0u: break;  /* entry at prologue */
             default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095BC0u, _cont); return;
         }
     }
     debug_server_log_call_entry(0x80095BC0u);
-    /* Address: 0x80095BC0, Size: 12 bytes, Blocks: 1 */
+    /* Address: 0x80095BC0, Size: 48 bytes, Blocks: 2 */
 
 block_80095BC0:
 #ifndef PSX_NO_DEBUG_TOOLS
@@ -138587,7 +138558,7 @@ block_80095BC0:
     cosim_block(0x80095BC0u);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80095BC0u, 3u, 0)) return;
+    if (psx_slice_block(cpu, 0x80095BC0u, 7u, 0)) return;
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_icache_fetch(cpu, 0x80095BC0u);
@@ -138612,43 +138583,6 @@ block_80095BC0:
     PGXP_LOAD(0x8C450410u, _pgxa, cpu->gpr[5]); }  /* 0x80095BC8: 0x8C450410 */
 #ifdef PSX_COSIM
     cosim_instr(0x80095BC8u);
-#endif
-    if (!psx_game_text_native_ok(0x80095BCCu)) { cpu->pc = 0x80095BCCu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095BCC(cpu); return;  /* fallthrough to split piece */
-    if (!psx_game_text_native_ok(0x80095BCCu)) { cpu->pc = 0x80095BCCu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095BCC(cpu);  /* fallthrough to next function */
-    ;  /* label compatibility: C requires a statement after the last label */
-}
-
-void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BCC(CPUState* cpu)
-{
-#if defined(PSX_ENABLE_BLOCK_CYCLES) && (defined(__GNUC__) || defined(__clang__))
-    __attribute__((cleanup(psx_cyc_bb_defer_cleanup))) int _psx_cyc_bb_guard = 1;
-    psx_cyc_bb_defer_begin();
-#endif
-    if (cpu->pc != 0u) {
-        uint32_t _cont = cpu->pc; cpu->pc = 0;
-        switch (_cont) {
-            case 0x80095BDCu: goto block_80095BDC;
-            case 0x80095BCCu: break;  /* entry at prologue */
-            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095BCCu, _cont); return;
-        }
-    }
-    debug_server_log_call_entry(0x80095BCCu);
-    /* Address: 0x80095BCC, Size: 36 bytes, Blocks: 2 */
-
-block_80095BCC:
-#ifndef PSX_NO_DEBUG_TOOLS
-    debug_server_cyc_observe(0x80095BCCu);
-#endif
-#ifdef PSX_COSIM
-    cosim_block(0x80095BCCu);
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80095BCCu, 4u, 0)) return;
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    psx_icache_fetch(cpu, 0x80095BCCu);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x20000000u);
@@ -138754,12 +138688,13 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BF0(CPUState* cpu)
     if (cpu->pc != 0u) {
         uint32_t _cont = cpu->pc; cpu->pc = 0;
         switch (_cont) {
+            case 0x80095C0Cu: goto block_80095C0C;
             case 0x80095BF0u: break;  /* entry at prologue */
             default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095BF0u, _cont); return;
         }
     }
     debug_server_log_call_entry(0x80095BF0u);
-    /* Address: 0x80095BF0, Size: 12 bytes, Blocks: 1 */
+    /* Address: 0x80095BF0, Size: 48 bytes, Blocks: 2 */
 
 block_80095BF0:
 #ifndef PSX_NO_DEBUG_TOOLS
@@ -138769,7 +138704,7 @@ block_80095BF0:
     cosim_block(0x80095BF0u);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80095BF0u, 3u, 0)) return;
+    if (psx_slice_block(cpu, 0x80095BF0u, 7u, 0)) return;
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_icache_fetch(cpu, 0x80095BF0u);
@@ -138794,43 +138729,6 @@ block_80095BF0:
     PGXP_LOAD(0x8C450414u, _pgxa, cpu->gpr[5]); }  /* 0x80095BF8: 0x8C450414 */
 #ifdef PSX_COSIM
     cosim_instr(0x80095BF8u);
-#endif
-    if (!psx_game_text_native_ok(0x80095BFCu)) { cpu->pc = 0x80095BFCu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095BFC(cpu); return;  /* fallthrough to split piece */
-    if (!psx_game_text_native_ok(0x80095BFCu)) { cpu->pc = 0x80095BFCu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095BFC(cpu);  /* fallthrough to next function */
-    ;  /* label compatibility: C requires a statement after the last label */
-}
-
-void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BFC(CPUState* cpu)
-{
-#if defined(PSX_ENABLE_BLOCK_CYCLES) && (defined(__GNUC__) || defined(__clang__))
-    __attribute__((cleanup(psx_cyc_bb_defer_cleanup))) int _psx_cyc_bb_guard = 1;
-    psx_cyc_bb_defer_begin();
-#endif
-    if (cpu->pc != 0u) {
-        uint32_t _cont = cpu->pc; cpu->pc = 0;
-        switch (_cont) {
-            case 0x80095C0Cu: goto block_80095C0C;
-            case 0x80095BFCu: break;  /* entry at prologue */
-            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095BFCu, _cont); return;
-        }
-    }
-    debug_server_log_call_entry(0x80095BFCu);
-    /* Address: 0x80095BFC, Size: 36 bytes, Blocks: 2 */
-
-block_80095BFC:
-#ifndef PSX_NO_DEBUG_TOOLS
-    debug_server_cyc_observe(0x80095BFCu);
-#endif
-#ifdef PSX_COSIM
-    cosim_block(0x80095BFCu);
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80095BFCu, 4u, 0)) return;
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    psx_icache_fetch(cpu, 0x80095BFCu);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x20000000u);
@@ -138936,12 +138834,13 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C20(CPUState* cpu)
     if (cpu->pc != 0u) {
         uint32_t _cont = cpu->pc; cpu->pc = 0;
         switch (_cont) {
+            case 0x80095C3Cu: goto block_80095C3C;
             case 0x80095C20u: break;  /* entry at prologue */
             default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095C20u, _cont); return;
         }
     }
     debug_server_log_call_entry(0x80095C20u);
-    /* Address: 0x80095C20, Size: 12 bytes, Blocks: 1 */
+    /* Address: 0x80095C20, Size: 48 bytes, Blocks: 2 */
 
 block_80095C20:
 #ifndef PSX_NO_DEBUG_TOOLS
@@ -138951,7 +138850,7 @@ block_80095C20:
     cosim_block(0x80095C20u);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80095C20u, 3u, 0)) return;
+    if (psx_slice_block(cpu, 0x80095C20u, 7u, 0)) return;
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_icache_fetch(cpu, 0x80095C20u);
@@ -138976,43 +138875,6 @@ block_80095C20:
     PGXP_LOAD(0x8C450418u, _pgxa, cpu->gpr[5]); }  /* 0x80095C28: 0x8C450418 */
 #ifdef PSX_COSIM
     cosim_instr(0x80095C28u);
-#endif
-    if (!psx_game_text_native_ok(0x80095C2Cu)) { cpu->pc = 0x80095C2Cu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095C2C(cpu); return;  /* fallthrough to split piece */
-    if (!psx_game_text_native_ok(0x80095C2Cu)) { cpu->pc = 0x80095C2Cu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095C2C(cpu);  /* fallthrough to next function */
-    ;  /* label compatibility: C requires a statement after the last label */
-}
-
-void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C2C(CPUState* cpu)
-{
-#if defined(PSX_ENABLE_BLOCK_CYCLES) && (defined(__GNUC__) || defined(__clang__))
-    __attribute__((cleanup(psx_cyc_bb_defer_cleanup))) int _psx_cyc_bb_guard = 1;
-    psx_cyc_bb_defer_begin();
-#endif
-    if (cpu->pc != 0u) {
-        uint32_t _cont = cpu->pc; cpu->pc = 0;
-        switch (_cont) {
-            case 0x80095C3Cu: goto block_80095C3C;
-            case 0x80095C2Cu: break;  /* entry at prologue */
-            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095C2Cu, _cont); return;
-        }
-    }
-    debug_server_log_call_entry(0x80095C2Cu);
-    /* Address: 0x80095C2C, Size: 36 bytes, Blocks: 2 */
-
-block_80095C2C:
-#ifndef PSX_NO_DEBUG_TOOLS
-    debug_server_cyc_observe(0x80095C2Cu);
-#endif
-#ifdef PSX_COSIM
-    cosim_block(0x80095C2Cu);
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80095C2Cu, 4u, 0)) return;
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    psx_icache_fetch(cpu, 0x80095C2Cu);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x20000000u);
@@ -139118,12 +138980,13 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C50(CPUState* cpu)
     if (cpu->pc != 0u) {
         uint32_t _cont = cpu->pc; cpu->pc = 0;
         switch (_cont) {
+            case 0x80095C6Cu: goto block_80095C6C;
             case 0x80095C50u: break;  /* entry at prologue */
             default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095C50u, _cont); return;
         }
     }
     debug_server_log_call_entry(0x80095C50u);
-    /* Address: 0x80095C50, Size: 12 bytes, Blocks: 1 */
+    /* Address: 0x80095C50, Size: 48 bytes, Blocks: 2 */
 
 block_80095C50:
 #ifndef PSX_NO_DEBUG_TOOLS
@@ -139133,7 +138996,7 @@ block_80095C50:
     cosim_block(0x80095C50u);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80095C50u, 3u, 0)) return;
+    if (psx_slice_block(cpu, 0x80095C50u, 7u, 0)) return;
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_icache_fetch(cpu, 0x80095C50u);
@@ -139158,43 +139021,6 @@ block_80095C50:
     PGXP_LOAD(0x8C45041Cu, _pgxa, cpu->gpr[5]); }  /* 0x80095C58: 0x8C45041C */
 #ifdef PSX_COSIM
     cosim_instr(0x80095C58u);
-#endif
-    if (!psx_game_text_native_ok(0x80095C5Cu)) { cpu->pc = 0x80095C5Cu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095C5C(cpu); return;  /* fallthrough to split piece */
-    if (!psx_game_text_native_ok(0x80095C5Cu)) { cpu->pc = 0x80095C5Cu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095C5C(cpu);  /* fallthrough to next function */
-    ;  /* label compatibility: C requires a statement after the last label */
-}
-
-void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C5C(CPUState* cpu)
-{
-#if defined(PSX_ENABLE_BLOCK_CYCLES) && (defined(__GNUC__) || defined(__clang__))
-    __attribute__((cleanup(psx_cyc_bb_defer_cleanup))) int _psx_cyc_bb_guard = 1;
-    psx_cyc_bb_defer_begin();
-#endif
-    if (cpu->pc != 0u) {
-        uint32_t _cont = cpu->pc; cpu->pc = 0;
-        switch (_cont) {
-            case 0x80095C6Cu: goto block_80095C6C;
-            case 0x80095C5Cu: break;  /* entry at prologue */
-            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095C5Cu, _cont); return;
-        }
-    }
-    debug_server_log_call_entry(0x80095C5Cu);
-    /* Address: 0x80095C5C, Size: 36 bytes, Blocks: 2 */
-
-block_80095C5C:
-#ifndef PSX_NO_DEBUG_TOOLS
-    debug_server_cyc_observe(0x80095C5Cu);
-#endif
-#ifdef PSX_COSIM
-    cosim_block(0x80095C5Cu);
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x80095C5Cu, 4u, 0)) return;
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    psx_icache_fetch(cpu, 0x80095C5Cu);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x20000000u);
@@ -386777,12 +386603,16 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD3C(CPUState* cpu)
     if (cpu->pc != 0u) {
         uint32_t _cont = cpu->pc; cpu->pc = 0;
         switch (_cont) {
+            case 0x800AADA0u: goto block_800AADA0;
+            case 0x800AAD5Cu: goto block_800AAD5C;
+            case 0x800AAD80u: goto block_800AAD80;
+            case 0x800AAD98u: goto block_800AAD98;
             case 0x800AAD3Cu: break;  /* entry at prologue */
             default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x800AAD3Cu, _cont); return;
         }
     }
     debug_server_log_call_entry(0x800AAD3Cu);
-    /* Address: 0x800AAD3C, Size: 16 bytes, Blocks: 1 */
+    /* Address: 0x800AAD3C, Size: 116 bytes, Blocks: 5 */
 
 block_800AAD3C:
 #ifndef PSX_NO_DEBUG_TOOLS
@@ -386792,7 +386622,7 @@ block_800AAD3C:
     cosim_block(0x800AAD3Cu);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x800AAD3Cu, 4u, 0)) return;
+    if (psx_slice_block(cpu, 0x800AAD3Cu, 8u, 0)) return;
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_icache_fetch(cpu, 0x800AAD3Cu);
@@ -386825,46 +386655,6 @@ block_800AAD3C:
     PGXP_LOAD(0x8C630B14u, _pgxa, cpu->gpr[3]); }  /* 0x800AAD48: 0x8C630B14 */
 #ifdef PSX_COSIM
     cosim_instr(0x800AAD48u);
-#endif
-    if (!psx_game_text_native_ok(0x800AAD4Cu)) { cpu->pc = 0x800AAD4Cu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(cpu); return;  /* fallthrough to split piece */
-    if (!psx_game_text_native_ok(0x800AAD4Cu)) { cpu->pc = 0x800AAD4Cu; return; }  /* stale-static guard */
-    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(cpu);  /* fallthrough to next function */
-    ;  /* label compatibility: C requires a statement after the last label */
-}
-
-void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(CPUState* cpu)
-{
-#if defined(PSX_ENABLE_BLOCK_CYCLES) && (defined(__GNUC__) || defined(__clang__))
-    __attribute__((cleanup(psx_cyc_bb_defer_cleanup))) int _psx_cyc_bb_guard = 1;
-    psx_cyc_bb_defer_begin();
-#endif
-    if (cpu->pc != 0u) {
-        uint32_t _cont = cpu->pc; cpu->pc = 0;
-        switch (_cont) {
-            case 0x800AADA0u: goto block_800AADA0;
-            case 0x800AAD5Cu: goto block_800AAD5C;
-            case 0x800AAD80u: goto block_800AAD80;
-            case 0x800AAD98u: goto block_800AAD98;
-            case 0x800AAD4Cu: break;  /* entry at prologue */
-            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x800AAD4Cu, _cont); return;
-        }
-    }
-    debug_server_log_call_entry(0x800AAD4Cu);
-    /* Address: 0x800AAD4C, Size: 100 bytes, Blocks: 5 */
-
-block_800AAD4C:
-#ifndef PSX_NO_DEBUG_TOOLS
-    debug_server_cyc_observe(0x800AAD4Cu);
-#endif
-#ifdef PSX_COSIM
-    cosim_block(0x800AAD4Cu);
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    if (psx_slice_block(cpu, 0x800AAD4Cu, 4u, 0)) return;
-#endif
-#ifdef PSX_ENABLE_BLOCK_CYCLES
-    psx_icache_fetch(cpu, 0x800AAD4Cu);
 #endif
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x20000000u);
@@ -821446,6 +821236,747 @@ block_800CF710:
     ;  /* label compatibility: C requires a statement after the last label */
 }
 
+/* Overlapping-alias body for host ov_00088000_5B9E4B00_8EAE9B2D_func_80094944: 1 entries */
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80094944(CPUState* cpu, uint32_t entry)
+{
+    if (cpu->pc != 0u) {
+        uint32_t _cont = cpu->pc; cpu->pc = 0;
+        switch (_cont) {
+            case 0x80094974u: goto block_80094974;
+            case 0x80094958u: goto block_80094958;
+            case 0x8009496Cu: goto block_8009496C;
+            case 0x8009494Cu: goto block_8009494C;
+            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x8009494Cu, _cont); return;
+        }
+    }
+    switch (entry) {
+        case 0x8009494Cu: goto block_8009494C;
+        default: cpu->pc = entry; psx_native_bad_entry(cpu, 0x8009494Cu, entry); return;
+    }
+
+block_8009494C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x8009494Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x8009494Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x8009494Cu, 3u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x8009494Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + -24;
+    PGXP_ALU(0x27BDFFE8u, cpu->gpr[29], _pgx1, 0xFFFFFFE8u); }  /* 0x8009494C: 0x27BDFFE8 */
+#ifdef PSX_COSIM
+    cosim_instr(0x8009494Cu);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80094950u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x5u);
+#endif
+    int _bc_80094950 = (cpu->gpr[2] != cpu->gpr[0]);  /* save branch cond before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0xA0000000u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; g_debug_last_store_pc = 0x80094954u; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[29] + 16, cpu->gpr[31]);
+    PGXP_STORE(0xAFBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80094954: 0xAFBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80094954u);
+#endif
+    if (_bc_80094950) {
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+        psx_cyc_bb_defer_flush();
+#endif
+        psx_check_interrupts_at(cpu, 0x80094974u);
+        goto block_80094974;  /* taken */
+    } else {
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+        psx_cyc_bb_defer_flush();
+#endif
+        psx_check_interrupts_at(cpu, 0x80094958u);
+        goto block_80094958;  /* not taken */
+    }
+
+block_80094958:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80094958u);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80094958u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80094958u, 5u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80094958u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    cpu->gpr[2] = 0x800D << 16;  /* 0x800D0000 */
+    PGXP_ALU(0x3C02800Du, cpu->gpr[2], 0u, 0u);  /* 0x80094958: 0x3C02800D */
+#ifdef PSX_COSIM
+    cosim_instr(0x80094958u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[2] + 1120; cpu->gpr[2] = psx_cyc_load_word(cpu, cpu->gpr[2] + 1120, 2, 0x4u);
+    PGXP_LOAD(0x8C420460u, _pgxa, cpu->gpr[2]); }  /* 0x8009495C: 0x8C420460 */
+#ifdef PSX_COSIM
+    cosim_instr(0x8009495Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80094960u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x80094960: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80094960u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x5u);
+#endif
+    int _bc_80094964 = (cpu->gpr[2] == cpu->gpr[0]);  /* save branch cond before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x80094968: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80094968u);
+#endif
+    if (_bc_80094964) {
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+        psx_cyc_bb_defer_flush();
+#endif
+        psx_check_interrupts_at(cpu, 0x80094974u);
+        goto block_80094974;  /* taken */
+    } else {
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+        psx_cyc_bb_defer_flush();
+#endif
+        psx_check_interrupts_at(cpu, 0x8009496Cu);
+        goto block_8009496C;  /* not taken */
+    }
+
+block_8009496C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x8009496Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x8009496Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x8009496Cu, 2u, 0)) return;
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x8009496Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000000u);
+#endif
+    cpu->gpr[31] = 0x80094974u;  /* jal link before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80094970u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x11u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[0]; cpu->gpr[4] = 1305;
+    PGXP_ALU(0x24040519u, cpu->gpr[4], _pgx1, 0x00000519u); }  /* 0x80094970: 0x24040519 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80094970u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, 0x80053DA8u);
+    cpu->pc = 0x80053DA8u; return;  /* CPS jal -> 0x80053DA8 */
+
+block_80094974:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80094974u);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80094974u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80094974u, 4u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80094974u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; cpu->gpr[31] = psx_cyc_load_word(cpu, cpu->gpr[29] + 16, 31, 0x20000000u);
+    PGXP_LOAD(0x8FBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80094974: 0x8FBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80094974u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + 24;
+    PGXP_ALU(0x27BD0018u, cpu->gpr[29], _pgx1, 0x00000018u); }  /* 0x80094978: 0x27BD0018 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80094978u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000001u);
+#endif
+    uint32_t _jt_8009497C = cpu->gpr[31];  /* latch indirect target before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80094980u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x80094980: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80094980u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, _jt_8009497C);
+    cpu->pc = _jt_8009497C; return;  /* CPS: jr $ra */
+    ;  /* label compatibility */
+}
+
+void ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(CPUState* cpu)
+{
+    debug_server_log_call_entry(0x8009494Cu);
+    ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80094944(cpu, 0x8009494Cu);  /* alias entry into host ov_00088000_5B9E4B00_8EAE9B2D_func_80094944 */
+}
+
+/* Overlapping-alias body for host ov_00088000_5B9E4B00_8EAE9B2D_func_80095BC0: 1 entries */
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095BC0(CPUState* cpu, uint32_t entry)
+{
+    if (cpu->pc != 0u) {
+        uint32_t _cont = cpu->pc; cpu->pc = 0;
+        switch (_cont) {
+            case 0x80095BDCu: goto block_80095BDC;
+            case 0x80095BCCu: goto block_80095BCC;
+            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095BCCu, _cont); return;
+        }
+    }
+    switch (entry) {
+        case 0x80095BCCu: goto block_80095BCC;
+        default: cpu->pc = entry; psx_native_bad_entry(cpu, 0x80095BCCu, entry); return;
+    }
+
+block_80095BCC:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80095BCCu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80095BCCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80095BCCu, 4u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095BCCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + -24;
+    PGXP_ALU(0x27BDFFE8u, cpu->gpr[29], _pgx1, 0xFFFFFFE8u); }  /* 0x80095BCC: 0x27BDFFE8 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095BCCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095BD0u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0xA0000000u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; g_debug_last_store_pc = 0x80095BD0u; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[29] + 16, cpu->gpr[31]);
+    PGXP_STORE(0xAFBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80095BD0: 0xAFBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095BD0u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000000u);
+#endif
+    cpu->gpr[31] = 0x80095BDCu;  /* jal link before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x80095BD8: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095BD8u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, 0x8008C4C8u);
+    cpu->pc = 0x8008C4C8u; return;  /* CPS jal -> 0x8008C4C8 */
+
+block_80095BDC:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80095BDCu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80095BDCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80095BDCu, 5u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095BDCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = cpu->gpr[2] << 16;
+    PGXP_ALU(0x00021400u, cpu->gpr[2], _pgx1, 16u); }  /* 0x80095BDC: 0x00021400 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095BDCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095BE0u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; cpu->gpr[31] = psx_cyc_load_word(cpu, cpu->gpr[29] + 16, 31, 0x20000000u);
+    PGXP_LOAD(0x8FBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80095BE0: 0x8FBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095BE0u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (int32_t)cpu->gpr[2] >> 16;
+    PGXP_ALU(0x00021403u, cpu->gpr[2], _pgx1, 16u); }  /* 0x80095BE4: 0x00021403 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095BE4u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000001u);
+#endif
+    uint32_t _jt_80095BE8 = cpu->gpr[31];  /* latch indirect target before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + 24;
+    PGXP_ALU(0x27BD0018u, cpu->gpr[29], _pgx1, 0x00000018u); }  /* 0x80095BEC: 0x27BD0018 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095BECu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, _jt_80095BE8);
+    cpu->pc = _jt_80095BE8; return;  /* CPS: jr $ra */
+    ;  /* label compatibility */
+}
+
+void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BCC(CPUState* cpu)
+{
+    debug_server_log_call_entry(0x80095BCCu);
+    ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095BC0(cpu, 0x80095BCCu);  /* alias entry into host ov_00088000_5B9E4B00_8EAE9B2D_func_80095BC0 */
+}
+
+/* Overlapping-alias body for host ov_00088000_5B9E4B00_8EAE9B2D_func_80095BF0: 1 entries */
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095BF0(CPUState* cpu, uint32_t entry)
+{
+    if (cpu->pc != 0u) {
+        uint32_t _cont = cpu->pc; cpu->pc = 0;
+        switch (_cont) {
+            case 0x80095C0Cu: goto block_80095C0C;
+            case 0x80095BFCu: goto block_80095BFC;
+            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095BFCu, _cont); return;
+        }
+    }
+    switch (entry) {
+        case 0x80095BFCu: goto block_80095BFC;
+        default: cpu->pc = entry; psx_native_bad_entry(cpu, 0x80095BFCu, entry); return;
+    }
+
+block_80095BFC:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80095BFCu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80095BFCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80095BFCu, 4u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095BFCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + -24;
+    PGXP_ALU(0x27BDFFE8u, cpu->gpr[29], _pgx1, 0xFFFFFFE8u); }  /* 0x80095BFC: 0x27BDFFE8 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095BFCu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C00u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0xA0000000u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; g_debug_last_store_pc = 0x80095C00u; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[29] + 16, cpu->gpr[31]);
+    PGXP_STORE(0xAFBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80095C00: 0xAFBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C00u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000000u);
+#endif
+    cpu->gpr[31] = 0x80095C0Cu;  /* jal link before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x80095C08: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C08u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, 0x8008C570u);
+    cpu->pc = 0x8008C570u; return;  /* CPS jal -> 0x8008C570 */
+
+block_80095C0C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80095C0Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80095C0Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80095C0Cu, 5u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C0Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = cpu->gpr[2] << 16;
+    PGXP_ALU(0x00021400u, cpu->gpr[2], _pgx1, 16u); }  /* 0x80095C0C: 0x00021400 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C0Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C10u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; cpu->gpr[31] = psx_cyc_load_word(cpu, cpu->gpr[29] + 16, 31, 0x20000000u);
+    PGXP_LOAD(0x8FBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80095C10: 0x8FBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C10u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (int32_t)cpu->gpr[2] >> 16;
+    PGXP_ALU(0x00021403u, cpu->gpr[2], _pgx1, 16u); }  /* 0x80095C14: 0x00021403 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C14u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000001u);
+#endif
+    uint32_t _jt_80095C18 = cpu->gpr[31];  /* latch indirect target before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + 24;
+    PGXP_ALU(0x27BD0018u, cpu->gpr[29], _pgx1, 0x00000018u); }  /* 0x80095C1C: 0x27BD0018 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C1Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, _jt_80095C18);
+    cpu->pc = _jt_80095C18; return;  /* CPS: jr $ra */
+    ;  /* label compatibility */
+}
+
+void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BFC(CPUState* cpu)
+{
+    debug_server_log_call_entry(0x80095BFCu);
+    ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095BF0(cpu, 0x80095BFCu);  /* alias entry into host ov_00088000_5B9E4B00_8EAE9B2D_func_80095BF0 */
+}
+
+/* Overlapping-alias body for host ov_00088000_5B9E4B00_8EAE9B2D_func_80095C20: 1 entries */
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095C20(CPUState* cpu, uint32_t entry)
+{
+    if (cpu->pc != 0u) {
+        uint32_t _cont = cpu->pc; cpu->pc = 0;
+        switch (_cont) {
+            case 0x80095C3Cu: goto block_80095C3C;
+            case 0x80095C2Cu: goto block_80095C2C;
+            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095C2Cu, _cont); return;
+        }
+    }
+    switch (entry) {
+        case 0x80095C2Cu: goto block_80095C2C;
+        default: cpu->pc = entry; psx_native_bad_entry(cpu, 0x80095C2Cu, entry); return;
+    }
+
+block_80095C2C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80095C2Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80095C2Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80095C2Cu, 4u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C2Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + -24;
+    PGXP_ALU(0x27BDFFE8u, cpu->gpr[29], _pgx1, 0xFFFFFFE8u); }  /* 0x80095C2C: 0x27BDFFE8 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C2Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C30u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0xA0000000u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; g_debug_last_store_pc = 0x80095C30u; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[29] + 16, cpu->gpr[31]);
+    PGXP_STORE(0xAFBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80095C30: 0xAFBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C30u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000000u);
+#endif
+    cpu->gpr[31] = 0x80095C3Cu;  /* jal link before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x80095C38: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C38u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, 0x8008C610u);
+    cpu->pc = 0x8008C610u; return;  /* CPS jal -> 0x8008C610 */
+
+block_80095C3C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80095C3Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80095C3Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80095C3Cu, 5u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C3Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = cpu->gpr[2] << 16;
+    PGXP_ALU(0x00021400u, cpu->gpr[2], _pgx1, 16u); }  /* 0x80095C3C: 0x00021400 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C3Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C40u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; cpu->gpr[31] = psx_cyc_load_word(cpu, cpu->gpr[29] + 16, 31, 0x20000000u);
+    PGXP_LOAD(0x8FBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80095C40: 0x8FBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C40u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (int32_t)cpu->gpr[2] >> 16;
+    PGXP_ALU(0x00021403u, cpu->gpr[2], _pgx1, 16u); }  /* 0x80095C44: 0x00021403 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C44u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000001u);
+#endif
+    uint32_t _jt_80095C48 = cpu->gpr[31];  /* latch indirect target before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + 24;
+    PGXP_ALU(0x27BD0018u, cpu->gpr[29], _pgx1, 0x00000018u); }  /* 0x80095C4C: 0x27BD0018 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C4Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, _jt_80095C48);
+    cpu->pc = _jt_80095C48; return;  /* CPS: jr $ra */
+    ;  /* label compatibility */
+}
+
+void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C2C(CPUState* cpu)
+{
+    debug_server_log_call_entry(0x80095C2Cu);
+    ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095C20(cpu, 0x80095C2Cu);  /* alias entry into host ov_00088000_5B9E4B00_8EAE9B2D_func_80095C20 */
+}
+
+/* Overlapping-alias body for host ov_00088000_5B9E4B00_8EAE9B2D_func_80095C50: 1 entries */
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095C50(CPUState* cpu, uint32_t entry)
+{
+    if (cpu->pc != 0u) {
+        uint32_t _cont = cpu->pc; cpu->pc = 0;
+        switch (_cont) {
+            case 0x80095C6Cu: goto block_80095C6C;
+            case 0x80095C5Cu: goto block_80095C5C;
+            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x80095C5Cu, _cont); return;
+        }
+    }
+    switch (entry) {
+        case 0x80095C5Cu: goto block_80095C5C;
+        default: cpu->pc = entry; psx_native_bad_entry(cpu, 0x80095C5Cu, entry); return;
+    }
+
+block_80095C5C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80095C5Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80095C5Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80095C5Cu, 4u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C5Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + -24;
+    PGXP_ALU(0x27BDFFE8u, cpu->gpr[29], _pgx1, 0xFFFFFFE8u); }  /* 0x80095C5C: 0x27BDFFE8 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C5Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C60u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0xA0000000u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; g_debug_last_store_pc = 0x80095C60u; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[29] + 16, cpu->gpr[31]);
+    PGXP_STORE(0xAFBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80095C60: 0xAFBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C60u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000000u);
+#endif
+    cpu->gpr[31] = 0x80095C6Cu;  /* jal link before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x80095C68: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C68u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, 0x8008C6B8u);
+    cpu->pc = 0x8008C6B8u; return;  /* CPS jal -> 0x8008C6B8 */
+
+block_80095C6C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x80095C6Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x80095C6Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x80095C6Cu, 5u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C6Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = cpu->gpr[2] << 16;
+    PGXP_ALU(0x00021400u, cpu->gpr[2], _pgx1, 16u); }  /* 0x80095C6C: 0x00021400 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C6Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x80095C70u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; cpu->gpr[31] = psx_cyc_load_word(cpu, cpu->gpr[29] + 16, 31, 0x20000000u);
+    PGXP_LOAD(0x8FBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x80095C70: 0x8FBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C70u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (int32_t)cpu->gpr[2] >> 16;
+    PGXP_ALU(0x00021403u, cpu->gpr[2], _pgx1, 16u); }  /* 0x80095C74: 0x00021403 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C74u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000001u);
+#endif
+    uint32_t _jt_80095C78 = cpu->gpr[31];  /* latch indirect target before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + 24;
+    PGXP_ALU(0x27BD0018u, cpu->gpr[29], _pgx1, 0x00000018u); }  /* 0x80095C7C: 0x27BD0018 */
+#ifdef PSX_COSIM
+    cosim_instr(0x80095C7Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, _jt_80095C78);
+    cpu->pc = _jt_80095C78; return;  /* CPS: jr $ra */
+    ;  /* label compatibility */
+}
+
+void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C5C(CPUState* cpu)
+{
+    debug_server_log_call_entry(0x80095C5Cu);
+    ov_00088000_5B9E4B00_8EAE9B2D_alias_body_80095C50(cpu, 0x80095C5Cu);  /* alias entry into host ov_00088000_5B9E4B00_8EAE9B2D_func_80095C50 */
+}
+
 /* Overlapping-alias body for host ov_00088000_5B9E4B00_8EAE9B2D_func_800A64C0: 1 entries */
 void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_800A64C0(CPUState* cpu, uint32_t entry)
 {
@@ -822361,6 +822892,319 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_800A652C(CPUState* cpu)
 {
     debug_server_log_call_entry(0x800A652Cu);
     ov_00088000_5B9E4B00_8EAE9B2D_alias_body_800A64C0(cpu, 0x800A652Cu);  /* alias entry into host ov_00088000_5B9E4B00_8EAE9B2D_func_800A64C0 */
+}
+
+/* Overlapping-alias body for host ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD3C: 1 entries */
+void ov_00088000_5B9E4B00_8EAE9B2D_alias_body_800AAD3C(CPUState* cpu, uint32_t entry)
+{
+    if (cpu->pc != 0u) {
+        uint32_t _cont = cpu->pc; cpu->pc = 0;
+        switch (_cont) {
+            case 0x800AADA0u: goto block_800AADA0;
+            case 0x800AAD5Cu: goto block_800AAD5C;
+            case 0x800AAD80u: goto block_800AAD80;
+            case 0x800AAD98u: goto block_800AAD98;
+            case 0x800AAD4Cu: goto block_800AAD4C;
+            default: cpu->pc = _cont; psx_native_bad_entry(cpu, 0x800AAD4Cu, _cont); return;
+        }
+    }
+    switch (entry) {
+        case 0x800AAD4Cu: goto block_800AAD4C;
+        default: cpu->pc = entry; psx_native_bad_entry(cpu, 0x800AAD4Cu, entry); return;
+    }
+
+block_800AAD4C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x800AAD4Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x800AAD4Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x800AAD4Cu, 4u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AAD4Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + -24;
+    PGXP_ALU(0x27BDFFE8u, cpu->gpr[29], _pgx1, 0xFFFFFFE8u); }  /* 0x800AAD4C: 0x27BDFFE8 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD4Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AAD50u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0xA0000000u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; g_debug_last_store_pc = 0x800AAD50u; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[29] + 16, cpu->gpr[31]);
+    PGXP_STORE(0xAFBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x800AAD50: 0xAFBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD50u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x9u);
+#endif
+    int _bc_800AAD54 = (cpu->gpr[3] == cpu->gpr[0]);  /* save branch cond before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x14u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[4] + 114; g_debug_last_store_pc = 0x800AAD58u; psx_store_cycle_barrier(); cpu->write_half(cpu->gpr[4] + 114, (uint16_t)cpu->gpr[2]);
+    PGXP_STORE(0xA4820072u, _pgxa, cpu->gpr[2]); }  /* 0x800AAD58: 0xA4820072 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD58u);
+#endif
+    if (_bc_800AAD54) {
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+        psx_cyc_bb_defer_flush();
+#endif
+        psx_check_interrupts_at(cpu, 0x800AAD80u);
+        goto block_800AAD80;  /* taken */
+    } else {
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+        psx_cyc_bb_defer_flush();
+#endif
+        psx_check_interrupts_at(cpu, 0x800AAD5Cu);
+        goto block_800AAD5C;  /* not taken */
+    }
+
+block_800AAD5C:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x800AAD5Cu);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x800AAD5Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x800AAD5Cu, 9u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AAD5Cu);
+#endif
+    { uint32_t _pgxa = cpu->gpr[3]; cpu->gpr[2] = psx_cyc_load_word(cpu, cpu->gpr[3], 2, 0x8u);
+    PGXP_LOAD(0x8C620000u, _pgxa, cpu->gpr[2]); }  /* 0x800AAD5C: 0x8C620000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD5Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AAD60u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x800AAD60: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD60u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x44u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[6]; g_debug_last_store_pc = 0x800AAD64u; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[6], cpu->gpr[2]);
+    PGXP_STORE(0xACC20000u, _pgxa, cpu->gpr[2]); }  /* 0x800AAD64: 0xACC20000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD64u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[3] + 4; cpu->gpr[2] = psx_cyc_load_word(cpu, cpu->gpr[3] + 4, 2, 0x8u);
+    PGXP_LOAD(0x8C620004u, _pgxa, cpu->gpr[2]); }  /* 0x800AAD68: 0x8C620004 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD68u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x800AAD6C: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD6Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AAD70u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x44u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[6] + 4; g_debug_last_store_pc = 0x800AAD70u; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[6] + 4, cpu->gpr[2]);
+    PGXP_STORE(0xACC20004u, _pgxa, cpu->gpr[2]); }  /* 0x800AAD70: 0xACC20004 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD70u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[3] + 8; cpu->gpr[2] = psx_cyc_load_word(cpu, cpu->gpr[3] + 8, 2, 0x8u);
+    PGXP_LOAD(0x8C620008u, _pgxa, cpu->gpr[2]); }  /* 0x800AAD74: 0x8C620008 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD74u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x800AAD78: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD78u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x44u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[6] + 8; g_debug_last_store_pc = 0x800AAD7Cu; psx_store_cycle_barrier(); cpu->write_word(cpu->gpr[6] + 8, cpu->gpr[2]);
+    PGXP_STORE(0xACC20008u, _pgxa, cpu->gpr[2]); }  /* 0x800AAD7C: 0xACC20008 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD7Cu);
+#endif
+    /* fall through to block_800AAD80 */
+
+block_800AAD80:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x800AAD80u);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x800AAD80u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x800AAD80u, 6u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AAD80u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    cpu->gpr[2] = 0x8008 << 16;  /* 0x80080000 */
+    PGXP_ALU(0x3C028008u, cpu->gpr[2], 0u, 0u);  /* 0x800AAD80: 0x3C028008 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD80u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[2] + 13496; cpu->gpr[3] = psx_cyc_load_word(cpu, cpu->gpr[2] + 13496, 3, 0x4u);
+    PGXP_LOAD(0x8C4334B8u, _pgxa, cpu->gpr[3]); }  /* 0x800AAD84: 0x8C4334B8 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD84u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    cpu->gpr[2] = 0x800B << 16;  /* 0x800B0000 */
+    PGXP_ALU(0x3C02800Bu, cpu->gpr[2], 0u, 0u);  /* 0x800AAD88: 0x3C02800B */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD88u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x4u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = cpu->gpr[2] + -23048;
+    PGXP_ALU(0x2442A5F8u, cpu->gpr[2], _pgx1, 0xFFFFA5F8u); }  /* 0x800AAD8C: 0x2442A5F8 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD8Cu);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AAD90u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0xCu);
+#endif
+    int _bc_800AAD90 = (cpu->gpr[3] == cpu->gpr[2]);  /* save branch cond before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x800AAD94: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD94u);
+#endif
+    if (_bc_800AAD90) {
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+        psx_cyc_bb_defer_flush();
+#endif
+        psx_check_interrupts_at(cpu, 0x800AADA0u);
+        goto block_800AADA0;  /* taken */
+    } else {
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+        psx_cyc_bb_defer_flush();
+#endif
+        psx_check_interrupts_at(cpu, 0x800AAD98u);
+        goto block_800AAD98;  /* not taken */
+    }
+
+block_800AAD98:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x800AAD98u);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x800AAD98u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x800AAD98u, 2u, 0)) return;
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AAD98u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000000u);
+#endif
+    cpu->gpr[31] = 0x800AADA0u;  /* jal link before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x800AAD9C: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AAD9Cu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, 0x800AAE30u);
+    cpu->pc = 0x800AAE30u; return;  /* CPS jal -> 0x800AAE30 */
+
+block_800AADA0:
+#ifndef PSX_NO_DEBUG_TOOLS
+    debug_server_cyc_observe(0x800AADA0u);
+#endif
+#ifdef PSX_COSIM
+    cosim_block(0x800AADA0u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    if (psx_slice_block(cpu, 0x800AADA0u, 4u, 0)) return;
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_icache_fetch(cpu, 0x800AADA0u);
+#endif
+    { uint32_t _pgxa = cpu->gpr[29] + 16; cpu->gpr[31] = psx_cyc_load_word(cpu, cpu->gpr[29] + 16, 31, 0x20000000u);
+    PGXP_LOAD(0x8FBF0010u, _pgxa, cpu->gpr[31]); }  /* 0x800AADA0: 0x8FBF0010 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AADA0u);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x20000000u);
+#endif
+    { uint32_t _pgx1 = cpu->gpr[29]; cpu->gpr[29] = cpu->gpr[29] + 24;
+    PGXP_ALU(0x27BD0018u, cpu->gpr[29], _pgx1, 0x00000018u); }  /* 0x800AADA4: 0x27BD0018 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AADA4u);
+#endif
+    #ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x80000001u);
+#endif
+    uint32_t _jt_800AADA8 = cpu->gpr[31];  /* latch indirect target before delay slot */
+    /* delay slot (always executes) */
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_step(cpu, 0x1u);
+#endif
+    /* nop */  /* 0x800AADAC: 0x00000000 */
+#ifdef PSX_COSIM
+    cosim_instr(0x800AADACu);
+#endif
+#ifdef PSX_ENABLE_BLOCK_CYCLES
+    psx_cyc_bb_defer_flush();
+#endif
+    psx_check_interrupts_at(cpu, _jt_800AADA8);
+    cpu->pc = _jt_800AADA8; return;  /* CPS: jr $ra */
+    ;  /* label compatibility */
+}
+
+void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(CPUState* cpu)
+{
+    debug_server_log_call_entry(0x800AAD4Cu);
+    ov_00088000_5B9E4B00_8EAE9B2D_alias_body_800AAD3C(cpu, 0x800AAD4Cu);  /* alias entry into host ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD3C */
 }
 
 
@@ -834054,25 +834898,25 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_80094934(CPUState* cpu)
     ov_00088000_5B9E4B00_8EAE9B2D_func_80094910(cpu);
 }
 
-/* CPS block resume entry owned by 0x8009494C. */
+/* CPS block resume entry owned by 0x80094944. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80094958(CPUState* cpu)
 {
     cpu->pc = 0x80094958u;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_80094944(cpu);
 }
 
-/* CPS block resume entry owned by 0x8009494C. */
+/* CPS block resume entry owned by 0x80094944. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_8009496C(CPUState* cpu)
 {
     cpu->pc = 0x8009496Cu;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_80094944(cpu);
 }
 
-/* CPS block resume entry owned by 0x8009494C. */
+/* CPS block resume entry owned by 0x80094944. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80094974(CPUState* cpu)
 {
     cpu->pc = 0x80094974u;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_8009494C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_80094944(cpu);
 }
 
 /* CPS block resume entry owned by 0x80094984. */
@@ -835748,32 +836592,32 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BB0(CPUState* cpu)
     ov_00088000_5B9E4B00_8EAE9B2D_func_80095A94(cpu);
 }
 
-/* CPS block resume entry owned by 0x80095BCC. */
+/* CPS block resume entry owned by 0x80095BC0. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095BDC(CPUState* cpu)
 {
     cpu->pc = 0x80095BDCu;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095BCC(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_80095BC0(cpu);
 }
 
-/* CPS block resume entry owned by 0x80095BFC. */
+/* CPS block resume entry owned by 0x80095BF0. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C0C(CPUState* cpu)
 {
     cpu->pc = 0x80095C0Cu;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095BFC(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_80095BF0(cpu);
 }
 
-/* CPS block resume entry owned by 0x80095C2C. */
+/* CPS block resume entry owned by 0x80095C20. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C3C(CPUState* cpu)
 {
     cpu->pc = 0x80095C3Cu;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095C2C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_80095C20(cpu);
 }
 
-/* CPS block resume entry owned by 0x80095C5C. */
+/* CPS block resume entry owned by 0x80095C50. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_80095C6C(CPUState* cpu)
 {
     cpu->pc = 0x80095C6Cu;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_80095C5C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_80095C50(cpu);
 }
 
 /* CPS block resume entry owned by 0x80095C80. */
@@ -856321,32 +857165,32 @@ void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD18(CPUState* cpu)
     ov_00088000_5B9E4B00_8EAE9B2D_func_800AAC64(cpu);
 }
 
-/* CPS block resume entry owned by 0x800AAD4C. */
+/* CPS block resume entry owned by 0x800AAD3C. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD5C(CPUState* cpu)
 {
     cpu->pc = 0x800AAD5Cu;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD3C(cpu);
 }
 
-/* CPS block resume entry owned by 0x800AAD4C. */
+/* CPS block resume entry owned by 0x800AAD3C. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD80(CPUState* cpu)
 {
     cpu->pc = 0x800AAD80u;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD3C(cpu);
 }
 
-/* CPS block resume entry owned by 0x800AAD4C. */
+/* CPS block resume entry owned by 0x800AAD3C. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD98(CPUState* cpu)
 {
     cpu->pc = 0x800AAD98u;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD3C(cpu);
 }
 
-/* CPS block resume entry owned by 0x800AAD4C. */
+/* CPS block resume entry owned by 0x800AAD3C. */
 void ov_00088000_5B9E4B00_8EAE9B2D_func_800AADA0(CPUState* cpu)
 {
     cpu->pc = 0x800AADA0u;
-    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD4C(cpu);
+    ov_00088000_5B9E4B00_8EAE9B2D_func_800AAD3C(cpu);
 }
 
 /* CPS block resume entry owned by 0x800AADB0. */
