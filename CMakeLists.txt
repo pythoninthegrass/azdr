@@ -38,6 +38,8 @@ psxrecomp_add_game_runtime(psx-runtime
     WINDOW_TITLE "Azure Dreams"
     DEFAULT_GAME_CONFIG_PATH "game.toml"
     MAX_PLAYERS 1
+    # No Azure Dreams icon exists; NONE skips the framework's PSXRecomp default.
+    APP_ICON NONE
     # LAUNCHER_BOXART "${CMAKE_CURRENT_SOURCE_DIR}/launcher_assets/img/boxart.tga"
     # Committed game C (psxrecomp_cli.py generate; git add generated). Release
     # CI configures with -DPSXRECOMP_REQUIRE_GAME_C=ON so a checkout without
