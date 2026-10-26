@@ -13,9 +13,8 @@
 
 import platform
 import sys
-from pathlib import Path
-
 from decouple import config
+from pathlib import Path
 
 
 def default_install_dir(version: str) -> str:

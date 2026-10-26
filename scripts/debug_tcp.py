@@ -8,8 +8,6 @@ one JSON object back on the same connection. A persistent socket is kept
 across calls; every request still gets a monotonic `id`.
 """
 
-from __future__ import annotations
-
 import json
 import socket
 from dataclasses import dataclass

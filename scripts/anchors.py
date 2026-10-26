@@ -62,9 +62,8 @@ Note:
 import shutil
 import sys
 import time
-from pathlib import Path
-
 from decouple import config
+from pathlib import Path
 from sh import ErrorReturnCode
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -138,7 +137,7 @@ def prepare_card_dir(fixture: Path, dest: Path) -> None:
 
 def stop_debug_port_holder() -> None:
     """Kill any process already listening on DEBUG_PORT so a cold boot owns the port."""
-    from sh import lsof, kill
+    from sh import lsof, kill   # noqa
 
     try:
         pids = lsof("-ti", f"tcp:{DEBUG_PORT}", "-sTCP:LISTEN").split()
