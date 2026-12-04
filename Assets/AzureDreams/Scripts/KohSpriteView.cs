@@ -1,0 +1,1240 @@
+using AzureDreams.Core;
+using System.Collections.Generic;
+using UnityEngine;
+namespace AzureDreamsReimagined
+{
+    /// <summary>Camera-relative locomotion using the recovered PS1 body frames.</summary>
+    [DefaultExecutionOrder(10)]
+    public sealed partial class KohSpriteView : MonoBehaviour
+    {
+        private const int CellSize = 64;
+        private const int FramesPerCycle = 8;
+        private const int AtlasColumns = 17;
+        private const int AtlasRows = 5;
+        private const float RetailPixelsPerUnit = 48f;
+        private const int EquipmentSwords = 12;
+        private const int EquipmentWands = 9;
+        private const int EquipmentShields = 11;
+        private const int EquipmentRows = EquipmentSwords + EquipmentWands + EquipmentShields;
+        // Dark Shield (12), Gold Shield (13) and Demon Hunter Shield (14, Scorch row in blue) have their own 5x1 atlases (Tower/KohDarkShield: Diamond row in dark
+        // violet; Tower/KohGoldShield: Copper row in gold). Their _shieldRow is -2 - index.
+        private static readonly string[] CustomShieldAtlases = { "Tower/KohDarkShield", "Tower/KohGoldShield", "Tower/KohDemonHunterShield" };
+        private const int FirstCustomShieldSubtype = 12;
+        private readonly Texture2D[] _customShieldAtlas = new Texture2D[CustomShieldAtlases.Length];
+        private readonly Sprite[][] _customShieldFrames = new Sprite[CustomShieldAtlases.Length][];
+        // Original groups 0–4 contain front, front diagonal, side, rear diagonal and rear.
+        private static readonly int[] AtlasRowByOctant = { 4, 3, 2, 1, 0, 1, 2, 3 };
+
+        // Pixel shifts of the cap relative to the idle frame, measured in the source atlas.
+        // Matching a fixed body feature leaves the changing silhouette of the stride intact.
+        private static readonly Vector2Int[,] RunPivotOffsets =
+        {
+            { new(0, 1), new(0, 0), new(0, 0), new(0, 1), new(1, 1), new(0, 0), new(0, 0), new(0, 1) },
+            { new(-1, 1), new(-1, -1), new(0, 0), new(0, 0), new(0, 1), new(0, 0), new(0, 0), new(0, 0) },
+            { new(0, 0), new(0, -2), new(0, -2), new(0, -1), new(-1, 0), new(0, -2), new(-1, -2), new(0, -1) },
+            { new(0, 0), new(0, -2), new(0, -1), new(0, -1), new(-1, 1), new(-1, -2), new(-1, -1), new(0, -1) },
+            { new(0, 1), new(0, -1), new(0, -1), new(0, -1), new(-1, 1), new(0, -2), new(0, -1), new(0, -1) }
+        };
+
+        internal bool HasRetailRun => _retailFrames != null;
+        /// <summary>How far Koh sinks into shallow water (town stream); the part below the surface is clipped.</summary>
+        internal float WadeDepth;
+        private bool _reversed;
+        internal void PresentReversal(bool reversed) => _reversed = reversed;
+
+        [SerializeField] private Texture2D _sheet;
+        [SerializeField] private Texture2D _retailLocomotion;
+        private Sprite[] _retailFrames;
+        private Texture2D _reimaginedLocomotionAtlas;
+        private Sprite[] _reimaginedLocomotionFrames;
+        private ReimaginedLocomotionLayout _reimaginedLocomotionLayout;
+        private int _locomotionPoseIndex;
+
+        [System.Serializable]
+        private sealed class ReimaginedLocomotionLayout
+        {
+            public int cellSize;
+            public float pixelsPerUnit;
+            public float pivotY;
+            public float[] pivotX;
+            public int rows;
+            public int[] rowByOctant;
+            public float walkRate;
+            public float runRate;
+        }
+        [System.Serializable]
+        private sealed class RetailGrounding
+        {
+            public int[] locomotion;
+            public int[] attack;
+            public int[] lift;
+            public int[] sleep;
+        }
+
+        private RetailGrounding _grounding;
+        private readonly Dictionary<Sprite, float> _soleClearances = new();
+        [SerializeField] private Texture2D _attackAtlas;
+        private Sprite[] _attackFrames;
+        private Texture2D _sleepAtlas;
+        private Sprite[] _sleepFrames;
+        private bool _sleeping;
+        [System.Serializable] private sealed class BathTimings { public int columns; public int[] enter, soak, exit; }
+        private BathTimings _bathTimings;
+        private Texture2D _bathAtlas;
+        private Sprite[] _bathFrames;
+        private Sprite _bathPose;
+        private int _bathPoseIndex = -1;
+        [System.Serializable] private sealed class BikeSequence { public int[] frames, ticks; }
+        [System.Serializable] private sealed class BikeRiderBank { public int frameCount; public BikeSequence[] directions; }
+        private BikeRiderBank _bikeBank;
+        private Sprite[] _bikeRiderFrames;
+        private Texture2D _bikeRiderAtlas;
+        private bool _ridingBike;
+        internal void PresentBike(bool riding) => _ridingBike = riding;
+        // The rider clip alternates two frames every 2 ticks (30 Hz) and the second sits 1 native px lower:
+        // that is Koh's vibration on the Aura Bike. Koh keeps 70% of it; the bike takes half of the original.
+        private const float BikeShakeKohReduction = 0.3f, BikeShakeBikeShare = 0.5f;
+        internal static bool BikeShakeOdd => Time.time * 60f % 4f >= 2f;
+        internal float BikeShakeBikeUnits => BikeShakeBikeShare * _visualUnitsPerPixel;
+        private bool PresentBikeFrame(int octant)
+        {
+            if (_bikeRiderFrames == null)
+            {
+                var image=Resources.Load<TextAsset>("Town/AuraBike/Rider");
+                // Separate names for the two TextAssets avoid Resources ambiguity.
+                var data=Resources.Load<TextAsset>("Town/AuraBike/RiderTimings");
+                if(!image || !data) return false;
+                _bikeBank=JsonUtility.FromJson<BikeRiderBank>(data.text);
+                _bikeRiderAtlas=new Texture2D(2,2,TextureFormat.RGBA32,false){filterMode=FilterMode.Point};
+                if(!_bikeRiderAtlas.LoadImage(image.bytes,true)) return false;
+                _bikeRiderFrames=new Sprite[_bikeBank.frameCount];
+                for(int i=0;i<_bikeRiderFrames.Length;i++)
+                    _bikeRiderFrames[i]=Sprite.Create(_bikeRiderAtlas,new Rect(i%8*96,_bikeRiderAtlas.height-(i/8+1)*96,96,96),new Vector2(.5f,27f/96),RetailPixelsPerUnit,0,SpriteMeshType.FullRect);
+            }
+            int direction=(6-octant)&7;
+            var seq=_bikeBank.directions[direction];int total=0;foreach(int ticks in seq.ticks)total+=ticks;
+            float phase=Time.time*60f%Mathf.Max(1,total);int entry=0;
+            while(entry+1<seq.frames.Length && phase>=seq.ticks[entry])phase-=seq.ticks[entry++];
+            int frameIndex = seq.frames[entry];
+            _renderer.sprite = HdPoseFrame("rider", frameIndex, 8, 2, 96, RetailPixelsPerUnit,
+                new Vector2(48f, 27f)) ?? _bikeRiderFrames[frameIndex];
+            _renderer.flipX=direction is >=3 and <=5;
+            return true;
+        }
+        internal float PresentBath(int phase, float elapsed)
+        {
+            if (phase < 0) { _bathPose = null; _bathPoseIndex = -1; return 0f; }
+            if (_bathFrames == null)
+            {
+                var image = Resources.Load<TextAsset>("Town/Retail/koh-bath");
+                var json = Resources.Load<TextAsset>("Town/Retail/koh-bath-timings");
+                if (!image || !json) return 0f;
+                _bathTimings = JsonUtility.FromJson<BathTimings>(json.text);
+                _bathAtlas = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+                if (!_bathAtlas.LoadImage(image.bytes, true)) return 0f;
+                _bathFrames = new Sprite[_bathTimings.columns * 3];
+                for (int row = 0; row < 3; row++)
+                for (int col = 0; col < _bathTimings.columns; col++)
+                    _bathFrames[row * _bathTimings.columns + col] = Sprite.Create(_bathAtlas,
+                        new Rect(col * 96, (2 - row) * 96, 96, 96), new Vector2(.5f, 27f / 96f),
+                        RetailPixelsPerUnit, 0, SpriteMeshType.FullRect);
+            }
+            var durations = phase == 0 ? _bathTimings.enter : phase == 1 ? _bathTimings.soak : _bathTimings.exit;
+            int total = 0; foreach (int duration in durations) total += duration;
+            int tick = Mathf.Min(total - 1, Mathf.FloorToInt(elapsed * 60f));
+            int frame = 0;
+            while (frame < durations.Length - 1 && tick >= durations[frame]) tick -= durations[frame++];
+            int index = phase * _bathTimings.columns + frame;
+            _bathPoseIndex = index;
+            _bathPose = _bathFrames[index];
+            return total / 60f;
+        }
+        [System.Serializable] private sealed class WarmingTimings { public int columns; public int[] sit, warm, stand; }
+        private WarmingTimings _warmingTimings;
+        private Texture2D _warmingAtlas;
+        private Sprite[] _warmingFrames;
+        private int _warmingPhase = -1;
+        private float _warmingStarted;
+
+        internal void PresentWarming(bool warming)
+        {
+            if (warming && _warmingPhase is 0 or 1 || !warming && _warmingPhase < 0) return;
+            if (warming && !LoadWarmingFrames()) return;
+            _warmingPhase = warming ? 0 : 2;
+            _warmingStarted = Time.unscaledTime;
+        }
+
+        private bool LoadWarmingFrames()
+        {
+            if (_warmingFrames != null) return true;
+            var image = AssetMode.Load<TextAsset>("Tower/koh-retail-warming");
+            // The timing file uses a separate resource name to avoid TextAsset ambiguity.
+            var json = AssetMode.Load<TextAsset>("Tower/koh-retail-warming-timings");
+            if (!image || !json) return false;
+            _warmingTimings = JsonUtility.FromJson<WarmingTimings>(json.text);
+            if (_warmingAtlas) Destroy(_warmingAtlas);
+            _warmingAtlas = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+            { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            if (!_warmingAtlas.LoadImage(image.bytes, true)) return false;
+            var frames = new Sprite[_warmingTimings.columns * 3];
+            for (int row = 0; row < 3; row++)
+            for (int col = 0; col < _warmingTimings.columns; col++)
+                frames[row * _warmingTimings.columns + col] = Sprite.Create(_warmingAtlas,
+                    new Rect(col * CellSize, (2 - row) * CellSize, CellSize, CellSize),
+                    new Vector2(0.5f, 11f / CellSize), RetailPixelsPerUnit, 0, SpriteMeshType.FullRect);
+            _warmingFrames = frames;
+            return true;
+        }
+
+        /// <summary>
+        /// Decodes the tower-only Koh banks (hit, collapse/sleep, egg warming) ahead of time.
+        /// They used to be PNG-decoded the first time Koh got hit or fell asleep, i.e. in the
+        /// middle of a fight, which showed up as a one-off frame hitch.
+        /// </summary>
+        internal void PrewarmTowerFrames()
+        {
+            if (!_hitFramesRequested) LoadHitFrames();
+            LoadSleepFrames();
+            LoadWarmingFrames();
+        }
+
+        private bool PresentWarmingFrame()
+        {
+            if (_warmingPhase < 0 || _warmingFrames == null) return false;
+            int[] timings = _warmingPhase == 0 ? _warmingTimings.sit :
+                _warmingPhase == 1 ? _warmingTimings.warm : _warmingTimings.stand;
+            int ticks = Mathf.FloorToInt((Time.unscaledTime - _warmingStarted) * 60f);
+            int total = 0;
+            foreach (int duration in timings) total += duration;
+            if (ticks >= total && _warmingPhase != 1)
+            {
+                _warmingPhase = _warmingPhase == 0 ? 1 : -1;
+                _warmingStarted = Time.unscaledTime;
+                return PresentWarmingFrame();
+            }
+            ticks %= total;
+            int column = 0;
+            while (column < timings.Length - 1 && ticks >= timings[column]) ticks -= timings[column++];
+            _renderer.flipX = false; // Retail warming is a single, unmirrored animation.
+            int index = _warmingPhase * _warmingTimings.columns + column;
+            _renderer.sprite = HdPoseFrame("warming", index, _warmingTimings.columns, 3, CellSize,
+                RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f)) ?? _warmingFrames[index];
+            return true;
+        }
+        private float _sleepStartedAt;
+        private const int SleepColumns = 8;
+        private const int HitColumns = 9;
+        private Texture2D _hitAtlas;
+        private Sprite[] _hitFrames;
+        private bool _hitFramesRequested;
+        [SerializeField] private Texture2D _liftAtlas;
+        private Sprite[] _liftFrames;
+        private bool _lifting;
+        private bool _swimming;
+        private bool _dining;
+        private bool _diningEating;
+        private float _diningStartedAt;
+        private Texture2D _diningAtlas;
+        private Sprite[] _diningFrames;
+        private const int DiningCell = 80;
+        private const int DiningColumns = 8;
+        private bool _inTown;
+        private float PlaybackSpeed => _inTown ? 1f : TowerGameController.TowerAnimationSpeed;
+        private float _framingScale = 1f;
+        private float _uprightHeightScale = 1f;
+        private float _visualUnitsPerPixel = 1f / RetailPixelsPerUnit;
+        private Camera _gameplayCamera;
+        private Sprite _bagPose;
+        private bool _bagPoseFlip;
+
+        internal void ConfigurePresentation(Camera camera, bool inTown, float framingScale, float cameraPitch)
+        {
+            _gameplayCamera = camera;
+            _inTown = inTown;
+            _framingScale = framingScale;
+            // _uprightHeightScale is kept for LiftHandPosition's town-only hand offset below,
+            // but it must NOT scale Koh's own sprite: that stretched his height by 1/cos(pitch)
+            // (about 1.8x at the tower's 56.25 degree pitch), tall enough to poke through
+            // ceiling beams and wall decorations that were sized for his authored height.
+            // A Y-axis billboard's screen height is genuinely foreshortened at a steep pitch,
+            // but the retail game never corrected for that, so Koh's own scale must stay
+            // exactly his authored size here.
+            _uprightHeightScale = 1f / Mathf.Cos(cameraPitch * Mathf.Deg2Rad);
+            if (_renderer)
+            {
+                _baseVisualScale ??= _renderer.transform.localScale;
+                _baseVisualPosition ??= _renderer.transform.localPosition;
+                var scale = _baseVisualScale.Value * _framingScale;
+                _renderer.transform.localScale = scale;
+                _visualUnitsPerPixel = scale.y / RetailPixelsPerUnit;
+            }
+        }
+
+        internal void SetBagPose(Sprite pose, bool flip) => SetBagPose(pose, flip, -1);
+        private int _bagPoseHdIndex = -1;
+        internal void SetBagPose(Sprite pose, bool flip, int hdFrameIndex)
+        {
+            _bagPose = pose;
+            _bagPoseHdIndex = pose ? hdFrameIndex : -1;
+            _bagPoseFlip = flip;
+        }
+        private float _liftStartedAt;
+        private const int LiftColumns = 19;
+        private const float LiftDuration = 0.28f;
+        private const int HeldIdleColumn = 6;
+        private const int HeldWalkColumn = 7;
+        private const int PushColumn = 16;
+        private static readonly int[,] HeldWalkHandRisePixels =
+        {
+            { -5, 1, 2, 1, -5, 1, 2, 1 },
+            { -4, 5, 6, 5, -4, 5, 6, 5 },
+            { -3, 5, 7, 5, -3, 5, 7, 5 },
+            { -3, 6, 7, 6, -3, 6, 7, 6 },
+            { -2, 7, 8, 7, -2, 7, 8, 7 }
+        };
+        // Held walk: both strides. Columns 7..11 are the original stride; 12..14 are the
+        // same poses 8..10 with the legs mirrored so the other leg leads (see Validation/HeldWalk).
+        private static readonly int[] HeldWalkColumns = { 7, 8, 9, 10, 11, 12, 13, 14 };
+
+        internal void PresentLift(bool lifting)
+        {
+            if (lifting && !_lifting) _liftStartedAt = Time.time;
+            _lifting = lifting;
+        }
+
+        /// <summary>Pool presentation state. Gameplay movement remains owned by the town controller.</summary>
+        private bool _wearingSwimsuit;
+        private Texture2D _swimsuitAtlas;
+        private Sprite[] _swimsuitFrames;
+        [System.Serializable] private sealed class SwimmingTimings { public int columns; public int[] ticks; }
+        private SwimmingTimings _swimTimings;
+        private Texture2D _swimmingAtlas;
+        private Sprite[] _swimmingFrames;
+        private float _swimmingStarted, _swimmingWaterHeight;
+        // Bounds in each 64-pixel cel, measured from its top-left corner.
+        // The side cels lie nearly flat, so a horizontal waterline alone
+        // would still show arms and legs next to the head.
+        private static readonly RectInt[] SwimmingHeadBounds =
+        {
+            new(20, 15, 24, 19), new(12, 15, 19, 19), new(11, 13, 20, 20),
+            new(15, 13, 18, 20), new(23, 12, 21, 17)
+        };
+
+        internal bool PresentSwimsuit(bool wearing)
+        {
+            if (wearing && _swimsuitFrames == null)
+            {
+                var data = AssetMode.Load<TextAsset>("Town/Retail/koh-swimsuit");
+                if (!data) return false;
+                var atlas = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+                    { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+                if (!atlas.LoadImage(data.bytes, markNonReadable: true) ||
+                    atlas.width != AtlasColumns * CellSize || atlas.height != AtlasRows * CellSize)
+                { Destroy(atlas); return false; }
+                _swimsuitAtlas = atlas;
+                _swimsuitFrames = new Sprite[AtlasRows * AtlasColumns];
+                for (int row = 0; row < AtlasRows; row++)
+                for (int column = 0; column < AtlasColumns; column++)
+                {
+                    int index = row * AtlasColumns + column;
+                    _swimsuitFrames[index] = CreateRetailBodyFrame(atlas, row, column, Vector2Int.zero, null, index);
+                }
+            }
+            _wearingSwimsuit = wearing;
+            if (!wearing) _swimming = false;
+            return true;
+        }
+
+        internal void PresentSwimming(bool swimming, float waterHeight = 0f)
+        {
+            if (swimming && !_swimming)
+            {
+                if (_swimmingFrames == null) LoadSwimmingHeadFrames();
+                _swimmingStarted = Time.time;
+            }
+            _swimmingWaterHeight = waterHeight;
+            _swimming = swimming;
+        }
+
+        private void LoadSwimmingHeadFrames()
+        {
+            var image = AssetMode.Load<TextAsset>("Town/Retail/koh-swimming");
+            var timings = AssetMode.Load<TextAsset>("Town/Retail/koh-swimming-timings");
+            if (!image || !timings) return;
+            var data = JsonUtility.FromJson<SwimmingTimings>(timings.text);
+            if (data == null || data.columns <= 0 || data.ticks?.Length != data.columns) return;
+
+            var atlas = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            if (!atlas.LoadImage(image.bytes) || atlas.width != data.columns * CellSize ||
+                atlas.height != AtlasRows * CellSize)
+            {
+                Destroy(atlas);
+                return;
+            }
+
+            var pixels = atlas.GetPixels32();
+            for (int row = 0; row < AtlasRows; row++)
+            for (int column = 0; column < data.columns; column++)
+            for (int y = 0; y < CellSize; y++)
+            for (int x = 0; x < CellSize; x++)
+            {
+                if (SwimmingHeadBounds[row].Contains(new Vector2Int(x, y))) continue;
+                int index = (atlas.height - 1 - row * CellSize - y) * atlas.width + column * CellSize + x;
+                pixels[index] = default;
+            }
+            atlas.SetPixels32(pixels);
+            atlas.Apply(false, true);
+            _swimTimings = data;
+            _swimmingAtlas = atlas;
+            _swimmingFrames = new Sprite[AtlasRows * data.columns];
+            for (int row = 0; row < AtlasRows; row++)
+            for (int column = 0; column < data.columns; column++)
+                _swimmingFrames[row * data.columns + column] = CreateRetailBodyFrame(atlas, row, column,
+                    Vector2Int.zero, null, row * data.columns + column);
+        }
+
+        internal void PresentDining(bool seated, bool eating = false)
+        {
+            if (_dining != seated || _diningEating != eating) _diningStartedAt = Time.unscaledTime;
+            _dining = seated;
+            _diningEating = eating;
+            if (!seated || _diningFrames != null) return;
+            var asset = AssetMode.Load<TextAsset>("Town/Retail/koh-dining");
+            if (!asset) return;
+            _diningAtlas = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+            { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            if (!_diningAtlas.LoadImage(asset.bytes, true) ||
+                _diningAtlas.width != DiningColumns * DiningCell || _diningAtlas.height != AtlasRows * DiningCell)
+            {
+                Destroy(_diningAtlas);
+                _diningAtlas = null;
+                return;
+            }
+            _diningFrames = new Sprite[AtlasRows * DiningColumns];
+            for (int row = 0; row < AtlasRows; row++)
+            for (int column = 0; column < DiningColumns; column++)
+                _diningFrames[row * DiningColumns + column] = Sprite.Create(_diningAtlas,
+                    new Rect(column * DiningCell, (AtlasRows - 1 - row) * DiningCell, DiningCell, DiningCell),
+                    new Vector2(40f, 19f) / DiningCell, RetailPixelsPerUnit, 0, SpriteMeshType.FullRect);
+        }
+
+        private float LiftProgress => Mathf.Clamp01((Time.time - _liftStartedAt) * PlaybackSpeed / LiftDuration);
+
+        internal Vector3 LiftHandPosition(Camera camera, Vector2 direction)
+        {
+            Vector3 forward = new(direction.x, 0f, direction.y);
+            Vector3 right = camera ? camera.transform.right : Vector3.right;
+            Vector3 up = camera && !_inTown ? camera.transform.up : Vector3.up;
+            if (_inTown) up *= _uprightHeightScale;
+            float side = Vector3.Dot(right, forward.normalized);
+            // The frontal and rear poses hold the object centered over the head.
+            float offset = Mathf.Abs(side) < 0.35f ? 0f : side * 0.16f;
+            Vector3 feet = _renderer ? _renderer.transform.position : transform.position - Vector3.up * 0.55f;
+            float lift = LiftProgress;
+            float height = Mathf.SmoothStep(0.67f, 1.38f, lift);
+            if (_liftFrames != null && lift >= 1f && _locomotion && _locomotion.IsMoving)
+            {
+                AdvanceWalkClock();
+                float angle = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
+                if (camera) angle -= camera.transform.eulerAngles.y;
+                int row = AtlasRowByOctant[Mathf.RoundToInt(angle / 45f) & 7];
+                height += HeldWalkHandRisePixels[row, HeldWalkStride] / 48f;
+            }
+            Vector3 hand = feet + (up * height + right * offset) * _framingScale;
+            return camera ? hand - camera.transform.forward * 0.07f : hand;
+        }
+
+        private int HeldWalkStride
+        {
+            get
+            {
+                // Retail timing is 2, 4, 6, 4, 2 ticks across one stride; the second stride
+                // repeats it (4, 6, 4) with the opposite leg, 32 ticks per two-step cycle.
+                float tick = _clock * (32f / FramesPerCycle);
+                return tick < 2f ? 0 : tick < 6f ? 1 : tick < 12f ? 2 : tick < 16f ? 3 : tick < 18f ? 4 :
+                    tick < 22f ? 5 : tick < 28f ? 6 : 7;
+            }
+        }
+
+        // Camera-relative steps for a celebration in place, using the retail body atlas.
+        private static readonly int[] LevelUpDirections = { 4, 3, 2, 3, 4, 5, 6, 5, 4, 4, 4, 4 };
+        private float _levelUpProgress = -1f;
+
+        internal void PresentLevelUp(float progress) => _levelUpProgress = progress;
+
+        private float _attackProgress = -1f;
+        private float _pushEffort;
+        private bool _airborne;
+        private bool _paralyzed;
+
+        internal void PresentParalysis(bool paralyzed) => _paralyzed = paralyzed;
+
+        internal void PresentSleep(bool sleeping, bool alreadyLying = false)
+        {
+            if (_sleeping == sleeping) return;
+            _sleeping = sleeping;
+            if (!sleeping || _retailFrames == null) return;
+            _sleepStartedAt = Time.unscaledTime - (alreadyLying ? 1f : 0f);
+            LoadSleepFrames();
+        }
+
+        private void LoadSleepFrames()
+        {
+            // The collapse frames use the retail body grounding, loaded with the run frames.
+            if (_sleepFrames != null || _retailFrames == null) return;
+            var asset = AssetMode.Load<TextAsset>("Tower/koh-retail-sleep");
+            if (!asset) return;
+            var atlas = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            if (!atlas.LoadImage(asset.bytes, markNonReadable: true) ||
+                atlas.width != SleepColumns * CellSize || atlas.height != AtlasRows * CellSize)
+            {
+                Destroy(atlas);
+                return;
+            }
+            _sleepAtlas = atlas;
+            var frames = new Sprite[AtlasRows * SleepColumns];
+            for (int row = 0; row < AtlasRows; row++)
+            for (int column = 0; column < SleepColumns; column++)
+            {
+                int index = row * SleepColumns + column;
+                frames[index] = CreateRetailBodyFrame(atlas, row, column, Vector2Int.zero, _grounding?.sleep, index);
+            }
+            _sleepFrames = frames;
+        }
+
+        private static int SleepFrameAt(int tick)
+        {
+            // Play the collapse once and hold the final pose until waking.
+            if (tick < 2) return 0;
+            if (tick < 4) return 1;
+            if (tick < 8) return 2;
+            if (tick < 14) return 3;
+            return Mathf.Min(SleepColumns - 1, 4 + (tick - 14) / 2);
+        }
+
+        internal void SetAirborne(bool airborne) => _airborne = airborne;
+        private Vector3? _baseVisualPosition;
+        private Vector3? _baseVisualScale;
+
+        public void PresentPush(Vector2 facing, float effort)
+        {
+            _pushEffort = Mathf.Clamp01(effort);
+            if (_pushEffort > 0f) SetFacing(facing);
+        }
+        public void PresentAttack(Vector2 facing, float progress)
+        {
+            SetFacing(facing);
+            _attackProgress = progress >= 1f ? -1f : Mathf.Clamp01(progress);
+        }
+        [SerializeField] private Material _material;
+        // Clockwise from screen up. A missing cycle uses the supplied side walk.
+        [SerializeField] private DirectionCycle[] _directionCycles = new DirectionCycle[8];
+
+        [System.Serializable]
+        private sealed class DirectionCycle
+        {
+            public Sprite idle;
+            public Sprite[] walk;
+        }
+
+        private Sprite[] _frames;
+        private Vector2 _facing = Vector2.down;
+
+        public void SetFacing(Vector2 direction)
+        {
+            if (direction.sqrMagnitude > 0.0001f) _facing = direction;
+        }
+        private SpriteRenderer _renderer;
+        private Color? _colorBeforeStatusTint;
+        private ActorLocomotionView _locomotion;
+        // Chained tower steps leave one or two frames between tiles where the locomotion reports "not moving";
+        // drawing the standing pose there made the stride flicker on every tile. Moving is held through the
+        // gap (tower only) so the walk cycle plays continuously until Koh really stops.
+        private const float TowerStepGap = 0.07f;
+        private float _movingUntil = float.NegativeInfinity;
+        private bool _lastRunning;
+        private bool LocomotionMoving()
+        {
+            if (!_locomotion) return false;
+            if (_locomotion.IsMoving)
+            {
+                _movingUntil = Time.time + TowerStepGap;
+                _lastRunning = _locomotion.IsRunningNow;
+                return true;
+            }
+            return !_inTown && Time.time < _movingUntil;
+        }
+        private bool LocomotionRunning() => _locomotion && (_locomotion.IsMoving ? _locomotion.IsRunningNow : !_inTown && Time.time < _movingUntil && _lastRunning);
+        private float _clock;
+        private int _clockFrame = -1;
+
+        private void AdvanceWalkClock()
+        {
+            if (_clockFrame == Time.frameCount) return;
+            _clockFrame = Time.frameCount;
+            bool walking = !_sleeping && !_paralyzed && LocomotionMoving();
+            bool running = LocomotionRunning();
+            float rate = _retailFrames != null ? (running ? 15f : 10f) : (running ? 16f : 8f);
+            if (UsesReimaginedGait)
+            {
+                float authoredRate = running ? _reimaginedLocomotionLayout.runRate : _reimaginedLocomotionLayout.walkRate;
+                if (authoredRate > 0f) rate = authoredRate;
+            }
+            // Keep the stride phase through the brief stop between tower tiles.
+            // Resetting it here restarted the walk cycle on every step.
+            if (walking) _clock = (_clock + Time.deltaTime * PlaybackSpeed * rate) % FramesPerCycle;
+        }
+        public void Configure(Texture2D sheet, Material material) { _sheet = sheet; _material = material; }
+
+        private Sprite CreateRetailBodyFrame(Texture2D atlas, int row, int column, Vector2Int offset, int[] bottoms, int index)
+        {
+            var rect = new Rect(column * CellSize, (AtlasRows - 1 - row) * CellSize, CellSize, CellSize);
+            float pivotY = 11f - offset.y;
+            var pivot = new Vector2(32f + offset.x, pivotY) / CellSize;
+            var sprite = Sprite.Create(atlas, rect, pivot, RetailPixelsPerUnit, 0, SpriteMeshType.FullRect);
+            // The retail anchor sometimes crosses the soles. Lift the whole visual just enough
+            // to clear the floor so the gear still lines up and the collider stays in place.
+            if (bottoms != null && index < bottoms.Length)
+            {
+                float clearance = bottoms[index] - (CellSize - pivotY) + 0.25f;
+                if (clearance > 0f) _soleClearances.Add(sprite, clearance);
+            }
+            return sprite;
+        }
+
+        private void LoadReimaginedLocomotion()
+        {
+            if (!AssetMode.IsReimagined || _reimaginedLocomotionFrames != null || _retailFrames == null) return;
+            var atlas = AssetMode.Load<Texture2D>("Tower/KohLocomotion");
+            var metadata = AssetMode.Load<TextAsset>("Tower/KohLocomotion");
+            if (!atlas || !metadata) return;
+            var layout = JsonUtility.FromJson<ReimaginedLocomotionLayout>(metadata.text);
+            int rows = layout != null && layout.rows > 0 ? layout.rows : AtlasRows;
+            int count = rows * AtlasColumns;
+            if (layout == null || layout.cellSize <= 0 || layout.pixelsPerUnit <= 0f ||
+                atlas.width != AtlasColumns * layout.cellSize || atlas.height != rows * layout.cellSize ||
+                layout.pivotX == null || layout.pivotX.Length != count) return;
+            if (rows != AtlasRows && (rows != 8 || layout.rowByOctant == null || layout.rowByOctant.Length != 8)) return;
+            if (layout.rowByOctant != null)
+                foreach (int row in layout.rowByOctant) if ((uint)row >= rows) return;
+            layout.rows = rows;
+            _reimaginedLocomotionAtlas = atlas;
+            _reimaginedLocomotionLayout = layout;
+            _reimaginedLocomotionFrames = new Sprite[count];
+            for (int row = 0; row < rows; row++)
+            for (int column = 0; column < AtlasColumns; column++)
+            {
+                int index = row * AtlasColumns + column;
+                var rect = new Rect(column * layout.cellSize, (rows - row - 1) * layout.cellSize,
+                    layout.cellSize, layout.cellSize);
+                var pivot = new Vector2(layout.pivotX[index], layout.pivotY) / layout.cellSize;
+                _reimaginedLocomotionFrames[index] = Sprite.Create(atlas, rect, pivot,
+                    layout.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            }
+        }
+
+        private bool UsesReimaginedGait => AssetMode.IsReimagined && _reimaginedLocomotionFrames != null &&
+            _reimaginedLocomotionLayout != null && !_wearingSwimsuit && !_swimming && !_lifting &&
+            !_sleeping && !_dining && !_ridingBike && !_bathPose && !_bagPose && _warmingPhase < 0 &&
+            _pushEffort == 0f && _attackProgress < 0f && _levelUpProgress < 0f;
+
+        private Sprite LocomotionFrame(int index, int octant = 4)
+        {
+            // Equipment retains the original five-angle pose coordinates. The HD
+            // body has eight explicit directions and plays every phase in order.
+            _locomotionPoseIndex = index;
+            if (AssetMode.IsReimagined && _reimaginedLocomotionFrames != null)
+            {
+                int row = _reimaginedLocomotionLayout.rowByOctant != null
+                    ? _reimaginedLocomotionLayout.rowByOctant[octant & 7] : index / AtlasColumns;
+                int column = index % AtlasColumns;
+                if (_reimaginedLocomotionLayout.rows == 8) _renderer.flipX = false;
+                return _reimaginedLocomotionFrames[row * AtlasColumns + column];
+            }
+            return _retailFrames[index];
+        }
+
+        private void OnEnable()
+        {
+            AssetMode.Changed += LoadReimaginedLocomotion;
+            AssetMode.Changed += ResetHdKohEquipmentCache;
+            StreamedTextures.Ready += OnHdKohEquipmentStreamReady;
+            LoadReimaginedLocomotion();
+        }
+
+        private void Awake()
+        {
+            if (!_retailLocomotion && (!_sheet || !_material)) { enabled = false; return; }
+            foreach (var mesh in GetComponentsInChildren<MeshRenderer>(true)) mesh.enabled = false;
+            var visual = new GameObject("Koh Sprite");
+            visual.transform.SetParent(transform, false);
+            visual.transform.localPosition = new Vector3(0f, -0.55f, 0f);
+            _renderer = visual.AddComponent<SpriteRenderer>();
+            if (_retailLocomotion && _retailLocomotion.width == AtlasColumns * CellSize &&
+                _retailLocomotion.height == AtlasRows * CellSize)
+            {
+                var grounding = AssetMode.Load<TextAsset>("Tower/koh-retail-grounding");
+                if (grounding) _grounding = JsonUtility.FromJson<RetailGrounding>(grounding.text);
+                _retailFrames = new Sprite[AtlasRows * AtlasColumns];
+                _equipmentAtlas = AssetMode.Load<Texture2D>("Tower/KohEquipment");
+                float runClearance = 0f;
+                for (int row = 0; row < AtlasRows; row++)
+                {
+                    for (int column = 0; column < AtlasColumns; column++)
+                    {
+                        var offset = column > FramesPerCycle ? RunPivotOffsets[row, column - FramesPerCycle - 1] : Vector2Int.zero;
+                        int index = row * AtlasColumns + column;
+                        var frame = CreateRetailBodyFrame(_retailLocomotion, row, column, offset, _grounding?.locomotion, index);
+                        _retailFrames[index] = frame;
+                        if (column > FramesPerCycle && _soleClearances.TryGetValue(frame, out float clearance))
+                            runClearance = Mathf.Max(runClearance, clearance);
+                    }
+                }
+                // Keep the stabilized running poses at one height throughout the stride.
+                if (runClearance > 0f)
+                    for (int row = 0; row < AtlasRows; row++)
+                    for (int column = 1 + FramesPerCycle; column < AtlasColumns; column++)
+                        _soleClearances[_retailFrames[row * AtlasColumns + column]] = runClearance;
+
+                if (_attackAtlas)
+                {
+                    _attackFrames = new Sprite[15];
+                    for (int row = 0; row < AtlasRows; row++)
+                    for (int column = 0; column < 3; column++)
+                    {
+                        int index = row * 3 + column;
+                        _attackFrames[index] = CreateRetailBodyFrame(_attackAtlas, row, column, Vector2Int.zero, _grounding?.attack, index);
+                    }
+                }
+                if (_liftAtlas && _liftAtlas.width == LiftColumns * CellSize && _liftAtlas.height == AtlasRows * CellSize)
+                {
+                    _liftFrames = new Sprite[AtlasRows * LiftColumns];
+                    for (int row = 0; row < AtlasRows; row++)
+                    for (int column = 0; column < LiftColumns; column++)
+                    {
+                        if (column is >= 12 and < PushColumn) continue;
+                        int index = row * LiftColumns + column;
+                        _liftFrames[index] = CreateRetailBodyFrame(_liftAtlas, row, column, Vector2Int.zero, _grounding?.lift, index);
+                    }
+                }
+                LoadReimaginedLocomotion();
+                _renderer.sprite = LocomotionFrame(0);
+                return;
+            }
+            if (!_sheet || !_material) { enabled = false; return; }
+            _renderer.sharedMaterial = _material;
+            var textureBinding = new MaterialPropertyBlock();
+            textureBinding.SetTexture("_MainTex", _sheet);
+            _renderer.SetPropertyBlock(textureBinding);
+            _frames = new Sprite[8];
+            for (int i = 0; i < _frames.Length; i++)
+            {
+                _frames[i] = Sprite.Create(_sheet, new Rect(i * 96, 0, 96, 96), new Vector2(0.52f, 10f / 96f), 48f, 0, SpriteMeshType.FullRect);
+                _frames[i].name = "Koh walk " + i;
+            }
+            _renderer.sprite = _frames[0];
+        }
+        internal void PresentStatusTint(bool paralyzed, bool greenFlash)
+        {
+            if (!_renderer) return;
+            if (paralyzed || greenFlash)
+            {
+                Color normal = _colorBeforeStatusTint ??= _renderer.color;
+                float phase = Mathf.Repeat(Time.unscaledTime * 4f, 1f);
+                _renderer.color = paralyzed ? normal * TowerStatusColors.Paralysis :
+                    phase < 0.5f ? normal * new Color(0.45f, 1f, 0.42f, 1f) : normal;
+            }
+            else if (_colorBeforeStatusTint is { } original)
+            {
+                _renderer.color = original;
+                _colorBeforeStatusTint = null;
+            }
+        }
+
+        private SpriteRenderer _rightWeapon, _leftShield;
+        private Texture2D _equipmentAtlas;
+        private Sprite[,] _equipmentFrames;
+        private Sprite _weaponIcon, _shieldIcon;
+        private int _weaponRow = -1, _shieldRow = -1;
+        private bool _equippedWeaponIsSword;
+        private const int WandPoseColumns = 20, WandCellSize = 32;
+        private Texture2D _wandEquipmentAtlas;
+        private Sprite[] _wandEquipmentFrames;
+        [System.Serializable] private class WandHandOffset { public int x, y, behind; }
+        [System.Serializable] private class WandHandOffsets { public WandHandOffset[] offsets; }
+        private WandHandOffset[] _wandHandOffsets;
+
+        private bool TowerWandEquipped => !_inTown &&
+            _weaponRow >= EquipmentSwords && _weaponRow < EquipmentSwords + EquipmentWands;
+
+        private int WandEquipmentIndex(int facingRow, bool walking, bool running)
+        {
+            if (!TowerWandEquipped || _retailFrames == null) return -1;
+            int pose = _attackFrames != null && _attackProgress >= 0f
+                ? 17 + Mathf.Min(2, Mathf.FloorToInt(_attackProgress * 3f))
+                : walking ? 1 + (running ? FramesPerCycle : 0) + Mathf.Clamp((int)_clock, 0, FramesPerCycle - 1) : 0;
+            return ((_weaponRow - EquipmentSwords) * AtlasRows + facingRow) * WandPoseColumns + pose;
+        }
+
+        private Sprite WandEquipmentFrame(int index)
+        {
+            if (index < 0) return null;
+            if (_wandEquipmentFrames == null)
+            {
+                _wandEquipmentAtlas = AssetMode.Load<Texture2D>("Tower/KohWandEquipment");
+                var offsets = AssetMode.Load<TextAsset>("Tower/KohWandEquipment");
+                _wandHandOffsets = offsets ? JsonUtility.FromJson<WandHandOffsets>(offsets.text)?.offsets : null;
+                if (!_wandEquipmentAtlas || _wandEquipmentAtlas.width != WandPoseColumns * WandCellSize ||
+                    _wandEquipmentAtlas.height != EquipmentWands * AtlasRows * WandCellSize ||
+                    _wandHandOffsets?.Length != EquipmentWands * AtlasRows * WandPoseColumns) return null;
+                _wandEquipmentFrames = new Sprite[_wandHandOffsets.Length];
+            }
+            if (TryGetHdWandMotionFrame(index, out var hdFrame)) return hdFrame;
+            int row = index / WandPoseColumns, column = index % WandPoseColumns;
+            return _wandEquipmentFrames[index] ??= Sprite.Create(_wandEquipmentAtlas,
+                new Rect(column * WandCellSize, _wandEquipmentAtlas.height - (row + 1) * WandCellSize, WandCellSize, WandCellSize),
+                new Vector2(.5f, .5f), RetailPixelsPerUnit, 0, SpriteMeshType.FullRect);
+        }
+
+        internal void SetEquipment(byte weaponKind, byte weaponSubtype, Sprite weaponIcon, byte shieldSubtype, Sprite shieldIcon)
+        {
+            _weaponIcon = weaponIcon;
+            _shieldIcon = shieldIcon;
+            _equippedWeaponIsSword = weaponKind == ItemKind.Sword;
+            _weaponRow = (weaponKind, weaponSubtype) switch
+            {
+                (ItemKind.Sword, >= 1 and <= EquipmentSwords) => weaponSubtype - 1,
+                (ItemKind.Wand, >= 1 and <= EquipmentWands) => EquipmentSwords + weaponSubtype - 1,
+                _ => -1
+            };
+            _shieldRow = shieldSubtype >= FirstCustomShieldSubtype && shieldSubtype < FirstCustomShieldSubtype + CustomShieldAtlases.Length
+                ? -2 - (shieldSubtype - FirstCustomShieldSubtype)
+                : shieldSubtype is >= 1 and <= EquipmentShields
+                ? EquipmentSwords + EquipmentWands + shieldSubtype - 1 : -1;
+        }
+
+        private Sprite CustomShieldFrame(int index, int facingRow)
+        {
+            if (AssetMode.IsReimagined && TryGetHdCustomShieldFrame(index, facingRow, out var hdFrame)) return hdFrame;
+            if (!_customShieldAtlas[index]) _customShieldAtlas[index] = AssetMode.Load<Texture2D>(CustomShieldAtlases[index]);
+            var atlas = _customShieldAtlas[index];
+            if (!atlas || atlas.width != AtlasRows * CellSize || atlas.height != CellSize) return null;
+            var frames = _customShieldFrames[index] ??= new Sprite[AtlasRows];
+            return frames[facingRow] ??= Sprite.Create(atlas,
+                new Rect(facingRow * CellSize, 0, CellSize, CellSize), new Vector2(0.5f, 11f / CellSize), 48f, 0, SpriteMeshType.FullRect);
+        }
+
+        private Sprite EquipmentFrame(int row, int facingRow)
+        {
+            if (row <= -2) return CustomShieldFrame(-2 - row, facingRow);
+            if (TryGetHdStaticEquipmentFrame(row, facingRow, out var hdFrame)) return hdFrame;
+            if (row < 0 || !_equipmentAtlas || _equipmentAtlas.width != AtlasRows * CellSize ||
+                _equipmentAtlas.height != EquipmentRows * CellSize) return null;
+            _equipmentFrames ??= new Sprite[EquipmentRows, AtlasRows];
+            return _equipmentFrames[row, facingRow] ??= Sprite.Create(_equipmentAtlas,
+                new Rect(facingRow * CellSize, (EquipmentRows - 1 - row) * CellSize, CellSize, CellSize),
+                new Vector2(0.5f, 11f / CellSize), 48f, 0, SpriteMeshType.FullRect);
+        }
+
+        private void SetHandSprite(ref SpriteRenderer hand, Sprite sprite, string name)
+        {
+            if (!hand)
+            {
+                if (!sprite) return;
+                var view = new GameObject(name);
+                view.transform.SetParent(_renderer.transform, false);
+                hand = view.AddComponent<SpriteRenderer>();
+                hand.sortingLayerID = _renderer.sortingLayerID;
+            }
+            // Same material as the body so the hand items get the same depth test/occlusion
+            // by scenery; a default sprite material drew them over walls and props.
+            if (_renderer && hand.sharedMaterial != _renderer.sharedMaterial) hand.sharedMaterial = _renderer.sharedMaterial;
+            if (hand.sprite != sprite) hand.sprite = sprite;
+        }
+
+        private void PresentEquipment(Vector3 facing, int octant, bool walking, bool running, Camera camera)
+        {
+            var right = camera ? _renderer.transform.right : Vector3.right;
+            var forward = camera ? Vector3.Cross(right, Vector3.up) : Vector3.forward;
+            float side = Vector3.Dot(facing, right);
+            float depth = Vector3.Dot(facing, forward);
+            float stride = walking ? Mathf.Sin(_clock * (2f * Mathf.PI / FramesPerCycle)) : 0f;
+            float swing = _attackProgress < 0f ? 0f : Mathf.Sin(_attackProgress * Mathf.PI);
+            bool handsFree = _returnPoseTick < 0 && !_ridingBike && !_wearingSwimsuit && !_sleeping && !_bathPose && _warmingPhase < 0 && !_bagPose && _pushEffort == 0f && !_swimming && !_dining;
+            int facingRow = AtlasRowByOctant[octant];
+            int wandIndex = WandEquipmentIndex(facingRow, walking, running);
+            var wandFrame = WandEquipmentFrame(wandIndex);
+            Sprite weaponFrame = wandFrame ? wandFrame : EquipmentFrame(_weaponRow, facingRow);
+            Sprite shieldFrame = EquipmentFrame(_shieldRow, facingRow);
+            SetHandSprite(ref _rightWeapon, weaponFrame ? weaponFrame : _weaponIcon, "Koh right-hand weapon");
+            SetHandSprite(ref _leftShield, shieldFrame ? shieldFrame : _shieldIcon, "Koh left-arm shield");
+            PositionHand(_rightWeapon, false, weaponFrame, 0.255f, 0.20f, 0.43f,
+                handsFree && !(TowerWandEquipped && _lifting) && !(walking && running), swing);
+            PositionHand(_leftShield, true, shieldFrame, 0.195f, 0.22f, 0.39f, handsFree && !_lifting && !(walking && running), 0f);
+
+            void PositionHand(SpriteRenderer hand, bool shield, bool retail, float size, float width, float height,
+                bool visible, float attack)
+            {
+                if (!hand) return;
+                hand.enabled = visible && hand.sprite;
+                if (!hand.enabled) return;
+                hand.color = _renderer.color;
+                float anatomicalSide = shield ? 1f : -1f;
+                if (retail)
+                {
+                    // Equipment and body use the same 64-pixel retail cell coordinates.
+                    // Match their pivots so the run-frame corrections do not move the
+                    // hands away from the original equipment positions.
+                    hand.transform.localScale = Vector3.one;
+                    // The HD body has its own pixel scale/anchors. Equipment still uses
+                    // the corresponding original pose's 64px coordinates.
+                    var bodyFrame = _renderer.sprite;
+                    if (bodyFrame && _reimaginedLocomotionAtlas && bodyFrame.texture == _reimaginedLocomotionAtlas)
+                        bodyFrame = _retailFrames[_locomotionPoseIndex];
+                    Vector2 bodyPivot = bodyFrame ? bodyFrame.pivot : new Vector2(32f, 11f);
+                    Vector2 equipmentPivot = hand.sprite.pivot;
+                    if (IsHdKohWeaponSprite(hand.sprite)) equipmentPivot *= 0.25f;
+                    Vector2 pixelOffset = (equipmentPivot - bodyPivot) / RetailPixelsPerUnit;
+                    if (shield) pixelOffset += HdShieldForearmOffset(facingRow, octant);
+                    if (!shield && wandFrame)
+                    {
+                        var grip = _wandHandOffsets[wandIndex];
+                        var wandPivot = new Vector2(32f + grip.x, 11f + grip.y);
+                        pixelOffset = (wandPivot - bodyPivot) / RetailPixelsPerUnit;
+                        if (octant is >= 1 and <= 3) pixelOffset.x = -pixelOffset.x;
+                    }
+                    hand.transform.localPosition = new Vector3(pixelOffset.x, pixelOffset.y, 0f);
+                    hand.transform.localRotation = Quaternion.identity;
+                    // The wand's back-facing cels belong behind the arm and body.
+                    // A lateral dot product alone cannot distinguish front from back.
+                    // The wand uses the original draw order of each pose (KohWandEquipment.json "behind",
+                    // from the part chain); the shield keeps the lateral rule.
+                    bool isBehindBody = !shield && wandFrame ? _wandHandOffsets[wandIndex].behind != 0 :
+                        side * anatomicalSide > 0.25f;
+                    // In the HD right/front arc the shield covers Koh's forearm, including the
+                    // down-right diagonal. The lateral dot rule incorrectly put it behind the arm.
+                    if (shield && AssetMode.IsReimagined && octant is >= 2 and <= 4) isBehindBody = false;
+                    hand.sortingOrder = _renderer.sortingOrder + (isBehindBody ? -1 : 1);
+                    hand.flipX = octant is >= 1 and <= 3;
+                    return;
+                }
+
+                hand.transform.localScale = Vector3.one * (size / Mathf.Max(hand.sprite.bounds.size.x, hand.sprite.bounds.size.y));
+                bool farHand = side * anatomicalSide > 0.25f;
+                float x = -depth * anatomicalSide * width
+                    + side * (0.08f + anatomicalSide * stride * 0.075f + attack * 0.23f);
+                float y = height + anatomicalSide * stride * 0.045f + attack * 0.16f;
+                hand.transform.localPosition = new Vector3(x, y, 0f);
+                // Equipment sheets face Koh's current direction in the retail game.
+                // Keep the blade edge upright in front/rear views, and turn it into
+                // profile only for side-facing views instead of mirroring the blade
+                // into the character's body.
+                float yaw = shield ? 75f * depth : !TowerWandEquipped && Mathf.Abs(depth) < 0.38f ? 90f : 0f;
+                hand.transform.localRotation = Quaternion.Euler(0f, yaw, -side * attack * 65f);
+                hand.sortingOrder = _renderer.sortingOrder + (farHand ? -1 : 1);
+                bool sideProfile = Mathf.Abs(side) >= 0.92388f;
+                hand.flipX = !shield && ((side < -0.25f) ^ (_equippedWeaponIsSword && sideProfile));
+            }
+        }
+
+        private void OnDisable()
+        {
+            AssetMode.Changed -= LoadReimaginedLocomotion;
+            AssetMode.Changed -= ResetHdKohEquipmentCache;
+            StreamedTextures.Ready -= OnHdKohEquipmentStreamReady;
+            PresentStatusTint(false, false);
+        }
+
+        private void LateUpdate()
+        {
+            if (!_renderer) return;
+            if (!_locomotion) _locomotion = GetComponent<ActorLocomotionView>();
+            bool walking = !_sleeping && !_paralyzed && !_dining && LocomotionMoving();
+            bool running = LocomotionRunning();
+            AdvanceWalkClock();
+            var camera = _gameplayCamera;
+            var facing = new Vector3(_facing.x, 0f, _facing.y);
+            float angle = Mathf.Atan2(facing.x, facing.z) * Mathf.Rad2Deg;
+            var visual = _renderer.transform;
+            float idleBob = _swimming ? Mathf.Sin(Time.time * PlaybackSpeed * (walking ? 7f : 3.5f)) * 0.035f : 0f;
+            // Standing-still breathing: a slow, tiny Y-axis stretch instead of moving the
+            // whole sprite up and down (the old idleBob here made Koh look like he was
+            // bobbing/floating in place). Koh's pivot sits near his feet (see pivotY in
+            // CreateRetailBodyFrame), so scaling the sprite's own transform around that
+            // pivot keeps the feet planted and concentrates the motion in what's farthest
+            // from the pivot - chest and head - which reads as breathing rather than a
+            // body-wide bounce. ~2.5% stretch, slow (~0.9s half-cycle) pace.
+            bool breathing = !_swimming && !_dining && !_sleeping && !_paralyzed && !walking &&
+                !_airborne && !_lifting && _pushEffort == 0f && _attackProgress < 0f && _levelUpProgress < 0f;
+            float breathScale = breathing ? 1f + Mathf.Sin(Time.time * PlaybackSpeed * 1.3f) * 0.012f : 1f;
+            if (_baseVisualScale.HasValue)
+            {
+                var scale = _baseVisualScale.Value * _framingScale;
+                scale.y *= breathScale;
+                visual.localScale = scale;
+            }
+            if (camera)
+            {
+                angle -= camera.transform.eulerAngles.y;
+                float lean = -12f * _pushEffort * Vector3.Dot(facing.normalized, camera.transform.right);
+                // Full camera-facing billboard (yaw AND pitch), same technique as
+                // Rendering.CameraFacingSprite (used by every NPC/monster sprite:
+                // "transform.rotation = camera.transform.rotation"). This used to be
+                // yaw-only ("Quaternion.Euler(0, camera.eulerAngles.y, 0)") to keep the
+                // sprite upright regardless of camera pitch, but an upright billboard is
+                // genuinely foreshortened the more the camera looks down at it - and the
+                // town (35 degree pitch), interior (55 degree) and tower (56.25 degree)
+                // cameras all pitch differently, so Koh ended up a different, flatter
+                // proportion indoors/in the tower than in the town exterior, while every
+                // NPC standing right next to him (full billboard, zero foreshortening at
+                // any pitch) stayed consistent. Matching their technique keeps Koh's
+                // proportions identical everywhere, same as the rest of the cast.
+                var billboard = Rendering.CameraFacingSprite.Billboard(camera);
+                // Billboarding normally cancels the camera's roll on screen.
+                // Reversal must turn Koh too; his equipment shares this transform.
+                visual.rotation = billboard * Quaternion.Euler(0f, 0f, lean);
+            }
+            int octant = Mathf.RoundToInt(angle / 45f) & 7;
+            float jump = 0f;
+            if (_levelUpProgress >= 0f)
+            {
+                int step = Mathf.Min(LevelUpDirections.Length - 1, (int)(_levelUpProgress * LevelUpDirections.Length));
+                octant = LevelUpDirections[step];
+                float heading = (octant * 45f + (camera ? camera.transform.eulerAngles.y : 0f)) * Mathf.Deg2Rad;
+                facing = new Vector3(Mathf.Sin(heading), 0f, Mathf.Cos(heading));
+                walking = running = false;
+                idleBob = 0f;
+                if (_levelUpProgress < 0.9f)
+                    jump = Mathf.Abs(Mathf.Sin(_levelUpProgress / 0.9f * Mathf.PI * 3f)) * 0.26f;
+            }
+            PresentBody(octant, walking, running);
+            var poseOffset = facing.normalized * (_pushEffort * 0.14f) + Vector3.up * (idleBob + jump - WadeDepth);
+            var offset = visual.parent.InverseTransformVector(poseOffset);
+            if (_renderer.sprite && _soleClearances.TryGetValue(_renderer.sprite, out float clearance))
+                offset.y += clearance * _visualUnitsPerPixel;
+            if (_ridingBike && BikeShakeOdd) offset.y += BikeShakeKohReduction * _visualUnitsPerPixel;
+            visual.localPosition = (_baseVisualPosition ??= visual.localPosition) + offset;
+            if (_swimming && _swimmingFrames != null && !_sleeping && !_lifting)
+            {
+                int row = AtlasRowByOctant[octant];
+                float cellScale = _renderer.sprite.rect.width / CellSize;
+                float neckY = (CellSize - SwimmingHeadBounds[row].yMax) * cellScale - _renderer.sprite.pivot.y;
+                float neckWorldY = visual.TransformPoint(Vector3.up * (neckY / _renderer.sprite.pixelsPerUnit)).y;
+                visual.position += Vector3.up * (_swimmingWaterHeight + 0.015f + idleBob - neckWorldY);
+            }
+            PresentEquipment(facing.normalized, octant, walking, running, camera);
+        }
+
+        private void PresentBody(int octant, bool walking, bool running)
+        {
+            _returnPoseOctant=octant;
+            if(PresentReturnPoseFrame(octant)) return;
+            if (_bathPose)
+            {
+                _renderer.sprite = _bathPoseIndex >= 0
+                    ? HdPoseFrame("bath", _bathPoseIndex, _bathTimings.columns, 3, 96,
+                        RetailPixelsPerUnit, new Vector2(48f, 27f)) ?? _bathPose
+                    : _bathPose;
+                _renderer.flipX = false;
+                return;
+            }
+            if (_ridingBike && PresentBikeFrame(octant)) return;
+            if (!_sleeping && PresentWarmingFrame()) return;
+            if (_dining && _diningFrames != null)
+            {
+                // Town Koh groups 223-227 hold the seated pose. Groups 218-222
+                // supply six eating cels with six original ticks per cel.
+                float elapsed = Time.unscaledTime - _diningStartedAt;
+                int column = _diningEating ? 2 + Mathf.FloorToInt(elapsed * 10f) % 6 : 0;
+                _renderer.flipX = octant is >= 1 and <= 3;
+                int index = AtlasRowByOctant[octant] * DiningColumns + column;
+                _renderer.sprite = HdPoseFrame("dining", index, DiningColumns, AtlasRows, DiningCell,
+                    RetailPixelsPerUnit, new Vector2(40f, 19f)) ?? _diningFrames[index];
+                return;
+            }
+            if (_swimming && _swimmingFrames != null && !_sleeping && !_lifting)
+            {
+                int total=0;foreach(int duration in _swimTimings.ticks)total+=duration;
+                float tick=(Time.time-_swimmingStarted)*60f%Mathf.Max(1,total);int frame=0;
+                while(frame+1<_swimTimings.columns && tick>=_swimTimings.ticks[frame])tick-=_swimTimings.ticks[frame++];
+                _renderer.flipX=octant is >=1 and <=3;
+                int index = AtlasRowByOctant[octant] * _swimTimings.columns + frame;
+                _renderer.sprite = HdPoseFrame("swimming", index, _swimTimings.columns, AtlasRows, CellSize,
+                    RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _swimmingFrames) ?? _swimmingFrames[index];
+                return;
+            }
+            if (_wearingSwimsuit && _swimsuitFrames != null && !_sleeping && !_lifting)
+            {
+                int pose = walking ? 1 + (running && !_swimming ? FramesPerCycle : 0) + Mathf.Clamp((int)_clock, 0, FramesPerCycle - 1) : 0;
+                _renderer.flipX = octant is >= 1 and <= 3;
+                int index = AtlasRowByOctant[octant] * AtlasColumns + pose;
+                _renderer.sprite = HdPoseFrame("swimsuit", index, AtlasColumns, AtlasRows, CellSize,
+                    RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _swimsuitFrames) ?? _swimsuitFrames[index];
+                return;
+            }
+            if (_sleeping && _sleepFrames != null)
+            {
+                int tick = Mathf.FloorToInt((Time.unscaledTime - _sleepStartedAt) * 30f);
+                int direction = octant & 7;
+                int index = AtlasRowByOctant[direction] * SleepColumns + SleepFrameAt(tick);
+                if ((uint)index < (uint)_sleepFrames.Length)
+                {
+                    _renderer.flipX = direction is >= 1 and <= 3;
+                    _renderer.sprite = HdPoseFrame("sleep", index, SleepColumns, AtlasRows, CellSize,
+                        RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _sleepFrames) ?? _sleepFrames[index];
+                }
+                return;
+            }
+            float hit = _locomotion ? _locomotion.HitProgress : 1f;
+            if (hit < 1f)
+            {
+                if (!_hitFramesRequested) LoadHitFrames();
+                if (_hitFrames != null)
+                {
+                    int row = AtlasRowByOctant[octant & 7];
+                    // The first pose anticipates the impact and the last returns to idle.
+                    int column = 1 + Mathf.Min(HitColumns - 3, (int)(hit * (HitColumns - 2)));
+                    _renderer.flipX = octant is >= 1 and <= 3;
+                    int index = row * HitColumns + column;
+                    _renderer.sprite = HdPoseFrame("hit", index, HitColumns, AtlasRows, CellSize,
+                        RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _hitFrames) ?? _hitFrames[index];
+                    return;
+                }
+            }
+            if (_levelUpProgress >= 0f && _retailFrames != null)
+            {
+                int pose = _levelUpProgress >= 0.9f ? 0 : 1 + (int)(_levelUpProgress * 24f) % FramesPerCycle;
+                _renderer.flipX = octant is >= 1 and <= 3;
+                _renderer.sprite = LocomotionFrame(AtlasRowByOctant[octant] * AtlasColumns + pose, octant);
+                return;
+            }
+            if (_bagPose && _retailFrames != null)
+            {
+                _renderer.sprite = _bagPoseHdIndex >= 0
+                    ? HdPoseFrame("bag", _bagPoseHdIndex, 8, 2, 64, RetailPixelsPerUnit,
+                        new Vector2(32f, 3.5f)) ?? _bagPose
+                    : _bagPose;
+                _renderer.flipX = _bagPoseFlip;
+                return;
+            }
+            if (_retailFrames != null)
+            {
+                int column = _pushEffort > 0f ? 1 + Mathf.Min(FramesPerCycle / 2, (int)(_pushEffort * FramesPerCycle)) :
+                    walking ? 1 + (running ? FramesPerCycle : 0) + (int)_clock : 0;
+                _renderer.flipX = octant >= 1 && octant <= 3;
+                if (_lifting && _liftFrames != null)
+                {
+                    float lift = _paralyzed ? 1f : LiftProgress;
+                    int columnWhileLifting = lift < 1f ? (int)(lift * HeldIdleColumn) :
+                        walking ? HeldWalkColumns[HeldWalkStride] : HeldIdleColumn;
+                    int index = AtlasRowByOctant[octant] * LiftColumns + columnWhileLifting;
+                    _renderer.sprite = HdPoseFrame("lift", index, LiftColumns, AtlasRows, CellSize,
+                        RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _liftFrames) ?? _liftFrames[index];
+                    return;
+                }
+                if (_pushEffort > 0f && _liftFrames != null)
+                {
+                    int pushFrame = PushColumn + (_pushEffort < 0.25f ? 0 : _pushEffort < 0.5f ? 1 : 2);
+                    int index = AtlasRowByOctant[octant] * LiftColumns + pushFrame;
+                    _renderer.sprite = HdPoseFrame("lift", index, LiftColumns, AtlasRows, CellSize,
+                        RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _liftFrames) ?? _liftFrames[index];
+                    return;
+                }
+                if (_attackFrames != null && _attackProgress >= 0f)
+                {
+                    int index = AtlasRowByOctant[octant] * 3 + Mathf.Min(2, Mathf.FloorToInt(_attackProgress * 3f));
+                    _renderer.sprite = HdPoseFrame("attack", index, 3, AtlasRows, CellSize,
+                        RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _attackFrames) ?? _attackFrames[index];
+                }
+                else _renderer.sprite = LocomotionFrame(AtlasRowByOctant[octant] * AtlasColumns + column, octant);
+                return;
+            }
+            var cycle = _directionCycles != null && octant < _directionCycles.Length ? _directionCycles[octant] : null;
+            var walk = cycle?.walk;
+            Sprite sprite = walking && walk != null && walk.Length > 0 ? walk[(int)_clock % walk.Length] : cycle?.idle;
+            _renderer.flipX = !sprite && octant >= 5;
+            _renderer.sprite = sprite ? sprite : _frames[walking ? (int)_clock % _frames.Length : 0];
+        }
+        private void LoadHitFrames()
+        {
+            _hitFramesRequested = true;
+            var asset = AssetMode.Load<TextAsset>("Tower/koh-retail-hit");
+            if (!asset) return;
+
+            var atlas = new Texture2D(2, 2, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            if (!atlas.LoadImage(asset.bytes, markNonReadable: true) ||
+                atlas.width != HitColumns * CellSize || atlas.height != AtlasRows * CellSize)
+            {
+                Destroy(atlas);
+                return;
+            }
+
+            _hitAtlas = atlas;
+            _hitFrames = new Sprite[AtlasRows * HitColumns];
+            for (int row = 0; row < AtlasRows; row++)
+            for (int column = 0; column < HitColumns; column++)
+            {
+                int index = row * HitColumns + column;
+                _hitFrames[index] = CreateRetailBodyFrame(atlas, row, column, Vector2Int.zero, null, index);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            ReleaseHdActionFrames();
+            ReleaseReturnPoseFrames();
+            AssetMode.Changed -= LoadReimaginedLocomotion;
+            AssetMode.Changed -= ResetHdKohEquipmentCache;
+            StreamedTextures.Ready -= OnHdKohEquipmentStreamReady;
+            ResetHdKohEquipmentCache();
+            if (_reimaginedLocomotionFrames != null)
+                foreach (var frame in _reimaginedLocomotionFrames) if (frame) Destroy(frame);
+            if(_swimmingFrames!=null)foreach(var frame in _swimmingFrames)if(frame)Destroy(frame);
+            if(_swimmingAtlas)Destroy(_swimmingAtlas);
+            if (_bikeRiderFrames != null)
+                foreach (var frame in _bikeRiderFrames) if (frame) Destroy(frame);
+            if (_bikeRiderAtlas) Destroy(_bikeRiderAtlas);
+            if (_swimsuitFrames != null)
+                foreach (var frame in _swimsuitFrames) if (frame) Destroy(frame);
+            if (_swimsuitAtlas) Destroy(_swimsuitAtlas);
+            if (_bathFrames != null)
+                foreach (var frame in _bathFrames) if (frame) Destroy(frame);
+            if (_bathAtlas) Destroy(_bathAtlas);
+            if (_warmingFrames != null)
+                foreach (var frame in _warmingFrames) if (frame) Destroy(frame);
+            if (_warmingAtlas) Destroy(_warmingAtlas);
+            if (_diningFrames != null)
+                foreach (var frame in _diningFrames) if (frame) Destroy(frame);
+            if (_diningAtlas) Destroy(_diningAtlas);
+            if (_hitFrames != null)
+                foreach (var frame in _hitFrames) if (frame) Destroy(frame);
+            if (_hitAtlas) Destroy(_hitAtlas);
+            if (_wandEquipmentFrames != null)
+                foreach (var frame in _wandEquipmentFrames) if (frame) Destroy(frame);
+            if (_equipmentFrames != null)
+                foreach (var frame in _equipmentFrames) if (frame) Destroy(frame);
+            foreach (var shieldFrames in _customShieldFrames)
+                if (shieldFrames != null) foreach (var shieldFrame in shieldFrames) if (shieldFrame) Destroy(shieldFrame);
+            if (_sleepFrames != null)
+                foreach (var frame in _sleepFrames) if (frame) Destroy(frame);
+            if (_sleepAtlas) Destroy(_sleepAtlas);
+            if (_liftFrames != null)
+                foreach (var frame in _liftFrames) if (frame) Destroy(frame);
+            if (_attackFrames != null)
+                foreach (var frame in _attackFrames) if (frame) Destroy(frame);
+            var frames = _retailFrames ?? _frames;
+            if (frames == null) return;
+            foreach (var frame in frames) if (frame) Destroy(frame);
+        }
+    }
+}

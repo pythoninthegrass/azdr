@@ -1,0 +1,518 @@
+using System.Collections.Generic;
+using AzureDreams.Core;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace AzureDreamsReimagined
+{
+    public sealed partial class TowerGameController
+    {
+        private enum InventoryMenu { Closed, Main, Ground, Commands, Direction }
+        private enum ManualOrder { Attack, Magic, Assist, Move, Wait, Species, Scout }
+        private InventoryMenu _inventoryMenu;
+        private int _inventoryMenuRow, _commandCollar;
+        private Vector2Int _commandDirection;
+        private ManualOrder _selectedManualOrder;
+        private (ActorRecord Actor, ManualOrder Order, Vector2Int Direction)? _redOrderDraft;
+        private readonly Dictionary<ActorRecord, (ManualOrder Order, Vector2Int Direction)> _pendingFamiliarCommands = new();
+
+        private void OpenInventoryRoot()
+        {
+            _redOrderDraft = null;
+            _inventoryMenu = InventoryMenu.Main;
+            _inventoryMenuRow = 0;
+            _inventoryActorSlot = 0;
+        }
+
+        private void OpenInventoryItems()
+        {
+            _inventoryMenu = InventoryMenu.Closed;
+            _inventoryOpen = true;
+            _inventoryActorSlot = _inventoryPage = _inventoryOffset = 0;
+            _inventoryFamiliarScroll = Vector2.zero;
+            _familiarOrderPicker = FamiliarOrderPicker.None;
+            _familiarStatus = false;
+            RefreshInventoryCommands();
+        }
+
+        private static int ReadFamiliarAiNumber(Keyboard keys)
+        {
+            if (keys == null) return 0;
+            if (keys.digit1Key.wasPressedThisFrame || keys.numpad1Key.wasPressedThisFrame) return 1;
+            if (keys.digit2Key.wasPressedThisFrame || keys.numpad2Key.wasPressedThisFrame) return 2;
+            if (keys.digit3Key.wasPressedThisFrame || keys.numpad3Key.wasPressedThisFrame) return 3;
+            if (keys.digit4Key.wasPressedThisFrame || keys.numpad4Key.wasPressedThisFrame) return 4;
+            if (keys.digit5Key.wasPressedThisFrame || keys.numpad5Key.wasPressedThisFrame) return 5;
+            if (keys.digit6Key.wasPressedThisFrame || keys.numpad6Key.wasPressedThisFrame) return 6;
+            return 0;
+        }
+
+        private ActorRecord RootFamiliar => _inventoryMenu == InventoryMenu.Main
+            ? InventoryCollarActor(InventoryActorCollar(_inventoryActorSlot)) : null;
+
+        private ActorRecord CommandableFamiliar(int collar)
+        {
+            var actor = InventoryCollarActor(collar);
+            return actor is { Hp: > 0 } && (collar != 1 || _familiar) && !IsFamiliarLost(actor) ? actor : null;
+        }
+
+        private int FirstCommandCollar => CommandableFamiliar(1) != null ? 1 : CommandableFamiliar(2) != null ? 2 : 0;
+
+        private void BeginManualOrders()
+        {
+            int collar = FirstCommandCollar;
+            if (collar == 0) return;
+            _redOrderDraft = null;
+            OpenManualOrderList(collar);
+            PlayRetailSound(RetailSfx.Confirm);
+        }
+
+        private void OpenManualOrderList(int collar)
+        {
+            _commandCollar = collar;
+            FillFamiliarSpellList(InventoryCollarActor(collar), _commandSpells);
+            _selectedCommandSpell = 0;
+            _inventoryMenu = InventoryMenu.Commands;
+            _inventoryMenuRow = 0;
+        }
+
+        private bool HandleInventoryRoot(Keyboard keyboard, bool switchingWindows)
+        {
+            if (!switchingWindows && _inventoryAction?.WasPressedThisFrame() == true && !_inventoryOpen)
+            {
+                PlayRetailSound(_inventoryMenu == InventoryMenu.Closed ? RetailSfx.Confirm : RetailSfx.Cancel);
+                if (_area == Area.Town) OpenInventoryItems();
+                else if (_inventoryMenu == InventoryMenu.Closed) OpenInventoryRoot();
+                else
+                {
+                    _redOrderDraft = null;
+                    _inventoryMenu = InventoryMenu.Closed;
+                }
+                return true;
+            }
+            if (_inventoryMenu == InventoryMenu.Closed) return false;
+            if (_cancel?.WasPressedThisFrame() == true)
+            {
+                if (_familiarOrderPicker != FamiliarOrderPicker.None)
+                {
+                    PlayRetailSound(RetailSfx.Cancel);
+                    _familiarOrderPicker = FamiliarOrderPicker.None;
+                    _fusionPreview = null;
+                }
+                else BackInventoryMenu();
+                return true;
+            }
+            if (_inventoryMenu == InventoryMenu.Main && _familiarOrderPicker == FamiliarOrderPicker.None)
+            {
+                int characterDelta = InventoryCharacterDelta(keyboard);
+                if (characterDelta == 0)
+                    characterDelta = MenuDirectionPressed(3) ? -1 : MenuDirectionPressed(4) ? 1 : 0;
+                if (characterDelta != 0)
+                {
+                    CycleInventoryActor(characterDelta);
+                    _inventoryMenuRow = 0;
+                    return true;
+                }
+            }
+            if (_inventoryMenu == InventoryMenu.Direction)
+            {
+                if (CommandableFamiliar(_commandCollar) == null)
+                {
+                    _redOrderDraft = null;
+                    _inventoryMenu = InventoryMenu.Main;
+                    _inventoryMenuRow = 0;
+                    return true;
+                }
+                var direction = ReadMovementDirection();
+                if (direction.sqrMagnitude >= 0.5f)
+                    _commandDirection = Vector2Int.RoundToInt(direction.normalized);
+                if (_interact?.WasPressedThisFrame() == true) ConfirmManualOrder();
+                return true;
+            }
+            int vertical = MenuDirectionPressed(1) ? -1 : MenuDirectionPressed(2) ? 1 : 0;
+            if (RootFamiliar is { } selected && _familiarOrderPicker != FamiliarOrderPicker.None)
+            {
+                int horizontal = MenuDirectionPressed(3) ? -1 : MenuDirectionPressed(4) ? 1 : 0;
+                HandleFamiliarOrders(selected, horizontal, vertical, _interact?.WasPressedThisFrame() == true);
+                return true;
+            }
+            int count = InventoryMenuRowCount();
+            if (count > 0)
+            {
+                int previousRow = _inventoryMenuRow;
+                _inventoryMenuRow = Mathf.Clamp(_inventoryMenuRow + vertical, 0, count - 1);
+                if (_inventoryMenuRow != previousRow) PlayRetailSound(RetailSfx.Cursor);
+                if (_interact?.WasPressedThisFrame() == true) SelectInventoryMenuRow(_inventoryMenuRow);
+            }
+            return true;
+        }
+
+        private void BackInventoryMenu()
+        {
+            PlayRetailSound(RetailSfx.Cancel);
+            if (_inventoryMenu == InventoryMenu.Commands && _redOrderDraft.HasValue)
+            {
+                _redOrderDraft = null;
+                OpenManualOrderList(1);
+                return;
+            }
+            if (_inventoryMenu == InventoryMenu.Direction)
+            {
+                _inventoryMenu = InventoryMenu.Commands;
+                return;
+            }
+            _inventoryMenu = _inventoryMenu switch
+            {
+                InventoryMenu.Main => InventoryMenu.Closed,
+                _ => InventoryMenu.Main
+            };
+            _inventoryMenuRow = 0;
+        }
+
+        private int InventoryMenuRowCount() => _inventoryMenu switch
+        {
+            InventoryMenu.Main => RootFamiliar != null ? (TrollCanUnequip(RootFamiliar) ? 5 : 4) : 3,
+            InventoryMenu.Commands => SpellCommandCount,
+            InventoryMenu.Ground => CanRearmUnderKoh ? 1 : 0,
+            _ => 0
+        };
+
+        private void SelectInventoryMenuRow(int row)
+        {
+            switch (_inventoryMenu)
+            {
+                case InventoryMenu.Main when RootFamiliar is { } selected:
+                    if (TrollCanUnequip(selected))
+                    {
+                        if (row == 0)
+                        {
+                            if (!IsFamiliarLost(selected)) UnequipActiveTroll(selected);
+                            return;
+                        }
+                        row--;
+                    }
+                    if (row == 0)
+                    {
+                        BeginManualOrders();
+                        return;
+                    }
+                    if (IsFamiliarLost(selected)) return;
+                    if (row == 1)
+                    {
+                        _familiarAiCursor = OrdersFor(selected).Ai;
+                        _familiarOrderPicker = FamiliarOrderPicker.Ai;
+                    }
+                    else if (row == 3)
+                        OpenFamiliarFormation(selected);
+                    else if (row == 2 && HasBlueCollar)
+                        OpenTowerFusion();
+                    break;
+                case InventoryMenu.Main:
+                    if (row == 0)
+                        OpenInventoryItems();
+                    else if (row == 1)
+                    {
+                        BeginManualOrders();
+                        return;
+                    }
+                    else
+                    {
+                        if ((_area == Area.Tower && TryInspectGroundItem()) ||
+                            (_area == Area.Town && ItemUnderKoh(_playerCell) != null))
+                        {
+                            _inventoryMenu = InventoryMenu.Closed;
+                            if (_area == Area.Town) _groundItemPrompt = _playerCell;
+                            _groundItemActionsOpen = _groundItemPrompt.HasValue;
+                            _groundItemSelection = GroundItemAction.Use;
+                        }
+                        else _inventoryMenu = InventoryMenu.Ground;
+                    }
+                    _inventoryMenuRow = 0;
+                    PlayRetailSound(RetailSfx.Confirm);
+                    break;
+                case InventoryMenu.Commands:
+                    var actor = CommandableFamiliar(_commandCollar);
+                    if (actor == null) return;
+                    _selectedManualOrder = CommandOrderAt(row);
+                    _selectedCommandSpell = CommandSpellAt(row);
+                    _commandDirection = _towerFacing == Vector2Int.zero ? Vector2Int.up : _towerFacing;
+                    if (ManualOrderNeedsDirection(actor, _selectedManualOrder))
+                    {
+                        _inventoryMenu = InventoryMenu.Direction;
+                        PlayRetailSound(RetailSfx.Confirm);
+                    }
+                    else ConfirmManualOrder();
+                    break;
+                case InventoryMenu.Ground:
+                    if (CanRearmUnderKoh)
+                    {
+                        PlayRetailSound(RetailSfx.Confirm);
+                        _inventoryMenu = InventoryMenu.Closed;
+                        _trapRearmCell = _playerCell;
+                    }
+                    break;
+            }
+        }
+
+        private void ConfirmManualOrder()
+        {
+            var actor = CommandableFamiliar(_commandCollar);
+            if (_turnBusy || actor == null) return;
+            var from = CommandFamiliarCell;
+            if (_selectedManualOrder == ManualOrder.Assist && FamiliarMixSpell(actor) == 0) return;
+            if (ManualOrderNeedsDirection(actor, _selectedManualOrder) && !InsideMap(from + _commandDirection)) return;
+            if (_selectedManualOrder == ManualOrder.Species &&
+                (!HasSpeciesCommand(actor) || (IsDirectionalSpecies(actor) &&
+                    !CanAimSpecies(actor, from, _commandDirection)))) return;
+            if (_selectedManualOrder == ManualOrder.Move &&
+                !CanMoveCommandedFamiliar(actor, from, _commandDirection, _playerCell, null, DraftRedDestination)) return;
+            PlayRetailSound(RetailSfx.Confirm);
+            if (_commandCollar == 1 && CommandableFamiliar(2) != null)
+            {
+                _redOrderDraft = (actor, _selectedManualOrder, _commandDirection);
+                _redDraftSpell = _selectedCommandSpell;
+                OpenManualOrderList(2);
+                return;
+            }
+            if (_redOrderDraft is { } red && CommandableFamiliar(1) == red.Actor)
+            {
+                _pendingFamiliarCommands[red.Actor] = (red.Order, red.Direction);
+                _pendingFamiliarSpells[red.Actor] = _redDraftSpell;
+            }
+            _redOrderDraft = null;
+            _pendingFamiliarCommands[actor] = (_selectedManualOrder, _commandDirection);
+            _pendingFamiliarSpells[actor] = _selectedCommandSpell;
+            _inventoryMenu = InventoryMenu.Closed;
+        }
+
+        private Vector2Int CommandFamiliarCell => _commandCollar == 1 ? _familiarCell : _blueCollarAlly.Cell;
+
+        private Vector2Int? DraftRedDestination => _redOrderDraft is { Order: ManualOrder.Move } draft
+            ? _familiarCell + draft.Direction : null;
+
+        private bool CanMoveCommandedFamiliar(ActorRecord actor, Vector2Int from, Vector2Int step,
+            Vector2Int kohDestination, Vector2Int? reserved, Vector2Int? otherDestination) =>
+            step != Vector2Int.zero && Mathf.Abs(step.x) <= 1 && Mathf.Abs(step.y) <= 1 &&
+            CanTowerStep(from, step) &&
+            FamiliarOrderCellOpen(actor, from + step, kohDestination, reserved, otherDestination, avoidTraps: false);
+
+        private static bool ManualOrderNeedsDirection(ActorRecord actor, ManualOrder order) =>
+            order is ManualOrder.Attack or ManualOrder.Magic or ManualOrder.Move ||
+            (order == ManualOrder.Species && IsDirectionalSpecies(actor));
+
+        private string ManualOrderLabel(ManualOrder order) => order switch
+        {
+            ManualOrder.Attack => T("Attack", "Atacar"),
+            ManualOrder.Magic => T("Use magic", "Usar magia"),
+            ManualOrder.Assist => "Mix Magic",
+            ManualOrder.Move => T("Move", "Andar"),
+            ManualOrder.Species when InventoryCollarActor(_commandCollar) is { } actor => SpeciesCommandLabel(actor),
+            ManualOrder.Scout => T("Scout (16 MP)", "Explorar (16 MP)"),
+            _ => T("Wait", "Esperar")
+        };
+
+        private string CommandFamiliarLabel() => _commandCollar == 1
+            ? T($"Red collar: {FamiliarDisplayName}", $"Colar vermelho: {FamiliarDisplayName}")
+            : T($"Blue collar: {_blueCollarFamiliar?.Name}", $"Colar azul: {_blueCollarFamiliar?.Name}");
+
+        private bool DrawInventoryRoot(float width, float height)
+        {
+            if (_inventoryMenu == InventoryMenu.Closed) return false;
+            if (_inventoryMenu == InventoryMenu.Direction)
+            {
+                DrawManualDirection(width, height);
+                return true;
+            }
+            int count = InventoryMenuRowCount();
+            bool choosingCommand = _inventoryMenu == InventoryMenu.Commands;
+            float headerHeight = choosingCommand ? 28f : 0f;
+            var panel = new Rect(18f, height * 0.20f, choosingCommand ? Mathf.Min(390f, width - 36f) : 185f,
+                count == 0 ? 62f : 16f + headerHeight + count * 30f);
+            if (_familiarOrderPicker is FamiliarOrderPicker.Formation or FamiliarOrderPicker.Fusion)
+                panel.height = Mathf.Max(panel.height, 190f);
+            else if (_familiarOrderPicker == FamiliarOrderPicker.Ai)
+                panel.height = Mathf.Max(panel.height, FamiliarAiPanelHeight);
+            DrawDialogueFrame(panel);
+            if (choosingCommand && CommandableFamiliar(_commandCollar) != null)
+                DrawInventoryFittedText(new Rect(panel.x + 8f, panel.y + 6f, panel.width - 16f, 24f),
+                    CommandFamiliarLabel(), _bodyStyle);
+            float statusWidth = Mathf.Min(228f, width - panel.xMax - 36f);
+            if (statusWidth >= 140f)
+            {
+                var status = new Rect(width - statusWidth - 18f, panel.y, statusWidth, Mathf.Min(280f,height-panel.y-40f));
+                DrawDialogueFrame(status);
+                if (RootFamiliar is { } familiar && _familiarOrderPicker != FamiliarOrderPicker.None)
+                {
+                    DrawInventoryCollarOrders(panel, status, familiar);
+                    return true;
+                }
+                DrawInventoryActorStatus(status, InventoryActorRow(choosingCommand ? _commandCollar : _inventoryActorSlot));
+                if (!choosingCommand)
+                    DrawInventoryText(new Rect(status.x + 10f, status.yMax + 3f, status.width - 20f, 22f),
+                        _inventoryMenu == InventoryMenu.Main
+                            ? T("Left/Right: character", "Esq./Dir.: personagem")
+                            : InventoryCharacterHint, _messageStyle);
+            }
+            if (count == 0)
+                DrawInventoryText(new Rect(panel.x + 8f, panel.y + 8f, panel.width - 16f, 46f),
+                    T("Nothing to use here.", "Não há nada para usar aqui."), _messageStyle);
+            for (int row = 0; row < count; row++)
+            {
+                string label = _inventoryMenu switch
+                {
+                    InventoryMenu.Main when RootFamiliar != null => FamiliarRootActionLabel(row),
+                    InventoryMenu.Main => row == 0 ? T("Items", "Itens") : row == 1 ? T("Command", "Comandar") : T("Ground", "Chão"),
+                    InventoryMenu.Commands => SpellCommandLabel(CommandOrderAt(row), CommandSpellAt(row)),
+                    _ => T("Rearm", "Reativar")
+                };
+                var button = new Rect(panel.x + 8f, panel.y + 8f + headerHeight + row * 30f, panel.width - 16f, 27f);
+                bool enabled = GUI.enabled;
+                var color = GUI.color;
+                var rootFamiliar = RootFamiliar;
+                if (_inventoryMenu == InventoryMenu.Main &&
+                    row == (rootFamiliar == null || TrollCanUnequip(rootFamiliar) ? 1 : 0))
+                    GUI.enabled = enabled && FirstCommandCollar != 0;
+                else if (rootFamiliar is { } familiarActor)
+                    GUI.enabled = enabled && !IsFamiliarLost(familiarActor) &&
+                        (row != (TrollCanUnequip(familiarActor) ? 3 : 2) ||
+                        (HasBlueCollar && _familiar && _blueCollarAlly?.View && !IsFamiliarLost(_familiarActor) &&
+                        !IsFamiliarLost(_blueCollarAlly.Actor)));
+                if (_inventoryMenu == InventoryMenu.Commands && CommandOrderAt(row) is ManualOrder.Magic or ManualOrder.Assist)
+                    GUI.enabled = enabled && CommandSpellAt(row) != 0 &&
+                        (CommandOrderAt(row) != ManualOrder.Assist || MixtureFor(CommandSpellAt(row)).Type != Mixture.None);
+                if (!GUI.enabled) GUI.color = color * new Color(1f, 1f, 1f, 0.48f);
+                bool clicked = DrawInventoryButton(button, label, GUI.enabled && row == _inventoryMenuRow);
+                GUI.enabled = enabled;
+                GUI.color = color;
+                if (clicked) { SelectInventoryMenuRow(row); break; }
+            }
+            return true;
+        }
+
+        private void DrawManualDirection(float width, float height)
+        {
+            var actor = CommandableFamiliar(_commandCollar);
+            if (actor == null || !_gameCamera) return;
+            var from = CommandFamiliarCell;
+            for (int y = -1; y <= 1; y++)
+                for (int x = -1; x <= 1; x++)
+                {
+                    var step = new Vector2Int(x, y);
+                    if (step == Vector2Int.zero || (_selectedManualOrder == ManualOrder.Move &&
+                        !CanMoveCommandedFamiliar(actor, from, step, _playerCell, null, DraftRedDestination))) continue;
+                    if (!InsideMap(from + step) ||
+                        (_selectedManualOrder == ManualOrder.Species && !CanAimSpecies(actor, from, step))) continue;
+                    Vector3 point = _gameCamera.WorldToScreenPoint(CellPosition(from + step) - Vector3.up * 0.5f);
+                    if (point.z <= 0f) continue;
+                    var tile = new Rect(point.x * width / Screen.width - 13f,
+                        (1f - point.y / Screen.height) * height - 10f, 26f, 20f);
+                    DrawHudFill(tile, step == _commandDirection ? new Color(1f, 0.82f, 0.23f, 0.9f) : new Color(0.4f, 0.8f, 1f, 0.45f));
+                    if (CrispButton(tile, GUIContent.none, GUIStyle.none))
+                    {
+                        _commandDirection = step;
+                        ConfirmManualOrder();
+                        return;
+                    }
+                }
+            var hint = new Rect(18f, 76f, 232f, 62f);
+            DrawDialogueFrame(hint);
+            DrawInventoryFittedText(new Rect(hint.x + 8f, hint.y + 5f, hint.width - 16f, 24f),
+                CommandFamiliarLabel(), _bodyStyle);
+            DrawInventoryFittedText(new Rect(hint.x + 8f, hint.y + 31f, hint.width - 16f, 23f),
+                WithInteractHint(SpellCommandLabel(_selectedManualOrder, _selectedCommandSpell), SpellCommandLabel(_selectedManualOrder, _selectedCommandSpell)) +
+                "   " + WithCancelHint("Back", "Voltar"), _messageStyle);
+        }
+
+        private (Vector2Int Step, int Attack) PlanManualFamiliarOrder(ActorRecord actor, GameObject view, Vector2Int from,
+            Vector2Int direction, ManualOrder order, Vector2Int kohDestination, Vector2Int? reserved, Vector2Int? otherDestination)
+        {
+            var wait = (Vector2Int.zero, -1);
+            if (IsFamiliarLost(actor) || MonsterExhausted(actor) || ItemImmobilized(actor) || SlowBlocksAction(actor) ||
+                Combat.HasStatus(actor, StatusId.CONFUSION) || (actor == _familiarActor && _landingFamiliar))
+                return wait;
+            if (order == ManualOrder.Wait) return wait;
+            if (order == ManualOrder.Move)
+                return CanMoveCommandedFamiliar(actor, from, direction, kohDestination, reserved, otherDestination)
+                    ? (direction, -1) : wait;
+            if (IsFrog(actor)) return wait;
+            if (order == ManualOrder.Scout)
+            {
+                if (actor.Species != (byte)MonsterSpecies.U_BOAT || IsSubmerged(actor)) return wait;
+                if (!TryScoutTowerFloor(actor, view, direction))
+                    AddSpeciesMessage(T("Not enough MP to scout.", "MP insuficiente para explorar."));
+                return wait;
+            }
+            if (order == ManualOrder.Species)
+            {
+                if (actor.Species == (byte)MonsterSpecies.U_BOAT)
+                {
+                    if (IsSubmerged(actor)) Surface(actor, from);
+                    else Dive(actor, view, from);
+                }
+                else if (actor.Species == (byte)MonsterSpecies.MANOEVA)
+                {
+                    if (!RevertManoevaDisguise(actor))
+                        AddSpeciesMessage(T("There is nothing to revert.", "Não há nada para desfazer."));
+                }
+                else if (actor.Species == (byte)MonsterSpecies.VOLCANO)
+                {
+                    if (!TryQueueSpeciesObstacle(actor, view, from, direction))
+                        AddSpeciesMessage(T("The familiar could not place the obstacle.", "O familiar não conseguiu criar o obstáculo."));
+                }
+                else TryFamiliarSpeciesAbility(actor, view, from, direction);
+                return wait;
+            }
+            if (IsSubmerged(actor))
+            {
+                Surface(actor, from);
+                return wait;
+            }
+            if (order == ManualOrder.Attack)
+            {
+                int enemy = FamiliarHasSight(from, from + direction) ? CreatureAt(from + direction) : -1;
+                if (enemy >= 0) return (Vector2Int.zero, enemy);
+                if (SpendMonsterMp(actor, 256)) QueueMonsterSpriteAction(view, direction, targetHeight: 0);
+                return wait;
+            }
+            if (!CanCastMagic(actor)) return wait;
+            var profile = UnitProfile(actor.Species);
+            int spell = OrderedFamiliarSpell(actor);
+            if (spell == 0) return wait;
+
+            int cost = NativeSpellCost(spell);
+            if (actor.MpRaw < ConservedMpCost(actor, cost) && !_mpProtection.ContainsKey(actor) ||
+                !SpendMonsterMp(actor, cost)) return wait;
+            int family = SpellFamily(spell);
+            var end = from;
+            ActorRecord target = null;
+            if (family == 15) target = _playerActor;
+            else if (family is 5 or 6) target = actor;
+            else
+            {
+                for (int i = 1; i <= 8; i++)
+                {
+                    var next = from + direction * i;
+                    if (!FamiliarHasSight(end, next)) break;
+                    end = next;
+                    int enemy = CreatureAt(end);
+                    if (enemy >= 0) { target = _creatures[enemy].Actor; break; }
+                    if (end == _playerCell) { target = _playerActor; break; }
+                    if (_familiar && end == _familiarCell) { target = _familiarActor; break; }
+                    if (_blueCollarAlly?.Cell == end) { target = _blueCollarAlly.Actor; break; }
+                    if (BellCellOccupied(end)) break;
+                }
+                if (target == null && family is 8 or 9) { target = actor; end = from; }
+            }
+            int element = UnitElement(actor);
+            QueueMonsterSpriteAction(view, direction, casting: true);
+            bool reflected = target != null && target != actor && (DirectSpellPower(spell) > 0 || DirectSpellStatus(spell) != 0) &&
+                ReflectMonsterSpell(target);
+            var destination = reflected ? from : end;
+            QueueSpellCue(spell, element, from, destination, reflected ? end : null);
+            int level = FamiliarSpellLevel(actor, spell);
+            _spellImpactAction += () => ResolveCrystalBall(spell, element, actor, reflected ? actor : target, from, destination, direction,
+                family == 7 && end != from && target == null ? end : from, level);
+            return wait;
+        }
+    }
+}

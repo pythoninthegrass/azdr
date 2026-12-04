@@ -1,0 +1,346 @@
+using System;
+using System.Collections;
+using AzureDreams.Core;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+namespace AzureDreamsReimagined
+{
+    public sealed partial class TowerGameController
+    {
+        private enum CheckpointMenu { Closed, Ascend, SaveBeforeAscend, SaveSlots, Overwrite }
+        private CheckpointMenu _checkpointMenu;
+        private bool _elevatorDeclined;
+        private bool _saveAtElevator;
+        private int _checkpointSelection;
+
+        private bool HandleCheckpointInput()
+        {
+            if (_checkpointMenu == CheckpointMenu.Closed) return false;
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return true;
+            if ((_cancel?.WasPressedThisFrame() == true)) CancelCheckpointMenu();
+            else if (_checkpointMenu == CheckpointMenu.SaveBeforeAscend)
+            {
+                // E goes up without saving, F opens the save slots.
+                if (keyboard.eKey.wasPressedThisFrame) AscendFromElevator();
+                else if (keyboard.fKey.wasPressedThisFrame) { PlayRetailSound(RetailSfx.Restore); OpenSaveSlots(true); }
+            }
+            else if (_checkpointMenu == CheckpointMenu.SaveSlots)
+            {
+                int delta = MenuDirectionPressed(1) ? -1 : MenuDirectionPressed(2) ? 1 : 0;
+                int previous = _checkpointSelection;
+                _checkpointSelection = Mathf.Clamp(_checkpointSelection + delta, 0, SaveSystem.SlotCount - 1);
+                if (_checkpointSelection != previous) PlayRetailSound(RetailSfx.Cursor);
+                if (_interact != null && _interact.WasPressedThisFrame()) SelectCheckpoint(_checkpointSelection);
+            }
+            else if (_interact != null && _interact.WasPressedThisFrame())
+            {
+                PlayRetailSound(RetailSfx.Confirm);
+                switch (_checkpointMenu)
+                {
+                    case CheckpointMenu.Ascend: _checkpointMenu = CheckpointMenu.SaveBeforeAscend; break;
+                    case CheckpointMenu.SaveBeforeAscend: PlayRetailSound(RetailSfx.Restore); OpenSaveSlots(true); break;
+                    case CheckpointMenu.Overwrite: WriteCheckpoint(_checkpointSelection); break;
+                }
+            }
+            return true;
+        }
+
+        private void OpenSaveSlots(bool elevator)
+        {
+            _saveAtElevator = elevator;
+            _checkpointSelection = 0;
+            RefreshCheckpointSlots();
+            _checkpointMenu = CheckpointMenu.SaveSlots;
+        }
+
+        private void CancelCheckpointMenu()
+        {
+            PlayRetailSound(RetailSfx.Cancel);
+            switch (_checkpointMenu)
+            {
+                case CheckpointMenu.Overwrite: _checkpointMenu = CheckpointMenu.SaveSlots; break;
+                case CheckpointMenu.SaveSlots:
+                    _checkpointSelection = 0;
+                    _checkpointMenu = _saveAtElevator ? CheckpointMenu.SaveBeforeAscend : CheckpointMenu.Closed;
+                    if (!_saveAtElevator) ReturnToWreathServices();
+                    break;
+                case CheckpointMenu.SaveBeforeAscend: _checkpointMenu = CheckpointMenu.Ascend; break;
+                case CheckpointMenu.Ascend:
+                    _elevatorDeclined = true;
+                    _checkpointMenu = CheckpointMenu.Closed;
+                    break;
+                default: _checkpointMenu = CheckpointMenu.Closed; break;
+            }
+        }
+
+        private void SelectCheckpoint(int slot)
+        {
+            PlayRetailSound(RetailSfx.Confirm);
+            _checkpointSelection = slot;
+            var saved = SaveSystem.ReadSlot(slot);
+            if (saved == null) WriteCheckpoint(slot);
+            else _checkpointMenu = CheckpointMenu.Overwrite;
+        }
+
+        private static byte[] CaptureActor(ActorRecord actor)
+        {
+            var data = new byte[ActorRecord.Size + (actor.Weapon != null || actor.Shield != null ? 10 : 0)];
+            for (int i = 0; i < ActorRecord.Size; i++) data[i] = actor.U8(i);
+            if (data.Length > ActorRecord.Size)
+            {
+                int start = ActorRecord.Size;
+                data[start] = 0xAD; data[start + 1] = 1;
+                WriteGear(actor.Weapon, start + 2); WriteGear(actor.Shield, start + 6);
+            }
+            return data;
+            void WriteGear(DungeonItemEntry item, int offset)
+            {
+                if (item == null) return;
+                data[offset] = item.Subtype; data[offset + 1] = item.Kind;
+                data[offset + 2] = unchecked((byte)item.Param); data[offset + 3] = item.Flags;
+            }
+        }
+
+        private static bool ValidActorSnapshot(byte[] data) => data != null && (data.Length == ActorRecord.Size ||
+            (data.Length == ActorRecord.Size + 10 && data[ActorRecord.Size] == 0xAD && data[ActorRecord.Size + 1] == 1));
+
+        private static void RestoreActor(ActorRecord actor, byte[] data)
+        {
+            if (!ValidActorSnapshot(data)) return;
+            for (int i = 0; i < ActorRecord.Size; i++) actor.SetRaw(i, data[i]);
+            actor.Weapon = data.Length > ActorRecord.Size ? ReadGear(ActorRecord.Size + 2) : null;
+            actor.Shield = data.Length > ActorRecord.Size ? ReadGear(ActorRecord.Size + 6) : null;
+            DungeonItemEntry ReadGear(int offset) => data[offset] == 0 ? null : new DungeonItemEntry(
+                data[offset], data[offset + 1], unchecked((sbyte)data[offset + 2]), data[offset + 3]);
+        }
+
+        private void WriteCheckpoint(int slot)
+        {
+            var carried = _saveAtElevator ? _runInventory : _townInventory;
+            if (carried == null) return;
+            if (_carriedItem != null)
+            {
+                _checkpointMenu = CheckpointMenu.Closed;
+                _message = T("Put down what you are holding before saving.", "Coloque no chão o que está segurando antes de salvar.");
+                return;
+            }
+            var parked = _parkedFamiliarActor != null;
+            RecordPlayTime();
+            int saveCount = TownSaveVariables.GetInt(ManualSaveCountKey);
+            TownSaveVariables.SetInt(ManualSaveCountKey, saveCount < int.MaxValue ? saveCount + 1 : saveCount);
+            SaveBagRoster(includeTemporary: _saveAtElevator);
+            SaveSystem.WriteSlot(slot, new SaveSystem.Checkpoint
+            {
+                gold = _gold, townLevel = _townLevel,
+                familiar = _familiarDefinition ? _familiarDefinition.DisplayName : string.Empty,
+                familiarSpecies = _hatchedSpecies,
+                familiarDefeated = _saveAtElevator && _familiarDefeated,
+                familiarInBag = _saveAtElevator && _familiarInBag,
+                blueCollarRosterSlot = _saveAtElevator && _blueCollarFamiliar != null
+                    ? _bagFamiliars.IndexOf(_blueCollarFamiliar) + 1 : 0,
+                primaryFamiliarOrder = _saveAtElevator ? CaptureFamiliarOrder(_familiarActor) : default,
+                reserveFamiliarOrders = _saveAtElevator
+                    ? _bagFamiliars.ConvertAll(familiar => CaptureFamiliarOrder(familiar.Actor)).ToArray() : null,
+                towerHatchedNickname = parked ? _towerHatchedNickname : null,
+                actor = _saveAtElevator ? CaptureActor(_playerActor) : null,
+                familiarActor = CaptureActor(_familiarActor),
+                parkedActor = parked ? CaptureActor(_parkedFamiliarActor) : null,
+                parkedFamiliar = parked && _parkedFamiliarDefinition ? _parkedFamiliarDefinition.DisplayName : string.Empty,
+                parkedSpecies = _parkedFamiliarSpecies,
+                carried = carried.SaveDungeonItems(), stored = _townStorage.SaveDungeonItems(),
+                potions = _potionItem ? carried.GetCount(_potionItem) : 0,
+                storedPotions = _potionItem ? _townStorage.GetCount(_potionItem) : 0,
+                town = TownSaveVariables.Capture(),
+                floor = _saveAtElevator ? NextElevatorFloor : 0,
+                rng = _saveAtElevator ? unchecked((int)_towerRun.Rng.Seed) : 0,
+                loot = _saveAtElevator ? _towerRun.RunLoot : 0,
+                turns = _saveAtElevator ? _completedTowerTurns : 0,
+                generated = _useGeneratedTowerFloors, starterJoined = _saveAtElevator && _starterJoinedThisRun
+            });
+            if (_saveAtElevator) AscendFromElevator();
+            else _checkpointMenu = CheckpointMenu.Closed;
+            _message = T($"Saved in slot {slot + 1}.", $"Jogo salvo no espaço {slot + 1}.");
+            // Success chime on every completed save (new slot or overwrite). No save sound was found in the
+            // decomp's memory-card code; 0x702 is the retail success jingle used for records and prizes.
+            PlayRetailSound(RetailSfx.Restore);
+            if (!_saveAtElevator) ReturnToWreathServices();
+        }
+
+        private ActorDefinition RestoreCheckpointFamiliar(string name, int species, byte[] data)
+        {
+            if (species > 0 && EquipHatchedFamiliar(species, 1))
+            {
+                RestoreActor(_familiarActor, data);
+                return _familiarDefinition;
+            }
+            RestoreActor(_familiarActor, data);
+            if (_kewneDefinition && name == _kewneDefinition.DisplayName) return _kewneDefinition;
+            return _creatureDefinition && name == _creatureDefinition.DisplayName ? _creatureDefinition : null;
+        }
+
+        private IEnumerator LoadCheckpoint(SaveSystem.Checkpoint data)
+        {
+            _checkpointMenu = CheckpointMenu.Closed;
+            _changingInterior = true;
+            if (data.floor > 0)
+            {
+                yield return WebDeferredResources.LoadPack(WebDeferredResources.Tower);
+                if (!WebDeferredResources.Ready(WebDeferredResources.Tower))
+                {
+                    _changingInterior = false;
+                    _webPackFailed = true;
+                    if (!_player) ShowTitle(skipOpening: true);
+                    yield break;
+                }
+            }
+            var interior = _interior ? _interior.gameObject.scene : default;
+            _interior = null;
+            if (interior.IsValid() && interior.isLoaded && interior != gameObject.scene)
+                yield return SceneManager.UnloadSceneAsync(interior);
+            _thrownEggs.Clear();
+            _mpProtection.Clear();
+            _doubleMpCost.Clear();
+            _unsavedPlaySeconds = 0f;
+            TownSaveVariables.Restore(data.town);
+            LoadBagRoster();
+            _blueCollarFamiliar = data.blueCollarRosterSlot > 0 && data.blueCollarRosterSlot <= _bagFamiliars.Count
+                ? _bagFamiliars[data.blueCollarRosterSlot - 1] : null;
+            _gold = data.gold; _townLevel = data.townLevel;
+            var discarded = new Inventory();
+            _townInventory.TransferTo(discarded);
+            _townStorage.TransferTo(discarded);
+            _townInventory.RestoreDungeonItems(data.carried);
+            _townStorage.RestoreDungeonItems(data.stored);
+            if (!_potionItem) _potionItem = CreatePotionDefinition();
+            _townInventory.AddItem(_potionItem, data.potions);
+            _townStorage.AddItem(_potionItem, data.storedPotions);
+            _tutorialRun = false;
+            _starterJoinedThisRun = data.starterJoined;
+            _tutorialDialogue = 0;
+            _parkedFamiliarActor = null;
+            _towerHatchedNickname = data.towerHatchedNickname ?? "";
+            _familiarInBag = data.familiarInBag;
+            if (ValidActorSnapshot(data.parkedActor))
+            {
+                _familiarActor = new ActorRecord();
+                _parkedFamiliarDefinition = RestoreCheckpointFamiliar(data.parkedFamiliar, data.parkedSpecies, data.parkedActor);
+                _parkedFamiliarActor = _familiarActor;
+                _parkedFamiliarSpecies = data.parkedSpecies;
+                ExposeParkedFamiliar();
+            }
+            _familiarActor = new ActorRecord();
+            _hatchedSpecies = data.familiarSpecies;
+            _familiarDefinition = RestoreCheckpointFamiliar(data.familiar, data.familiarSpecies, data.familiarActor);
+            _familiarHealth = _familiarActor.Hp;
+            if (data.floor == 0)
+            {
+                EnterTown();
+                PersistTownProgress();
+            }
+            else
+            {
+                _area = Area.Tower;
+                TurnSystem.SetMode(TurnSystem.Mode.TurnBased);
+                _useGeneratedTowerFloors = data.generated;
+                _floor = data.floor;
+                BeginManagedTowerRun();
+                RestoreFamiliarOrder(_familiarActor, data.primaryFamiliarOrder);
+                if (data.reserveFamiliarOrders != null)
+                    for (int i = 0; i < Mathf.Min(_bagFamiliars.Count, data.reserveFamiliarOrders.Length); i++)
+                        RestoreFamiliarOrder(_bagFamiliars[i].Actor, data.reserveFamiliarOrders[i]);
+                _towerRun.Rng.Seed = unchecked((uint)data.rng);
+                _towerRun.AddLoot(data.loot);
+                _runLoot = data.loot;
+                _completedTowerTurns = data.turns;
+                RestoreActor(_playerActor, data.actor);
+                _health = _playerActor.Hp;
+                _towerRun.SetHealth(_health);
+                _familiarDefeated = data.familiarDefeated;
+                BuildTowerFloor();
+                TownEventBus.Publish(TownEventBus.EventId.PlayerEnteredTower);
+            }
+            _changingInterior = false;
+            _message = string.Empty;
+            if (_area == Area.Town && BeldoHomecomingPending) StartBeldoHomecoming();
+        }
+
+        private void AscendFromElevator()
+        {
+            _checkpointMenu = CheckpointMenu.Closed;
+            bool secondTower = _ascendToSecondTower && OnSecondTowerElevator && SecondTowerElevatorUnsealed;
+            if (_elevatorAscending || !_player || _turnBusy || ItemImmobilized(_playerActor) ||
+                _towerRun?.CurrentState != TowerRunManager.State.InTower ||
+                (_playerCell != _stairCell && !secondTower) || (!secondTower && !CanAscendFromFloor))
+            {
+                _ascendToSecondTower = false;
+                return;
+            }
+            if (secondTower) _elevatorPlatform = _secondTowerElevator;
+            else _ascendToSecondTower = false;
+            BeginElevatorAscent();
+        }
+
+        private void CompleteElevatorAscent()
+        {
+            AdvanceTowerFloorForElevator();
+            _floor = _towerRun.Floor;
+            BuildTowerFloor();
+            _towerRun.CompleteFloorTransition();
+            _message = T($"You reach {TowerFloorLabel(_floor)}.", $"Você chega ao {TowerFloorLabel(_floor)}.");
+            AddKewneFloorHint();
+            AddFallenKewneHint();
+        }
+
+        private void DrawCheckpointMenu(float width, float height)
+        {
+            if (_checkpointMenu == CheckpointMenu.Closed) return;
+            if (_checkpointMenu == CheckpointMenu.SaveSlots)
+            {
+                DrawSaveSlotList(width, height, T("Save game", "Salvar jogo"),
+                    _checkpointSlots, _checkpointSelection, false, SelectCheckpoint, CancelCheckpointMenu);
+                return;
+            }
+            var rect = new Rect(width * 0.5f - 180, height * 0.5f - 100, 360, 200);
+            DrawDialogueFrame(rect);
+            // HUD controls in place of a GUILayout area (its clip kept the text stretched/blurry).
+            var content = WindowDesignSystem.Content(rect, footer: true);
+            var row = new Rect(content.x, content.y, content.width, 28f);
+            bool Button(string label)
+            {
+                bool clicked = HudFormButton(row, label, confirmSound: false);
+                row.y += row.height + 6f;
+                return clicked;
+            }
+            string question = _checkpointMenu switch
+            {
+                CheckpointMenu.Ascend => T("Do you want to go up?", "Quer subir?"),
+                CheckpointMenu.SaveBeforeAscend => T("Save before going up?", "Quer salvar antes de subir?"),
+                _ => T("Overwrite this saved game?", "Quer substituir este jogo salvo?"),
+            };
+            DrawInventoryText(row, question, _bodyStyle);
+            row.y += row.height + 6f;
+            row.height = 30f;
+            switch (_checkpointMenu)
+            {
+                case CheckpointMenu.Ascend:
+                    if (Button(WithInteractHint("Yes", "Sim"))) _checkpointMenu = CheckpointMenu.SaveBeforeAscend;
+                    break;
+                case CheckpointMenu.SaveBeforeAscend:
+                    if (Button(T("Save [F]", "Salvar [F]"))) { PlayRetailSound(RetailSfx.Restore); OpenSaveSlots(true); }
+                    else if (Button(T("Go up without saving [E]", "Subir sem salvar [E]"))) AscendFromElevator();
+                    break;
+                case CheckpointMenu.Overwrite:
+                    if (Button(WithInteractHint("Overwrite", "Substituir"))) WriteCheckpoint(_checkpointSelection);
+                    break;
+            }
+            if (_checkpointMenu is CheckpointMenu.Ascend or CheckpointMenu.SaveBeforeAscend or CheckpointMenu.Overwrite)
+            {
+                string cancel = _checkpointMenu == CheckpointMenu.Ascend ? WithCancelHint("No", "Não") : WithCancelHint("Back", "Voltar");
+                if (Button(cancel)) CancelCheckpointMenu();
+            }
+        }
+    }
+}

@@ -1,0 +1,199 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace AzureDreamsReimagined.Rendering
+{
+    /// <summary>Depth-correct billboards without changing their screen proportions or collisions.</summary>
+    [DefaultExecutionOrder(10000), DisallowMultipleComponent]
+    public sealed class ActorSpriteDepth : MonoBehaviour
+    {
+        private static readonly int Anchor=Shader.PropertyToID("_ActorDepthAnchor");
+        private static readonly int DepthNormal=Shader.PropertyToID("_ActorDepthNormal");
+        private static readonly int FlashId=Shader.PropertyToID("_Flash");
+        private static readonly int FlashColorId=Shader.PropertyToID("_FlashColor");
+        /// <summary>Flash tints: red when hit, green when healed or helped.</summary>
+        internal static readonly Color HitFlash=new(1f,.16f,.12f), BenefitFlash=new(.3f,1f,.38f);
+        private Color _flashColor=HitFlash;
+        private static readonly int BreathId=Shader.PropertyToID("_Breath");
+        private static readonly int HdVolumeId=Shader.PropertyToID("_HdVolume");
+        private static readonly int WaterClipId=Shader.PropertyToID("_WaterClip");
+        private float _waterClip=-10000f;
+        /// <summary>Hide the actor below a water surface (world height); NaN turns it off.</summary>
+        internal static void SetWaterClip(GameObject view,float height)
+        {
+            if(!view) return;
+            var depth=view.GetComponentInParent<ActorSpriteDepth>();
+            if(!depth) depth=view.GetComponentInChildren<ActorSpriteDepth>();
+            if(depth) depth._waterClip=float.IsNaN(height) ? -10000f : height;
+        }
+        // Reimagined combat juice: red flash when hit, green when healed or helped; monsters breathe (vertical stretch from the feet).
+        private float _flash;
+        private bool _monster, _volume;
+        internal static void Flash(GameObject view) => Flash(view,HitFlash);
+        internal static void Flash(GameObject view,Color color)
+        {
+            if(!view) return;
+            var depth=view.GetComponentInParent<ActorSpriteDepth>();
+            if(!depth) depth=view.GetComponentInChildren<ActorSpriteDepth>();
+            if(depth) { depth._flash=1f; depth._flashColor=color; }
+        }
+        private static readonly Dictionary<Material,Material> Materials=new();
+        // Object.name allocates a new string on every read; LateUpdate runs per sprite, per frame.
+        private static readonly Dictionary<Shader,string> ShaderNames=new();
+        private static string ShaderName(Shader shader)
+        {
+            if(!ShaderNames.TryGetValue(shader,out var name)) ShaderNames[shader]=name=shader.name;
+            return name;
+        }
+        private const int RescanInterval=4;
+        private readonly List<SpriteRenderer> _sprites=new();
+        private int _scannedHierarchyCount=-1;
+        private int _rescanCountdown;
+        private static int s_staggerSeed;
+        private readonly int _stagger=s_staggerSeed++&3;
+        private MaterialPropertyBlock _properties;
+        private TownInteriorScene _interior;
+        private Vector3 _facadeNormal;
+        private bool _seated;
+        private Vector3 _seatDepthOffset;
+        internal void SetSeated(bool seated,Vector3 depthOffset) { _seated=seated;_seatDepthOffset=depthOffset; }
+        internal void SetInterior(TownInteriorScene interior) => _interior=interior;
+        // Window actors belong to the facade plane, even while their artwork
+        // faces the camera. Ordinary actors keep their usual upright depth.
+        internal void SetFacadeNormal(Vector3 normal) => _facadeNormal=normal.normalized;
+        internal bool IsSeated => _seated;
+        internal bool OnFacade => _facadeNormal!=Vector3.zero;
+
+        // Every depth-corrected actor (Koh, familiars, monsters, residents) also gets its ground shadow.
+        private void Awake()
+        {
+            if(!TryGetComponent<ActorGroundShadow>(out _)) gameObject.AddComponent<ActorGroundShadow>();
+        }
+
+        private Vector3 FurnitureDepthAnchor(Vector3 anchor)
+        {
+            if(!_interior) return anchor;
+            var camera=Camera.main;
+            if(!camera) return anchor;
+            var forward=camera.transform.forward;forward.y=0f;
+            if(forward.sqrMagnitude<.001f) return anchor;
+            forward.Normalize();
+            var side=camera.transform.right;side.y=0f;side.Normalize();
+            float halfWidth=.25f;
+            foreach(var sprite in _sprites)
+                if(sprite && sprite.enabled && sprite.sprite)
+                    halfWidth=Mathf.Max(halfWidth,sprite.sprite.bounds.extents.x*Mathf.Abs(sprite.transform.lossyScale.x));
+            halfWidth=Mathf.Min(halfWidth,1.2f);
+            float clearance=0f;
+            var point=new Vector2(anchor.x,anchor.z);
+            var ahead=new Vector2(forward.x,forward.z);
+            var right=new Vector2(side.x,side.z);
+            // Two plain loops: the yield-based FurnitureSurfaces() allocated per actor, per frame.
+            var authored=_interior.AuthoredFurnitureSurfaces;
+            if(authored!=null)
+                foreach(var surface in authored)
+                    clearance=FurnitureClearance(surface,anchor,point,ahead,right,halfWidth,clearance);
+            foreach(var surface in _interior.CapturedFurnitureSurfaces)
+                clearance=FurnitureClearance(surface,anchor,point,ahead,right,halfWidth,clearance);
+            return anchor-forward*clearance;
+        }
+
+        private float FurnitureClearance(TownInteriorScene.FurnitureSurface surface,Vector3 anchor,Vector2 point,
+            Vector2 ahead,Vector2 right,float halfWidth,float clearance)
+        {
+            {
+                if(surface.top<=anchor.y+.1f) return clearance; // Standing on top of furniture.
+                var rect=_interior.MapLayoutFootprint(surface.footprint);
+                // Preserve occlusion when Koh is behind the table. Only protect
+                // the near side of nearby furniture, never walls/whole scenery.
+                if(rect.Contains(point) || Vector2.Dot(rect.center-point,ahead)<=0f) return clearance;
+                var nearest=new Vector2(Mathf.Clamp(point.x,rect.xMin,rect.xMax),Mathf.Clamp(point.y,rect.yMin,rect.yMax));
+                if((nearest-point).sqrMagnitude>(halfWidth+.15f)*(halfWidth+.15f)) return clearance;
+                float minimum=float.PositiveInfinity;
+                var previous=new Vector2(rect.xMin,rect.yMax)-point;
+                for(int edge=0;edge<4;edge++)
+                {
+                    var current=new Vector2(edge==0 || edge==3 ? rect.xMin : rect.xMax,edge<2 ? rect.yMin : rect.yMax)-point;
+                    float a=Vector2.Dot(previous,right),b=Vector2.Dot(current,right);
+                    if(Mathf.Abs(b)<=halfWidth) minimum=Mathf.Min(minimum,Vector2.Dot(current,ahead));
+                    if(Mathf.Abs(b-a)>.0001f)
+                        for(int sign=-1;sign<=1;sign+=2)
+                        {
+                            float t=(sign*halfWidth-a)/(b-a);
+                            if(t>=0f && t<=1f) minimum=Mathf.Min(minimum,Vector2.Dot(Vector2.Lerp(previous,current,t),ahead));
+                        }
+                    previous=current;
+                }
+                if(!float.IsPositiveInfinity(minimum)) clearance=Mathf.Max(clearance,Mathf.Clamp(.025f-minimum,0f,.75f));
+            }
+            return clearance;
+        }
+
+        private void LateUpdate()
+        {
+            // Lists avoid garbage; include visuals created/replaced by animation banks.
+            // Walking the hierarchy every frame for every actor is wasted work: re-scan when
+            // the hierarchy size changes (new/removed child objects) and, for components
+            // added to existing objects, every few frames (staggered between actors).
+            int hierarchyCount=transform.hierarchyCount;
+            if(hierarchyCount!=_scannedHierarchyCount || --_rescanCountdown<=0)
+            {
+                GetComponentsInChildren(true,_sprites);
+                _monster=GetComponentInChildren<MonsterTurnSpriteView>(true);
+                _volume=_monster || GetComponentInChildren<KewneSpriteView>(true);
+                _scannedHierarchyCount=hierarchyCount;
+                _rescanCountdown=RescanInterval+_stagger;
+            }
+            _properties ??= new MaterialPropertyBlock();
+            if(_flash>0f) _flash=Mathf.Max(0f,_flash-Time.deltaTime*7f);
+            // All body pieces share one physical depth plane. A separate head
+            // origin would leave its entire card behind nearby furniture.
+            var anchor=transform.position;
+            foreach(var part in _sprites)
+                if(part && part.enabled && part.sprite)
+                    anchor.y=Mathf.Min(anchor.y,part.transform.position.y);
+            anchor=_seated ? transform.position+_seatDepthOffset : FurnitureDepthAnchor(anchor);
+            foreach(var sprite in _sprites)
+            {
+                if(!sprite || !sprite.enabled || !sprite.sprite) continue;
+                var source=sprite.sharedMaterial;
+                if(!source || !source.shader) continue;
+                string shaderName=ShaderName(source.shader);
+                if(shaderName!="AzureDreams/ActorSpriteDepth")
+                {
+                    // A SpriteRenderer created at runtime gets the pipeline's default sprite material:
+                    // Sprites/Default in Built-in, the 2D Sprite-Unlit/Lit-Default shaders in URP.
+                    if(shaderName!="Sprites/Default" && shaderName!="AzureDreams/KohColorKey" &&
+                       !shaderName.StartsWith("Universal Render Pipeline/2D/Sprite-",System.StringComparison.Ordinal)) continue;
+                    if(!Materials.TryGetValue(source,out var material) || !material)
+                    {
+                        var shader=Resources.Load<Shader>("Shaders/ActorSpriteDepth");
+                        if(!shader) continue;
+                        material=new Material(shader){name=source.name+" (upright depth)",hideFlags=HideFlags.HideAndDontSave};
+                        if(source.HasProperty("_Color")) material.SetColor("_Color",source.GetColor("_Color"));
+                        material.SetFloat("_ColorKey",shaderName=="AzureDreams/KohColorKey" ? 1f : 0f);
+                        Materials[source]=material;
+                    }
+                    sprite.sharedMaterial=material;
+                }
+                sprite.GetPropertyBlock(_properties);
+                _properties.SetVector(Anchor,anchor);
+                _properties.SetVector(DepthNormal,_facadeNormal);
+                _properties.SetFloat(FlashId,_flash);
+                _properties.SetColor(FlashColorId,_flashColor);
+                _properties.SetFloat(WaterClipId,_waterClip);
+                _properties.SetFloat(BreathId,_monster && AssetMode.IsReimagined ? .03f : 0f);
+                _properties.SetFloat(HdVolumeId,_volume && AssetMode.IsReimagined ? 1f : 0f);
+                sprite.SetPropertyBlock(_properties);
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ClearMaterials()
+        {
+            foreach(var material in Materials.Values) if(material) Destroy(material);
+            Materials.Clear();
+            ShaderNames.Clear();
+        }
+    }
+}

@@ -1,0 +1,291 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace AzureDreamsReimagined
+{
+    public sealed partial class TowerGameController
+    {
+        private enum MapView { Sidebar, Preview, Full }
+
+        private const float MapHoldSeconds = 0.55f;
+        private const float MapTransitionSeconds = 0.22f;
+
+        [SerializeField] private string _mapBinding = "<Keyboard>/m";
+
+        private InputAction _mapAction;
+        private Texture2D _mapTexture;
+        private bool _seeAllItems;
+        private bool _seeMonsters;
+        private bool _seeElevator;
+        private readonly Plane[] _itemVisibilityPlanes = new Plane[6];
+        private readonly Dictionary<Vector2Int, GameObject> _revealedMapItems = new();
+        public void ActivateSeeAllLoupe() => _seeAllItems = true;
+
+        private void DiscoverMinimapItems()
+        {
+            // The entrance camera orbits the whole first floor. Wait for gameplay framing
+            // before permanently recording which items Koh has actually seen.
+            if (_area != Area.Tower || KohIsBlind || _towerArrivalPlaying || (!_seeAllItems && !_gameCamera)) return;
+            // Frustum tests for every unseen item: every 3rd frame is plenty for the minimap
+            // (a ~0.05 s delay), and avoids GetComponentInChildren per item per frame.
+            if (Time.frameCount % 3 != 0) return;
+            if (!_seeAllItems) GeometryUtility.CalculateFrustumPlanes(_gameCamera, _itemVisibilityPlanes);
+            foreach (var pair in _itemMarkers)
+                DiscoverItem(pair.Key, pair.Value);
+            if (_hasLoot) DiscoverItem(_lootCell, _salvageMarker);
+
+            void DiscoverItem(Vector2Int cell, GameObject view)
+            {
+                if (!view || !view.activeInHierarchy) return;
+                if (_revealedMapItems.TryGetValue(cell, out var known) && known == view) return;
+                if (!_seeAllItems)
+                {
+                    var renderer = view.GetComponentInChildren<Renderer>();
+                    if (!renderer || !GeometryUtility.TestPlanesAABB(_itemVisibilityPlanes, renderer.bounds)) return;
+                }
+                _revealedMapItems[cell] = view;
+            }
+        }
+
+        private void DrawVisibleMapItems(Rect map, float opacity)
+        {
+            var color = new Color(0.1f, 0.45f, 1f, opacity);
+            foreach (var pair in _itemMarkers)
+                if (IsKnown(pair.Key, pair.Value)) DrawMinimapMarker(map, pair.Key, color);
+            if (_hasLoot && IsKnown(_lootCell, _salvageMarker)) DrawMinimapMarker(map, _lootCell, color);
+
+            bool IsKnown(Vector2Int cell, GameObject view) => view && view.activeInHierarchy &&
+                (_seeAllItems || (_revealedMapItems.TryGetValue(cell, out var known) && known == view));
+        }
+
+        private readonly Plane[] _monsterVisibilityPlanes = new Plane[6];
+
+        private bool IsEnemyKnownOnMinimap(CreatureState enemy)
+        {
+            if (enemy.Health <= 0 || !enemy.View || !enemy.View.activeInHierarchy) return false;
+            // Monster Loupe reveals live enemies throughout this floor, including off-screen rooms.
+            if (_seeMonsters) return true;
+            if (!_gameCamera || _towerArrivalPlaying || IsInvisible(enemy.Actor)) return false;
+            if (!FamiliarHasSight(_playerCell, enemy.Cell)) return false;
+            // Use a cell-sized body volume: no renderer searches or allocations while drawing UI.
+            var body = new Bounds(enemy.View.transform.position + Vector3.up * .5f, Vector3.one);
+            return GeometryUtility.TestPlanesAABB(_monsterVisibilityPlanes, body);
+        }
+
+        private MapView _mapView;
+        private float _mapHeldSeconds;
+        private float _mapExpansion;
+        private float _mapBlackout;
+
+        private void UpdateMinimap()
+        {
+            if (_area != Area.Tower || !_player || _mapAction == null) return;
+            if (KohIsBlind)
+            {
+                CloseMinimap();
+                return;
+            }
+
+            if (_mapAction.WasPressedThisFrame())
+            {
+                _mapView = _mapView == MapView.Full ? MapView.Sidebar : MapView.Preview;
+                _mapHeldSeconds = 0f;
+            }
+
+            float delta = Time.unscaledDeltaTime;
+            if (_mapView == MapView.Preview)
+            {
+                if (!_mapAction.IsPressed())
+                    _mapView = MapView.Sidebar;
+                else if ((_mapHeldSeconds += delta) >= MapHoldSeconds)
+                    _mapView = MapView.Full;
+            }
+
+            _mapExpansion = Mathf.MoveTowards(_mapExpansion, _mapView == MapView.Sidebar ? 0f : 1f,
+                delta / MapTransitionSeconds);
+            _mapBlackout = Mathf.MoveTowards(_mapBlackout, _mapView == MapView.Full ? 1f : 0f,
+                delta / MapTransitionSeconds);
+        }
+
+        private const int CorridorRevealSteps = 6;
+        private static readonly Vector2Int[] MinimapSteps =
+            { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
+        private static readonly Color32 MapFloorColor = new Color32(65, 190, 94, 255);
+        private readonly Queue<(Vector2Int Cell, int Steps)> _mapSearch = new();
+        private readonly HashSet<Vector2Int> _mapSearchSeen = new();
+        private readonly HashSet<int> _revealedMapRooms = new();
+        private Vector2Int? _mapLastPlayerCell;
+        private Color32[] _mapPixels;
+
+        private bool IsMinimapWalkable(Vector2Int cell) =>
+            UsesManagedTowerLayout && _towerFloorLayout != null
+                ? _towerFloorLayout.IsWalkable(cell.x, cell.y)
+                : InsideMap(cell) && !_walls.Contains(cell);
+
+        private bool IsInKohsTrapRoom(Vector2Int cell, int kohRoom) =>
+            cell == _playerCell || (kohRoom >= 0 && BellRoomAt(cell) == kohRoom);
+
+        private void UpdateMinimapTerrain()
+        {
+            if (_area != Area.Tower || !_player || KohIsBlind) return;
+            int size = ActiveMapSize;
+            bool fullFloor = _floor is 2 or TowerFloorRules.BeldoFloor;
+            if (!_mapTexture)
+            {
+                _mapTexture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+                {
+                    name = "Tower minimap",
+                    filterMode = FilterMode.Point,
+                    wrapMode = TextureWrapMode.Clamp
+                };
+                _mapPixels = new Color32[size * size];
+                if (fullFloor)
+                {
+                    for (int y = 0; y < size; y++)
+                        for (int x = 0; x < size; x++)
+                            if (IsMinimapWalkable(new Vector2Int(x, y)))
+                                _mapPixels[y * size + x] = MapFloorColor;
+                    _mapTexture.SetPixels32(_mapPixels);
+                    _mapTexture.Apply(false, true);
+                }
+            }
+            if (_mapLastPlayerCell == _playerCell) return;
+            _mapLastPlayerCell = _playerCell;
+
+            int roomIndex = UsesManagedTowerLayout ? BellRoomAt(_playerCell) : -1;
+            foreach (var cell in _trapMarkers.Keys)
+                if (TrapAt(cell) is { IsRevealed: true, IsRevealedOnMinimap: false } trap &&
+                    IsInKohsTrapRoom(cell, roomIndex))
+                    trap.Reveal();
+            if (fullFloor) return;
+
+            if (roomIndex >= 0)
+            {
+                _revealedMapRooms.Add(roomIndex);
+                var room = _towerFloorLayout.Dungeon.Rooms[roomIndex];
+                // Reveal the whole room and its doorway edge immediately on entry.
+                // Repeat when Koh moves so terrain changes cannot leave holes in a known room.
+                for (int y = Mathf.Max(0, room.Y - 1); y < Mathf.Min(size, room.Y + room.Height + 1); y++)
+                    for (int x = Mathf.Max(0, room.X - 1); x < Mathf.Min(size, room.X + room.Width + 1); x++)
+                        if (IsMinimapWalkable(new Vector2Int(x, y)))
+                            _mapPixels[y * size + x] = MapFloorColor;
+            }
+
+            // Search along the floor so nearby corridors behind walls stay hidden.
+            _mapSearch.Clear();
+            _mapSearchSeen.Clear();
+            _mapSearchSeen.Add(_playerCell);
+            _mapSearch.Enqueue((_playerCell, 0));
+            while (_mapSearch.Count > 0)
+            {
+                var (cell, steps) = _mapSearch.Dequeue();
+                if (IsMinimapWalkable(cell) && (!UsesManagedTowerLayout || BellRoomAt(cell) < 0))
+                    _mapPixels[cell.y * size + cell.x] = MapFloorColor;
+                if (steps == CorridorRevealSteps) continue;
+                foreach (var direction in MinimapSteps)
+                {
+                    var next = cell + direction;
+                    if (IsMinimapWalkable(next) && _mapSearchSeen.Add(next))
+                        _mapSearch.Enqueue((next, steps + 1));
+                }
+            }
+
+            _mapTexture.SetPixels32(_mapPixels);
+            _mapTexture.Apply(false, false);
+        }
+
+
+        private void ResetMinimap()
+        {
+            if (_mapTexture) Destroy(_mapTexture);
+            _mapTexture = null;
+            _mapPixels = null;
+            _mapLastPlayerCell = null;
+            _revealedMapRooms.Clear();
+            _revealedMapItems.Clear();
+            _seeAllItems = _seeMonsters = _seeElevator = false;
+            CloseMinimap();
+        }
+
+        private void CloseMinimap()
+        {
+            _mapView = MapView.Sidebar;
+            _mapHeldSeconds = _mapExpansion = _mapBlackout = 0f;
+        }
+
+        private bool IsElevatorKnownOnMinimap()
+        {
+            if (!_elevatorPlatform) return false;
+            if (_seeElevator) return true;
+            int size = ActiveMapSize;
+            if (_mapPixels == null || _stairCell.x < 0 || _stairCell.y < 0 ||
+                _stairCell.x >= size || _stairCell.y >= size) return false;
+            int index = _stairCell.y * size + _stairCell.x;
+            return index < _mapPixels.Length && _mapPixels[index].a != 0;
+        }
+
+        private void DrawMinimap()
+        {
+            if (_area != Area.Tower || KohIsBlind || !_mapTexture || Event.current.type != EventType.Repaint) return;
+
+            float shortSide = Mathf.Min(Screen.width, Screen.height);
+            float sidebarSize = shortSide * 0.20f;
+            float mapSize = Mathf.Lerp(sidebarSize, shortSide * 0.76f, _mapExpansion);
+            var center = Vector2.Lerp(new Vector2(Screen.width - shortSide * 0.035f - sidebarSize * 0.5f, Screen.height * 0.53f),
+                new Vector2(Screen.width * 0.5f, Screen.height * 0.5f), _mapExpansion);
+            var map = new Rect(center.x - mapSize * 0.5f, center.y - mapSize * 0.5f, mapSize, mapSize);
+            float opacity = Mathf.Lerp(Mathf.Lerp(0.78f, 0.42f, _mapExpansion), 1f, _mapBlackout);
+            Color previousColor = GUI.color;
+            GUI.color = Color.white;
+            if (_mapBlackout > 0f)
+                GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture,
+                    ScaleMode.StretchToFill, true, 0f, new Color(0f, 0f, 0f, Mathf.Min(_mapBlackout, 0.5f)), 0f, 0f);
+
+            GUI.DrawTexture(new Rect(map.x - 5f, map.y - 5f, map.width + 10f, map.height + 10f),
+                Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f,
+                new Color(0.02f, 0.10f, 0.04f, opacity * 0.58f), 0f, 0f);
+
+            // Keep diagonal corners inside the panel and rotate world directions into screen space.
+            float yaw = _gameCamera ? _gameCamera.transform.eulerAngles.y : _cameraFollowYaw;
+            float radians = yaw * Mathf.Deg2Rad;
+            float fittedSize = mapSize / (Mathf.Abs(Mathf.Cos(radians)) + Mathf.Abs(Mathf.Sin(radians)));
+            map = new Rect(center.x - fittedSize * 0.5f, center.y - fittedSize * 0.5f, fittedSize, fittedSize);
+            Matrix4x4 previousMatrix = GUI.matrix;
+            GUIUtility.RotateAroundPivot(-yaw, center);
+            GUI.DrawTexture(map, _mapTexture, ScaleMode.StretchToFill, true, 0f,
+                new Color(1f, 1f, 1f, opacity), 0f, 0f);
+            // Two seconds from dim to bright, then two seconds back to dim.
+            float markerPulse = 0.65f - 0.35f * Mathf.Cos(Time.unscaledTime * Mathf.PI * 0.5f);
+            DrawVisibleMapItems(map, opacity * markerPulse);
+            foreach (var cell in _trapMarkers.Keys)
+                if (TrapAt(cell) is { IsRevealedOnMinimap: true } trap)
+                    DrawMinimapMarker(map, cell, new Color(0.7f, 0.25f, 1f, opacity * (trap.IsActive ? 0.5f : 1f)));
+            if (!_seeMonsters && _gameCamera)
+                GeometryUtility.CalculateFrustumPlanes(_gameCamera, _monsterVisibilityPlanes);
+            foreach (var enemy in _creatures)
+                if (IsEnemyKnownOnMinimap(enemy))
+                    DrawMinimapMarker(map, enemy.Cell, new Color(1f, 0.12f, 0.1f, opacity));
+            var elevatorColor = new Color(1f, 0.9f, 0.15f, opacity * markerPulse);
+            if (_floor == 2 || IsElevatorKnownOnMinimap())
+                DrawMinimapMarker(map, _stairCell, elevatorColor);
+            // Both fixed floor-2 elevators are known from entry, including the
+            // sealed second-tower lift, independent of its active scene object.
+            if (_floor == 2)
+                DrawMinimapMarker(map, SecondTowerElevatorCell, elevatorColor);
+            DrawMinimapMarker(map, _playerCell, new Color(0.1f, 1f, 0.25f, opacity));
+            GUI.matrix = previousMatrix;
+            GUI.color = previousColor;
+        }
+
+        private void DrawMinimapMarker(Rect map, Vector2Int cell, Color color)
+        {
+            float tileSize = map.width / _mapTexture.width;
+            float markerSize = Mathf.Max(3f, tileSize * 0.85f);
+            float x = map.x + (cell.x + 0.5f) * tileSize;
+            float y = map.yMax - (cell.y + 0.5f) * tileSize;
+            GUI.DrawTexture(new Rect(x - markerSize * 0.5f, y - markerSize * 0.5f, markerSize, markerSize),
+                Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, color, 0f, 0f);
+        }
+    }
+}

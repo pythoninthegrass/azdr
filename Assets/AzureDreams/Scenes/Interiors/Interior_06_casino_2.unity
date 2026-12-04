@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001}
+  - component: {fileID: 1002}
+  m_Layer: 0
+  m_Name: Casino 2
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &1001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &1002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fadc554031c4deaa99bdfe29bb748b6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  interiorId: Interior_06_casino_2
+  displayName: Casino 2
+  geometry: {fileID: 4900000, guid: 28d0f993aa394e6e94caff6ebfac6cb6, type: 3}
+  heights: {fileID: 4900000, guid: 5accb191b7cd48929178ffee1d250d13, type: 3}
+  materials:
+  - {fileID: 2100000, guid: 97f33e3179174fd0974a9c34f0adcc81, type: 2}
+  - {fileID: 2100000, guid: ee6ce79faed2435990dd2ab0a8285ee2, type: 2}
+  - {fileID: 2100000, guid: 1fe06d245a2f4c429e6f86bf4a77727c, type: 2}
+  - {fileID: 2100000, guid: f90e7271c86b424d9a11bb625c0495cb, type: 2}
+  - {fileID: 2100000, guid: 197e2f225bc9424ebef47d2077f51f43, type: 2}
+  - {fileID: 2100000, guid: 51b3c1469e8c4c238de4108e556ea48f, type: 2}
+  - {fileID: 2100000, guid: e2ec9ab4dc2648708d3d38811075fdbd, type: 2}
+  - {fileID: 2100000, guid: 22662ac994714194b9c942d08847180e, type: 2}
+  - {fileID: 2100000, guid: c0826997634f4d59a8a5bd4121749a86, type: 2}
+  - {fileID: 2100000, guid: b8cc5787287040c7a2e2d8d42e3561fc, type: 2}
+  - {fileID: 2100000, guid: 4bcd76217c4f48f0ab37ba08e39ed6a4, type: 2}
+  - {fileID: 2100000, guid: f537463143c74ab3806e57ac8665f019, type: 2}
+  - {fileID: 2100000, guid: 2aa690f7ae114009b1911e1bf807884c, type: 2}
+  - {fileID: 2100000, guid: 0fd0ee4ff7c340a591760190c6326423, type: 2}
+  surfaceShader: {fileID: 4800000, guid: aeae4c31bf4248c58780c7cd63d2603c, type: 3}
+  surfaceTextures:
+  - {fileID: 2800000, guid: 050a4d418bf08914ca8d1abe57f6f5db, type: 3}
+  - {fileID: 2800000, guid: a8130c434903fa8459093664458052f2, type: 3}
+  - {fileID: 2800000, guid: d2cd64243d828d14fa226c48d7fd73e4, type: 3}
+  - {fileID: 2800000, guid: f3e81146b675aaa4fade945225cadab0, type: 3}
+  - {fileID: 2800000, guid: 1d2ccb1efadf3a84db17f71f0797f7c2, type: 3}
+  - {fileID: 2800000, guid: 9d360605a0870354e9a691eb992fd370, type: 3}
+  - {fileID: 2800000, guid: c6436826e79866642bc67832bb3102fa, type: 3}
+  - {fileID: 2800000, guid: 3b31dc2020c7cc941b5d4ef8d4a346b5, type: 3}
+  - {fileID: 2800000, guid: a50b1c6d075b2ae44951455771cd1f10, type: 3}
+  - {fileID: 2800000, guid: 2d4506e2597eb56499b992da87645dc1, type: 3}
+  - {fileID: 2800000, guid: 41a76676e8be65443b5ba24eb69555c2, type: 3}
+  - {fileID: 2800000, guid: 44b26ded80918264e9c90c8cb65e852c, type: 3}
+  - {fileID: 2800000, guid: cacd8ddb5077ef847b53dc82bcdb3b8c, type: 3}
+  - {fileID: 2800000, guid: 06d27efaf3b93a64b84709fd4c2cec45, type: 3}
+  entryPosition: {x: 17, y: 0, z: 14}
+  residentPrefabs:
+  - {fileID: 5151358256163527516, guid: 8d8d06f5de4b44eeb5e308aadb71fd94, type: 3}
+  - {fileID: 5151358256163527516, guid: 6f7e72650bb34971a25a19ffe2410ba1, type: 3}
+  - {fileID: 5151358256163527516, guid: 0ce4b08aa70141fab4b7b5bd140ed015, type: 3}
+  residentCells:
+  - {x: 20, y: 9}
+  - {x: 12, y: 14}
+  - {x: 22, y: 14}
+  furnitureFootprints:
+  - serializedVersion: 2
+    x: 20
+    y: 10
+    width: 4
+    height: 1
+  - serializedVersion: 2
+    x: 19
+    y: 9
+    width: 1
+    height: 1
+  - serializedVersion: 2
+    x: 19
+    y: 10
+    width: 0.5
+    height: 0.25
+  - serializedVersion: 2
+    x: 19.5
+    y: 10
+    width: 0.5
+    height: 0.75
+  - serializedVersion: 2
+    x: 9
+    y: 8.984375
+    width: 15
+    height: 0.03125
+  - serializedVersion: 2
+    x: 8.984375
+    y: 9
+    width: 0.03125
+    height: 10
+  - serializedVersion: 2
+    x: 23.984375
+    y: 9
+    width: 0.03125
+    height: 6
+  - serializedVersion: 2
+    x: 23.984375
+    y: 17
+    width: 0.03125
+    height: 2
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1001}

@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001}
+  - component: {fileID: 1002}
+  m_Layer: 0
+  m_Name: Casino 1
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &1001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &1002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fadc554031c4deaa99bdfe29bb748b6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  interiorId: Interior_2b_casino_1
+  displayName: Casino 1
+  geometry: {fileID: 4900000, guid: 0a1b8cc11dae4c0ebd5c146d64e875e4, type: 3}
+  heights: {fileID: 4900000, guid: 0697febcd2b146c5b1ff0b2ff47e7554, type: 3}
+  materials:
+  - {fileID: 2100000, guid: d8baf7b9b1254b96813ebb3dff824d2b, type: 2}
+  - {fileID: 2100000, guid: ebbb757db2294c3da2b43f826f29b08d, type: 2}
+  - {fileID: 2100000, guid: c7171c6b067c44ebaa6ecb390e53ab40, type: 2}
+  - {fileID: 2100000, guid: d2fa9f8be2e441b084297b1492cac00a, type: 2}
+  - {fileID: 2100000, guid: d20e18101fc343128cd143cef7e4f19b, type: 2}
+  - {fileID: 2100000, guid: 138f71c9fe5442b1aea04e9e0ded8fed, type: 2}
+  - {fileID: 2100000, guid: 302584d663cf4942a85b39ee17a4329d, type: 2}
+  - {fileID: 2100000, guid: c32a5c3434a144d39547914723a8f472, type: 2}
+  - {fileID: 2100000, guid: 73acc29b3d414af3b964c644a847dbec, type: 2}
+  - {fileID: 2100000, guid: c5650f30e6d74424b03bd14501aa0d9e, type: 2}
+  - {fileID: 2100000, guid: fe2b0ccb9e4c4c4fb71e30d344671503, type: 2}
+  - {fileID: 2100000, guid: f6b3d3cb5ecd4500afd494f8488e426b, type: 2}
+  - {fileID: 2100000, guid: 7c3d993ae86e425b9662abdbc119776c, type: 2}
+  - {fileID: 2100000, guid: 98647c2b59ef40bb83dc90d48f6db3ae, type: 2}
+  - {fileID: 2100000, guid: 0c14a07d46944306b1f50f454b732eb5, type: 2}
+  - {fileID: 2100000, guid: bba3f92c56aa443c8d81a9b34f5750b0, type: 2}
+  - {fileID: 2100000, guid: 5113ad81160b4ba49744a35efe9637ce, type: 2}
+  - {fileID: 2100000, guid: 2c792a2b2ad242d597e4d80fa40f75e9, type: 2}
+  - {fileID: 2100000, guid: 8445046f750e4064884e9d5c627a0a5e, type: 2}
+  - {fileID: 2100000, guid: 90f0aad12f64491c969178d8b2acda35, type: 2}
+  - {fileID: 2100000, guid: e07de4a3f2ff46ffb67e4ab06e4e302a, type: 2}
+  - {fileID: 2100000, guid: bfaeca45294047bda6167869a5b228ff, type: 2}
+  - {fileID: 2100000, guid: 72259742ee234beb8b195ca3d2ed344b, type: 2}
+  - {fileID: 2100000, guid: e2450b8215044f89a4e6e7faebf61bfc, type: 2}
+  - {fileID: 2100000, guid: 1269005ca04649dea9abf2e4c9dae2aa, type: 2}
+  - {fileID: 2100000, guid: 7cd550f52b2e4d4f95126e98dfeadc6f, type: 2}
+  - {fileID: 2100000, guid: 33f8608b90334761aee6339b62e8d199, type: 2}
+  - {fileID: 2100000, guid: 02436507c927438fa0b96ee9003ff7c1, type: 2}
+  - {fileID: 2100000, guid: 70ef2274cade49b289c678e0438e75e8, type: 2}
+  surfaceShader: {fileID: 4800000, guid: aeae4c31bf4248c58780c7cd63d2603c, type: 3}
+  surfaceTextures:
+  - {fileID: 2800000, guid: 050a4d418bf08914ca8d1abe57f6f5db, type: 3}
+  - {fileID: 2800000, guid: a8130c434903fa8459093664458052f2, type: 3}
+  - {fileID: 2800000, guid: d2cd64243d828d14fa226c48d7fd73e4, type: 3}
+  - {fileID: 2800000, guid: 55c9f2c8324325d48b9f5593ba026b14, type: 3}
+  - {fileID: 2800000, guid: cafddac34121b9a40abaf8b1ccddf939, type: 3}
+  - {fileID: 2800000, guid: 19e875ebad2b50b428860a3e94a2bdc2, type: 3}
+  - {fileID: 2800000, guid: 4a9e1c34e9e4e2c479e8a99d6c7d0f01, type: 3}
+  - {fileID: 2800000, guid: a1c8692000334054aad84d3490a54abf, type: 3}
+  - {fileID: 2800000, guid: 9ae68d5aa46550540ac7c0aa58f48b96, type: 3}
+  - {fileID: 2800000, guid: 8a37c508e494203469f7ce8d0a7bd9bc, type: 3}
+  - {fileID: 2800000, guid: 3aaef1e6af4849549b72993944ac20df, type: 3}
+  - {fileID: 2800000, guid: 8b96c3c1db095254490d5e3e9443e4ec, type: 3}
+  - {fileID: 2800000, guid: c3b8cf8ff148b6f4691182352625c8d7, type: 3}
+  - {fileID: 2800000, guid: af8198e5248b7124f8bdade9b0f93074, type: 3}
+  - {fileID: 2800000, guid: a7c1fb5d74f007b4180ea2d01ecd5368, type: 3}
+  - {fileID: 2800000, guid: e7f4aba234dd73b4a86b880f7173fdde, type: 3}
+  - {fileID: 2800000, guid: d015cdd23c4e23e47aec3f0f4fb7369c, type: 3}
+  - {fileID: 2800000, guid: 9f356aa14c26a23449fef2326d7f8260, type: 3}
+  - {fileID: 2800000, guid: a533837316d05ff419ebd3618e6d3676, type: 3}
+  - {fileID: 2800000, guid: d87e770a6e0e90042b96ad847e717ffb, type: 3}
+  - {fileID: 2800000, guid: 5b58d338e823cb948814da07bf17ad0a, type: 3}
+  - {fileID: 2800000, guid: b9793b68042298f4a928c9793560edd2, type: 3}
+  - {fileID: 2800000, guid: 42489f315c5dc6d44ab45a0fabb025ca, type: 3}
+  - {fileID: 2800000, guid: e7f4aba234dd73b4a86b880f7173fdde, type: 3}
+  - {fileID: 2800000, guid: 2a0041aece200a2448d8902be4c78632, type: 3}
+  - {fileID: 2800000, guid: ea729d714ae2a1c41ab32c584a32b545, type: 3}
+  - {fileID: 2800000, guid: 8b70a6912ad5db145b513da702cd0b1f, type: 3}
+  - {fileID: 2800000, guid: 020dc444191d6f84ebbcb24e13a91db4, type: 3}
+  - {fileID: 2800000, guid: 514cb17a083f64d4494dbc19c259db07, type: 3}
+  entryPosition: {x: 16, y: 0, z: 16}
+  residentPrefabs:
+  - {fileID: 5151358256163527516, guid: 8d8d06f5de4b44eeb5e308aadb71fd94, type: 3}
+  - {fileID: 5151358256163527516, guid: 6f7e72650bb34971a25a19ffe2410ba1, type: 3}
+  residentCells:
+  - {x: 19, y: 10}
+  - {x: 11, y: 15}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1001}

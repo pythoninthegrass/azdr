@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1001}
+  - component: {fileID: 1002}
+  m_Layer: 0
+  m_Name: Carpenter
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &1001
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &1002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fadc554031c4deaa99bdfe29bb748b6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  interiorId: Interior_13_carpenter
+  displayName: Carpenter
+  geometry: {fileID: 4900000, guid: 9347904b1da84f6c88c508039415af24, type: 3}
+  heights: {fileID: 4900000, guid: e9e1df6acb604641bdf29db222d952ad, type: 3}
+  materials:
+  - {fileID: 2100000, guid: a04751a228b643e2a96cb8c4a2eaeb1e, type: 2}
+  - {fileID: 2100000, guid: f9f3d7dfdb6f4dfbb183a391ce7818af, type: 2}
+  - {fileID: 2100000, guid: 8498cd26873d435c8ce39dc6bc87cf45, type: 2}
+  - {fileID: 2100000, guid: 1b2a7819e2224af78958982fe5efe75b, type: 2}
+  - {fileID: 2100000, guid: 249fac438c734640b65cf14e6e7d1450, type: 2}
+  - {fileID: 2100000, guid: 476b489a157d402ca53b34365e5045e4, type: 2}
+  - {fileID: 2100000, guid: e6e25d92ee71448babfb1fcb600eb7ad, type: 2}
+  - {fileID: 2100000, guid: 867b82dbad824cd4a4455db0721335d3, type: 2}
+  - {fileID: 2100000, guid: 22f4897a9d754811bdf39f70a3aa7243, type: 2}
+  - {fileID: 2100000, guid: 7188585faded4e2a90ebd841fcc32986, type: 2}
+  - {fileID: 2100000, guid: dc41b32e05d44aed83d4a19c15dcf24e, type: 2}
+  - {fileID: 2100000, guid: dc5d53a223584232af9cd7befe53aa4a, type: 2}
+  - {fileID: 2100000, guid: 9d3cf682280b49e488fcee4e853e72e3, type: 2}
+  - {fileID: 2100000, guid: d1add31c75164984a94f861964f74cca, type: 2}
+  - {fileID: 2100000, guid: 1deba50eef684dd8ba0aff9abf892818, type: 2}
+  - {fileID: 2100000, guid: 98af9bd633614beea91424ed16a2468e, type: 2}
+  - {fileID: 2100000, guid: e50a34ba5e7b42f0b3570f761750147e, type: 2}
+  - {fileID: 2100000, guid: 8122064d90ca4979886b833b788a8b8a, type: 2}
+  - {fileID: 2100000, guid: 011a79272a944c6c91c2f85cee0716be, type: 2}
+  - {fileID: 2100000, guid: 571adb436eac424588bdd8e46adc44fb, type: 2}
+  - {fileID: 2100000, guid: 050e75a902734771b991ba837b82879e, type: 2}
+  - {fileID: 2100000, guid: d5ed95eac32243298ded8554c89983fd, type: 2}
+  - {fileID: 2100000, guid: 2ea0c36bb7464ec6886500716665d51d, type: 2}
+  - {fileID: 2100000, guid: ca2efc5f952c463c83f5a87cba1099ed, type: 2}
+  - {fileID: 2100000, guid: 8959ae41e6764a0aa86d9f1223f8d1e2, type: 2}
+  - {fileID: 2100000, guid: a532278da8364a12ab6f9ffaa53ba1e8, type: 2}
+  - {fileID: 2100000, guid: 14b014c3c43c425f8178e00886550c28, type: 2}
+  - {fileID: 2100000, guid: 0af3d64c9a6b4ab5a78d6a3d088b30df, type: 2}
+  - {fileID: 2100000, guid: e378703ddcc24e0fb988fa0e0e41844c, type: 2}
+  - {fileID: 2100000, guid: 63010a1030f04f7ca69bfcfda17cccf3, type: 2}
+  - {fileID: 2100000, guid: 6beb2571c53b4c8a9c34fd073baf5446, type: 2}
+  - {fileID: 2100000, guid: 1d098bcb105b4701aa8fe3c01bdd5176, type: 2}
+  - {fileID: 2100000, guid: ec54bf81a5a0481bbc8d555f9fca63c7, type: 2}
+  - {fileID: 2100000, guid: e4bfd06cd9d44dc6b0937839ce61291f, type: 2}
+  - {fileID: 2100000, guid: cc4ad83332154101a21837ea380e2953, type: 2}
+  - {fileID: 2100000, guid: 6ddb40a0c5594c589c42211c3c800319, type: 2}
+  - {fileID: 2100000, guid: 468e37c800a74d2f9513c1fe0729df08, type: 2}
+  - {fileID: 2100000, guid: ec2300dc63ac4037becb5d47877e6624, type: 2}
+  surfaceShader: {fileID: 4800000, guid: aeae4c31bf4248c58780c7cd63d2603c, type: 3}
+  surfaceTextures:
+  - {fileID: 2800000, guid: 050a4d418bf08914ca8d1abe57f6f5db, type: 3}
+  - {fileID: 2800000, guid: a8130c434903fa8459093664458052f2, type: 3}
+  - {fileID: 2800000, guid: d2cd64243d828d14fa226c48d7fd73e4, type: 3}
+  - {fileID: 2800000, guid: 14398bca4c91d1f4da5f9dba1259e338, type: 3}
+  - {fileID: 2800000, guid: cf01581ef109d5145b03a0d460e53a5b, type: 3}
+  - {fileID: 2800000, guid: cc2c6f050ef4ff346a519bb64294caab, type: 3}
+  - {fileID: 2800000, guid: 3b651bd8c4b90f14fa9e8918030d8ffc, type: 3}
+  - {fileID: 2800000, guid: 157ff677cfb092a49b6f15d2217b27ed, type: 3}
+  - {fileID: 2800000, guid: 851c14b3a725e79429a568e967efdf9f, type: 3}
+  - {fileID: 2800000, guid: 30e0caa27d2ebfe45a6d87491d0b6917, type: 3}
+  - {fileID: 2800000, guid: fd367eff4f8d83e4594cfaa5281dc131, type: 3}
+  - {fileID: 2800000, guid: ae73e2a4e6d5d474da97a80389c3fda3, type: 3}
+  - {fileID: 2800000, guid: f79c74a1a8b3a4749a84b24e9fff8555, type: 3}
+  - {fileID: 2800000, guid: e05ffa0913bdc1e4595760721f9afa9f, type: 3}
+  - {fileID: 2800000, guid: 33c9182f16e0d394191ed0f28c0c9291, type: 3}
+  - {fileID: 2800000, guid: 6ed715b546bd0c44d851000dfd344bbf, type: 3}
+  - {fileID: 2800000, guid: 89ac75d4c578802438a6485136538e14, type: 3}
+  - {fileID: 2800000, guid: bd6cab0a94e221f4aa2c42c313c7ed8a, type: 3}
+  - {fileID: 2800000, guid: 49f488e1e52a01e43a66be2e3e4034e5, type: 3}
+  - {fileID: 2800000, guid: e6d92b91d332fa64d984fce2a2f4aec3, type: 3}
+  - {fileID: 2800000, guid: 66bfac1b31dddae4a96328f30d4a990a, type: 3}
+  - {fileID: 2800000, guid: c396c18ecd69e814eb3e90b658bcfdfd, type: 3}
+  - {fileID: 2800000, guid: b4290610340ff2b40be2e0fd4d7b5d40, type: 3}
+  - {fileID: 2800000, guid: 4c02e60e890df55499a3c982779b58ba, type: 3}
+  - {fileID: 2800000, guid: 01745cd0f25b58342827bdc5dfe957f7, type: 3}
+  - {fileID: 2800000, guid: a447a60e2e1a68a41ace348c406bfe7f, type: 3}
+  - {fileID: 2800000, guid: c118a9d76659c994fb0b1b166677f49c, type: 3}
+  - {fileID: 2800000, guid: 18451e881478209468fab0c550f55d2a, type: 3}
+  - {fileID: 2800000, guid: 26c4106cfe8caa949a3f2150832cf17d, type: 3}
+  - {fileID: 2800000, guid: 7857ab44a0db2d94a890bec466e82609, type: 3}
+  - {fileID: 2800000, guid: 0e4703fa262233e438d8c30e7b27faf7, type: 3}
+  - {fileID: 2800000, guid: df86ed0c07c23b841bac42ad5ba3a9c8, type: 3}
+  - {fileID: 2800000, guid: 0ceca9ccb53b5014787cc21a91f9cb89, type: 3}
+  - {fileID: 2800000, guid: 4d3337e3d51c8a445b1956b35876323d, type: 3}
+  - {fileID: 2800000, guid: c92e19fcac133764cb8059202d881a61, type: 3}
+  - {fileID: 2800000, guid: 0d612439e5212694885ce661946f2958, type: 3}
+  - {fileID: 2800000, guid: a49be9f031ac01e4c8dc50f135ed42ca, type: 3}
+  - {fileID: 2800000, guid: e64056a9415c690498f9ed0db6bfcc6b, type: 3}
+  entryPosition: {x: 14.5, y: 0, z: 16.5}
+  residentPrefabs:
+  - {fileID: 5151358256163527516, guid: d52aed1f148f41c58e28ab9b2b150291, type: 3}
+  residentCells:
+  - {x: 15, y: 10}
+  furnitureSurfaces:
+  - footprint:
+      serializedVersion: 2
+      x: 12
+      y: 11
+      width: 5
+      height: 1
+    top: 0.75
+  - footprint:
+      serializedVersion: 2
+      x: 16
+      y: 12
+      width: 1
+      height: 2
+    top: 0.75
+  - footprint:
+      serializedVersion: 2
+      x: 9
+      y: 14
+      width: 1
+      height: 2
+    top: 1
+  - footprint:
+      serializedVersion: 2
+      x: 12
+      y: 9
+      width: 2
+      height: 1
+    top: 1
+  - footprint:
+      serializedVersion: 2
+      x: 19.5
+      y: 12
+      width: 0.5
+      height: 3
+    top: 2
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1001}

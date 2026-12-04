@@ -1,0 +1,175 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace AzureDreamsReimagined
+{
+    public sealed partial class TowerGameController
+    {
+        private static readonly string[] GalleryFolders =
+            { "Reimagined/Portraits/Dialogue", "Portraits/Dialogue", "Portraits/Book", "Fanart" };
+        private static readonly string[] GalleryTabs =
+            { "Redesigned Portraits", "Portraits", "Monster book", "Fanart" };
+        private string[][] _galleryFiles;
+        private int _gallerySelection;
+        private bool _galleryDownloading;
+        private string _galleryDownloadStatus;
+
+        private void DrawGalleryCollection(Rect area)
+        {
+            _galleryFiles ??= ReadGalleryFiles();
+            // HUD buttons on plain rectangles (was GUILayout toolbar/rows: stretched, blurry text).
+            const float rowHeight = 28f, gap = 6f;
+            int tab = _galleryTab;
+            float tabWidth = (area.width - gap * (GalleryTabs.Length - 1)) / GalleryTabs.Length;
+            for (int i = 0; i < GalleryTabs.Length; i++)
+                if (DrawInventoryButton(new Rect(area.x + i * (tabWidth + gap), area.y, tabWidth, rowHeight), GalleryTabs[i], i == _galleryTab))
+                    tab = i;
+            float y = area.y + rowHeight + gap;
+            if (tab != _galleryTab)
+            {
+                _galleryTab = tab;
+                _gallerySelection = 0;
+                _galleryDownloadStatus = null;
+            }
+
+            var files = _galleryFiles[tab];
+            if (files.Length == 0)
+            {
+                DrawInventoryText(new Rect(area.x, y, area.width, rowHeight), T("No images in this folder.", "Nenhuma imagem nesta pasta."), _bodyStyle);
+                return;
+            }
+
+            _gallerySelection = Mathf.Clamp(_gallerySelection, 0, files.Length - 1);
+            if (HudFormButton(new Rect(area.x, y, 40f, rowHeight), "‹", confirmSound: false))
+                _gallerySelection = (_gallerySelection + files.Length - 1) % files.Length;
+            DrawInventoryText(new Rect(area.x + 46f, y, 84f, rowHeight), $"{_gallerySelection + 1} / {files.Length}", _bodyStyle);
+            if (HudFormButton(new Rect(area.x + 134f, y, 40f, rowHeight), "›", confirmSound: false))
+                _gallerySelection = (_gallerySelection + 1) % files.Length;
+            string path = files[_gallerySelection];
+            const float downloadWidth = 120f;
+            DrawInventoryText(new Rect(area.x + 184f, y, area.width - 184f - downloadWidth - 8f, rowHeight), Path.GetFileName(path), _bodyStyle);
+            using (new GalleryButtonState(_galleryDownloading))
+                if (HudFormButton(new Rect(area.xMax - downloadWidth, y, downloadWidth, rowHeight), T("Download", "Baixar"), confirmSound: false))
+                    StartCoroutine(DownloadGalleryFile(path));
+            y += rowHeight + gap;
+            if (!string.IsNullOrEmpty(_galleryDownloadStatus))
+            {
+                DrawInventoryText(new Rect(area.x, y, area.width, 24f), _galleryDownloadStatus, _bodyStyle);
+                y += 24f + gap;
+            }
+            var image = StreamImage(path, exactPath: true);
+            if (image && Event.current.type == EventType.Repaint)
+                GUI.DrawTexture(new Rect(area.x, y, area.width, Mathf.Max(1f, area.yMax - y)), image, ScaleMode.ScaleToFit);
+        }
+
+        private static string[][] ReadGalleryFiles()
+        {
+            var index = Resources.Load<TextAsset>("GalleryFiles");
+            var indexed = (index ? index.text : string.Empty).Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            return GalleryFolders.Select(folder =>
+            {
+                string directory = Path.Combine(Application.streamingAssetsPath, "Media", folder);
+                if (Directory.Exists(directory))
+                    return Directory.EnumerateFiles(directory).Where(path =>
+                            Path.GetExtension(path).ToLowerInvariant() is ".png" or ".jpg" or ".jpeg")
+                        .Select(path => folder + "/" + Path.GetFileName(path))
+                        .OrderBy(path => path, StringComparer.OrdinalIgnoreCase).ToArray();
+                return indexed.Where(path => path.StartsWith(folder + "/", StringComparison.Ordinal)).ToArray();
+            }).ToArray();
+        }
+
+        private IEnumerator DownloadGalleryFile(string path)
+        {
+            _galleryDownloading = true;
+            _galleryDownloadStatus = null;
+            byte[] bytes = null;
+            string failure = null;
+            // The redesigned portraits are no longer shipped as PNG files (only 0-byte placeholders keep their
+            // names in the index): the original PNG is rebuilt from the streamed DXT5 texture.
+            string blobKey = path.StartsWith("Reimagined/Portraits/", StringComparison.Ordinal) &&
+                             path.EndsWith(".png", StringComparison.Ordinal) ? "Media/" + path[..^4] : null;
+            if (blobKey != null && StreamedTextures.Handles(blobKey))
+            {
+                Texture2D streamed = null;
+                for (float waited = 0f; waited < 20f && !(streamed = StreamedTextures.Get(blobKey)); waited += 0.1f)
+                    yield return new WaitForSecondsRealtime(0.1f);
+                if (streamed) bytes = CompressedTextureToPng(streamed);
+            }
+            if (bytes == null)
+            {
+                string file;
+                while (!TryResolvePlainImage(path, out file)) yield return null;
+                using var request = UnityWebRequest.Get(StreamedMediaUrl(file));
+                request.timeout = 30;
+                yield return request.SendWebRequest();
+                if (request.result == UnityWebRequest.Result.Success) bytes = request.downloadHandler.data;
+                else failure = request.error;
+            }
+            try
+            {
+                if (bytes == null || bytes.Length == 0) throw new IOException(failure ?? "empty file");
+                string name = Path.GetFileName(path);
+#if UNITY_WEBGL && !UNITY_EDITOR
+                AzureDownloadGallery(bytes, bytes.Length, name);
+#else
+                string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+                Directory.CreateDirectory(folder);
+                string output = Path.Combine(folder, name);
+                for (int i = 1; File.Exists(output); i++)
+                    output = Path.Combine(folder, $"{Path.GetFileNameWithoutExtension(name)} ({i}){Path.GetExtension(name)}");
+                File.WriteAllBytes(output, bytes);
+#endif
+                _galleryDownloadStatus = T($"Downloaded {name}", $"Arquivo baixado: {name}");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"Gallery download failed: {ex.Message}", this);
+                _galleryDownloadStatus = T("Download failed.", "Não foi possível baixar o arquivo.");
+            }
+            finally { _galleryDownloading = false; }
+        }
+
+        // Compressed textures cannot be read back directly: let the GPU decode them through a blit.
+        private static byte[] CompressedTextureToPng(Texture2D source)
+        {
+            var target = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var previous = RenderTexture.active;
+            try
+            {
+                Graphics.Blit(source, target);
+                RenderTexture.active = target;
+                var copy = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(0f, 0f, source.width, source.height), 0, 0);
+                copy.Apply(false);
+                byte[] png = copy.EncodeToPNG();
+                UnityEngine.Object.Destroy(copy);
+                return png;
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+            }
+        }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void AzureDownloadGallery(byte[] bytes, int length, string name);
+#endif
+
+        private readonly struct GalleryButtonState : IDisposable
+        {
+            private readonly bool _previous;
+            public GalleryButtonState(bool busy)
+            {
+                _previous = GUI.enabled;
+                GUI.enabled = _previous && !busy;
+            }
+            public void Dispose() => GUI.enabled = _previous;
+        }
+    }
+}
