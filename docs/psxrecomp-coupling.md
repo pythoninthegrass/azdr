@@ -64,6 +64,16 @@ that existing location, or consolidate `./tools/` and `./scripts/` first.
 
 ---
 
+### 1d. Local divergences inside the submodule working tree
+
+Edits this repo carries directly in `psxrecomp/` rather than upstream. `git submodule update` discards them, so each row names its recovery.
+
+| File | Change | Reason | Recovery |
+| --- | --- | --- | --- |
+| `psxrecomp/CONTRIBUTING.md` ("No copyrighted assets") | Replaced the blanket `Decompiled copyrighted game source` bullet and the "Small factual references" sentence with a binary-content-versus-descriptive-fact rule that names the committed categories: addresses, symbols and function names, enum and field meanings, struct and table layouts, offsets, lengths, hashes, encodings, decompiler output quoted as documentation evidence. | Upstream's wording bars facts its own docs already commit — `docs/OVERLAY_XREF.md`, `docs/RECURSION_BUG.md`, `docs/AOT_OVERLAY_PLAN.md` all carry Ghidra pseudocode (`D_801…`, `sVar`, `DAT_`). Left as written it also contradicts the game repo's commit boundary, which commits exactly those facts. The prohibition on BIOS dumps, disc images and extracted assets is unchanged. | `git -C psxrecomp checkout -- CONTRIBUTING.md` to reset, then reapply. Check for it after any submodule rewind. |
+
+---
+
 ## 2. CI blocker — `.gitmodules` local filesystem path
 
 Separate from the dependency-reduction classification above, one touchpoint is a
