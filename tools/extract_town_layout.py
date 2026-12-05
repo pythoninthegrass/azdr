@@ -108,7 +108,7 @@ def extract(source, disc, output):
         label.text = f"{row['slot_id']} : {row['default_primary']}"
     label = ET.SubElement(svg, 'text', x='2', y='132', **{'font-family': 'sans-serif', 'font-size': '2.5'})
     label.text = 'Source tile coordinates; labels = slot : default record ID. No building identity inferred.'
-    ET.ElementTree(svg).write(PROJECT / 'documentation/TownRetailPlotLayout.svg', encoding='utf-8', xml_declaration=True)
+    ET.ElementTree(svg).write(PROJECT / 'docs/TownRetailPlotLayout.svg', encoding='utf-8', xml_declaration=True)
     print(f"Verified {sectors} disc sectors; exported {len(patches)} tile-table prefix entries and {len(plots)} slot records.")
 
 

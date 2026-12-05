@@ -128,7 +128,7 @@ namespace AzureDreamsReimagined.Editor
         private static void CreateWebGLSettingsDoc()
         {
             string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-            string docPath = Path.Combine(projectRoot, "Documentation", "WebGLSettings.md");
+            string docPath = Path.Combine(projectRoot, "docs", "WebGLSettings.md");
             File.WriteAllText(docPath, @"# WebGL Player Settings
 
 ## Required Settings (ProjectSettings/ProjectSettings.asset)

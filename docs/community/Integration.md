@@ -19,7 +19,7 @@
 | Grades e metadados de capturas | Data/Town/CapturedScenes |
 
 VRAM bruta das 44 capturas fica em Assets/StreamingAssets/Extracted/CapturedScenes.
-Documentos PDF/ODS/MHTML originais foram preservados em documentation/Community/Sources.
+Documentos PDF/ODS/MHTML originais foram preservados em docs/community/sources.
 As capturas .3dm originais permanecem na pasta AzureDreams_3D_models do workspace.
 
 ## Cruzamentos efetuados

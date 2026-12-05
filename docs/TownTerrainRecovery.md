@@ -48,7 +48,7 @@ The native initializer at file `0x1FF20..0x1FF30` references the plot table
 at RAM `0x800D2EA4` (file `0x55744`). Region initialization reads slots
 0..32 at eight-byte stride; slot zero is empty. The exporter preserves all
 33 records, including raw kind/default bytes and the four rectangle bytes.
-`documentation/TownRetailPlotLayout.svg` shows these source coordinates with
+`docs/TownRetailPlotLayout.svg` shows these source coordinates with
 labels `slot : default record ID`; it does not label residents/building names.
 
 `copy_record_tail_bytes.c` initializes 34 assignment pairs from bytes +6/+7

@@ -4,7 +4,7 @@ import json
 import re
 
 project = Path(__file__).resolve().parents[1]
-guide = project / "documentation/Community/ItemsGuide.txt"
+guide = project / "docs/community/ItemsGuide.txt"
 categories = ("wand sword troll_weapon shield crystal fruit herb seed scroll bell ball "
               "loupe glasses sand money miscellaneous egg").split()
 items = []

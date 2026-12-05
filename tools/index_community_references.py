@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,re,hashlib,collections
 from PIL import Image
-ROOT=Path.cwd();doc=ROOT/'Azure Dreams Reimagined/documentation/Community';sheets=json.loads((doc/'GameObjectives.json').read_text(encoding='utf8'))
+ROOT=Path.cwd();doc=ROOT/'Azure Dreams Reimagined/docs/community';sheets=json.loads((doc/'GameObjectives.json').read_text(encoding='utf8'))
 buildings=[];events=[]
 for sheet in sheets:
  if sheet['sheet']=='Buildings score':

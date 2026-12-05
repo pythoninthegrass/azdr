@@ -6,6 +6,6 @@ Source: extracted_assets/rom_monster_sprites/13_Battnel.png/.json, species13, RO
 
 Blue CLUT2..7, orange8..11, magenta12..14, silver1 fixed. Mask and four LUTs installed beside runtime atlas. Original sprites and gameplay untouched. Only Reimagined lookup selects this sheet.
 
-Generation: builtin imagegen; exact prompts in PROMPTS.md, untouched generation outputs in raw/. Technical packer tools/install_battnel_hd.py. Validation scripts Validation/BattnelHD/; offline checker tools/check_battnel_hd.py. Editor validation status is recorded in documentation/BattnelRedesignedSprites.md.
+Generation: builtin imagegen; exact prompts in PROMPTS.md, untouched generation outputs in raw/. Technical packer tools/install_battnel_hd.py. Validation scripts Validation/BattnelHD/; offline checker tools/check_battnel_hd.py. Editor validation status is recorded in docs/BattnelRedesignedSprites.md.
 
 Editor: import3840x3840 RGBA32, 896weighted samples,56action/directions,8LateUpdate facings,4mode switches,4palettes,frog/species guards passed. Native anchor identical0.109375;Classic/HD GPU bounds differ at most1pixel. Six GPU renders and16defeat ticks/4collapse stages passed. Compile0errors and current Console0errors/0warnings. No Play or saves driven. 100alpha/bounds checks,280weighted sequence entries,ZIPCRC and originalSHA passed. Visual in-game review remains with owner.

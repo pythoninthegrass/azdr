@@ -6,7 +6,7 @@ using UnityEngine;
 namespace AzureDreamsReimagined
 {
     // Golem rocket punch, Tyrant berserk, Killer psyched-up strike and Stealth invisibility.
-    // Odds, costs and conditions come from the decomp (documentation/MonsterTraitsAndAbilities.md).
+    // Odds, costs and conditions come from the decomp (docs/MonsterTraitsAndAbilities.md).
     // NOT CONFIRMED in the C (provisional, owner-approved 2026-12-01): invisibility lasts until the Stealth attacks
     // or takes damage, berserk x1.3, psyched-up x1.5, rocket punch power = ice-boulder formula, no projectile art.
     public sealed partial class TowerGameController

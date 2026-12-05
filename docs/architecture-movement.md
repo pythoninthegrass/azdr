@@ -14,7 +14,7 @@
 
 `Assets/Plugins/AzureDreams.Core.dll` is now consumed explicitly by `AzureDreams.Runtime.asmdef`. `tools/sync_core.py` runs the core tests and builds/imports the Unity-safe netstandard2.1 assembly. The build property `UnityPort=true` excludes the desktop filesystem-based `SaveSystem.cs` and its System.Text.Json dependency; Unity retains its browser-compatible persistence adapter. Movement/ActorRecord source is shared, not rewritten.
 
-Run the sync script with TMPDIR set to a caller-owned scratch directory. Do not run competing builds/restores of the same core project simultaneously. `documentation/core-import.json` records the imported DLL SHA-256 and source digests. Re-run the sync after core source changes, before Unity QA.
+Run the sync script with TMPDIR set to a caller-owned scratch directory. Do not run competing builds/restores of the same core project simultaneously. `docs/core-import.json` records the imported DLL SHA-256 and source digests. Re-run the sync after core source changes, before Unity QA.
 
 ## Renderer repair
 

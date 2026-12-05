@@ -29,5 +29,5 @@ with tempfile.TemporaryDirectory(prefix="unity-core-", dir=scratch) as output:
                 "sources": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                             for p in sorted((core_home / "AzureDreams.Core").glob("*.cs"))
                             if p.name != "SaveSystem.cs"}}
-    (project / "documentation/core-import.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (project / "docs/core-import.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print("Imported", destination, "SHA256", digest)

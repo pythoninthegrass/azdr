@@ -20,10 +20,10 @@ for f in (ROOT/'community').rglob('*.png'):
  elif f.name in ('guy.png','kewne.png'):dest=BASE/'Sprites/Characters'/f.stem.title()/'Community'/f.name
  else:dest=BASE/'Sprites/Monsters/Community/Sheets'/f.name
  put(f,dest,dedup=True)
-for f in (P/'documentation/Community').glob('*.json'):put(f,D/f.name)
-put(P/'documentation/Community/ItemsGuide.txt',BASE/'Data/Items/Community/ItemsGuide.txt')
+for f in (P/'docs/community').glob('*.json'):put(f,D/f.name)
+put(P/'docs/community/ItemsGuide.txt',BASE/'Data/Items/Community/ItemsGuide.txt')
 for f in (ROOT/'community').iterdir():
- if f.suffix in ('.pdf','.ods','.mhtml'):put(f,P/'documentation/Community/Sources'/f.name)
+ if f.suffix in ('.pdf','.ods','.mhtml'):put(f,P/'docs/community/sources'/f.name)
 state=ROOT/'extracted_assets/ad_state_display/resources/resources'
 for f in state.rglob('*'):
  if not f.is_file():continue

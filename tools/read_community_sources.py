@@ -4,7 +4,7 @@ ROOT=Path.cwd();sys.path.insert(0,str(ROOT/'.tools/community_readers'))
 from pypdf import PdfReader
 from bs4 import BeautifulSoup
 from PIL import Image
-out=ROOT/'Azure Dreams Reimagined/documentation/Community';out.mkdir(parents=True,exist_ok=True)
+out=ROOT/'Azure Dreams Reimagined/docs/community';out.mkdir(parents=True,exist_ok=True)
 manifest=[]
 for f in (ROOT/'community').iterdir():
  if not f.is_file():continue
