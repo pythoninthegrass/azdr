@@ -1,9 +1,11 @@
-# HANDOFF.md â€” work in progress between agents
+# HANDOFF.md — historical work log
 
-Shared by Claude Code, ChatGPT/Codex and the owner. Keep it short and current: one entry per open item.
-Format: `- [status] Title â€” where it stopped / next step (files, offsets). (agent, date)`.
+Shared by Claude Code, ChatGPT/Codex and the owner. Track open work in the Backlog.md project in `backlog/`
+(`backlog task list`, `backlog task create`); keep an entry here when you want to preserve where a change
+stopped, the addresses/offsets found and the evidence.
+Format: `- [status] Title — where it stopped / next step (files, offsets). (agent, date)`.
 Status: `open`, `in progress`, `blocked`, `needs test` (code done, not checked in the Editor/Play).
-Finished items go to "Done recently" (keep the last ~15), the full write-up goes in `CLAUDE.md`.
+Finished items go to "Done recently"; the full write-up goes in `docs/development.md` or a `Documentation/<Topic>.md` note.
 
 ## Open / blocked
 
@@ -23,16 +25,11 @@ Finished items go to "Done recently" (keep the last ~15), the full write-up goes
 
 - [needs test] Atendente das rebatidas ajustado para (14.5,0,10.85), olhando para baixo/+Z, em SetupArcade; aproximação de0.35tile sem entrar no balcão. CompilePASS; Editor emPlay, não controlado. Próximo: conferir ao reentrar no arcade. (Codex,2026-12-02)
 
-
 - [needs test] Mulherdapiscina pool_woman agora pool_narder HD demaio rosa(21poses),somenteRedesigned;residentenarder normalpreservada. CompilePASS,alinhamentooffline epreviewPASS. ArtExperiments/Resident_pool_narderHD/Swimsuit-v1;nativealiascopiaexatanarder(fallbackClassic,naoe maionativo). Proximo:conferirvisual emjogo/trocadeestilo;Editor estavaemPlay. (Codex,2026-12-02)
 
 - [needs test] Kiku piscina infantil(15poses) e senhora pool_baba idle apenasnod(9cels novos/corpo fixo) instaladas soRedesigned. OfflinePASS/preservaClassic,JSONKiku ewalksenhora;previews inspecionadas. ArtExperiments/Resident_pool_kikuHD/Childlike-v2 eResident_pool_babaHD/IdleNod-v2. Proximo:conferir noEditor foraPlay e visualemjogo;Editor estavaemPlay. (Codex,2026-12-02)
 
 - [needs test] Miru piscina HD mais infantil instalado:15poses refeitas,atlas/alinhamentooffline PASS,preview inspecionada em ArtExperiments/Resident_pool_miruHD/Childlike-v2. Classic eJSON intocados. Editor emPlay;proximo: conferiraparencia aoandar/virar noRedesigned. (Codex,2026-12-02)
-
-
-
-
 
 - [open] Cidade HD anterior: captura full em Validation/CivicMinigameHD/town-bridges-planters-comparison.png mostra agua branca, laterais azuis/buracos em pontes. Diagnostico town-task-patches-final.png recomposto com apenas14atlases/17patches novos elimina esses defeitos; origem sao pixels HD anteriores fora dos patches desta tarefa. Nao confundir com orientacao dos15blobs novos, todos GPU-validados. Proximo: auditar regioes UV restantes de page8 e agua nos overlays antigos, junto a migracao Claude; manter novos patches. (Codex,2026-12-01)
 
@@ -78,30 +75,18 @@ Finished items go to "Done recently" (keep the last ~15), the full write-up goes
   cruzada. `Tools/build_prologue_rain_loop.py`, `Sfx/Retail/Prologue704RainLoop.bytes`, `TowerGameController.PrologueAudio.cs`.
   Falta compilar e ouvir no Play/WebGL. (Claude, 2026-12-01)
 
-
 - [needs test] Roleta: corescorrigidas(worldangle-wheelrotation),384casosC#contrafacesnativas passaram. Premiopersistentesemexpirar/semPaytimer;topocollider64segmentos+subida gradual;camera inclui tabladoinclinado antesignorado. Compile0erros1warningpreexistente;snippetsValidate/Camera compilaramdryrun. UnitycontinuaPlay(capturaleituraatualrestaurante);aguardando sair paraValidation/RouletteCorrections/{Validate,Camera}.cs +regressoes+revisaovisualdaareapreta. DocCasinoRouletteFixes.md. Weedy/Pattytestspendentesseparados. (Codex,2026-11-30)
-
 
 - [needs test] Weedy retratos1frames0..2 comcabelo claro instalados Accepted/runtime, imagensimagegen/backup/validacao emArtExperiments/WeedyPortraitHair/LightHair-v1. PattyHD27posesnormalizadas viaframeScales/framePivots(297pxequivalentes), rawatlas/Classic/9especiais preservados;installerretemcalibracao. Offlinepaletas/copias/27ancoras passaram; compile0erros1warningpreexistente. Editor bloqueadoPlay: executar Validation/PattyHD/ScaleConsistency/{Validate,Render}.cs, Validate.cs/Spawn/Serving e checkeraposusuario sairPlay. Atualizacao2026-12-01: validacoesPatty/ScaleConsistency27+Render8/Validate/Spawn/Serving echeckernovopassaram durantetarefacabelo;3WeedyHDtambemdecodificadospelaFixture. Revisaoempartidanaoexecutada. (Codex,2026-11-30/12-01)
 
-
 - [open] Auditoria traits/abilities concluida; comandos manuais faltantes e efeitos incertos listados em Documentation/MonsterTraitsAndAbilities.md (Baloon/Dreamin/Golem/Killer/Saber/Snowman/Stealth/Tyrant/Weadog/Noise etc). Proximo: rastrear dispatch/custos/alvos nativos por especie antes de implementar. Noise Spell-proof vs MAGIC_BIND e Viper16384 precisam evidencia; eggs Nyuel/Battnel guia50 vs catalogo3 preservado. (Codex,2026-11-30)
 
-
 - [needs test] Dark Wave mixture cost is now the native 8 MP (alternate_spell_mp_costs[46-48]=32<<6) instead of the provisional 4 MP; Wall/Mirror chart 0.5 MP vs native 0.75 MP left as is (owner decision). Spec for Golem/Tyrant/Killer/Stealth special actions recorded in Documentation/MonsterTraitsAndAbilities.md (not implemented). (Claude, 2026-12-01)
-
 
 - [needs test] Aura HD alinhada +30%clara/+50%forte: fixture Validation/HutAuraHD/Validate.cs pendente foraPlay. Compile passou; Graphify update concluído30101nodes. Não usar result.json antigo como validação desta mudança. (Codex,2026-11-30)
 
 - [open] Aura Monster Hut Classic: localizar/verificar recurso nativo e corrigir efeito Clássico. Captura em ArtExperiments/HutLightHD/ChromaticAura-draft/original-hut-reference.png; coluna translúcida cromática ascendente. HD Redesigned concluído separadamente, baseado na captura. (Codex, 2026-11-30)
 - [needs test] Animação de tirar o familiar da bag (Reimagined): luz azul HD em 4 estágios de crescimento sobre o saco retail, `Resources/Reimagined/Tower/SummoningLightHD.png` (Tools/build_bag_light_hd.py; preview em Validation/BagLightHD/). `FamiliarLightFrames` usa a folha HD no modo Reimagined; Classic e a luz da Monster Hut (StoredFamiliarBeamSprite) intactos. Falta Play: conferir escala/alinhamento com a Koh e o familiar. (Claude, 2026-12-01)
-
-
-
-
-
-
-
 
 - [open] A cidade do remake aparece espelhada na horizontal em relação aos vídeos originais (no original o bar e o porquinho ficam
   à direita do restaurante; na câmera yaw 180 ficam à esquerda). Não alterado. (Claude, 2026-12-01)
@@ -110,11 +95,55 @@ Finished items go to "Done recently" (keep the last ~15), the full write-up goes
   symbols D_800E0D92..D_800E0DEA); the remake uses its own wording for evasion/critical lines.
 - [needs test] Itens da general store na casa do Koh: sprites/animacoes originais, camas, tapetes e quadros com as malhas originais, fala ao examinar (EN original + PT traduzido), reacoes e troca de papel de parede (casas 1 e 3). Corrigido o deslocamento de 1 casa (agora cell+8). Sem Play/compilacao ainda; conferido so por previa offline. Ordem das compras: o remake usa a ordem do catalogo, o original usa a ordem de compra (TowerGameController.HomeGoods.cs, KohHomeGoodsView.cs, TownInteriorScene.cs, Tools/extract_koh_home_goods.py). (Claude, 2026-12-01)
 
+- [needs test] (guarda de null adicionada em TickBowlingBall: lane/Ball/Pins nulos -> ResetBowling) Console durante correção Shiela reportou NullReference em TickBowlingBall Bowling.cs:381, HandleBowlingInput:251. Arquivo não alterado; investigar separadamente sem dirigir partida. (Codex,2026-11-30)
+- [needs test] General store clothes: vest/jacket/trousers/shoes are no longer placed as primitives in Koh's house (decomp town_map_mod_yorozu_item: goods types 24-27 hit the default branch and are never placed) and the purchase message is just "Thank you very much!". No script that changes Koh's look was found. (Claude, 2026-12-01)
+- [needs test] Ghosh swimsuit portrait now points straight at the retail Ghosh_variant2_frame0 (the HD file never existed -> 404 warning). (Claude, 2026-12-01)
+- [needs test] Race Nyuels: PlaceNyuelRacers adds the town height map under each racer (they floated). Heads clipping the bridge NOT separately handled; recheck. (Claude, 2026-12-01)
+- [needs test] Colliders added: hospital 1/2, Cherrl house, bar, bowling alley (InteriorColliderRooms) and slot machine+screens (InteriorExtraSolids, casino_1). Rect values measured from geometry.json top-down; check doors/switch at 17.5,13.5. Rhodes: butler (18,17), Ghosh (19,11). (Claude, 2026-12-01)
+- [needs test] Golem rocket punch (wild 1/4, 2-8 tiles aligned, 8 MP; familiar command), Tyrant berserk (wild 1/32, 8 MP, x1.3), Killer psyched-up strike (wild 1/64, 16 MP, x1.5), Stealth invisibility (wild 1/4, spawn 1/4, 8 MP, translucent until it attacks/takes damage) in TowerGameController.MonsterSpecials.cs + hooks in Movement/SpeciesActions/SpeciesAbilities/Floor/MonsterTurnSpriteView.SetGhost; nothing compiled (Claude, 2026-12-01)
+- [open] UNCONFIRMED in the decomp (provisional by owner decision): invisibility duration (until attack/damage), berserk x1.3, psyched-up x1.5, rocket punch power formula/no projectile art, Killer forced-crit not ported; Picket has no manual command (confirmed absent). Revisit if the overlays reveal real values. (Claude, 2026-12-01)
+- [needs test] Koh HD part map: `python Tools/koh_hd_parts.py --scale 8` (needs koh_hd_base.py guides run first) writes ArtExperiments/KohHDBase/parts/ with `parts-sheet-x8.png` (flat colour per part: hair, skin, eyes, vest, shirt/gloves, belt, trousers, boots, pouch, outline), `parts-labelled-x8.png`, per-frame maps, `parts-index.png` (part id per pixel) and `parts.json`. Classification is rule based (hue/value plus height in the frame, face window dy 10-16 in views 0-2), visually checked on the idle frames only; walk/run and back views not individually verified. (Claude, 2026-12-01)
+- [needs test] Silenced warning UAC0005 in Assets/Tests/Editor/PipelineDisconnectedResponseTests.cs (#pragma around AppDomain.GetAssemblies, editor-only lookup by type name); confirm it is gone on next compile (Claude, 2026-12-01)
+- [needs test] Kewne HD base, same method as Koh: `python Tools/kewne_hd_base.py guides|parts --sheet both --scale 8` writes ArtExperiments/KewneHDBase/{locomotion,actions}/ (smooth/reference/regions/outline/mask sheets x8, per-frame PNGs, palette, layout JSON, parts/ with the 9-part colour key: indigo, blue, glow, gold, highlight, orange, rosy, shadow, whisker). Sources kewne-locomotion.png (8x5) and kewne-actions.png (9x5), 64 px cells, 15 colours; parts come straight from the palette (no spatial split into head/wings/tail). `check` self-test = IoU 1.0 on all 85 cells. Not used to make any final HD art; the installed Kewne HD (KewneSpriteHD/FullSheet-v2-aligned) is untouched. (Claude, 2026-12-01)
+- [open] HOW TO GENERATE THE KEWNE HD SHEETS WITH GPT: read ArtExperiments/KewneHDBase/README-GPT.md (attach smooth-sheet-x8 + parts/parts-sheet-x8 + outline-sheet-x8 + parts/parts-labelled-x8 from the sheet's folder; one view row and one frame/small strip at a time; locomotion frame 0 first, reuse as reference; 512 px cells; mirror-safe, no text), then `python Tools/kewne_hd_base.py check <png> --sheet locomotion|actions --snap <out.png>` (target IoU >= 0.80). (Claude, 2026-12-01)
+- [needs test] Banho da casa do Koh por proximidade: pisar no tapete do banho (raio 0,75, `TryExitInterior` em TowerGameController.Interiors.cs) inicia o banho como as passagens da hut; `_homeBathMatContact` evita reiniciar ao terminar em cima do tapete e zera ao sair do tapete ou ao carregar a casa; interagir no tapete continua funcionando. Nao compilado (Claude, 2026-12-01)
+- [needs test] Colliders das paredes da Monster Hut (5 niveis, Interior_25..29) em InteriorColliderRooms: piso entre as paredes laterais e abaixo da parede do fundo, medido na geometria capturada (lateral/fundo de 1 celula; a abertura da porta do fundo fica de fora, tapete em z 9,5); a frente fica aberta (corte da camera) e sem moveis, pads continuam andaveis. Nao compilado (Claude, 2026-12-01)
+- [needs test] Colliders nos moveis soltos da casa (mesa, bonsai, planta, Venus/sculpture, something, geladeira, telefone, trofeu): rect = caixa de examine espelhada por HomeLayoutPoint, adicionada a _townBuildings em AddHomeFurnishing e removida em ClearHomeFurnishings (TowerGameController.HomeGoods.cs). 'Volume' visual (3D) NAO feito: continuam sprites billboard; backup em Validation/HomeGoodsVolume/Before. Nao compilado. (Claude, 2026-12-01)
+- [needs test] Portas por predio: Tools/build_building_doors.py desenha 8 portas (Restaurant, Rhodes=casa da Selfi, Fortune, Hospital, Temple, Casino, Library, Arcade) com a paleta da textura do exterior (Monsbaiya.obj ou Construction/*.bytes); placements.json usa Restaurant/Rhodes/Hospital/Temple; lotes construidos (library/casino/arcade/hospital) carregam a propria textura em PlaceRetailFacadeDoors (o templo reformado continua sem folha, por pedido). Fortune.png antiga (recorte do video) em Validation/BuildingDoors/Before. Nao compilado. (Claude, 2026-12-01)
+- [needs test] Barraca de bolinho do Shin: rotacionada 180 graus (balcao e Shin voltados para +z), colisor unico do balcao ate a parede de fundo (nao da para entrar), conversa com Shin pelo balcao via TownObject (raio 1.65). Conferir de que lado fica a rua; se estiver errado, inverter o sinal de -.9f em CreateOctopusDumplingStall. Nao compilado. (Claude, 2026-12-01)
+- [needs test] Shin travava o controle: o evento ObjectInteracted poe o fluxo da cidade em TownDialogue e o dialogo (StoryAsk) nunca devolvia para TownIdle; OpenOctopusDumplingStall agora inicia ReleaseTownFlowAfterShin (espera _storySpeaker/_activeTownNpc zerarem). Testar comprar, cancelar e sem dinheiro. Nao compilado. (Claude, 2026-12-01)
+- [needs test] Gato cacando passaros perto da arvore: novo TownCatAndBirds.cs + TowerGameController.CatAndBirds.cs (chamado em Town.cs apos CreateOctopusDumplingStall), arte original 'Cat & Bird' (Spriters Resource) recortada em Resources/Town/Critters/CatBird.png (ArtExperiments/CatBird tem a fonte com chroma). Arvore escolhida: (61,47), senao (69,49)/(80,55). O gato espreita, agacha e salta; os passaros voam para a copa e voltam. So apresentacao (sem colisor/NPC/save); as poses laterais do sheet sao as unicas usadas (frente/costas do gato ignoradas). Se a arvore nao for a que voce queria, troque CatAndBirdTrees. Nao compilado. (Claude, 2026-12-01)
+- [needs test] Cena U-Boat (andar 2, Selfi): apos 'Woahhhhh...!' o dialogo fecha e o Koh corre livre; o U-Boat vira criatura-gerenciada que so persegue (BFS ate ficar adjacente, nunca ataca; PlanUBoatStep, ramo novo em Movement.cs antes de _landingMonster). Quando o Koh se afasta >= 7 celulas (UBoatArmDistance) e volta a uma celula de gatilho do evento, a Selfi surge de lado, salta para a frente dele (arco 0.5 s), lanca a magia, o U-Boat e empurrado e some, e segue 'Oh!/Selfi!?/S...Selfi.'. Se o U-Boat morrer no caminho o evento ainda termina. A duracao/fuga exata do original nao esta decodificada (opcodes de movimento). Testar: correr longe e voltar, parar perto do inicio sem se afastar, sair do andar durante a perseguicao. Backups Validation/UBoatChase/Before. Nao compilado. (Claude, 2026-12-01)
+- [open] Cajado do Koh na torre pediu correcao de posicao, mas a recomposicao offline (corpo retail e HD + KohWandEquipment.json, idle/walk/ataque, 8 direcoes, replicando a matematica de KohSpriteView.PositionHand) nao mostra desalinhamento; nada foi alterado. Falta saber a pose (direcao, andando/correndo/atacando, modo Classic ou Reimagined) ou um print. Composicoes em ArtExperiments/CatBird/wand_*.png. (Claude, 2026-12-02)
+- [needs test] Passaros nas arvores: TownTreeBirds.cs (1-2 passaros na copa de cada arvore da cidade, exceto a do gato; lidos de Reimagined/Town/Vegetation/placements via Resources.Load, funciona nos dois modos). Fogem para longe do Koh a menos de 3.6 unidades, somem, e voltam 25-40 s depois se o Koh estiver afastado. So visual, sem save. Assentos a ~68-88% da altura da arvore; ajustar em CreateTreeBirds se ficarem fora da copa. Nao compilado. (Claude, 2026-12-02)
+- [needs test] Pen sumia da carpintaria apos construir o arcade: removi as duas guardas StoryBuilding("arcade") (StoryActors.cs spawn e Construction.cs dialogo). Ele fica em (13,13) e, com o plano pago/obra feita, diz a fala original 'Hi, {name}. Did you bring some work again?'. Validado no TOWN.BIN 0x5EB002-0x5EBCA0: o script do Pen so tem as falas ja usadas (nenhuma de saida nem de pos-arcade); [open] nao ha como saber se o original troca a fala depois de pronto. Nao compilado. (Claude, 2026-12-02)
+- [needs test] Nyuels fora da casa do Silver flutuavam e eram atravessaveis: agora o Y vem de TownTerrainHeight (o mesmo chao do Koh) e o TownDisplayMonster acompanha o terreno ao andar (GroundHeight/FootOffset), e cada um ganha um Rect de colisao 1x0.8 em _townBuildings (SpawnSilverTownNyuels). Nao mexi nos Nyuels internos. Se ainda flutuarem, a causa e o SpawnActor (offset do sprite) e nao o terreno. Nao compilado. (Claude, 2026-12-02)
+- [needs test] Build-size cuts 2026-12-02 (offline, no Unity run): STAFROLL.STR[0].wav and Assets/AzureDreams/SpritersResource moved to 'Old Files/Reimagined build-size cuts 2026-12-02' (no code references; the OGG stays).
+- [needs test] StreamingAssets videos re-encoded (H.264 slow/CRF, same resolution/fps/colour range, 50.3 -> 34.3 MB; originals in Validation/VideoReencode/Before; tool Tools/reencode_streaming_videos.py). Play title, prologue (JO001-003, LOP2) and Beldo credits once. Duplicate lower-res AzureDreams/Videos KONAMI + LOP1_WS moved to Old Files (unreferenced; the game plays StreamingAssets/Title copies).
+- [needs test] PNG dedupe: GUID references of 340 byte-identical PNGs (177 groups, identical importer settings, outside Resources/StreamingAssets) repointed to one canonical copy in ~470 .mat/.unity/.anim/.asset files; duplicates left on disk (mtl untouched). Backups Validation/DedupePng/Before, plan.json; revert: python3 Tools/dedupe_png_refs.py --revert. Check town buildings/monster animations render the same, run COMMUNITY_IMPORT_OK.
+- [needs test] WAV -> Vorbis (2026-12-02): 330 WAVs converted to .ogg (libvorbis q6) keeping each .meta/GUID; 169 WAVs with an existing same-length OGG twin were retired. Originals in 'Old Files/Reimagined wav originals 2026-12-02'. Assets 116 -> 14 MB on disk; build size barely changes (the AudioImportPostprocessor already compressed WAV to Vorbis at build). Resources.Load by name keeps working; listen to Sfx/Retail (Fusion, traps, arcade), Beldo voices and the Q_GUY_M voice lines once. Tool: Tools/wav_to_vorbis.py.
+- [needs test] Collider do escorregador na piscina NAO restaurada (Interior_0d_pool_quest_not_done/heights.bytes): as celulas (30,26),(30,27),(33,26),(33,27) estavam abertas (1.00) no meio da laje do escorregador, deixando o Koh atravessar; agora toda a laje x29-35, z26-27 e bloqueada, igual a piscina restaurada. Backup Validation/PoolSlideCollider/Before. Nao compilado/jogado: entre na piscina fechada e tente passar pelo escorregador (z25/z28 continuam abertos, como na restaurada).
+- [needs test] Read/Write desligado (isReadable 1->0 nos .meta) nas texturas de Textures/Town/CapturedScenes e Resources/Town/Retail/Construction/Textures (~5100 metas; o codigo so le pixels de atlas de sprites; as leituras 'isReadable' em Construction/CherrlFacade/HalWell sao de Mesh). Economiza so RAM, nao o tamanho do build. Backup dos metas: Validation/ReadWriteOff/Before; ferramenta Tools/readwrite_off.py. Conferir no Play/WebGL: cidade, interiores e predios sem textura faltando. Auditoria de Resources: nada movido (nomes dinamicos; ver Validation/ResourcesAudit).
+- [needs test] Assets/Textures: 378 PNGs sem referencia (369 tim_* + 9 texture_*) movidos com os .meta para 'Old Files/Reimagined unused Assets-Textures 2026-12-03'; ficaram texture_0/6/9 (usados por materiais Player/Wanderer/Familiar/Townsperson). Sem efeito no build (nao estavam referenciados).
+- [needs test] Assets/AzureDreams/Textures: 3274 PNGs sem uso (sem GUID em YAML, fora do .mtl de OBJ em uso, sem nome no codigo) movidos com .meta para 'Old Files/Reimagined unused AzureDreams-Textures 2026-12-03' (CapturedScenes de predios 1867, Extracted/VirtualMonsbaia 1252, town_min/max 155; ~32 MB). Removidas de Data/Community/integration_manifest.json as entradas movidas (backup em Validation/UnusedTextures/Before) e contagem de texturas em CppExtractedAssetImporter.Verify 1267 -> novo valor. Sem efeito no build. Conferir que o Unity reimporta sem erro e os OBJ nao usados so perdem textura (so no editor). Ferramenta: Tools/move_unused_textures.py.
+- [needs test] OBJs sem uso movidos com .meta/.mtl para 'Old Files/Reimagined unused OBJ models 2026-12-03' (85 OBJ: catalog.obj dos 44 predios + town_max/min + 41 Extracted/VirtualMonsbaia; 48 MB; pastas vazias tambem). Ficou so ad_model_town_min/Monsbaiya.obj + catalog.mtl (usados pela cidade). integration_manifest.json: entradas removidas (backup Validation/UnusedModels/Before); Verify do CommunityAssetImporter agora espera 0 OBJ, do CppExtractedAssetImporter 0 modelos. ATENCAO: Tools/build_interior_scenes.py, extract_koh_home_goods.py, build_construction_lots.py, build_model_catalog.py e import_3dm_captures.py leem esses catalog.obj (e as texturas de predios movidas antes) — para regerar, copie de volta de Old Files. Sem efeito no build.
+- [needs test] Audio/VAG (236 OGG, 3 MB, sem GUID em YAML, sem nome/prefixo no codigo, fora de Resources) movido com a pasta e o .meta para 'Old Files/Reimagined unused Audio-VAG 2026-12-03'. Sem efeito no build.
+- [needs test] Audio/sfx (79 OGG Q_GUY_M.STR[n], 5,6 MB, sem GUID em YAML nem nome no codigo, fora de Resources; as vozes do Beldo tocam de Resources) movido com pasta e .meta para 'Old Files/Reimagined unused Audio-sfx 2026-12-03'. Sem efeito no build.
+- [needs test] Audio/bgm (91 OGG: MERGE.STR 87, M_GAME1.STR 3, STAFROLL.STR 1; 8,6 MB; sem GUID em YAML; nomes so em comentarios; fora de Resources — o jogo toca Sfx/Retail/Fusion e Music/ de Resources) movido com pasta e .meta para 'Old Files/Reimagined unused Audio-bgm 2026-12-03'. Pasta Audio ficou vazia. Tools/build_credits_video.py le STAFROLL.STR[0].wav (ja em Old Files). Sem efeito no build.
+- [needs test] Data/Town (CapturedScenes: faces.json + scene_grid.json de 45 capturas, 18,7 MB; sem GUID em YAML, sem uso no codigo, fora de Resources) movido com .meta para 'Old Files/Reimagined unused Data-Town 2026-12-03'; 90 entradas removidas do integration_manifest.json (backup Validation/UnusedDataTown/Before). Tools/extract_scene_captures.py le faces.json (regeracao: copiar de volta). Sem efeito no build.
+- [needs test] Animations/Monsters (Community: 1191 .anim + 2653 PNG de FrameSources, 6,7 MB; nenhum .anim referenciado por controller/prefab/cena e nada em Resources; os atlas de monstros vem de Resources/Monsters/Community) movido com .meta para 'Old Files/Reimagined unused Animations-Monsters 2026-12-03'. Editor/CommunityMonsterAnimations.cs recria a pasta se for rodado (FrameSources via CopyAsset pode precisar da pasta pai). Sem efeito no build.
+- [needs test] 2026-12-03: 4.635 arquivos sem referencia (Sprites/Monsters, Portraits, Prefabs/Quarantined|Backgrounds|TowerFloors|NPCs|Ground|FX|Environment|Monsters, Materials Sprite_*/Floor_*/Sky_*/Wall_*, Data/Extracted|Items|Credits|Tilemap_*, Fonts/Community, Models, Animations, Videos/TOP_WS) movidos de Assets/AzureDreams para Old Files/'Reimagined unused AzureDreams-misc 2026-12-03' (com .meta). Mantidos: Sprites/DungeonCreatures, Sprites/Indexed, Data/Community e 9 assets citados por path em Editor/Tests. integration_manifest.json 6.258 -> 1.816 entradas; CommunityAssetImporter.Verify agora exige fonts==0. Compilar/abrir no Unity para validar; builders do Editor (Psx*Builder) que recriam esses assets precisam deles de volta se forem rodados.
+- [needs test] 2026-12-03: evento do 2o andar (Selfi x Ghosh): Selfi nao anda mais (TowerEventNpc.SetTurnOnly), so vira para quem fala via Face(); Ghosh continua com approach/depart. Conferir no Play que ela nao gira e que a transicao de saida continua ok.
+- [needs test] 2026-12-03: dialogo do Kewne no tutorial (Tutorial.cs) agora usa DrawSpeakerWindow (nome em janela acima), texto via DrawDialogueText ocupando o painel e icone de pagina virando (DrawContinuePrompt) no lugar do botao Continuar. Theater.cs: texto da comedia usa a altura da caixa quando nao ha botoes de resposta. Demais dialogos ja usavam DrawSpeakerWindow.
+- [needs test] 2026-12-03: configuracoes > Estilo do jogo: rotulo 'Classico' estava com mojibake no fonte (ClÃ¡ssico) em TowerGameController.AssetMode.cs; corrigido. Tambem corrigidos textos pt-BR com mojibake em ItemCommands.cs:388 e Movement.cs:364/1221/1512 (e um comentario em TowerGameController.cs:45).
+- [needs test] 2026-12-03: 'Voltar a cidade' (antes R, remapeavel) agora e debug no Numpad 9, so no editor (removido das configuracoes e da dica de controles). Todos os atalhos de debug do numpad (0,1,2,3,4,6,7,8,9) passam por DebugKeyboard (TowerGameController.cs), que e null fora do Editor (Application.isEditor).
+- [needs test] 2026-12-03: erro d3d12 'bind a NULL or empty texture' na cidade: 25 PNGs de Assets/AzureDreams/SpritersResource (movidos em 2026-12-02) ainda eram referenciados por GUID (Resources/Town/Pot_*.prefab _sheet, Resources/Tower/FloorTiles/TowerFloor_*.mat _MainTex, Scenes Monsbaiya/MonsterTower/ReimaginedDemo, NPC_YoungKoh). Restaurados (copia, com .meta/GUID originais) em Assets/AzureDreams/SpritersResource; o resto continua em Old Files. Auditoria de GUIDs soltos dos demais movimentos: 0 referencias pendentes.
+- [needs test] 2026-12-03: aviso 'First video frame not zero: 2' nos MP4 re-encodados (x264 com B-frames gerava dts negativo). Re-encode refeito a partir dos originais (Validation/VideoReencode/Before) com -bf 0 (Tools/reencode_streaming_videos.py); dts/pts iniciam em 0 nos 7 arquivos. CRFs: JO001=30 JO002=24 JO003=22 LOP2=22 KONAMI=30 LOP1=27 Credits=24. Conferir no Play que os videos tocam sem o aviso e sem dessincronia.
+- [needs test] 2026-12-03: retrato da Wreath gravida (Wreath_variant1_frame0) agora tem versao Redesigned (dxt5z em HdArt/Media/Reimagined/Portraits/Dialogue + placeholder PNG/.meta); nao cai mais no classico. Pendencia encerrada. Fonte: _Redesigned assets/Portraits/Accepted/Wreath_variant1_frame0.png.
+
 ## Done recently
 
 - [complete] PNGs exatos WandMotion06, WandStatic06, Sword12 e grupos water_tiles arquivados com metas; AssetMode mantém aliases. BuildReport embedded-atlas-audit confirma Sword11/12 e WandStatic03/06, economia serializada comprovada de 2.621.684 bytes (Motion não contado como nova). Kim preservados por importers/chaves HD. Hash/GUID/alias checados offline; sem Unity/build/Play. (Codex, 2026-12-03)
-
-
 
 - [needs test] Atlas Community duplicados arquivados: SpawnActor usa RetailActions primeiro e nao exige Community; os seis atlas sem par foram mantidos. 39 PNG+meta (381076 bytes) arquivados fora de Assets em Validation/MonsterCommunityAtlasDedup/Archived/Community. GUIDs verificados sem referencias; hashes em Validation/MonsterCommunityAtlasDedup/manifest.json. Geradores atualizados para nao recriar os duplicados. Build Unity pendente pelo agente raiz. (Codex, 2026-12-03)
 - [complete] WebGL por área, ícones compartilhados e cache leve. Sem fila global no título/cidade. Entrada agenda somente o interior selecionado. 28 IDs remapeados em ambos os estilos, 57 PNGs + metas arquivados em Old Files. Perfil Web usa AzureDreamsPWA com cache Storage só para a casca e limpeza de cópias antigas no escopo. Unity Edit Mode e Chrome localhost PASS. Nova exportação completa/publicação ainda não feitas. Evidência Validation/WebAreaStreaming. (Codex, 2026-12-03)
@@ -153,7 +182,6 @@ Finished items go to "Done recently" (keep the last ~15), the full write-up goes
 - [complete] 49 overlays HD doHANDOFF validados noEditor foraPlay:49hashes nativos,196loadsciclosestilo,PPU/bounds cobertor eglow PASS;98capturasGPU inspecionadas emValidation/HandoffRemainingHD. Fractal atualpreservado;26PNG alternativas. (Codex,2026-12-02)
 
 - [complete] Ran/Kiku/Miru HD:63cels refeitas, escala uniforme porvista e alinhamento;Ranidlefixo. Residentes com sombra suave decontato noanchor, vendedorcamisetas action_00 fixo. Criancas correm na mesma orbita com fase .8rad, terreno e colisao, fase retida ao bloquear. Editor:84frames/16trocas,18000ticks(30/60/240fps),GPU sombra eTshirtStall PASS;Console0erros. SemPlay;conferir volta completa na praca duranteproxima partida (nao validado contra todasvariantesdeconstrucao). Validation/TownAnimationFixes,ActorShadowFix;ArtExperiments/TownAnimationFixes. (Codex,2026-12-02)
-
 
 - [needs test] Otimizacao grafica (3): alvo temporario do passe retro no caminho Built-in (OnRenderImage) agora ARGB32 em vez de source.format (que seria half-float em HDR). Sem efeito no URP atual: o buffer HDR do AzureDreams_URP ja e 32 bits (m_HDRColorBufferPrecision 0 = R11G11B10) e as sombras estao desligadas, entao nao ha ganho de banda para tirar no AzurePostProcessFeature. Backup Validation/OptPass4/Before. Nao compilado nem jogado (Claude,2026-12-02)
 - [needs test] Otimizacao grafica (3o lote): (6) SpellLightFlash reutiliza luzes ociosas (pilha _idleSpellLights; SetActive em vez de criar/destruir GameObject) e se registra em _poolLights se tiver saido da lista. (4) materiais: Go Up spring (TrapEffects) usa 1 material compartilhado (antes 1 novo por gatilho, nunca destruido); nevoa/poeira da torre (TowerAmbience, criadas 1 vez) compartilham 1 material em vez de 2. Ja estavam em cache: piso retail, wall fade, home goods, entrance. Nao mexi em Construction/NativeMinigameArt (por secao, destruidos com a cena; MinigameTextureBinding rebinda por path). Backup Validation/OptPass3/Before. Nao compilado nem jogado (Claude,2026-12-02)
@@ -295,9 +323,7 @@ Finished items go to "Done recently" (keep the last ~15), the full write-up goes
 
 - Fonte/praça/rampaHD concluídos:27motivos/154atlases/487patches,cat328fontes176overlays;parábolaHD55%menosopaca. Offlinehashalpha/HDforapatch eEditor8vistas+4fluxo/4swaps passaram;geometriaUVpreservados;shader/compileestadofinalsemfalhas,Console0erros1warningpreexistente. WebGLDXT5preservado. Documentation/FountainPlazaHD.md;semPlay/saves. (Codex,2026-12-01)
 
-
 - ExterioresHD:155atlas/282fontes/5262patches,191motivos imagegen+5portas. Catalogo por identidade nativa e adaptador MPB preservam Classic/geometria/efeitos; mipmaps/trilinear/aniso4. Offlinehash/alpha/UVregioes,Editor4swaps/125materiaisreais,10vistascidade+24construcoes/104slots passaram;compile0erros,Console0erros/1warningpreexistente. Documentation/BuildingExteriorsHD.md;semPlay/saves. (Codex,2026-12-01)
-
 
 - InterioresHD:1331atlases42salas/13575patches;pisos/paredes, basesazul/branco, gaiolasMonsterShop, mesasFortune/Jorda,pilaresTemple2todos8slots;palcomadeiraencerada correto y1/centro26.5,14.5 nas7ilhas. Classic/alpha/UV/colliderspreservados. Editor1511styles/2662imports/84salasGPU+28objetos+14stage/offlineSHAalpha passaram;compile0erros,semPlay/saves. Documentation/InteriorSurfacesHD.md;ArtExperiments/InteriorDetailsHD. (Codex,2026-12-01)
 
@@ -339,15 +365,11 @@ Finished items go to "Done recently" (keep the last ~15), the full write-up goes
 
 - Zoom retorno torre reforcado: reset1x+velocidadezoom0+followtargetlimpo emReturnToTown antesevento/EnterTown/ramoBeldo, mantendoresetcasaanterior. Defaultsemarrastarsuavizacaoantesacordar. Compile0erros0avisos;semcontrolarPlay/saves. (Codex,2026-11-30)
 
-
 - Referencias adicionadas: azuredreams_10.txt(JjukilFusionFAQv1.4) eAD_Maths.docx emDocumentation/References, identicosaoriginais/SHAverificado. READMEindexaassuntos;AD_Maths.search.txt782paragrafos90equacoesmarcadasparabusca(notacaonoDOCX). Links/ZIP/hashes conferidos; somente documentacao,semalterarjogo. (Codex,2026-11-30)
-
 
 - Restaurante semdinheiro: Koh/Patty agora cruzam porta cozinha emz11.5(contornamdivisoria x26..27), Pattyfalaao chegar e volta caminhando ao ponto/direcao inicial antesdeCoppecontinuar. Route.cs realiterators158276probes/744doorprobes e chegada/fala/retorno/callback/input passaram,semPlay/saves. CompileConsole0erros1warningpreexistente; Documentation/RestaurantBillScenes.md, graph/index atualizados. (Codex,2026-11-30)
 
-
 - Guia traits ClayHalo arquivado identico + auditoria MonsterTraitsAndAbilities.md. Regras explicitas do usuario: imunidades dos familiares ativos red/blue protegem Koh; ervas enchem MP Nyuel. Demais ervas usam likesVegetation; Rust-proof e Garuda Abduct-proof corrigidos; fusao nao transfere hidden traits do doador. Editor16diet/35immunity/10fusion/2rust/abduct passaram, FamiliarTurnSequence5/5; compile/Console0erros0avisos, semPlay/saves. Lacunas de comandos documentadas acima, nao implementadas nesta auditoria. (Codex,2026-11-30)
-
 
 - Magias: guiaClayHalo+tabela arquivados; menu3magias/cadaMixnomeado, ordemexatapara2colares, AIrandom elegível conformeusuário. Áreas/powersWave/Aqua/DeRock/Darkcorrigidos; Validate1200random/45costs eEffects6casos +5regressões passaram. CompileConsole0erros0avisos,semPlay. Documentation/FamiliarMagic.md. MixDarkWave4MPprovisório (fontesnãoinformamcusto). (Codex,2026-11-30)
 
@@ -499,45 +521,31 @@ Finished items go to "Done recently" (keep the last ~15), the full write-up goes
 
 - Viper HD generated+integrated Reimagined-only:75bodyposes/8directions/7states(reconstructed coilcharge/sleep/recoil documented),3regionmask/4LUTs.4stageHDcollapse then existing16tickAnimateFade;Classic/poison/egg pickup-drop/collider preserved. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette/31stagedticks +6GPU passed,Classicwithin1px;75alpha/bounds/ZIPCRC,compile0errors/Console0currenterrors,noPlay. Art/GIF/ZIP `ArtExperiments/ViperHD/FullSheet-v1/`; docs `Documentation/ViperRedesignedSprites.md`, evidence `Validation/ViperHD/`. Ownerreviewingame. (Codex,2026-11-27)
 
-
 - Picket HD generated+integrated Reimagined-only:75bodyposes/8directions/7states(curated walk/reconstructed reach/casting/recoil documented),3regionmask/4LUTs.4stageHDcollapse then existing16tickAnimateFade;Classic/theftAI/itemdrop/collider preserved. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette/31stagedticks +6GPU passed,Classicwithin1px;75alpha/bounds/ZIPCRC,compile0errors/Console0currenterrors,noPlay. Art/GIF/ZIP `ArtExperiments/PicketHD/FullSheet-v1/`; docs `Documentation/PicketRedesignedSprites.md`, evidence `Validation/PicketHD/`. Ownerreviewingame. (Codex,2026-11-27)
-
 
 - Arachne HD generated+integrated Reimagined-only:90bodyposes/8directions/7states(curated walk/reconstructed roll/curl/recoil documented),3regionmask/4LUTs. Existing AnimateFade now plays4stageHDcollapse before16tickfade;Classic/collider/lift preserved. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette/31stagedticks +6GPU passed,Classicwithin1px;90alpha/bounds/ZIPCRC,compile0errors/Console0currenterrors,noPlay. Art/GIF/ZIP `ArtExperiments/ArachneHD/FullSheet-v1/`; docs `Documentation/ArachneRedesignedSprites.md`, evidence `Validation/ArachneHD/`. Ownerreviewingame. (Codex,2026-11-27)
 
-
 - Clown HD generated+integrated Reimagined-only:70bodyposes/8directions/7states(curated attack/magic and reconstructed sleep/hit documented),3regionmask/4LUTs. Classic/collider/lift/default16tickfade preserved. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette/16fade ticks +6GPU passed,Classicwithin1px;70alpha/bounds/ZIPCRC,compile0errors/Console0currenterrors,noPlay. Art/GIF/ZIP `ArtExperiments/ClownHD/FullSheet-v1/`; docs `Documentation/ClownRedesignedSprites.md`, evidence `Validation/ClownHD/`. Ownerreviewingame. (Codex,2026-11-27)
-
 
 - Griffon HD generated+integrated Reimagined-only:60bodyposes/8directions/7states(guardcasting/authoredsleep documented),3regionmask/4LUTs. Classic/prefab/default16tickfade preserved. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette/16fade ticks +6GPU passed, Classicwithin1px;60alpha/bounds/ZIPCRC,compile0errors/Console0currenterrors,noPlay. Art/GIF/ZIP `ArtExperiments/GriffonHD/FullSheet-v1/`; docs `Documentation/GriffonRedesignedSprites.md`, evidence `Validation/GriffonHD/`. Ownerreviewingame. (Codex,2026-11-27)
 
-
 - Baloon HD generated+integrated Reimagined-only:85bodyposes/8directions/7states(curated intermediates and side-sleep fallback documented),gold/red masks4LUTs; existing spin/drop/fade retained. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette/86defeat ticks +6GPU renders passed, Classicwithin1px.85alpha/bounds/ZIPCRC, compile0errors/Console0currenterrors,noPlay. Art/GIF/ZIP `ArtExperiments/BaloonHD/FullSheet-v1/`; docs `Documentation/BaloonRedesignedSprites.md`, evidence `Validation/BaloonHD/`. Ownerreviewingame. (Codex,2026-11-27)
-
 
 - Flame HD generated+integrated Reimagined-only:60bodyposes/8directions,7states(nativewalk/attack/guard;idle/sleep/hit/defeatfallbacks documented),2palettefamilies/4LUTs. Classic/prefab/fade unchanged. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette and6GPUpassed,Classicwithin1px;60alpha/hash/ZIPCRC,compile0errors,noPlay. Art/GIF/ZIP `ArtExperiments/FlameHD/FullSheet-v1/`; docs `Documentation/FlameRedesignedSprites.md`,evidence `Validation/FlameHD/`. Ownerreviewingame. (Codex,2026-11-27)
 
-
 - Cyclone HD generated+integrated Reimagined-only:80poses/8nativeviews/7actions,body palette mask4LUTs. Dash rotation/whirls/SFX and12tickstretch preserved; no per-frameSprite.Create. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette/48dashwind+stretchchecks and6GPUrenderspassed; Classic/HDwithin1px,80alpha/hash/ZIPCRC. Compile0errors, noPlay. Art/GIF/ZIP `ArtExperiments/CycloneHD/FullSheet-v1/`, docs `Documentation/CycloneRedesignedSprites.md`, evidence `Validation/CycloneHD/`. Ownerin-gamevisualreview. (Codex,2026-11-27)
-
 
 - Manoeva HD full+integrated Reimagined-only:85baseposes/208expandedcels,7actions8directions; compact90sprites/3840x3456/288PPU and3region palettes. Existing fade/SFX/status/frog/disguisestate preserved; Classic/prefab originals unchanged. Editor896weighted/56action-direction/8LateUpdate/4mode/4palette and6GPU checks passed; Classic/HD bounds identical;24TrollGPUregression pixelerror0. Art/GIF/ZIP `ArtExperiments/ManoevaHD/FullSheet-v1/`; docs `Documentation/ManoevaRedesignedSprites.md`, evidence `Validation/ManoevaHD/`. Owner in-game visual review. (Codex,2026-11-27)
 
-
 - Manoeva HD reduced proposal:9poses/3views from extracted native30_Manoeva0–8, imagegen. Final `ArtExperiments/ManoevaHD/Manoeva-HD-test-v1-aligned.png`1536x1536/512cells/commonbase464; PNGs/GIF/prompt/reference/validation there. Raw crossing-row recrops corrected,9bounds/alpha verified; runtime unchanged. Design for owner review. (Codex,2026-11-27)
-
 
 - Troll HD integrated Reimagined-only:4equipment sets/200poses,7actions8directions, masks/LUTs with separate body/orange ramps. Enemy/familiar weapon changes and mode reload select correct HD; Classic/prefab originals preserved. Editor4480weighted/280action-facing/40LateUpdate/10mode/20palette/5equipment checks and24GPUrenders passed, noPlay; compile0errors/Console0new. `Documentation/TrollRedesignedSprites.md`, evidence `Validation/TrollHD/`. Owner visual review in game. (Codex,2026-11-27)
 
-
 - Troll HD complete art:200baseposes/4equipments(unarmed,sword,spiked hammer,bow),320cells/8directions,7authored actions. Four3840x3072PNGs,JSON,200individuals,walk/attack/all-actions GIFs,ZIP/prompts/raw/README in `ArtExperiments/TrollHD/FullSheet-v1/`.320alpha/736sequence/120mirror/2hash/ZIPCRC checks and4Unitydecodes passed, noPlay; compile0errors/Console0new. Runtime unchanged. Future integration needs equipment selection and separated body/orange palette masks; seeREADME. (Codex,2026-11-27)
-
 
 - Troll HD reduced proposal:12poses/3views for unarmed,sword,spiked hammer,bow generated with imagegen from extracted original references. Transparent PNG/reference/README/validation in `ArtExperiments/TrollHD/`;12cell bounds and alpha passed. Art proposal only, no runtime replacement; body alignment between equipment rows needs locking before full expansion. (Codex,2026-11-26)
 
-
 - Kewne HD integrated Reimagined-only:100unique poses/8directions/weighted actions, dedicated KewneSpriteView partial, Classic/prefab/portraits preserved. Native4palettes identical;243PPU body/feet registration, town/carry/status/frog-hide/height-lunge retained. Editor896weighted/48action-direction/8LateUpdate/4mode/4palette/3height checks passed, noPlay; compile0errors. Docs `Documentation/KewneRedesignedSprites.md`, results `Validation/KewneHD/`. In-game visual review by owner. (Codex,2026-11-26)
-
 
 - Temple2 collision:captured walls/pillars MeshCollider+kinematic collision; continuous ramp and railing-top support, downhill slide/uphill walk. Validation86ramp/80rail/29wall-pillar/112uphill/30slide steps passed,noPlay; compile0errors. NewpartialTempleCollision,Movement/RetailTown/Interiors/ClearGenerated hooks. `Documentation/TempleTwoCollision.md`, `Validation/TempleTwo/result.json`. In-game visual review by owner. (Codex,2026-11-26)
 
@@ -573,505 +581,6 @@ Finished items go to "Done recently" (keep the last ~15), the full write-up goes
 - Prologue/opening videos: Direct audio output everywhere (fixes the AudioSampleProvider overflow) â€” needs test. (Claude, 2026-11-26)
 - Decorative pots: coloured pots on the bar tables, liftable/breakable vases at the general store. (Claude, 2026-11-26)
 
-## Checkpoints de sessÃµes
-
-<!-- workflow:ba1c1c54b5c3a32cc8d8 -->
-- [complete] Localizar e extrair porquinho giratÃ³rio do restaurante (2026-11-26T15:00:23-03:00)
-  - Onde parou: Busca ainda sem identificaÃ§Ã£o confirmada. Ver HANDOFF bloqueado anterior de Claude: captura town nÃ£o inclui porco. Nesta busca: town_objects176PNGs sem porco; TownGeometrytipo0 tem934listas. Candidato6:4faces/page12clut29446, boundsPSX(-72..-8,-8..8,-112..0). Candidato31:1quad/page13clut32330, boundsPSX(-24..24,0,-24..24); identidade nÃ£o confirmada. Preview Validation/pig-candidate-page.png usaVRAMtownmax e nÃ£o confirma paleta. Nenhum asset novo do porco foi instalado.
-  - PrÃ³ximo passo: Retomar pela documentaÃ§Ã£o CODE_INDEX e HANDOFF; rastrear callbacks initialize_sprite_six e initialize_object_data_transform_color (object_id6/31), confirmar pÃ¡ginas/CLUT via VRAM nativa; descartar se nÃ£o for porco. Se ausente nos bancos decodificados, obter captura RAM/VRAM com restaurante visÃ­vel antes de extrair. NÃ£o rotular candidatos como porco sem prova.
-  - Resolvido em 2026-12-01 (Claude): é a lista 30 do tipo 0 (objeto 95, initialize_object_appearance_with_delay), não os candidatos 6/31. Ver entrada em Open / blocked.
-<!-- /workflow:ba1c1c54b5c3a32cc8d8 -->
-
-<!-- workflow:ccc5ff566135ccb1e4f1 -->
-- [complete] Hooks e Ã­ndice obrigatÃ³rio do projeto (2026-11-26T15:03:36-03:00)
-  - Onde parou: Hooks configurados nas duas raÃ­zes; AGENTS/HANDOFF e CODE_INDEX marcados obrigatÃ³rios; gerador cobre373 C#,83Python e226pastas. Oito testes passaram, comandos JSON e TOML vÃ¡lidos. Documentado em Documentation/AgentWorkflow.md e CLAUDE.md. ConfianÃ§a de hooks depende revisÃ£o manual em /hooks, nÃ£o foi bypassada.
-  - PrÃ³ximo passo: UsuÃ¡rio revisar e confiar nos hooks em /hooks no Codex CLI para ativaÃ§Ã£o automÃ¡tica em novas sessÃµes. Regenerar CODE_INDEX ao criar ou renomear scripts; manter checkpoints por tarefa.
-<!-- /workflow:ccc5ff566135ccb1e4f1 -->
-
-<!-- workflow:18223ee375490c7f3f74 -->
-- [complete] Gerar e testar sprite sheet HD de movimento do Koh (2026-11-26T15:12:01-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD: duas folhas64frames, GIFs, relatÃ³rios e PROMPTS.md. v1 preferida pela transparÃªncia; v2 com nÃ©voa residual. MediÃ§Ãµes executadas, identidade e poses conferidas. Tools/check_koh_hd_sheet.py e CODE_INDEX atualizados. Experimento entregue sem integrar ao runtime.
-  - PrÃ³ximo passo: Se aprovado o estilo, refinar por direÃ§Ã£o e alinhar pivÃ´s corporais; ainda hÃ¡ variaÃ§Ãµes de passada e proporÃ§Ã£o. Ver PROMPTS.md para limites dos testes.
-<!-- /workflow:18223ee375490c7f3f74 -->
-
-<!-- workflow:c17914bf3217f6ead818 -->
-- [paused] Refinar Koh com fidelidade estrita ao original (2026-11-26T15:24:04-03:00)
-  - Onde parou: Nova tentativa imagegen em ArtExperiments/KohWalkHD/koh-faithful-v3.png e prompt em PROMPTS.md. Ainda altera proporÃ§Ãµes da cabeÃ§a e direÃ§Ãµes, especialmente Ãºltima linha; nÃ£o integrada nem considerada fiel. UsuÃ¡rio rejeitou redesign e quer apenas maior qualidade.
-  - PrÃ³ximo passo: Usar refinamento controlado sobre pixels/contornos originais, preservando cada pose e proporÃ§Ã£o; geraÃ§Ã£o livre mostrou desvio. NÃ£o reutilizar v1/v2 como referÃªncia.
-<!-- /workflow:c17914bf3217f6ead818 -->
-
-<!-- workflow:48f79d5235dbaab70008 -->
-- [paused] Corrigir calÃ§a rosto e mochila de Koh HD (2026-11-26T15:32:55-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD/koh-details-v4.png, walk-preview-v4.gif e consistency-v4.json. CalÃ§a marrom, mochila compacta e rosto mais regular. Base0â€“1px; centro da silhueta frontal deriva25px. Ainda nÃ£o utilizÃ¡vel sem alinhamento e fidelidade facial adicional; sem integraÃ§Ã£o.
-  - PrÃ³ximo passo: Refinar rosto para proporÃ§Ãµes originais e alinhar corpo/pivÃ´s por quadro antes de expandir folha. Preservar calÃ§a marrom e cinza apenas sola, mochila verde fiel.
-<!-- /workflow:48f79d5235dbaab70008 -->
-
-<!-- workflow:731b4b16869aa3233590 -->
-- [complete] Retrato Kewne HD fiel e transparente (2026-11-26T15:35:08-03:00)
-  - Onde parou: ArtExperiments/KewnePortraitHD/Kewne_variant0_frame0_hd-v1.png gerado por imagegen com referÃªncia fornecida. Validado1254x1254 RGBA, alpha transparente e sem corte; README contÃ©m prompt e arquivo validation.json contÃ©m medidas. NÃ£o substituiu retrato runtime.
-  - PrÃ³ximo passo: Revisar visualmente a fidelidade dos detalhes antes de eventual substituiÃ§Ã£o no redesigned.
-<!-- /workflow:731b4b16869aa3233590 -->
-
-<!-- workflow:5d0db9b6dd945e462168 -->
-- [complete] Koh sprites: rosto original e roupa pela referÃªncia HD (2026-11-26T15:38:13-03:00)
-  - Onde parou: IteraÃ§Ã£o entregue em ArtExperiments/KohWalkHD/koh-details-v5.png com GIF e relatÃ³rio consistency-v5.json. Roupa/acessÃ³rios baseados na referÃªncia HD; cabelo/rosto guiados pelo original.12 poses conferidas, base0/0/2px. Sem integraÃ§Ã£o ao jogo.
-  - PrÃ³ximo passo: Revisar visualmente esta iteraÃ§Ã£o; antes de expansÃ£o/uso, alinhar pivÃ´s corporais e validar rosto/cabelo em escala de jogo.
-<!-- /workflow:5d0db9b6dd945e462168 -->
-
-<!-- workflow:f3ed322e1ac84e8b0dc6 -->
-- [complete] Expandir Koh v5 para spritesheet completa de teste (2026-11-26T15:44:52-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD/FullSheet-v1 contÃ©m raw85poses, packed3264x96017x5 cÃ©lulas192px, walk/run GIF, README e atlas-and-validation.json. Original confirmado por SHA256 inalterado. Arte separada e nÃ£o integrada.
-  - PrÃ³ximo passo: Testar visualmente ciclos e Ã¢ngulos. Para usar no Editor, configurar recorte192px e pivÃ´s em asset separado; loader atual assume64px. NÃ£o sobrescrever original.
-<!-- /workflow:f3ed322e1ac84e8b0dc6 -->
-
-<!-- workflow:1a9f75c79f26bd9ff88b -->
-- [complete] Usar Koh HD apenas no redesigned (2026-11-26T15:55:14-03:00)
-  - Onde parou: FolhaHD/JSON em Resources/Reimagined/Tower, KohSpriteView seleciona por AssetMode e suporta troca em sessÃ£o.544poses/direÃ§Ãµes, aÃ§Ãµes/equipamentos e cache validados no Editor sem Play/PlayerPrefs; compilaÃ§Ã£o sem erros. OriginalSHA256 intacto. DocumentaÃ§Ã£o/Ã­ndice e Graphify code-only atualizados;6JSONs preexistentes com AST incompleto preservados.
-  - PrÃ³ximo passo: Testar visualmente na partida pelo usuÃ¡rio: locomoÃ§Ã£o HD no redesigned, original no clÃ¡ssico; aÃ§Ãµes sem nova folha mantÃªm sprites existentes. Nenhuma configuraÃ§Ã£o manual pendente.
-<!-- /workflow:1a9f75c79f26bd9ff88b -->
-
-<!-- workflow:32d515dc6002f0e9de24 -->
-- [complete] Corrigir ritmo e passada do Koh redesigned (2026-11-26T16:13:35-03:00)
-  - Onde parou: Curadoria por direÃ§Ã£o e cadÃªncia8/10 no JSONHD; KohSpriteView aplica sÃ³ na locomoÃ§Ã£oHD. Classic10/15 e aÃ§Ãµes especiais preservadas. Compilou sem erros; ValidateGait.cs passou taxas medidas,160seleÃ§Ãµes e544poses/direÃ§Ãµes. PrÃ©vias em Validation/KohHD, docs/Ã­ndice atualizados; sem Play/PlayerPrefs.
-  - PrÃ³ximo passo: Conferir visualmente na partida. Poses geradas ainda limitam fluidez; para refinamento adicional redesenhar contatos e passagens anatÃ´micas mantendo identidade aprovada.
-<!-- /workflow:32d515dc6002f0e9de24 -->
-
-<!-- workflow:f92e330922e1566185cf -->
-- [complete] Teste reduzido Koh adolescente magro e roupas largas (2026-11-26T16:19:26-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD/koh-teen-v6.png, walk-preview-v6.gif e consistency-v6.json.1448x1086,12poses e alpha transparente verificados; topete alto, tronco fino, roupas folgadas. Sem substituir versÃ£o em uso.
-  - PrÃ³ximo passo: UsuÃ¡rio avaliar proporÃ§Ãµes/roupas/topete antes de eventual expansÃ£o; esta variaÃ§Ã£o nÃ£o estÃ¡ integrada ao jogo.
-<!-- /workflow:f92e330922e1566185cf -->
-
-<!-- workflow:7113497389106e278b8f -->
-- [complete] Koh teste: cabelo volumoso calÃ§a justa colete curto (2026-11-26T16:24:06-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD/koh-teen-v7.png, walk-preview-v7.gif e consistency-v7.json.1448x1086 transparente,12poses. Cabelo arredondado/volumoso, calÃ§a ajustada, colete curto; sem alterar versÃ£o em uso.
-  - PrÃ³ximo passo: UsuÃ¡rio avaliar esta variaÃ§Ã£o antes de eventual expansÃ£o ou integraÃ§Ã£o.
-<!-- /workflow:7113497389106e278b8f -->
-
-<!-- workflow:7a90c111266be0f083f5 -->
-- [complete] Koh teste cabelo original reconstruÃ­do e barra da calÃ§a (2026-11-26T16:28:12-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD/koh-teen-v8.png, walk-preview-v8.gif, consistency-v8.json; base careca e referÃªncia5vistas originais preservadas. Cabelo refeito em segunda etapa, colete mantido, dobra pequena da barra sobre bota.1448x1086 transparente12poses; sem runtime.
-  - PrÃ³ximo passo: UsuÃ¡rio revisar cabelo reconstruÃ­do; manter colete aprovado e usar esta base se houver nova iteraÃ§Ã£o.
-<!-- /workflow:7a90c111266be0f083f5 -->
-
-<!-- workflow:5df2c692f523a00a941b -->
-- [complete] Koh teste cabelo original e contorno escuro (2026-11-26T16:39:06-03:00)
-  - Onde parou: v9 intermediÃ¡ria e final ArtExperiments/KohWalkHD/koh-teen-v10-dark-outline.png. Pequena elevaÃ§Ã£o direita anatÃ´mica do cabelo; contorno mais escuro mantendo roupa branca.1448x1086 transparente12poses; GIF e relatÃ³rio v10. InspeÃ§Ã£o fundo escuro e medidas de borda concluÃ­das; nenhum asset runtime alterado.
-  - PrÃ³ximo passo: UsuÃ¡rio avaliar assimetria e contorno antes de eventual expansÃ£o/integraÃ§Ã£o. Preservar referÃªncia original como autoridade do cabelo.
-<!-- /workflow:5df2c692f523a00a941b -->
-
-<!-- workflow:ab006f94f499d2007d6f -->
-- [complete] Koh teste limpeza braceletes mochila e camisa (2026-11-26T16:43:50-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD/koh-teen-v11.png, walk-preview-v11.gif e consistency-v11.json. JunÃ§Ãµes braÃ§os limpas via imagegen, mochila clara, camisa branca;1448x1086transparente12poses, inspeÃ§Ã£o fundo escuro. Sem substituiÃ§Ã£o runtime.
-  - PrÃ³ximo passo: UsuÃ¡rio revisar junÃ§Ãµes e cores; manter cabelo/contorno aprovado em novas iteraÃ§Ãµes.
-<!-- /workflow:ab006f94f499d2007d6f -->
-
-<!-- workflow:37a2f3814f9bf5342f5b -->
-- [complete] Koh teste braceletes originais botas e passada aberta (2026-11-26T16:47:03-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD/koh-teen-v12.png, walk-preview-v12.gif e consistency-v12.json; braceletes maiores detalhados, botas maiores e apoios ajustados.1448x1086transparente12poses; inspeÃ§Ã£o fundo escuro concluÃ­da, cabelo/cores preservados. Sem runtime.
-  - PrÃ³ximo passo: UsuÃ¡rio revisar braceletes/botas e separaÃ§Ã£o dos pÃ©s antes de eventual expansÃ£o; continuidade anatÃ´mica da passada ainda precisa avaliaÃ§Ã£o.
-<!-- /workflow:37a2f3814f9bf5342f5b -->
-
-<!-- workflow:00aff42e40f5ff08bca3 -->
-- [complete] Gerar folha completa do Koh v12 aprovado com diagonais (2026-11-26T16:55:30-03:00)
-  - Onde parou: ArtExperiments/KohWalkHD/FullSheet-v12/Koh-v12-full-8directions.png3264x1536,17x8cÃ©lulas192px,136poses. Fontes separadas, GIFs walk/run, prompts/README e atlas JSON. Recortes reais corrigidos; alpha136cÃ©lulas e limites verificados. Tools/pack_koh_directional_atlas.py/Ã­ndice atualizados. Sem substituir runtime.
-  - PrÃ³ximo passo: UsuÃ¡rio revisar ciclos/diagonais. IntegraÃ§Ã£o futura requer adaptar loader5linhas para8; nÃ£o sobrescrever original.
-<!-- /workflow:00aff42e40f5ff08bca3 -->
-
-<!-- workflow:d6db6177bafec1c4eb01 -->
-- [complete] Corrigir animaÃ§Ã£o parcial Koh dentro do jogo (2026-11-26T17:17:45-03:00)
-  - Onde parou: Runtime redesenhado atualizado para v12/136poses8direÃ§Ãµes; reproduÃ§Ã£o sequencial completa sem tabelas4poses.544combinaÃ§Ãµes com coluna/linhaexata, ataque/lift/cache,8direÃ§Ãµes equipamento/level-up passaram; compilou e Console sem novos erros, semPlay/PlayerPrefs. Originalhash preservado. Docs/Ã­ndice/Graphifycode-only atualizados; seisJSONs nÃ£o relacionados mantiveram AST anterior.
-  - PrÃ³ximo passo: UsuÃ¡rio conferir na partida a animaÃ§Ã£o completa. NÃ£o hÃ¡ configuraÃ§Ã£o manual; Classic original preservado. Eventual falta de fluidez anatÃ´mica da arte Ã© separada da seleÃ§Ã£o de quadros agora validada.
-<!-- /workflow:d6db6177bafec1c4eb01 -->
-
-<!-- workflow:9209407175ff31d834af -->
-- [complete] Gerar13retratos Kewne conforme HANDOFF (2026-11-26T18:04:35-03:00)
-  - Onde parou: 13PNG1024x1536transparentes gerados/alinhados/instalados Accepted e Media/Reimagined;12espada. Fontes/prompts/contato/ZIP/validaÃ§Ãµes/backups em ArtExperiments/KewnePortraitSetHD. Unitydecodificou13, pathsstyleisolados e Classicpreservado, compilaÃ§Ã£o/Console sem erros, semPlay/PlayerPrefs. Manifesto/docs/HANDOFF/Ã­ndice atualizados; arteemDone recently.
-  - PrÃ³ximo passo: AssociaÃ§Ã£o factual de variantes por fala permaneceaberta noHANDOFF: cÃ³digo usa0porpadrÃ£o, IDs nativos nÃ£o fornecem mapping por linha. Retratos sÃ£o estÃ¡ticos, semcamadasopcionais de asa/cauda.
-<!-- /workflow:9209407175ff31d834af -->
-
-## Checkpoints de sessões
-
-<!-- workflow:fdb910d3798524411649 -->
-- [complete] Melhorar aparência 3D do Roost (2026-11-26T18:09:55-03:00)
-  - Onde parou: Gerador e atlas refinados com formas arredondadas e sombreamento; três vistas e baseline50 validados. Unity configurou sprite em objeto inativo, recompile0erros/Console0novos. Comparação Validation/Roost/comparison.png; CLAUDE/HANDOFF/índice atualizados.
-  - Próximo passo: Conferir aparência na partida pelo usuário; sem pendência de implementação.
-<!-- /workflow:fdb910d3798524411649 -->
-
-<!-- workflow:6caf0490bfd41579cda5 -->
-- [complete] Animar asas das13poses do Kewne HD (2026-11-26T18:38:04-03:00)
-  - Onde parou: 39frames1–3 gerados com imagegen, recortados/alinhados e instalados sóReimagined/Accepted;13frame0 e Classic preservados por hash. Ciclo1,2,3,2 integrado sem alterar seleção por fala. Editor39decodes/156seleções/13Classic guards, compile0erros/Console0novos; warning UAC0005 preexistente. GIF/ZIP/prompts/relatórios em ArtExperiments/KewneWingAnimation; docs/índice/grafo atualizados.
-  - Próximo passo: Conferir visual em partida pelo usuário. Mapeamento nativo de variante por fala continua pendência separada no HANDOFF; nenhuma pendência desta geração/animação.
-<!-- /workflow:6caf0490bfd41579cda5 -->
-
-<!-- workflow:ab50d0b767aab36a739a -->
-- [complete] Spritesheet reduzida HD de teste do Pulunpa (2026-11-26T18:49:30-03:00)
-  - Onde parou: Imagegen gerou9poses3x3; atlas1536x1536/células512, PNGs/GIF/comparação/prompt/relatório em ArtExperiments/PulunpaHD.9células alpha<=1/255nos cantos, margens/base464 e hashoriginal validados. A falha de checagem estrita era alpha1/255 em1canto após resampling (não baseline), corrigida tolerância, sem repintar arte. README/CLAUDE/HANDOFF/índice prontos; runtime intacto.
-  - Próximo passo: Usuário revisar a proposta visual antes de expandir ou integrar.
-<!-- /workflow:ab50d0b767aab36a739a -->
-
-<!-- workflow:7fd62f90dc1c7c38abb3 -->
-- [complete] Expandir Pulunpa HD aprovado para spritesheet completa (2026-11-26T19:03:52-03:00)
-  - Onde parou: 60poses-base (9aprovadas+51novas imagegen),7ações em5direções+3espelhadas,168células384/8064x3072. Atlas/JSON/PNG512/GIF/ZIP16MB/prompts/docs em ArtExperiments/PulunpaHD/FullSheet-v1.168células/176entradas/ticks/hashoriginal/ZIPCRC validados; Unitydecode/recompile/Console semerros. Runtime intacto, semPlay. Índice/CLAUDE/HANDOFF atualizados.
-  - Próximo passo: Revisão visual pelo usuário; integração só quando solicitada. A folha cobre7ações do personagem na paleta verde aprovada; efeitos/partes adicionais do banco bruto não são estados novos desta folha.
-<!-- /workflow:7fd62f90dc1c7c38abb3 -->
-
-<!-- workflow:5e577c53a9b52dfd44eb -->
-- [complete] Integrar Pulunpa HD somente redesigned (2026-11-26T19:24:48-03:00)
-  - Onde parou: Instalado atlasHDcompact3840x2304/60cels384 somenteReimagined, loader7ações/8direções com paletas/status/modos eguarda de sapo.896weighted/56action-directions/8LateUpdate/4mode switches/4palettes/6GPUrenders validados semPlay; escala/pés conferemClassic, originalSHA preservado. Compilação/Console semerros. Docs/índice/grafo atualizados.
-  - Próximo passo: Pulunpa já utilizaHD no redesigned. Usuário conferir visual em sua partida; nenhuma configuração ou instalação manual pendente.
-<!-- /workflow:5e577c53a9b52dfd44eb -->
-
-<!-- workflow:646499b19dbb61f3d10e -->
-- [complete] Gerar AuraBike HD como moto triciclo (2026-11-26T19:28:34-03:00)
-  - Onde parou: Imagegen gerou proposta1254x1254RGBA em ArtExperiments/AuraBikeHD/AuraBike-trike-HD-v1.png:1roda dianteira/2traseiras, azul/latão/couro/núcleociano; roda distante parcialmenteoculta. Alpha63,4%zero, margens e SHAoriginal conferidos. Prompt/README/preview/validation salvos, CLAUDE/HANDOFF atualizados; compile/Console0erros. Runtime não modificado.
-  - Próximo passo: Proposta entregue para avaliação visual; folha direcional/integração dependem da escolha deste desenho pelo usuário.
-<!-- /workflow:646499b19dbb61f3d10e -->
-
-<!-- workflow:a745a317b3df68a1fcf8 -->
-- [complete] Spritesheet do triciclo AuraBikeHD aprovado (2026-11-26T19:39:43-03:00)
-  - Onde parou: 32cels512,8direções/4fases,20geradosimagegen+12espelhos; atlas2048x4096PNG/JSON/32PNGs/GIFs/ZIP/prompts em ArtExperiments/AuraBikeHD/SpriteSheet-v1. Escala comum/base464; variação silhueta<2%;32células/12espelhos/alpha/metadados/SHAaprovado/ZIPCRC validados comPillow. Compilação/Console semerros. TesteUnity abortou guard NoPlay porque ownerestavaPlay; não foi testado emjogo nem alteradoestado. Docs/índice/HANDOFF atualizados.
-  - Próximo passo: Spritesheet entregue. Integração com AuraBikeSpriteView e piloto não foi solicitada nesta tarefa; desenho/atlas original e runtime preservados.
-<!-- /workflow:a745a317b3df68a1fcf8 -->
-
-<!-- workflow:56760445405997a55283 -->
-- [complete] Nico ciúmes da Selfi: rota destravada (2026-11-27T00:58:18-03:00)
-  - Onde parou: TowerGameController.NicoStory.cs; StoryActors.cs
-  - Próximo passo: Usuário testar em Play
-<!-- /workflow:56760445405997a55283 -->
-
-<!-- workflow:f3a8db5b261b58793343 -->
-- [complete] Generate reusable RemainingResidentsHD Unity Editor validation snippets and checker (2026-11-30T11:47:56-03:00)
-  - Onde parou: Created Validation/RemainingResidentsHD/{Import,Validate,Render,SpawnRoutes}.cs and Tools/check_remaining_npcs_hd.py. Python AST syntax check passed; executing the checker stopped at missing local numpy dependency. No Unity validation run per task.
-  - Próximo passo: Root should run the four Editor snippets after all 73 banks are generated, then run Tools/check_remaining_npcs_hd.py in the project validation environment.
-<!-- /workflow:f3a8db5b261b58793343 -->
-
-<!-- workflow:1ae0935ab0b1e355c014 -->
-- [complete] Add isolated Editor validation snippet for minigame resident HD aliases and real routes (2026-11-30T11:55:15-03:00)
-  - Onde parou: Added Validation/RemainingResidentsHD/Minigames.cs. It requires all 9 source aliases, imports RGBA32+mips, asserts native 128/HD432 and 3 native clips, exercises Casino/Arcade helper mappings for every NPC ID, checks all weighted frames, four art-mode swaps and effective sprite pivots, then renders all directions in Classic/Reimagined and enforces <=2px alpha-bound error. No Unity run.
-  - Próximo passo: Root should run this snippet after SlotAttendant HD generation completes; it fails explicitly while any of the nine aliases is absent.
-<!-- /workflow:1ae0935ab0b1e355c014 -->
-
-<!-- workflow:e6f7dde630debca71d7d -->
-- [complete] Implement ArcadeVisitorArtView adapter for HD visitor visual (2026-11-30T13:03:52-03:00)
-  - Onde parou: Created only Assets/AzureDreams/Scripts/ArcadeVisitorArtView.cs. Adapter caches and restores original renderer state, toggles TownHumanoidView, uses the ArcadeVisitor overlay through AssetMode.Load, attaches a local-identity RetailTownResidentSpriteView only when both assets load, routes locomotion, and handles style/enable lifecycle including fail-safe missing art. No Unity run per task.
-  - Próximo passo: Root can wire Configure() into arcade visitor creation and validate in Editor.
-<!-- /workflow:e6f7dde630debca71d7d -->
-
-<!-- workflow:7c41790dddf363ed4406 -->
-- [complete] Create EditMode snippet for Arcade Visitor HD adapter (2026-11-30T13:06:11-03:00)
-  - Onde parou: Created Validation/VisitorHD/Validate.cs only. It guards NoPlay, imports/configures the generated 3456x1296 HD texture, instantiates NPC_ArcadeVisitor inactive, manually invokes view lifecycle where needed, tests Classic no-child behavior, all native weighted frames/directions, four mode swaps, original renderer/humanoid restoration, locomotion routing, pivot stability, Configure idempotence, and NPC transform/id preservation. Writes runtime-result.json and restores style with save=false.
-  - Próximo passo: Root can run Unity script eval once ArcadeVisitor atlas/JSON generation is complete.
-<!-- /workflow:7c41790dddf363ed4406 -->
-
-<!-- workflow:adc581845350d85a8a69 -->
-- [complete] Create Editor preview capture snippet for Cherrl window prefab baseline (2026-11-30T13:14:54-03:00)
-  - Onde parou: Created Validation/CherrlWindow/Capture.cs only. It guards NoPlay, clones only MonsbaiyaTextured, sets requested position/scale, assigns isolated copies of TownCaptured materials, disables scripts on the clone, previews at requested camera framing, writes baseline.png, and cleans up preview resources/materials/clone in finally. No Unity run.
-  - Próximo passo: Root can run the statement block through Editor script eval and inspect baseline.png.
-<!-- /workflow:adc581845350d85a8a69 -->
-
-<!-- workflow:2b86047022233d5457b0 -->
-- [complete] Implement Cherrl window facade repair partial (2026-11-30T13:25:12-03:00)
-  - Onde parou: Added TowerGameController.CherrlFacade.cs with anchor/drop origin, guarded exact 8-triangle front-plane extraction across town mesh filters into cloned meshes, source-renderer texture lookup for the two stone materials, dark recessed backing, stone jamb/sill/header and depth reveals, and identity-world generated mesh root with full cleanup tracking. No collision, Update, or shared mesh mutation.
-  - Próximo passo: Root to compile and inspect the repaired facade preview.
-<!-- /workflow:2b86047022233d5457b0 -->
-
-<!-- workflow:91e1184197e93afe65db -->
-- [complete] Create EditMode validation snippet for repaired Cherrl facade (2026-11-30T13:30:22-03:00)
-  - Onde parou: Validation/CherrlWindow/Validate.cs now checks base top at y=1.50 and detects positive XY overlap among same-depth front quads to guard z-fighting, in addition to the earlier eight-triangle/shared-mesh/geometry/anchor/idempotence checks. No Unity execution.
-  - Próximo passo: Root to compile and execute the Editor statement block.
-<!-- /workflow:91e1184197e93afe65db -->
-
-<!-- workflow:c12889fa0c589c4add9e -->
-- [complete] Replace primitive bowling pins with original native sprites and add validation snippet (2026-11-30T15:17:23-03:00)
-  - Onde parou: Modified TowerGameController.Bowling.cs to use ArcadeOriginalSpriteView loaded from Town/Minigames/BowlingPins, root scale .55, hit clip once at knock, idle on reset, and no physical root rotation for billboard pins. Added Validation/MushroomHD/Validate.cs with NoPlay, HD import settings, reflection-based all-clip weighted frames, four style swaps, and inactive actual SetupBowling route checks for 16 HD sprites and zero primitive parts. No Unity run.
-  - Próximo passo: Root to run validation and compile in Editor.
-<!-- /workflow:c12889fa0c589c4add9e -->
-
-- [needs test] (guarda de null adicionada em TickBowlingBall: lane/Ball/Pins nulos -> ResetBowling) Console durante correção Shiela reportou NullReference em TickBowlingBall Bowling.cs:381, HandleBowlingInput:251. Arquivo não alterado; investigar separadamente sem dirigir partida. (Codex,2026-11-30)
-
-<!-- workflow:92dd4d6c93363a1e388a -->
-- [in-progress] Restaurant scene isolated validation fixture (2026-11-30T18:27:24-03:00)
-  - Onde parou: Read project notes/index; inspecting RestaurantBillScenes.cs and preparing Validation/RestaurantBillScenes/Validate.cs
-  - Próximo passo: Run no-play isolated script eval; inspect and record result.json
-<!-- /workflow:92dd4d6c93363a1e388a -->
-
-<!-- workflow:c48697a1b29942176606 -->
-- [complete] Fixture do prefab Ghosh (2026-11-30T23:12:04-03:00)
-  - Onde parou: Validation/GhoshSharpness/Prefab.cs criado; cinco assertions para legado, unico renderer, idempotencia e troca Classic/Reimagined
-  - Próximo passo: Root deve executar snippet no Unity fora Play e inspecionar prefab-result.json
-<!-- /workflow:c48697a1b29942176606 -->
-
-<!-- workflow:fe66acf145bf3bdd9a4f -->
-- [complete] Fixture validacao dos icones save HD (2026-11-30T23:18:32-03:00)
-  - Onde parou: Validation/SaveIconsHD/Validate.cs cobre importacao,9 icones,4 trocas,cache/fallback/indices invalidos, sem salvar jogo
-  - Próximo passo: Root executar a fixture no Unity fora Play e inspecionar result.json
-<!-- /workflow:fe66acf145bf3bdd9a4f -->
-
-<!-- workflow:d009cf16a44d1704159f -->
-- [complete] Title crystal and title menu validation (2026-12-01T10:09:29-03:00)
-  - Onde parou: Created Validation/TitleCrystalHD/Validate.cs and ran it in the Editor outside Play; 3584x1024 HD atlas and 448x128 native atlas passed 8x dimensions, 14-cell UV layout, 7x4-tick native/runtime timing, four style loads/refreshes, three-option menu and invalid option guard; result saved to Validation/TitleCrystalHD/result.json. Graphify query could not run because uv trampoline failed to canonicalize script path.
-  - Próximo passo: No remaining validation work in this fixture.
-<!-- /workflow:d009cf16a44d1704159f -->
-
-<!-- workflow:e36edc53aafe18c6eee4 -->
-- [complete] Tower water overlay validation fixture (2026-12-01T10:25:30-03:00)
-  - Onde parou: Created and ran Validation/TowerElementsHD/Water.cs in Unity Editor outside Play. All 26 HD/native atlas pairs imported and checked, 104 style loads/materials and refresh offset retention passed; scrolling matched 16 native two-pixel updates; UpdateRetailWater allocated 0 bytes across 256 direct calls; 8 GPU previews passed and saved to Validation/TowerElementsHD/water-preview.png; report in water-result.json. Graphify query still fails because uv trampoline cannot canonicalize its script path.
-  - Próximo passo: No additional water validation work in this fixture; root can run final project compile/Console after tower elements are complete.
-<!-- /workflow:e36edc53aafe18c6eee4 -->
-
-<!-- workflow:6a750ffa0742f7446b67 -->
-- [complete] Corrigir prévia e altura dos obstáculos HD (2026-12-01T10:36:06-03:00)
-  - Onde parou: PreviewRenderUtility.DrawMesh gerou 4 renders (2 ângulos x 2 estilos); malhas HD da rocha e do gelo com piso Y=0; shader 0 erros; removidos 2 objetos Plane e 2 Preview light que eram duplicatas dos dois ciclos de preview anteriores
-  - Próximo passo: Sem próxima etapa para esta subtask; resultado em Validation/TowerElementsHD/obstacles-gpu.png e obstacles-gpu.json
-<!-- /workflow:6a750ffa0742f7446b67 -->
-
-<!-- workflow:a6bf6a5c4dfb8d0fc72d -->
-- [complete] Auditar texturas efetivamente usadas pelas cenas de interiores para catálogo HD (2026-12-01T10:43:24-03:00)
-  - Onde parou: Gerado ArtExperiments/InteriorObjectsHD/scene-textures.json com 42 cenas, 1510 texturas únicas, hashes SHA-256, mappings GUID->paths e grupos de página; zero referências pendentes. A varredura leu metadados do Unity e bytes apenas das texturas referenciadas.
-  - Próximo passo: Root pode filtrar os grupos page_149 compartilhados e page_21/22 para escolher assets-alvo HD; o contact sheet opcional não foi gerado porque Pillow não está instalado.
-<!-- /workflow:a6bf6a5c4dfb8d0fc72d -->
-
-<!-- workflow:ccc3f70ad0b0a1ae9531 -->
-- [complete] Town interior HD furniture texture selection (2026-12-01T11:22:48-03:00)
-  - Onde parou: Partial runtime integrates AssetMode.Load overlays and style refresh for cloned materials; fixture passes 777 overlays/material assets and 6,044 material selection checks across four mode refreshes. Full-room rerender after shader alpha/fade correction passes 8 style views with geometry/materials; GPU alpha-clip check passes on a mixed-alpha real HD atlas and shows both background-through-holes and opaque atlas pixels. Outputs Validation/InteriorObjectsHD/rooms-full-geometry.png, rooms-furniture-closeup.png, alpha-clip-gpu.png and corresponding JSON.
-  - Próximo passo: No remaining work in this subtask; parent handles final docs/index/graph and overall review.
-<!-- /workflow:ccc3f70ad0b0a1ae9531 -->
-
-<!-- workflow:64dd3ce1590e5328b63d -->
-- [complete] Restaurant dish real-art preview fixture (2026-12-01T11:22:48-03:00)
-  - Onde parou: Validation/RestaurantDishesHD/Render.cs passed 15 real dishes x Classic/Reimagined x 2 angles (4 GPU renders), all aligned on tabletop y=.78; preview inspected.
-  - Próximo passo: No remaining work in this subtask; parent handles final docs/index/graph and overall review.
-<!-- /workflow:64dd3ce1590e5328b63d -->
-
-<!-- workflow:b6d78fc99c3b484afbc6 -->
-- [complete] Interior object, floor and wall HD preview validation (2026-12-01T11:34:37-03:00)
-  - Onde parou: Generated 42-scene inventory (material texture, UV/world bounds, spatial bins) and six-room overhead Classic overview. Correctly reveals Temple2 pillars, MonsterShop cages, Temple table, Fortune room, library planters, and theater interior; output Validation/InteriorDetailsHD/requested-rooms-classic.png. Need add targeted UV-aware closeups, 42-room overview, and style validation after root installs overlays.
-  - Próximo passo: Generate targeted Classic/HD close-up renderer from selected object UV boxes and local geometry; create all-interior style validator checking AssetMode paths/textures and geometry/UV stability; run after root confirms textures installed.
-<!-- /workflow:b6d78fc99c3b484afbc6 -->
-
-<!-- workflow:b46e2a7feec46b518cbb -->
-- [complete] Auditar pisos e paredes UV das 42 cenas de interiores para preparação de texturas HD (2026-12-01T11:38:06-03:00)
-  - Onde parou: Gerado ArtExperiments/InteriorSurfacesHD/interior-floor-wall-uv-catalog.json com 42 geometrias, 84,478 triângulos classificados por normal, altura, plano, tile UV 32x32, page/CLUT e paleta; incluídos 414 CLUTs-fonte, zero ausências. Theater stage floor candidato: surface25 no topo y=3.25, page22 CLUT29326, tile UV (1,5), bounds x9..14.625 z15..24.625; superfícies 25 y3 e 29 y3 mantidas como variantes/overlays. Contato visual gerado.
-  - Próximo passo: Root pode selecionar as fontes/paletas e gerar as texturas HD; fazer uma inspeção no Editor da cena do teatro para confirmar o patch visual antes de substituir o piso.
-<!-- /workflow:b46e2a7feec46b518cbb -->
-
 - Mapeamento e fixtures de interiores dos subagentes concluídos pelo root após interrupção deles: referências corrigidas, 42salas/7objetos/palco confirmado validados; evidência final nos relatórios Validation/InteriorDetailsHD de2026-12-01. Não usar o primeiro candidato y3 como palco.
-
-<!-- workflow:f7a9153b04dd1eb59e03 -->
-- [complete] Inventariar texturas das fachadas e telhados da cidade para redesign HD (2026-12-01T12:22:03-03:00)
-  - Onde parou: Gerado ArtExperiments/BuildingExteriorsHD/inventory.json: prefab MonsbaiyaTextured e 123 materiais/texturas reais GUID-resolvidos; min 125 CLUTs e max 155; 42 capturas variantes de edifício com 578 nomes CLUT únicos e grupos/UV32 de OBJ; 88 texturas Construction hash-comparadas; colisões entre variantes catalogadas. Nenhuma referência ausente.
-  - Próximo passo: Usar inventory.json para selecionar atlases a redesenhar; preserve os caminhos Construction para quatro conteúdos diferentes de town_max e 16 diferentes de town_min; verificar Unity antes de integrar qualquer atlas.
-<!-- /workflow:f7a9153b04dd1eb59e03 -->
-
-<!-- workflow:6920372babb579c7fe5e -->
-- [complete] Auditar texturas efetivas em _retailTownMaterials no runtime da cidade (2026-12-01T12:39:47-03:00)
-  - Onde parou: Gerado ArtExperiments/BuildingExteriorsHD/runtime-materials.json: arrays de 125 refs em Monsbaiya, ReimaginedDemo e MonsterTower (mesmo conjunto), 125/125 materiais resolvidos, 125 texturas resolvidas, zero missing; cada caminho nativo presente exatamente no inventory.json e material names compatíveis com materiais do prefab.
-  - Próximo passo: Inventory já cobre integralmente as textures do material replacement; não precisa acrescentar entradas de identidade.
-<!-- /workflow:6920372babb579c7fe5e -->
-
-<!-- workflow:78c1c355c4d4424822d3 -->
-- [complete] Factual UV and ramp bounds audit for FountainPlazaHD (2026-12-01T12:56:37-03:00)
-  - Onde parou: ArtExperiments/FountainPlazaHD/uv-inventory.json; fountain.bytes ramp slope x57..60 z78..80; town_min slope page_13_clut_30147 tile(4,7) x63..68 z68..73
-  - Próximo passo: Root/CSharp agent visually verifies which candidate is the plaza access ramp before applying HD art.
-<!-- /workflow:78c1c355c4d4424822d3 -->
-
-<!-- workflow:608a8b743f79a5e8ed5c -->
-- [complete] Create isolated TshirtStallHD Unity validation fixture (2026-12-01T18:04:26-03:00)
-  - Onde parou: Validation/TshirtStallHD/Validate.cs created; root reports fixture executed successfully and result is in Validation/TshirtStallHD/result.json. No Unity run performed by this agent.
-  - Próximo passo: No remaining work for this subtask.
-<!-- /workflow:608a8b743f79a5e8ed5c -->
-
-<!-- workflow:a47bef363d27904dd921 -->
-- [complete] Create OctopusStallHD Edit Mode validation fixture (2026-12-01T18:14:39-03:00)
-  - Onde parou: Created Validation/OctopusStallHD/Validate.cs; fixture validates importer settings/dimensions, Configure idempotence, mode and Ready texture refresh, mesh/UV stability, dumpling tray topology, pure collision rect footprints and shop source guard. Parent will execute fixture/render.
-  - Próximo passo: No remaining work for this subtask.
-<!-- /workflow:a47bef363d27904dd921 -->
-
-<!-- workflow:7d4d8f37509089c7484b -->
-- [complete] Implement streamed HD casino reel art with safe readback and Edit Mode fixture (2026-12-01T18:28:59-03:00)
-  - Onde parou: Implemented TowerGameController.CasinoHdArt.cs, minimal hooks in Casino.cs and AssetMode.cs, and Validation/CivicMinigameHD/Slots.cs. Edit Mode fixture and Editor compile/render remain for parent; this agent did not run Unity.
-  - Próximo passo: Parent should run unity recompile, then execute Slots.cs and inspect isolated reel rendering and result JSON.
-<!-- /workflow:7d4d8f37509089c7484b -->
-
-<!-- workflow:86b6b0cb6c9f3f0b8078 -->
-- [complete] Fix native source resolution and interior style update order for casino HD reels (2026-12-01T18:36:42-03:00)
-  - Onde parou: TownInteriorScene now exposes its cached native surface texture and emits an after-refresh event; casino slot setup uses the native cache and listens after interior material application. Slots.cs now adds cached-source, GPU-only HD readback, canonical path, callback ordering, style/state/prize checks. Unity validation remains parent-owned.
-  - Próximo passo: Parent should compile and run Validation/CivicMinigameHD/Slots.cs; inspect HD source resolution and render.
-<!-- /workflow:86b6b0cb6c9f3f0b8078 -->
-
-<!-- workflow:99cf8fd7da925074c0d1 -->
-- [complete] Fix reflection and Unity reference warnings in CivicMinigameHD Slots fixture (2026-12-01T18:37:50-03:00)
-  - Onde parou: Only Validation/CivicMinigameHD/Slots.cs changed: nonpublic event accessors invoked explicitly and Texture2D references cast for comparisons; classic output size asserted.
-  - Próximo passo: Parent to rerun the fixture in Unity.
-<!-- /workflow:99cf8fd7da925074c0d1 -->
-
-<!-- workflow:bf0a37da361c742fa541 -->
-- [complete] Convert CivicMinigameHD fixtures to eval scripts and improve GPU captures (2026-12-01T18:52:01-03:00)
-  - Onde parou: Converted Props.cs and RenderProps.cs to standalone eval statement blocks with Edit Mode guards. Props winding skips degenerate pole triangles and uses BowlingBallHdView. RenderProps builds additive isolated scene, captures general Classic/Reimagined PNGs and elevated oblique roulette PNGs, preserves selection, restores active scene/RenderTexture, and cleans objects/materials/views. Updated Slots.cs with selected-canvas dimension assertions. Parent executes capture.
-  - Próximo passo: Parent should run RenderProps.cs and inspect props-roulette-top Classic/Reimagined outputs.
-<!-- /workflow:bf0a37da361c742fa541 -->
-
-<!-- workflow:2405e1a5aaf4547b3381 -->
-- [complete] Isolate town-HD atlas regression in GPU captures (2026-12-01T18:54:19-03:00)
-  - Onde parou: RenderTownIsolated.cs generated town-task-atlases-only.png and result JSON in Edit Mode. Fixed top-down manifest patch Y to Unity bottom-up indexing and sRGB handling. Results isolate 14 town atlases/17 patches.
-  - Próximo passo: Root inspect image and decide whether observed bridge defects are pre-existing streamed atlas pixels outside current patch rectangles.
-<!-- /workflow:2405e1a5aaf4547b3381 -->
-
-- [needs test] General store clothes: vest/jacket/trousers/shoes are no longer placed as primitives in Koh's house (decomp town_map_mod_yorozu_item: goods types 24-27 hit the default branch and are never placed) and the purchase message is just "Thank you very much!". No script that changes Koh's look was found. (Claude, 2026-12-01)
-- [needs test] Ghosh swimsuit portrait now points straight at the retail Ghosh_variant2_frame0 (the HD file never existed -> 404 warning). (Claude, 2026-12-01)
-- [needs test] Race Nyuels: PlaceNyuelRacers adds the town height map under each racer (they floated). Heads clipping the bridge NOT separately handled; recheck. (Claude, 2026-12-01)
-- [needs test] Colliders added: hospital 1/2, Cherrl house, bar, bowling alley (InteriorColliderRooms) and slot machine+screens (InteriorExtraSolids, casino_1). Rect values measured from geometry.json top-down; check doors/switch at 17.5,13.5. Rhodes: butler (18,17), Ghosh (19,11). (Claude, 2026-12-01)
-
-<!-- workflow:201f951398806a8118e3 -->
-- [complete] Integrate HD General Store home goods and style-aware cache/rendering (2026-12-01T19:52:55-03:00)
-  - Onde parou: Implemented AssetMode-aware home goods sprites/mesh materials, wallpaper path switching, animation-preserving view frame refresh, icon cache invalidation, normalized music box sprite PPU/release behavior, house-2 wallpaper fallback, Edit Mode validation and isolated sprite render. Parent reports Validate PASS (14 atlases × 4 style swaps, 24 mesh/rank cases, 42 wallpaper pairs, MusicBox) and clean render/compile.
-  - Próximo passo: No remaining work for this subtask; parent is updating project docs/HANDOFF.
-<!-- /workflow:201f951398806a8118e3 -->
-
 - [complete] Koh HD base utilizado:85poses guiadas criadas e instaladas soRedesigned em ArtExperiments/KohHDBase/FullSheet-v1. Ver Documentation/KohRedesignedLocomotion.md; ferramentas guides/check permanecem referencias para futuras correcoes. (Codex,2026-12-01)
-- [needs test] Golem rocket punch (wild 1/4, 2-8 tiles aligned, 8 MP; familiar command), Tyrant berserk (wild 1/32, 8 MP, x1.3), Killer psyched-up strike (wild 1/64, 16 MP, x1.5), Stealth invisibility (wild 1/4, spawn 1/4, 8 MP, translucent until it attacks/takes damage) in TowerGameController.MonsterSpecials.cs + hooks in Movement/SpeciesActions/SpeciesAbilities/Floor/MonsterTurnSpriteView.SetGhost; nothing compiled (Claude, 2026-12-01)
-- [open] UNCONFIRMED in the decomp (provisional by owner decision): invisibility duration (until attack/damage), berserk x1.3, psyched-up x1.5, rocket punch power formula/no projectile art, Killer forced-crit not ported; Picket has no manual command (confirmed absent). Revisit if the overlays reveal real values. (Claude, 2026-12-01)
-- [needs test] Koh HD part map: `python Tools/koh_hd_parts.py --scale 8` (needs koh_hd_base.py guides run first) writes ArtExperiments/KohHDBase/parts/ with `parts-sheet-x8.png` (flat colour per part: hair, skin, eyes, vest, shirt/gloves, belt, trousers, boots, pouch, outline), `parts-labelled-x8.png`, per-frame maps, `parts-index.png` (part id per pixel) and `parts.json`. Classification is rule based (hue/value plus height in the frame, face window dy 10-16 in views 0-2), visually checked on the idle frames only; walk/run and back views not individually verified. (Claude, 2026-12-01)
 - [complete] Koh HD guiado: README-GPT aplicado porpose com smooth/parts/outline +idleHD;85/85IoU>=.80 e136cels8direcoes instaladas. Prompts em FullSheet-v1/Prompts; roteiro reutilizavel em README-GPT.md. (Codex,2026-12-01)
-- [needs test] Silenced warning UAC0005 in Assets/Tests/Editor/PipelineDisconnectedResponseTests.cs (#pragma around AppDomain.GetAssemblies, editor-only lookup by type name); confirm it is gone on next compile (Claude, 2026-12-01)
-
-- [needs test] Kewne HD base, same method as Koh: `python Tools/kewne_hd_base.py guides|parts --sheet both --scale 8` writes ArtExperiments/KewneHDBase/{locomotion,actions}/ (smooth/reference/regions/outline/mask sheets x8, per-frame PNGs, palette, layout JSON, parts/ with the 9-part colour key: indigo, blue, glow, gold, highlight, orange, rosy, shadow, whisker). Sources kewne-locomotion.png (8x5) and kewne-actions.png (9x5), 64 px cells, 15 colours; parts come straight from the palette (no spatial split into head/wings/tail). `check` self-test = IoU 1.0 on all 85 cells. Not used to make any final HD art; the installed Kewne HD (KewneSpriteHD/FullSheet-v2-aligned) is untouched. (Claude, 2026-12-01)
-- [open] HOW TO GENERATE THE KEWNE HD SHEETS WITH GPT: read ArtExperiments/KewneHDBase/README-GPT.md (attach smooth-sheet-x8 + parts/parts-sheet-x8 + outline-sheet-x8 + parts/parts-labelled-x8 from the sheet's folder; one view row and one frame/small strip at a time; locomotion frame 0 first, reuse as reference; 512 px cells; mirror-safe, no text), then `python Tools/kewne_hd_base.py check <png> --sheet locomotion|actions --snap <out.png>` (target IoU >= 0.80). (Claude, 2026-12-01)
-
-<!-- workflow:2075cc951f7b72882003 -->
-- [complete] Corrigir fixtures Koh HD guiado (2026-12-01T21:35:30-03:00)
-  - Onde parou: Import.cs e Validate.cs atualizados com instruções do root; não executados no Unity
-  - Próximo passo: Root pode revisar/rodar snippets quando atlas e JSON estiverem instalados
-<!-- /workflow:2075cc951f7b72882003 -->
-
-- [needs test] Banho da casa do Koh por proximidade: pisar no tapete do banho (raio 0,75, `TryExitInterior` em TowerGameController.Interiors.cs) inicia o banho como as passagens da hut; `_homeBathMatContact` evita reiniciar ao terminar em cima do tapete e zera ao sair do tapete ou ao carregar a casa; interagir no tapete continua funcionando. Nao compilado (Claude, 2026-12-01)
-- [needs test] Colliders das paredes da Monster Hut (5 niveis, Interior_25..29) em InteriorColliderRooms: piso entre as paredes laterais e abaixo da parede do fundo, medido na geometria capturada (lateral/fundo de 1 celula; a abertura da porta do fundo fica de fora, tapete em z 9,5); a frente fica aberta (corte da camera) e sem moveis, pads continuam andaveis. Nao compilado (Claude, 2026-12-01)
-- [needs test] Colliders nos moveis soltos da casa (mesa, bonsai, planta, Venus/sculpture, something, geladeira, telefone, trofeu): rect = caixa de examine espelhada por HomeLayoutPoint, adicionada a _townBuildings em AddHomeFurnishing e removida em ClearHomeFurnishings (TowerGameController.HomeGoods.cs). 'Volume' visual (3D) NAO feito: continuam sprites billboard; backup em Validation/HomeGoodsVolume/Before. Nao compilado. (Claude, 2026-12-01)
-- [needs test] Portas por predio: Tools/build_building_doors.py desenha 8 portas (Restaurant, Rhodes=casa da Selfi, Fortune, Hospital, Temple, Casino, Library, Arcade) com a paleta da textura do exterior (Monsbaiya.obj ou Construction/*.bytes); placements.json usa Restaurant/Rhodes/Hospital/Temple; lotes construidos (library/casino/arcade/hospital) carregam a propria textura em PlaceRetailFacadeDoors (o templo reformado continua sem folha, por pedido). Fortune.png antiga (recorte do video) em Validation/BuildingDoors/Before. Nao compilado. (Claude, 2026-12-01)
-- [needs test] Barraca de bolinho do Shin: rotacionada 180 graus (balcao e Shin voltados para +z), colisor unico do balcao ate a parede de fundo (nao da para entrar), conversa com Shin pelo balcao via TownObject (raio 1.65). Conferir de que lado fica a rua; se estiver errado, inverter o sinal de -.9f em CreateOctopusDumplingStall. Nao compilado. (Claude, 2026-12-01)
-
-<!-- workflow:d8083f3f445691fa0133 -->
-- [complete] Criar fixture render Koh HD guiado (2026-12-01T22:58:26-03:00)
-  - Onde parou: Criado Validation/KohHD/GuidedFull/Render.cs; usa KohSpriteView isolado, seleciona poses idle/walk/run nas 8 direções em Classic/HD e grava contact PNG; não executado no Unity. Graphify indisponível pelo uv trampoline.
-  - Próximo passo: Root revisar e executar fixture após instalação do atlas/JSON
-<!-- /workflow:d8083f3f445691fa0133 -->
-
-- [needs test] Shin travava o controle: o evento ObjectInteracted poe o fluxo da cidade em TownDialogue e o dialogo (StoryAsk) nunca devolvia para TownIdle; OpenOctopusDumplingStall agora inicia ReleaseTownFlowAfterShin (espera _storySpeaker/_activeTownNpc zerarem). Testar comprar, cancelar e sem dinheiro. Nao compilado. (Claude, 2026-12-01)
-
-- [needs test] Gato cacando passaros perto da arvore: novo TownCatAndBirds.cs + TowerGameController.CatAndBirds.cs (chamado em Town.cs apos CreateOctopusDumplingStall), arte original 'Cat & Bird' (Spriters Resource) recortada em Resources/Town/Critters/CatBird.png (ArtExperiments/CatBird tem a fonte com chroma). Arvore escolhida: (61,47), senao (69,49)/(80,55). O gato espreita, agacha e salta; os passaros voam para a copa e voltam. So apresentacao (sem colisor/NPC/save); as poses laterais do sheet sao as unicas usadas (frente/costas do gato ignoradas). Se a arvore nao for a que voce queria, troque CatAndBirdTrees. Nao compilado. (Claude, 2026-12-01)
-- [needs test] Cena U-Boat (andar 2, Selfi): apos 'Woahhhhh...!' o dialogo fecha e o Koh corre livre; o U-Boat vira criatura-gerenciada que so persegue (BFS ate ficar adjacente, nunca ataca; PlanUBoatStep, ramo novo em Movement.cs antes de _landingMonster). Quando o Koh se afasta >= 7 celulas (UBoatArmDistance) e volta a uma celula de gatilho do evento, a Selfi surge de lado, salta para a frente dele (arco 0.5 s), lanca a magia, o U-Boat e empurrado e some, e segue 'Oh!/Selfi!?/S...Selfi.'. Se o U-Boat morrer no caminho o evento ainda termina. A duracao/fuga exata do original nao esta decodificada (opcodes de movimento). Testar: correr longe e voltar, parar perto do inicio sem se afastar, sair do andar durante a perseguicao. Backups Validation/UBoatChase/Before. Nao compilado. (Claude, 2026-12-01)
-- [open] Cajado do Koh na torre pediu correcao de posicao, mas a recomposicao offline (corpo retail e HD + KohWandEquipment.json, idle/walk/ataque, 8 direcoes, replicando a matematica de KohSpriteView.PositionHand) nao mostra desalinhamento; nada foi alterado. Falta saber a pose (direcao, andando/correndo/atacando, modo Classic ou Reimagined) ou um print. Composicoes em ArtExperiments/CatBird/wand_*.png. (Claude, 2026-12-02)
-- [needs test] Passaros nas arvores: TownTreeBirds.cs (1-2 passaros na copa de cada arvore da cidade, exceto a do gato; lidos de Reimagined/Town/Vegetation/placements via Resources.Load, funciona nos dois modos). Fogem para longe do Koh a menos de 3.6 unidades, somem, e voltam 25-40 s depois se o Koh estiver afastado. So visual, sem save. Assentos a ~68-88% da altura da arvore; ajustar em CreateTreeBirds se ficarem fora da copa. Nao compilado. (Claude, 2026-12-02)
-
-- [needs test] Pen sumia da carpintaria apos construir o arcade: removi as duas guardas StoryBuilding("arcade") (StoryActors.cs spawn e Construction.cs dialogo). Ele fica em (13,13) e, com o plano pago/obra feita, diz a fala original 'Hi, {name}. Did you bring some work again?'. Validado no TOWN.BIN 0x5EB002-0x5EBCA0: o script do Pen so tem as falas ja usadas (nenhuma de saida nem de pos-arcade); [open] nao ha como saber se o original troca a fala depois de pronto. Nao compilado. (Claude, 2026-12-02)
-- [needs test] Nyuels fora da casa do Silver flutuavam e eram atravessaveis: agora o Y vem de TownTerrainHeight (o mesmo chao do Koh) e o TownDisplayMonster acompanha o terreno ao andar (GroundHeight/FootOffset), e cada um ganha um Rect de colisao 1x0.8 em _townBuildings (SpawnSilverTownNyuels). Nao mexi nos Nyuels internos. Se ainda flutuarem, a causa e o SpawnActor (offset do sprite) e nao o terreno. Nao compilado. (Claude, 2026-12-02)
-
-<!-- workflow:c2fd80eeb98e9268c66c -->
-- [complete] Koh HD stability validation fixture (2026-12-02T11:33:59-03:00)
-  - Onde parou: Validation/KohHD/Stability/Validate.cs executed in Unity Editor outside Play Mode. Result: 544 selections, 4 style swaps, 128 unique locomotion phases, 8 idle cells compared exactly (294912 pixels), 8 equipment directions, GPU alpha bounds measured; no old silhouette tolerance asserted.
-  - Próximo passo: Root can review the saved result.json and incorporate fixture outcome into final handoff
-<!-- /workflow:c2fd80eeb98e9268c66c -->
-
-<!-- workflow:9806c47183ae8f784d37 -->
-- [complete] Integrar armas HD do Koh — concluido pelo root com arte e fixture PASS (2026-12-02)
-  - Onde parou: Criado KohSpriteView.EquipmentHD.cs; hooks restritos em KohSpriteView.cs; fixture Validation/KohWeaponsHD/Validate.cs; backup Validation/KohWeaponsHD/Before/KohSpriteView.cs; índice regenerado. Arte 30 atlas ainda não existe; Editor coordenado por root/critter.
-  - Próximo passo: Concluido pelo root:30atlases importados e105+900poses validadas; novas armas ficam em Resources, sem modificar blobs existentes de Claude.
-<!-- /workflow:9806c47183ae8f784d37 -->
-
-<!-- workflow:36bde66f289a35683683 -->
-- [complete] Integrar objetos HD adicionais sem Play — concluido pelo root apos limite do subagente (2026-12-02)
-  - Onde parou: Contrato root confirmado: vasos PNG Reimagined 4x com cache por estilo; banho atlas TextAsset PNG 4x usa UVs nativos e filtro bilinear só se dimensão HD; porta Tower/Entrance/Door aplica textura overlay ao material clonado; GymBarbell PPU ajustado ao fator 8, meshes usam AssetMode.Load existente. CatBird Validate e GPU render passaram.
-  - Próximo passo: Concluido pelo root: loaders/binding/estilhacos,38overlays eportaoexternostreamed; fixturesValidate/Gate/GPU passadas. SemPlay/save.
-<!-- /workflow:36bde66f289a35683683 -->
-
-<!-- workflow:4e354ce19e426c767cd2 -->
-- [complete] Integrate HD status portraits catalog and Koh face overlay (2026-12-02T13:09:39-03:00)
-  - Onde parou: Catalog now resolves Reimagined overlays by native texture name with cached per-index fallback; Koh UI selects Tower/KohStatusFaces via AssetMode while Classic uses serialized native atlas; Validation/StatusPortraitsHD/Validate.cs added. Backups in Validation/StatusPortraitsHD/Before. No Unity/fixture run as requested.
-  - Próximo passo: Root runs Validate.cs and Unity compile after PNG import.
-<!-- /workflow:4e354ce19e426c767cd2 -->
-
-<!-- workflow:7bd9975227dcdb888b0c -->
-- [complete] Fixture repro sombra quadrada Ran HD (2026-12-02T17:20:55-03:00)
-  - Onde parou: Validation/ActorShadowFix/Reproduce.cs added with editmode guard, Ran frame2/cell432, disabled ActorGroundShadow invoked via reflection, real shader/material and RenderTexture top-down, center/outside sample, image and JSON outputs; no runtime/assets altered
-  - Próximo passo: Root runs Editor script and inspects ran-hd-shadow-repro.png and repro-result.json before fix
-<!-- /workflow:7bd9975227dcdb888b0c -->
-
-<!-- workflow:e5901db3147ad3c6a310 -->
-- [in-progress] Implement kiku/miru fountain child shared circle patrol with terrain projection and dialogue pause (2026-12-02T17:30:48-03:00)
-  - Onde parou: Located FountainTownspeople fixture, story spawn path and NPCController.TickPatrol; kiku is center_hear and Miru needs added as center_miru using existing miru art alias. Graphify query attempted but uv trampoline failed.
-  - Próximo passo: Add circular patrol option in NPCController using TownMovementController collision, then wire two fountain residents and add offline trajectory validation.
-<!-- /workflow:e5901db3147ad3c6a310 -->
-
-<!-- workflow:9aa70cb2500b3e493b40 -->
-- [in-progress] Integrate Koh HD action pose banks and validate loaders (2026-12-02T17:56:10-03:00)
-  - Onde parou: Mapped six ready action banks and loaders; Graphify failed. No runtime edits yet.
-  - Próximo passo: Add AssetMode-aware HD action bank resolver and minimal KohSpriteView render hooks; then isolated validation fixture.
-<!-- /workflow:9aa70cb2500b3e493b40 -->
-
-- [needs test] Build-size cuts 2026-12-02 (offline, no Unity run): STAFROLL.STR[0].wav and Assets/AzureDreams/SpritersResource moved to 'Old Files/Reimagined build-size cuts 2026-12-02' (no code references; the OGG stays).
-- [needs test] StreamingAssets videos re-encoded (H.264 slow/CRF, same resolution/fps/colour range, 50.3 -> 34.3 MB; originals in Validation/VideoReencode/Before; tool Tools/reencode_streaming_videos.py). Play title, prologue (JO001-003, LOP2) and Beldo credits once. Duplicate lower-res AzureDreams/Videos KONAMI + LOP1_WS moved to Old Files (unreferenced; the game plays StreamingAssets/Title copies).
-- [needs test] PNG dedupe: GUID references of 340 byte-identical PNGs (177 groups, identical importer settings, outside Resources/StreamingAssets) repointed to one canonical copy in ~470 .mat/.unity/.anim/.asset files; duplicates left on disk (mtl untouched). Backups Validation/DedupePng/Before, plan.json; revert: python3 Tools/dedupe_png_refs.py --revert. Check town buildings/monster animations render the same, run COMMUNITY_IMPORT_OK.
-
-- [needs test] WAV -> Vorbis (2026-12-02): 330 WAVs converted to .ogg (libvorbis q6) keeping each .meta/GUID; 169 WAVs with an existing same-length OGG twin were retired. Originals in 'Old Files/Reimagined wav originals 2026-12-02'. Assets 116 -> 14 MB on disk; build size barely changes (the AudioImportPostprocessor already compressed WAV to Vorbis at build). Resources.Load by name keeps working; listen to Sfx/Retail (Fusion, traps, arcade), Beldo voices and the Q_GUY_M voice lines once. Tool: Tools/wav_to_vorbis.py.
-
-- [needs test] Collider do escorregador na piscina NAO restaurada (Interior_0d_pool_quest_not_done/heights.bytes): as celulas (30,26),(30,27),(33,26),(33,27) estavam abertas (1.00) no meio da laje do escorregador, deixando o Koh atravessar; agora toda a laje x29-35, z26-27 e bloqueada, igual a piscina restaurada. Backup Validation/PoolSlideCollider/Before. Nao compilado/jogado: entre na piscina fechada e tente passar pelo escorregador (z25/z28 continuam abertos, como na restaurada).
-
-- [needs test] Read/Write desligado (isReadable 1->0 nos .meta) nas texturas de Textures/Town/CapturedScenes e Resources/Town/Retail/Construction/Textures (~5100 metas; o codigo so le pixels de atlas de sprites; as leituras 'isReadable' em Construction/CherrlFacade/HalWell sao de Mesh). Economiza so RAM, nao o tamanho do build. Backup dos metas: Validation/ReadWriteOff/Before; ferramenta Tools/readwrite_off.py. Conferir no Play/WebGL: cidade, interiores e predios sem textura faltando. Auditoria de Resources: nada movido (nomes dinamicos; ver Validation/ResourcesAudit).
-
-<!-- workflow:04ad8e653d26b87dc9f7 -->
-- [complete] Remover redundância de atlas Community quando existe RetailActions (2026-12-03T14:13:17-03:00)
-  - Onde parou: SpawnActor prioriza RetailActions sem gate Community; 39 PNG+meta arquivados em Validation/MonsterCommunityAtlasDedup/Archived/Community após scan GUIDs sem refs; build_community_monster_atlases.py e build_monster_hd_variants.py atualizados. Manifest hashes/GUIDs e verificação estática passaram; Unity build pendente pelo agente raiz.
-  - Próximo passo: Agente raiz executar build Unity e conferir Console.
-<!-- /workflow:04ad8e653d26b87dc9f7 -->
-
-- [needs test] Assets/Textures: 378 PNGs sem referencia (369 tim_* + 9 texture_*) movidos com os .meta para 'Old Files/Reimagined unused Assets-Textures 2026-12-03'; ficaram texture_0/6/9 (usados por materiais Player/Wanderer/Familiar/Townsperson). Sem efeito no build (nao estavam referenciados).
-
-- [needs test] Assets/AzureDreams/Textures: 3274 PNGs sem uso (sem GUID em YAML, fora do .mtl de OBJ em uso, sem nome no codigo) movidos com .meta para 'Old Files/Reimagined unused AzureDreams-Textures 2026-12-03' (CapturedScenes de predios 1867, Extracted/VirtualMonsbaia 1252, town_min/max 155; ~32 MB). Removidas de Data/Community/integration_manifest.json as entradas movidas (backup em Validation/UnusedTextures/Before) e contagem de texturas em CppExtractedAssetImporter.Verify 1267 -> novo valor. Sem efeito no build. Conferir que o Unity reimporta sem erro e os OBJ nao usados so perdem textura (so no editor). Ferramenta: Tools/move_unused_textures.py.
-
-- [needs test] OBJs sem uso movidos com .meta/.mtl para 'Old Files/Reimagined unused OBJ models 2026-12-03' (85 OBJ: catalog.obj dos 44 predios + town_max/min + 41 Extracted/VirtualMonsbaia; 48 MB; pastas vazias tambem). Ficou so ad_model_town_min/Monsbaiya.obj + catalog.mtl (usados pela cidade). integration_manifest.json: entradas removidas (backup Validation/UnusedModels/Before); Verify do CommunityAssetImporter agora espera 0 OBJ, do CppExtractedAssetImporter 0 modelos. ATENCAO: Tools/build_interior_scenes.py, extract_koh_home_goods.py, build_construction_lots.py, build_model_catalog.py e import_3dm_captures.py leem esses catalog.obj (e as texturas de predios movidas antes) — para regerar, copie de volta de Old Files. Sem efeito no build.
-
-- [needs test] Audio/VAG (236 OGG, 3 MB, sem GUID em YAML, sem nome/prefixo no codigo, fora de Resources) movido com a pasta e o .meta para 'Old Files/Reimagined unused Audio-VAG 2026-12-03'. Sem efeito no build.
-
-- [needs test] Audio/sfx (79 OGG Q_GUY_M.STR[n], 5,6 MB, sem GUID em YAML nem nome no codigo, fora de Resources; as vozes do Beldo tocam de Resources) movido com pasta e .meta para 'Old Files/Reimagined unused Audio-sfx 2026-12-03'. Sem efeito no build.
-
-- [needs test] Audio/bgm (91 OGG: MERGE.STR 87, M_GAME1.STR 3, STAFROLL.STR 1; 8,6 MB; sem GUID em YAML; nomes so em comentarios; fora de Resources — o jogo toca Sfx/Retail/Fusion e Music/ de Resources) movido com pasta e .meta para 'Old Files/Reimagined unused Audio-bgm 2026-12-03'. Pasta Audio ficou vazia. Tools/build_credits_video.py le STAFROLL.STR[0].wav (ja em Old Files). Sem efeito no build.
-
-- [needs test] Data/Town (CapturedScenes: faces.json + scene_grid.json de 45 capturas, 18,7 MB; sem GUID em YAML, sem uso no codigo, fora de Resources) movido com .meta para 'Old Files/Reimagined unused Data-Town 2026-12-03'; 90 entradas removidas do integration_manifest.json (backup Validation/UnusedDataTown/Before). Tools/extract_scene_captures.py le faces.json (regeracao: copiar de volta). Sem efeito no build.
-
-<!-- workflow:fcacf7b52537234bfd14 -->
-- [complete] Auditar mídia embedded e externalização música/vídeos sem modificar seus fluxos (2026-12-03T16:25:04-03:00)
-  - Onde parou: Música principal e vídeos já externalizados em StreamingAssets; LevelUp é asset curto Resources com contrato AudioClip, mantido. ReimaginedDemo ainda serializa _prologueAngel por GUID; retratos monster status são references. Nenhuma alteração de runtime segura nesta tarefa.
-  - Próximo passo: Próximo: agente principal pode tratar atlas/retratos serializados separadamente; manter KONAMI/LOP1 title e JO/LOP2 prologue paths.
-<!-- /workflow:fcacf7b52537234bfd14 -->
-
-<!-- workflow:b3d540740e8cc324a10d -->
-- [in-progress] Create Editor builder for deferred WebGL resource packs (2026-12-03T16:25:36-03:00)
-  - Onde parou: Read project rules and resource-loading index; Graphify failed. AssetBundle API not yet edited. Root directed boot_shared includes Monsters, Music and shared Tower; tower pack contains selected Tower and matching Reimagined subtrees.
-  - Próximo passo: Implement deterministic LZ4 BuildAssetBundles and JSON path/type/address manifest; inspect source and run static diff check only.
-<!-- /workflow:b3d540740e8cc324a10d -->
-
-- [needs test] Animations/Monsters (Community: 1191 .anim + 2653 PNG de FrameSources, 6,7 MB; nenhum .anim referenciado por controller/prefab/cena e nada em Resources; os atlas de monstros vem de Resources/Monsters/Community) movido com .meta para 'Old Files/Reimagined unused Animations-Monsters 2026-12-03'. Editor/CommunityMonsterAnimations.cs recria a pasta se for rodado (FrameSources via CopyAsset pode precisar da pasta pai). Sem efeito no build.
-
-<!-- workflow:613a10fae0c9da3b67c9 -->
-- [complete] Add transactional WebGL player build wrapper for deferred resource packs (2026-12-03T16:36:00-03:00)
-  - Onde parou: Created WebDeferredPlayerBuild.cs with WebGL Build overloads/menu, AssetBundleManifest path, temporary Resources index, GUID-preserving staging/restore, and success-only pack copy. Code index regenerated and git diff --check passed. Graphify failed uv trampoline.
-  - Próximo passo: Root runs Unity compile and WebGL build dry validation; inspect manifest Pack hash/types and confirm source paths restore after success/failure.
-<!-- /workflow:613a10fae0c9da3b67c9 -->
-- [needs test] 2026-12-03: 4.635 arquivos sem referencia (Sprites/Monsters, Portraits, Prefabs/Quarantined|Backgrounds|TowerFloors|NPCs|Ground|FX|Environment|Monsters, Materials Sprite_*/Floor_*/Sky_*/Wall_*, Data/Extracted|Items|Credits|Tilemap_*, Fonts/Community, Models, Animations, Videos/TOP_WS) movidos de Assets/AzureDreams para Old Files/'Reimagined unused AzureDreams-misc 2026-12-03' (com .meta). Mantidos: Sprites/DungeonCreatures, Sprites/Indexed, Data/Community e 9 assets citados por path em Editor/Tests. integration_manifest.json 6.258 -> 1.816 entradas; CommunityAssetImporter.Verify agora exige fonts==0. Compilar/abrir no Unity para validar; builders do Editor (Psx*Builder) que recriam esses assets precisam deles de volta se forem rodados.
-
-- [needs test] 2026-12-03: evento do 2o andar (Selfi x Ghosh): Selfi nao anda mais (TowerEventNpc.SetTurnOnly), so vira para quem fala via Face(); Ghosh continua com approach/depart. Conferir no Play que ela nao gira e que a transicao de saida continua ok.
-- [needs test] 2026-12-03: dialogo do Kewne no tutorial (Tutorial.cs) agora usa DrawSpeakerWindow (nome em janela acima), texto via DrawDialogueText ocupando o painel e icone de pagina virando (DrawContinuePrompt) no lugar do botao Continuar. Theater.cs: texto da comedia usa a altura da caixa quando nao ha botoes de resposta. Demais dialogos ja usavam DrawSpeakerWindow.
-- [needs test] 2026-12-03: configuracoes > Estilo do jogo: rotulo 'Classico' estava com mojibake no fonte (ClÃ¡ssico) em TowerGameController.AssetMode.cs; corrigido. Tambem corrigidos textos pt-BR com mojibake em ItemCommands.cs:388 e Movement.cs:364/1221/1512 (e um comentario em TowerGameController.cs:45).
-
-- [needs test] 2026-12-03: 'Voltar a cidade' (antes R, remapeavel) agora e debug no Numpad 9, so no editor (removido das configuracoes e da dica de controles). Todos os atalhos de debug do numpad (0,1,2,3,4,6,7,8,9) passam por DebugKeyboard (TowerGameController.cs), que e null fora do Editor (Application.isEditor).
-
-- [needs test] 2026-12-03: erro d3d12 'bind a NULL or empty texture' na cidade: 25 PNGs de Assets/AzureDreams/SpritersResource (movidos em 2026-12-02) ainda eram referenciados por GUID (Resources/Town/Pot_*.prefab _sheet, Resources/Tower/FloorTiles/TowerFloor_*.mat _MainTex, Scenes Monsbaiya/MonsterTower/ReimaginedDemo, NPC_YoungKoh). Restaurados (copia, com .meta/GUID originais) em Assets/AzureDreams/SpritersResource; o resto continua em Old Files. Auditoria de GUIDs soltos dos demais movimentos: 0 referencias pendentes.
-- [needs test] 2026-12-03: aviso 'First video frame not zero: 2' nos MP4 re-encodados (x264 com B-frames gerava dts negativo). Re-encode refeito a partir dos originais (Validation/VideoReencode/Before) com -bf 0 (Tools/reencode_streaming_videos.py); dts/pts iniciam em 0 nos 7 arquivos. CRFs: JO001=30 JO002=24 JO003=22 LOP2=22 KONAMI=30 LOP1=27 Credits=24. Conferir no Play que os videos tocam sem o aviso e sem dessincronia.
-
-<!-- workflow:5df2d1270aaecad56e4b -->
-- [complete] Estabilizar os retratos da Weedy com livro (2026-12-03T21:23:34-03:00)
-  - Onde parou: Frames 1 e 2 construidos sobre frame 0, retoque local dos olhos instalado em PNG Accepted/mestre e DXT5. Unidade Unity confirmou os 3 frames em 1024x1536, alpha integral e pixels fora dos olhos identicos. Frame 0 e Classic preservados.
-  - Próximo passo: Nenhuma etapa pendente para o asset. Conferir piscada ao ver o dialogo em partida.
-<!-- /workflow:5df2d1270aaecad56e4b -->
-- [needs test] 2026-12-03: retrato da Wreath gravida (Wreath_variant1_frame0) agora tem versao Redesigned (dxt5z em HdArt/Media/Reimagined/Portraits/Dialogue + placeholder PNG/.meta); nao cai mais no classico. Pendencia encerrada. Fonte: _Redesigned assets/Portraits/Accepted/Wreath_variant1_frame0.png.
