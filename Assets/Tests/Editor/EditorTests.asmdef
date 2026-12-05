@@ -3,7 +3,8 @@
     "rootNamespace": "AzureDreams.Reimagined.EditorTests",
     "references": [
         "AzureDreams.Runtime",
-        "AzureDreams.Editor"
+        "AzureDreams.Editor",
+        "Unity.InputSystem"
     ],
     "optionalUnityReferences": [
         "TestAssemblies"

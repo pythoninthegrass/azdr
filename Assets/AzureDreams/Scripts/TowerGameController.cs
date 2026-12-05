@@ -308,6 +308,10 @@ namespace AzureDreamsReimagined
                 .With("Up", "<Keyboard>/upArrow").With("Down", "<Keyboard>/downArrow")
                 .With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow");
             _interact = new InputAction("Interact", InputActionType.Button, "<Keyboard>/e");
+            // Enter confirms on the title screen, in the prologue, in Beldo's scenes and in the settings
+            // menu; the dialogue, shops and menus read this action, so Enter confirms there too.
+            _interact.AddBinding("<Keyboard>/enter");
+            _interact.AddBinding("<Keyboard>/numpadEnter");
             _wait = new InputAction("Wait", InputActionType.Button, "<Keyboard>/space");
             _cancel = new InputAction("Cancel", InputActionType.Button, "<Keyboard>/q");
             _move.Enable();
