@@ -2603,7 +2603,7 @@ Imagegen art36poses ofPatty for the paty bank,sourceF_act_paty slot8,TOWN.BINini
 - Imagegen created 186 HD poses based on the native retail banks: Vivian36, Fur30, Cherrl39, Mia36, Ghosh45. Authored art interpreted from the sprites, not HD extraction. The full sheets, sources, hashes, alignment, individual PNGs, GIFs and ZIPs live in ArtExperiments/<Nome>HD/FullSheet-v1.
 - PNG/JSON in Resources/Reimagined/Town/Residents/Retail, the RetailTownResidentSpriteView.Reimagined allowlist was widened. Classic intact; same IDs/12clips per bank/ticks/loops and ground anchor. Cells432 with margin24 and PPU160. Ghosh keeps8directions, including diagonals and native mirrors; the others4directions. The tower's SpawnVisitor already uses Apply Ghosh; the shared retail route covers the town and the scenes. Portraits and the separate pool outfits preserved.
 - tools/install_vivian_hd.py and install_remaining_residents_hd.py package the art; the split of install_patty_hd gained an optional count for the last incomplete row without changing existing calls. tools/check_remaining_residents_hd.py verifies the atlas, alpha, hashes, clips and Editor evidence.
-- Import of the5atlas passed; 2304 weighted selections,20mode switches preserving time/clip/material/MPB/seated/renderer,10guards and5realApplyBank/idempotent routes passed.48GPUrenders Classic/HD with maximum error2px. Nico/Selfi/Patty regression passed. Offline186poses/alpha/bounds/hash/ZIPCRC passed. Current compilation and Console0errors0warnings, no Play/PlayerPrefs. The appearance in the match was not tested. docs/<Nome>RedesignedSprites.md and Validation/<Nome>HD contain details.
+- Import of the5atlas passed; 2304 weighted selections,20mode switches preserving time/clip/material/MPB/seated/renderer,10guards and5realApplyBank/idempotent routes passed.48GPUrenders Classic/HD with maximum error2px. Nico/Selfi/Patty regression passed. Offline186poses/alpha/bounds/hash/ZIPCRC passed. Current compilation and Console0errors0warnings, no Play/PlayerPrefs. The appearance in the match was not tested. docs/RedesignedSprites.md and Validation/<Nome>HD contain details.
 
 ## Cherrl with shawl / Chappy / recovery — 2026-11-30
 
@@ -2623,7 +2623,7 @@ Imagegen created129poses:Guy60(8directions),Wreath24(8nativdirections with repea
 
 12clips perbank/ticks/loops/original IDs preserved,432pxcells withpadding24. Guy source96 scale4PPU106.6667;Wreath/Weedysource64 scale6PPU160. The install_remaining_residents_hd tool gained optional parameters scale/width_scale/height_scale keeping the old defaults; Guy calibrated width+4% andheight+1.5% through theGPUcomparison,keepingthe nativeanchor. tools/install_family_hd.py/check_family_hd.py;ArtExperiments/<Nome>HD/FullSheet-v1(rawPNG,originals,129individuals,GIF,ZIP,prompts,alignment,hashes). Field banks only; the separate prologue stills WreathResting/Newborn remain out of the sheet.
 
-IsolatedEditor:3imports/1920weighted/12modes/6guards/3ApplyBank and idempotence/40GPUrenders<=2px passed. Offline129alpha/bounds/clips/hash/ZIPCRC;compile and currentConsole0errors0warnings. NoPlay/PlayerPrefs. docs/<Nome>RedesignedSprites.md andValidation/<Nome>HD recordtheevidence;the visuals in the match not tested.
+IsolatedEditor:3imports/1920weighted/12modes/6guards/3ApplyBank and idempotence/40GPUrenders<=2px passed. Offline129alpha/bounds/clips/hash/ZIPCRC;compile and currentConsole0errors0warnings. NoPlay/PlayerPrefs. docs/RedesignedSprites.md andValidation/<Nome>HD recordtheevidence;the visuals in the match not tested.
 
 ## 2026-11-30 — Closing the HD pending items
 
@@ -2639,7 +2639,7 @@ Imagegen generated13posesYoungNico and8YoungKoh from the authenticated native ba
 
 PNG/JSON in Resources/Reimagined/Town/Residents/Prologue/YoungNico andYoungKoh. The RetailTownResidentSpriteView.Reimagined allowlist andResidentArtPath were extended to theProloguepath, preservinginplace reload andtheoriginalPPU48.432pxcells with24pxpadding/scale4/192PPU;width+3.5% calibrated by theGPUto compensate for the soft outline. Source96/cels andgrounding preserved via the transformed pivot. TownCharacterSpriteView already usesAssetMode.Load andremains the entry point; prefabs, adults andClassic intact.
 
-ArtExperiments/<Nome>HD/FullSheet-v1 contains raw/originalrefs/21individuals/GIF/ZIP/prompt/hashes/alignment. tools/install_prologue_children_hd.py/check_prologue_children_hd.py. docs/<Nome>RedesignedSprites.md;Validation/<Nome>HD. Graph_explorer confirmed the StagePrologueChildhood route andtheYoungKohuse in the blessing/rain.
+ArtExperiments/<Nome>HD/FullSheet-v1 contains raw/originalrefs/21individuals/GIF/ZIP/prompt/hashes/alignment. tools/install_prologue_children_hd.py/check_prologue_children_hd.py. docs/RedesignedSprites.md;Validation/<Nome>HD. Graph_explorer confirmed the StagePrologueChildhood route andtheYoungKohuse in the blessing/rain.
 
 IsolatedEditor:2imports/768weighted/8modes/4guards/2real TownCharacterSpriteView routes with thePPUcopied from the prefabs and idempotence/16GPU<=2px passed. Offline21alpha/bounds/clips/hashes/ZIPCRC passed. RegressionNico384weighted passed. Compile/Consolecurrent0errors0warnings,noplay/PlayerPrefs. The whole sequence was not tested inside the match.
 
@@ -2655,7 +2655,7 @@ tools/install_koh_alternating_gait.py aligns head/base, preserves the per-row sc
 
 ## 2026-11-30 — Grandpa and Aunt HD
 Integrated the gigi/obasan banks (TOWN.BIN0x49740/0x4D314; tables0x800D5AC8/5AD0 and0x800D66E8/66F0),21frames each/24clips/4directions,160PPU Redesignedonly. Grandpa corrected after the user indicated he does not wear sunglasses: visible eyes inflont/side, cane on the consistent anatomical left;4separate frontal walkingposes;IDs idle3/4 reuse neutral2. Aunt's single bun corrected, residuallalpha cleanedwithoutremoving the white apron.
-SixRainCastHDstills and the manifest cover theprologue/fallback withcanvas6x and the same height;Classic/pool/portraitspreserved. The homecominggrandpa uses another preexisting silverbank:not changed. tools/install_elders_hd.py/check_elders_hd.py;docs/RedesignedSprites.md/AuntRedesignedSprites.md.
+SixRainCastHDstills and the manifest cover theprologue/fallback withcanvas6x and the same height;Classic/pool/portraitspreserved. The homecominggrandpa uses another preexisting silverbank:not changed. tools/install_elders_hd.py/check_elders_hd.py;docs/RedesignedSprites.md (Grandpa, Aunt sections).
 Editor768weighted/8modes/4guards/2ApplyBankidempotent/16GPU<=2px and6decodesmedia/12selections passed. Offline42alpha/atlas/nativehash/clips/ZIPCRC passed,compile/Consolecurrent0errors0warnings. NoPlay/PlayerPrefs;not tested in a match/complete scene.
 
 
@@ -2673,19 +2673,19 @@ Editor: import3456x1296/12mips,384weighted selections/4switches/2bankguards/real
 
 ## 2026-11-30 — Jorda and Fon HD
 The yoda/fon banks33+36frames/24clips4directions integrated Redesignedonly,160PPU;native tables0x800D53C4/53CC(init0x47EA8) and0x800D5A50/5A58(init0x49698). Imagegen art withtheapprovedportraits/nativeposes;Jorda long eyebrows/spiral staff/gold clothing, Fon bluehair/green glasses and actions without glasses. The optional head normalizer was disabledforJorda toavoidconfusing the staff with the head, height1.015/anchor2px;the defaults of the other banks preserved.
-PlacePrologueActor(jorda) applies theHDin the route before the primitive, Redesignedonly;the isolated realHD/Classic/colliders test passed. Editor768weighted/8modes/4guards/2ApplyBank/16GPU<=2px passed;69alpha/hash/clips/ZIPCRCpassed;Patty384regressionpassed. The initialCLItimeoutdidnot discard the result, the finalrepeatpassed. NoPlay/PlayerPrefs/fullmatch. docs/RedesignedSprites.md/FonRedesignedSprites.md;tools/install_jorda_fon_hd.py/check_jorda_fon_hd.py.
+PlacePrologueActor(jorda) applies theHDin the route before the primitive, Redesignedonly;the isolated realHD/Classic/colliders test passed. Editor768weighted/8modes/4guards/2ApplyBank/16GPU<=2px passed;69alpha/hash/clips/ZIPCRCpassed;Patty384regressionpassed. The initialCLItimeoutdidnot discard the result, the finalrepeatpassed. NoPlay/PlayerPrefs/fullmatch. docs/RedesignedSprites.md (Jorda, Fon sections);tools/install_jorda_fon_hd.py/check_jorda_fon_hd.py.
 
 
 ## 2026-11-30 — Master and Coppe HD
 The mamonoya/koppe banks21+21frames/24clips4directions integrated Redesignedonly,160PPU. SourcesTOWN.BIN0x4D6E0 tables0x800D6824/682C and0x49E44 tables0x800D5F68/5F70. Imagegen art guidedbythe extractedposes andGuy/Patty, the original clothing/sturdybodies preserved, Coppewitha tall toque. Allowlist of theHDresources and the existingreload event,nounexpectedarchitecture. Apply with the real master/coppe IDs validated,idempotence/single renderer.
-Editor768weighted/8modes/4guards/2realApply/16GPU<=2px;offline42alpha/atlas/clips/nativehash/ZIPCRC andPatty384regression passed. CompileConsole0errors0warnings;noplay/PlayerPrefs/fullmatch. tools/install_master_coppe_hd.py/check_master_coppe_hd.py;docs/RedesignedSprites.md/CoppeRedesignedSprites.md.
+Editor768weighted/8modes/4guards/2realApply/16GPU<=2px;offline42alpha/atlas/clips/nativehash/ZIPCRC andPatty384regression passed. CompileConsole0errors0warnings;noplay/PlayerPrefs/fullmatch. tools/install_master_coppe_hd.py/check_master_coppe_hd.py;docs/RedesignedSprites.md (Master, Coppe sections).
 
 ## 2026-11-30 — Barry and the Kim brothers HD
 
 - Built-in imagegen generated Barry/Big Kim/Little Kim21poses each using original native banks and Master/Coppe painted HD style. Installed only under Reimagined/Town/Residents/Retail bary/kimani/kimotouto; all native clips, ticks, grounding and source metadata retained;160PPU/432cells/3456x1296. Individual poses, GIFs, prompts, accepted sources, hashes and ZIPs in ArtExperiments/<Name>HD/FullSheet-v1; combined preview ArtExperiments/BarryKimHD/preview.png.
 - RetailResidentBanks maps kim_big/kim_little; Barry/gym_barry already use bary through SpawnStoryResident. ApplyNativeMinigameResident now gives gym Kims distinct KimBig/KimLittle aliases. Classic aliases are byte-identical copies of existing Kim atlas/JSON, imported with native settings and NPOT None; native Kim assets not changed. Aliases retain gym3clips and original pivot: all21minigame cels verified pixel-identical to retail with padding(32,58), HD pivot-from-top276. The view resolves aliases on style changes, so no loss of clip or presentation state.
 - tools/install_barry_kim_hd.py and check_barry_kim_hd.py; Validation/BarryHD,KimBigHD,KimLittleHD. Editor1152weighted normal +192gym,20mode switches,10legacyguards,3Apply routes and4actual gym routes,40GPUrenders with <=2px Classic/HD bounds passed. Offline63alpha/bounds/atlas/hash, alias byte identity, native clips and ZIPCRC passed; Patty384weighted regression passed. Compile0errors/0warnings; currentConsole0errors/0warnings.
-- All tests used inactive isolated objects/PreviewRenderUtility, never Play or saves. No complete live-scene/play validation. Pool costumes and portraits remain separate, unchanged resources. Painted facial/detail interpretation is authored; original source provenance remains in each JSON. docs/RedesignedSprites.md,KimBigRedesignedSprites.md,KimLittleRedesignedSprites.md. CODE_INDEX regenerated; dependency graph refreshed after route adjustment.
+- All tests used inactive isolated objects/PreviewRenderUtility, never Play or saves. No complete live-scene/play validation. Pool costumes and portraits remain separate, unchanged resources. Painted facial/detail interpretation is authored; original source provenance remains in each JSON. docs/RedesignedSprites.md (Barry, KimBig, KimLittle sections). CODE_INDEX regenerated; dependency graph refreshed after route adjustment.
 
 ## 2026-11-30 — Tonka and Pen HD
 
@@ -2693,7 +2693,7 @@ Built-in imagegen generated21poses each from original native banks tonka (F_act_
 
 Installed PNG/JSON onlyResources/Reimagined/Town/Residents/Retail/tonka andpen; added2names to RetailTownResidentSpriteView.Reimagined allowlist. Existing RetailResidentBanks.Apply routes tonka andconstruction_pen already handle actual spawn. No class/route refactor; no graph rebuild necessary for an allowlist-only extension. Original asset hashes unchanged. Artifacts/prompts/raw/GIF/ZIP in ArtExperiments/TonkaHD/FullSheet-v1 andPenHD/FullSheet-v1;preview ArtExperiments/TonkaPenHD/preview.png.
 
-Editor768weighted/8mode switches/4legacyguards/2actualApply routes/16GPU<=2px passed;offline42alpha/atlas/bounds/sourceSHA/nativeclips/ZIPCRC passed viaTools/check_tonka_pen_hd.py. Compile/currentConsole0errors0warnings. CODE_INDEX regenerated. Tests isolated inactive objects andPreviewRenderUtility,neverPlay/saves;complete live-scene visual review not performed. Painted detail interpretation authored; costumes/colors/views follow originals. docs/RedesignedSprites.md andPenRedesignedSprites.md.
+Editor768weighted/8mode switches/4legacyguards/2actualApply routes/16GPU<=2px passed;offline42alpha/atlas/bounds/sourceSHA/nativeclips/ZIPCRC passed viaTools/check_tonka_pen_hd.py. Compile/currentConsole0errors0warnings. CODE_INDEX regenerated. Tests isolated inactive objects andPreviewRenderUtility,neverPlay/saves;complete live-scene visual review not performed. Painted detail interpretation authored; costumes/colors/views follow originals. docs/RedesignedSprites.md (Tonka, Pen sections).
 
 ## 2026-11-30 — Chero HD
 

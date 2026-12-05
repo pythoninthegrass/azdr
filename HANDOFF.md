@@ -421,31 +421,31 @@ Finished items go to "Done recently"; the full write-up goes in `docs/developmen
 
 - CheroHD integrado soRedesigned:serohiki28poses/12clips;Editor384weighted/4modos/2guards/Applyreal/8GPU<=2px eofflinealpha/hash/ZIPCRC passaram;compileConsole0erros,semPlay. docs/RedesignedSprites.md;tools/check_chero_hd.py;ArtExperiments/CheroHD/FullSheet-v1. (Codex,2026-11-30)
 
-- Tonka/PenHD integrados soRedesigned:21+21poses/24clips nativos. Editor768weighted/8modos/4guards/2Applyreais/16GPU<=2px eoffline42alpha/hash/ZIPCRC passaram;compileConsole0erros,semPlay. docs/RedesignedSprites.md ePenRedesignedSprites.md;tools/check_tonka_pen_hd.py. (Codex,2026-11-30)
+- Tonka/PenHD integrados soRedesigned:21+21poses/24clips nativos. Editor768weighted/8modos/4guards/2Applyreais/16GPU<=2px eoffline42alpha/hash/ZIPCRC passaram;compileConsole0erros,semPlay. docs/RedesignedSprites.md (Tonka, Pen sections);tools/check_tonka_pen_hd.py. (Codex,2026-11-30)
 
-- Barry/irmaosKimHD integrados soRedesigned:63poses/36clips nativos;academia comaliasesClassicidenticos e3clips preservados. Editor1344weighted/20modos/10guards/3Apply/4gymroutes/40GPU<=2px,offlinealpha/hash/ZIPCRC ePattyregressao passaram;compileConsole0erros,semPlay. docs/RedesignedSprites.md,KimBigRedesignedSprites.md,KimLittleRedesignedSprites.md;tools/check_barry_kim_hd.py. (Codex,2026-11-30)
+- Barry/irmaosKimHD integrados soRedesigned:63poses/36clips nativos;academia comaliasesClassicidenticos e3clips preservados. Editor1344weighted/20modos/10guards/3Apply/4gymroutes/40GPU<=2px,offlinealpha/hash/ZIPCRC ePattyregressao passaram;compileConsole0erros,semPlay. docs/RedesignedSprites.md (Barry, KimBig, KimLittle sections);tools/check_barry_kim_hd.py. (Codex,2026-11-30)
 
-- Master/CoppeHD integrados:mamonoya/koppe21+21quadros24clips;Editor768weighted/8modos/4guards/2Applyreais/16GPU<=2px eofflinealpha/hash/ZIPCRC passaram;Pattyregressaopassou,compileConsole0erros,semPlay. docs/RedesignedSprites.md eCoppeRedesignedSprites.md;tools/check_master_coppe_hd.py. (Codex,2026-11-30)
+- Master/CoppeHD integrados:mamonoya/koppe21+21quadros24clips;Editor768weighted/8modos/4guards/2Applyreais/16GPU<=2px eofflinealpha/hash/ZIPCRC passaram;Pattyregressaopassou,compileConsole0erros,semPlay. docs/RedesignedSprites.md (Master, Coppe sections);tools/check_master_coppe_hd.py. (Codex,2026-11-30)
 
-- Jorda/FonHD integrados:yoda33/fon36quadros24clips;prologoJordaHDna rota realcorrigido. Editor768weighted/8modos/4guards/2ApplyBank/16GPU<=2px/prologoHDClassic eoffline69alpha/hash/ZIPCRC passaram;Pattyregressaopassou,semPlay. docs/RedesignedSprites.md eFonRedesignedSprites.md;tools/check_jorda_fon_hd.py. (Codex,2026-11-30)
+- Jorda/FonHD integrados:yoda33/fon36quadros24clips;prologoJordaHDna rota realcorrigido. Editor768weighted/8modos/4guards/2ApplyBank/16GPU<=2px/prologoHDClassic eoffline69alpha/hash/ZIPCRC passaram;Pattyregressaopassou,semPlay. docs/RedesignedSprites.md (Jorda, Fon sections);tools/check_jorda_fon_hd.py. (Codex,2026-11-30)
 
 - SilverHD azul-claro varianteGrandpa integrada soRedesigned:21quadros/12clips;384weighted/4modos/2guards/Apply real/8GPU<=2px eofflinehash/alpha/ZIPCRC passaram. Grandpa verdeeClassicpreservados porhash;semPlay. docs/RedesignedSprites.md;ArtExperiments/SilverHD/FullSheet-v1. (Codex,2026-11-30)
 
-- Grandpa/AuntHD integrados:gigi/obasan21+21quadros/24clips;Grandpa semoculosescuros corrigido;6RainCastHDstills. Editor768weighted/8modos/4guards/2ApplyBank/16GPU<=2px/6media12styles eofflinehash/alpha/ZIPCRC passaram;compileConsole0erros,semPlay. docs/RedesignedSprites.md eAuntRedesignedSprites.md;tools/check_elders_hd.py. (Codex,2026-11-30)
+- Grandpa/AuntHD integrados:gigi/obasan21+21quadros/24clips;Grandpa semoculosescuros corrigido;6RainCastHDstills. Editor768weighted/8modos/4guards/2ApplyBank/16GPU<=2px/6media12styles eofflinehash/alpha/ZIPCRC passaram;compileConsole0erros,semPlay. docs/RedesignedSprites.md (Grandpa, Aunt sections);tools/check_elders_hd.py. (Codex,2026-11-30)
 
 - Koh HD alternancia corrigida:64poses-chave/128slots locomocao,4poses2ticks/ciclo; frontal/traseira e diagonais refeitos,8idle/Classic preservados.4checks profundidade botas eEditor544selecoes/import passaram,semPlay. ArtExperiments/KohWalkHD/AlternatingGait-v2;tools/install_koh_alternating_gait.py. (Codex,2026-11-30)
 
 - Koh HD refeito no estilo Patty/Guy:136poses,8direcoes,integrado soRedesigned.544selecoes e importEditor passaram;JSON/cadencia/Classic preservados,semPlay. ArtExperiments/KohWalkHD/FullSheet-PattyGuy-v1;docs/KohRedesignedLocomotion.md. (Codex,2026-11-30)
 
-- JovemNico/JovemKohHD integrados sóRedesigned:13+8poses/24clips nativos/192PPU;768weighted/8modos/4guards/2rotasTownCharacterreais comPPUprefab/16GPU<=2px eofflinealpha/hash/ZIPCRC passaram;Nico regressão passou;compile/Console0erros0warnings,semPlay. docs/RedesignedSprites.md eYoungKohRedesignedSprites.md;tools/check_prologue_children_hd.py. (Codex,2026-11-30)
+- JovemNico/JovemKohHD integrados sóRedesigned:13+8poses/24clips nativos/192PPU;768weighted/8modos/4guards/2rotasTownCharacterreais comPPUprefab/16GPU<=2px eofflinealpha/hash/ZIPCRC passaram;Nico regressão passou;compile/Console0erros0warnings,semPlay. docs/RedesignedSprites.md (YoungNico, YoungKoh sections);tools/check_prologue_children_hd.py. (Codex,2026-11-30)
 
 - PendênciasHD concluídas:Soilclaw10poses integrado;Kewne100poses normalizadasv2 eTroll espada/bestasv2-v3 instalados;Kid/Dragon/Barong/Frog/Takopoo validaçõesEditor+offline concluídas. Kewne896weighted/48GPU,Troll4480weighted/24GPU,Soilclaw4modos/6GPU<=1px;compile/Console0erros0warnings,semPlay. docs/MonsterHDCoverageAudit.md;Validation/HDCompletion;tools/check_hd_completion.py. (Codex,2026-11-30)
 
-- Guy/Wreath/WeedyHD integrados sóRedesigned:60/24/45poses,36clips/8+8+4direções;1920weighted/12modos/6guards/3ApplyBank/40GPU<=2px eofflinehash/ZIPCRC passaram;compile/Console0erros0warnings,semPlay. Stillsdobebê/prólogo separadospreservados. docs/<Nome>RedesignedSprites.md;tools/check_family_hd.py. (Codex,2026-11-30)
+- Guy/Wreath/WeedyHD integrados sóRedesigned:60/24/45poses,36clips/8+8+4direções;1920weighted/12modos/6guards/3ApplyBank/40GPU<=2px eofflinehash/ZIPCRC passaram;compile/Console0erros0warnings,semPlay. Stillsdobebê/prólogo separadospreservados. docs/RedesignedSprites.md;tools/check_family_hd.py. (Codex,2026-11-30)
 
 - CherrlHD variantes xale/Chappy/recuperação integradas sóRedesigned:cheril_window21/cheril_bed21/cheril_recovery25poses;1152weighted/12modos/6guards/3ApplyBank/24GPU<=2px/14transições passaram. Offlinealpha/hash/ZIPCRC;compile/Consoleatual0erros0warnings,semPlay. docs/RedesignedSprites.md;tools/check_cherrl_hd_variants.py. (Codex,2026-11-30)
 
-- Vivian/Fur/Cherrl/Mia/GhoshHD integrados sóRedesigned:186poses/60clips nativos/4direções garotas/8Ghosh;2304weighted/20modos/10guards/5ApplyBank/48GPU<=2px passaram. Offlinealpha/hash/ZIPCRC e regressõesNicoSelfiPatty passaram;compile/Console0erros0warnings,semPlay. docs/<Nome>RedesignedSprites.md;Validation/<Nome>HD. (Codex,2026-11-30)
+- Vivian/Fur/Cherrl/Mia/GhoshHD integrados sóRedesigned:186poses/60clips nativos/4direções garotas/8Ghosh;2304weighted/20modos/10guards/5ApplyBank/48GPU<=2px passaram. Offlinealpha/hash/ZIPCRC e regressõesNicoSelfiPatty passaram;compile/Console0erros0warnings,semPlay. docs/RedesignedSprites.md;Validation/<Nome>HD. (Codex,2026-11-30)
 
 - PattyHD integrada sóRedesigned:36poses/12clips4direções/pesos nativos/160PPU;atlas3456x2160/cells432com24pxmargem paracabelo. Import/384weighted/4modos/2guards/ApplyBankreal/8GPU<=1px/servirwalk→idle passaram;Nico/Selfi regressõespassaram;offline36alpha/clips/hash/ZIPCRC;compile/Console0erros0warnings. Retratos/piscinapreservados. docs/RedesignedSprites.md;Validation/PattyHD. (Codex,2026-11-30)
 
