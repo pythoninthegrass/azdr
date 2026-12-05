@@ -20,7 +20,7 @@ indices={pose:i for i,pose in enumerate(j['used'])};order=[4,3,2,1,0,7,6,5]
 layout=dict(cellSize=384,columns=10,rows=8,ticksPerSecond=60,pixelsPerUnit=288,flipX=[False]*8,frameRects=rects,actions=[])
 for name,rows in j['actions'].items():layout['actions'].append(dict(name=name,directions=[dict(frames=[indices[e['frame']]for e in rows[d]],ticks=[e['ticks']for e in rows[d]])for d in order]))
 out=Path('Assets/AzureDreams/Resources/Reimagined/Monsters/HD');atlas.save(out/'Cyclone.png');(out/'Cyclone.json').write_text(json.dumps(layout,indent=2));atlas.save(p/'Cyclone-HD-complete.png');(p/'Cyclone-HD-complete.json').write_text(json.dumps(layout,indent=2))
-sys.path.insert(0,str(Path('Tools').resolve()));import build_monster_hd_variants as v
+sys.path.insert(0,str(Path('tools').resolve()));import build_monster_hd_variants as v
 # Native species29 warm shell indices2..15. Eye/teeth are shared colours.
 a=np.asarray(atlas).astype(np.float32);rgb=a[:,:,:3]/255;hi=rgb.max(-1);lo=rgb.min(-1);delta=np.maximum(hi-lo,1e-6);r,g,b=rgb[:,:,0],rgb[:,:,1],rgb[:,:,2];h=np.where(hi==r,((g-b)/delta)%6,np.where(hi==g,(b-r)/delta+2,(r-g)/delta+4))/6;s=(hi-lo)/np.maximum(hi,1e-6);weight=np.clip((h-.005)/.025,0,1)*np.clip((.19-h)/.04,0,1)*np.clip((s-.12)/.13,0,1);m=np.zeros_like(a);m[:,:,0]=weight*255;m[:,:,3]=a[:,:,3];mask=Image.fromarray(m.astype(np.uint8));mask.save(out/'Cyclone_VariantMask.png');pal=v.entry(29);preview=Image.new('RGBA',(1024,256),(37,41,49,255))
 for c,variant in enumerate(v.VARIANTS):

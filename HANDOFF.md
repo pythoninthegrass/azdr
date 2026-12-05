@@ -365,7 +365,7 @@ Finished items go to "Done recently"; the full write-up goes in `docs/developmen
 
 - Zoom retorno torre reforcado: reset1x+velocidadezoom0+followtargetlimpo emReturnToTown antesevento/EnterTown/ramoBeldo, mantendoresetcasaanterior. Defaultsemarrastarsuavizacaoantesacordar. Compile0erros0avisos;semcontrolarPlay/saves. (Codex,2026-11-30)
 
-- Referencias adicionadas: azuredreams_10.txt(JjukilFusionFAQv1.4) eAD_Maths.docx emDocumentation/References, identicosaoriginais/SHAverificado. READMEindexaassuntos;AD_Maths.search.txt782paragrafos90equacoesmarcadasparabusca(notacaonoDOCX). Links/ZIP/hashes conferidos; somente documentacao,semalterarjogo. (Codex,2026-11-30)
+- Referencias adicionadas: azuredreams_10.txt(JjukilFusionFAQv1.4) eAD_Maths.docx em docs/references, identicosaoriginais/SHAverificado. READMEindexaassuntos;AD_Maths.search.txt782paragrafos90equacoesmarcadasparabusca(notacaonoDOCX). Links/ZIP/hashes conferidos; somente documentacao,semalterarjogo. (Codex,2026-11-30)
 
 - Restaurante semdinheiro: Koh/Patty agora cruzam porta cozinha emz11.5(contornamdivisoria x26..27), Pattyfalaao chegar e volta caminhando ao ponto/direcao inicial antesdeCoppecontinuar. Route.cs realiterators158276probes/744doorprobes e chegada/fala/retorno/callback/input passaram,semPlay/saves. CompileConsole0erros1warningpreexistente; docs/RestaurantBillScenes.md, graph/index atualizados. (Codex,2026-11-30)
 

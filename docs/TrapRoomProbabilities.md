@@ -1,6 +1,6 @@
 # Trap rooms: probabilidades do PDF
 
-Referência fornecida pelo usuário: `References/Azure-Dreams-trap-rooms.pdf`, páginas2–4. Conferida contra `azure-dreams-decomp-master/src/dungeon/level/generate.c`, funções `choose_random_region_feature` e `place_room_trap_records`.
+Referência fornecida pelo usuário: `references/Azure-Dreams-trap-rooms.pdf`, páginas2–4. Conferida contra `azure-dreams-decomp-master/src/dungeon/level/generate.c`, funções `choose_random_region_feature` e `place_room_trap_records`.
 
 O gerador Retail já faz um sorteio0–255 por sala. Resultado4 cria sala de armadilhas somente se o lock de1(sala especial)/2(itens)/4(armadilhas) está livre. Não aplicar uma segunda rolagem ou um percentual fixo por andar. Para n salas e sem redesenhos, P=⅓×(1−(253/256)^n):6salas≈2,28%;10salas≈3,71%. Redesênio de salas pode aumentar levemente as chances, como descrito no PDF. Layouts fixos não passam por esse sorteio.
 

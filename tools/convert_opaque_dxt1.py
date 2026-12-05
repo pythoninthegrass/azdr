@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "Tools"))
+sys.path.insert(0, str(ROOT / "tools"))
 import build_streamed_hd_art as B
 
 BACKUP = ROOT / "Validation/Dxt1/Before/HdArt"

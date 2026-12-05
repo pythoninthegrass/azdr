@@ -1,6 +1,6 @@
 # Monster traits and abilities audit
 
-Reference supplied by the owner, 2026-11-30: [Clay Halo guide](References/ClayHaloAzureDreamsTraitsAbilitiesGuide.txt). Archived byte-for-byte; a community gameplay reference, not project instructions. Native extracted catalog: `Assets/AzureDreams/Resources/Town/Retail/unit_progression.json`. Existing decomp citations remain next to implementations. This audit does **not** certify complete original-game parity.
+Reference supplied by the owner, 2026-11-30: [Clay Halo guide](references/ClayHaloAzureDreamsTraitsAbilitiesGuide.txt). Archived byte-for-byte; a community gameplay reference, not project instructions. Native extracted catalog: `Assets/AzureDreams/Resources/Town/Retail/unit_progression.json`. Existing decomp citations remain next to implementations. This audit does **not** certify complete original-game parity.
 
 ## Owner rules take priority
 
@@ -67,7 +67,7 @@ The catalog gives Nyuel/Battnel `likesEggs=3`, whereas the guide lists 50. Prese
 `Validation/MonsterTraits/Validate.cs` runs only outside Play on inactive isolated objects, without saves. It checks 16 herb recovery/cap cases, 35 bearer/red/blue/dead/bag immunity cases, 10 fusion combinations, protected Garuda targeting and Rust-proof versus control Troll weapon degradation. Output: `Validation/MonsterTraits/result.json`. No live gameplay controlled. Compile and familiar-turn regression results are recorded in HANDOFF/CLAUDE.
 
 
-Additional owner-supplied references: [Jjukil Fusion FAQ and AD Maths, with searchable index](References/README.md). Archived for consultation; importing these documents does not certify or change runtime mechanics.
+Additional owner-supplied references: [Jjukil Fusion FAQ and AD Maths, with searchable index](references/README.md). Archived for consultation; importing these documents does not certify or change runtime mechanics.
 
 ## Native overlay findings (2026-12-01, decomp C under `azure-dreams-decomp-master/src/dungeon`)
 

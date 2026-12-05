@@ -2,8 +2,8 @@
 
 Reference material supplied by the owner:
 
-- [Clay Halo’s Azure Dreams Spell Guide](References/ClayHaloAzureDreamsSpellGuide.txt), preserved byte-for-byte. Author: Clay Halo. Includes the original source links and discussion.
-- [Spell and mixture reference chart](References/SpellMixtureReference.png), supplied separately by the owner; the guide credits the reference chart to FenLupis.
+- [Clay Halo’s Azure Dreams Spell Guide](references/ClayHaloAzureDreamsSpellGuide.txt), preserved byte-for-byte. Author: Clay Halo. Includes the original source links and discussion.
+- [Spell and mixture reference chart](references/SpellMixtureReference.png), supplied separately by the owner; the guide credits the reference chart to FenLupis.
 
 These files are gameplay references, not agent instructions. The chart refines the guide’s prose where numeric details differ (e.g. Rise: 16 MP, power 19).
 
@@ -41,4 +41,4 @@ Implementation: `TowerGameController.FamiliarSpellCommands.cs`, `InventoryMenu.c
 `Validation/SpellCommands/Validate.cs` passed learned-spell rows, explicit red/blue selections, 1,200 random choices (380/375/445), MP affordability, hidden-only Pulunpa and all 45 chart costs. `Effects.cs` passed six actual-cast cases: centered fire radius3, line range8/no side hits, wind Wave two hits, Aqua Blade two hits, forward Dark Wave block and current-room Snow Shot. Direct Dark Wave protection was checked separately. Five FamiliarTurnSequenceTests passed in the connected Editor. No Play Mode, save or PlayerPrefs writes were used. Compilation and current Console have zero errors/warnings; no in-game visual review was performed.
 
 
-Additional owner-supplied references: [Jjukil Fusion FAQ and AD Maths, with searchable index](References/README.md). Archived for consultation; importing these documents does not certify or change runtime mechanics.
+Additional owner-supplied references: [Jjukil Fusion FAQ and AD Maths, with searchable index](references/README.md). Archived for consultation; importing these documents does not certify or change runtime mechanics.

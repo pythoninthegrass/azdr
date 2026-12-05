@@ -32,7 +32,7 @@ namespace AzureDreamsReimagined.Editor
                     throw new InvalidOperationException("Switch to a Web build profile in File > Build Profiles, then run this command again.");
 
                 var project = Path.GetDirectoryName(Application.dataPath);
-                var script = Path.Combine(project, "Tools", "package_webgl.py");
+                var script = Path.Combine(project, "tools", "package_webgl.py");
                 if (!File.Exists(script))
                     throw new FileNotFoundException("The Cloudflare packaging script is missing.", script);
                 var python = await Task.Run(FindPython);
