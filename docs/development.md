@@ -2,6 +2,16 @@
 
 Expanded conventions and lookup recipes for this repo. [`AGENTS.md`](../AGENTS.md) carries the short rules and links here.
 
+## Toolchain resolution in a non-login shell
+
+A non-login ssh shell on macOS starts from `PATH=/usr/bin:/bin:/usr/sbin:/sbin`, which excludes `~/.local/bin` (mise itself), `~/.local/share/mise/shims` (every mise-managed tool) and `/opt/homebrew/bin` (brew tools). `command -v task`, `command -v rg`, `command -v uv`, `command -v git-lfs` and friends then report nothing on a second machine that has all of them installed, and an agent that trusts that probe concludes the toolchain is absent and tries to install it. Ask mise instead — `mise which rg`, or `mise exec -- task --version` — or export `PATH="$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"` before probing.
+
+Where a tool comes from matters when reading that answer: `.tool-versions` pins `python`, `ruff`, `uv`, `git-lfs`, `java`, `prek`, `deno`, `hunk` and `jsonschema`, while `rg`, `fd`, `jq`, `yq` and `task` come from the global `~/.config/mise/config.toml`. `mise ls` labels each row with the config that provides it.
+
+Two traps past the PATH itself. A shim can exist for a tool with no version installed, so `command -v godot` succeeds while running it dies with mise's `No version is set for shim` — probe with `mise exec -- godot --version`, not `command -v`. And mise installs the `git-lfs` binary without ever writing the global `filter.lfs.*` config, so a freshly prepared machine hashes the committed LFS asset correctly yet drops a pointer file on the next checkout until `git lfs install` has been run there.
+
+The same PATH gap explains a remote `rsync` failing when artifacts are copied between machines: `/usr/bin/rsync` is Apple's openrsync (protocol 29), which rejects GNU-only client flags such as `--info=` and aborts the transfer with `error in rsync protocol data stream`, while `/opt/homebrew/bin/rsync` is GNU rsync. Send `--rsync-path=/opt/homebrew/bin/rsync` so the far side runs GNU too. For what to copy, [`psxrecomp-coupling.md#working-clone-on-another-machine-until-task-025`](psxrecomp-coupling.md#working-clone-on-another-machine-until-task-025) is the recipe — enumerate with `git ls-files --others --ignored --exclude-standard`, skip the build directories, initialize the submodule before copying into it.
+
 ## Community walkthrough
 
 [`docs/walkthrough.md`](walkthrough.md) is the BSauls GameFAQs FAQ (v3.0, updated 1999-06-23), reformatted into headed markdown so one section can be loaded without the rest. It covers item effects, per-floor monster threats, familiar raising and fusing, town build order, girlfriends, quest items, weapon and shield progression, and known game bugs. Imported from the sister `azure-dreams-remake` repo.
@@ -158,7 +168,7 @@ Route, built by `new_game_route()` (frames relative to the first CROSS, which sk
 
 - CROSS skips the cutscene; the menu is fully drawn about 600 frames later; DOWN then CROSS selects New Game (the same menu timing as the Continue route).
 - NOW LOADING lasts about 470 frames, then the angel scene opens ("Oh, you're awake.").
-- Nine CROSS presses 90 frames apart carry the angel dialogue to "Have you decided on a name?", and a name panel (ABC / 123 / DIC / CLR / END) opens with the default name "Koh" and its cursor on ABC. END is four DOWN presses and a CROSS, then CROSS answers "Is that okay? [Yes.] [No.]" with Yes (the default). The route keeps the default name on purpose: the ABC grid's cursor behaviour could not be modelled reliably (after a letter is typed the ring appears to snap to the left of its row, and the name field lags), and the hero name does not affect the warp or the anchor state.
+- Nine CROSS presses 90 frames apart carry the angel dialogue to "Have you decided on a name?", and a name panel (ABC / 123 / DIC / CLR / END) opens with the default name "Koh" and its cursor on ABC. END is four DOWN presses and a CROSS, then CROSS answers "Is that okay? [Yes.] [No.]" with Yes (the default). The route keeps the default name on purpose: the ABC grid's cursor behavior could not be modeled reliably (after a letter is typed the ring appears to snap to the left of its row, and the name field lags), and the hero name does not affect the warp or the anchor state.
 - The angel scene, the birth scene with Wreath ("His name is Koh"), an outdoor scene with Nico and Guy, and scenes in the house with Wreath and Jorda all advance on CROSS. Control returns in the opening house about 13,100 frames after the first CROSS (room `0x17`, bank `0x01`, hero near (`0x0280`, `0x0300`)). CROSS presses in the free room do nothing visible, so the route keeps pressing for a 1,500 frame margin.
 - The route is cold-boot deterministic only because every press is frame-pinned: headless frames are exact, so the same press lands on the same dialogue state every boot.
 

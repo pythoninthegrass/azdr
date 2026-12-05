@@ -48,6 +48,10 @@ Always use Context7 MCP for library/API documentation, code generation, and setu
 <!-- BACKLOG.MD MCP GUIDELINES START -->
 <!-- backlog.md-instructions-version: 1.48.0 -->
 
+## Toolchain resolution over ssh
+
+`command -v` in a non-login ssh shell reports `task`, `rg`, `uv`, `ruff` and `git-lfs` as missing on a machine that has them all, because that shell's `PATH` is only `/usr/bin:/bin:/usr/sbin:/sbin` and mise lives in `~/.local/bin` with its shims elsewhere — probe with `mise exec -- <tool> --version` before concluding a tool is absent. Details, including the stale-shim and `git lfs install` traps and the openrsync `--rsync-path` corollary: [`docs/development.md#toolchain-resolution-in-a-non-login-shell`](docs/development.md#toolchain-resolution-in-a-non-login-shell).
+
 ## Searching gitignored files
 
 Pass `--no-ignore` to `rg` (and `-I` to `fd`) when searching this repo. BIOS dumps (`disc/SCPH1001.BIN`, `psxrecomp/bios/*.BIN`), generated sources, and build output are gitignored, so a default search silently skips them and reports them as missing.
