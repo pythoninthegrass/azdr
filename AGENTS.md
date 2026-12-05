@@ -31,7 +31,9 @@
   for a new feature instead of growing an existing one.
 - Never move or rename an asset in `Assets/` without its `.meta`. Back up a file before a risky edit in `~/edits/orig/`.
 - Do not drive gameplay in Play mode on the owner's machine: it writes the owner's saves (PlayerPrefs).
-- Compile check: `unity recompile --project-path <project> --format json` (Unity CLI), or open the Editor.
+- Compile check: `unity recompile --project-path <project> --format json` (Unity CLI), or open the Editor. It needs a
+  running Editor, and Unity Hub must be open for the license check and for builds (`open -a "Unity Hub"` on macOS):
+  see "Compile check and builds with the Unity CLI" in `docs/development.md`.
 
 <!-- BACKLOG.MD MCP GUIDELINES START -->
 

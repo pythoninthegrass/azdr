@@ -21,6 +21,20 @@ When the user asks for something **original** (text, rule, table, stats, positio
 
 If there is no evidence in the source, say so and mark what is an inference.
 
+### Invented data from the previous maintainer
+
+Parts of the upstream code and data are **not** extracted: the previous maintainer added values
+and mechanics that could not be confirmed. In the reddit DM: "there are just some stuff I
+couldn't validate like, the values of the killer and tyrant traits so I invented those. And there
+are some stuff I created like equipment set bonus, so if you wanna keep a vanilla experience you'd
+have to remove those." Both cases are already visible here: the Killer and Tyrant damage
+multipliers and state durations are the owner-approved provisional values listed at the bottom of
+`docs/MonsterTraitsAndAbilities.md` ("NOT confirmed in the C"), not retail data, and the
+equipment set bonus is the maintainer's own invention — no set-bonus code or data exists in this
+repository (`Assets/Scripts`, `Data`, `tools` and `documentation` have no match for it), so it must
+not be ported as if it were original. Treat upstream numbers as invented until they are re-derived
+from the disc or the decompilation.
+
 ## Workspace folder map (`Projetos Pessoais/Azure/`)
 
 | Folder | What it is | Use? |
@@ -29,7 +43,7 @@ If there is no evidence in the source, say so and mark what is an inference.
 | `_Redesigned assets/` | **New** art/media (Genus, Portraits, item_icons, music) | yes — source of the redesigned assets |
 | `azure-dreams-decomp-master/` | C decompilation | yes — original logic reference |
 | `extracted_assets/` | Output of the extractors (raw) | yes — original data reference |
-| `extracted_assets/reimagined_pipeline/` | Intermediates of the `tools/` scripts (old `Extracted/` of the project) | via Tools only |
+| `extracted_assets/reimagined_pipeline/` | Intermediates of the `tools/` scripts (old `Extracted/` of the project) | via tools only |
 | `AzureDreams/` | Pure C# core (`AzureDreams.Core`) compiled to `Assets/Plugins/AzureDreams.Core.dll` | via `tools/sync_core.py` |
 | `Builds/` | Generated WebGL builds (outside the Unity project) | output |
 | `Tools/` (root) | External tools (ffmpeg, Noesis, NinjaRipper, timmy) | utilities |
@@ -123,6 +137,22 @@ Central code: `Scripts/AssetMode.cs` (+ `TowerGameController.AssetMode.cs`, whic
 - Run tests through the Test Runner (EditMode + PlayMode) or CLI:
   `Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults Logs/PlayMode.xml`.
 - For visual changes, open the scene and check in Play; record the result in `docs/` when relevant.
+
+### Compile check and builds with the Unity CLI
+
+- Unity Hub must be running for the license check: without it the Editor cannot start and `unity build` fails. On macOS start it with `open -a "Unity Hub"`.
+- `unity recompile` only talks to a running Editor that has the Pipeline package loaded; with no Editor it returns `EDITOR_NOT_RUNNING`. Without the owner's Editor open, start a windowless one, which never enters Play mode and so never writes the owner's saves:
+
+  ```bash
+  open -a "Unity Hub"
+  unity projects open "$PWD" --batchmode --until-ready --timeout 900 --format json
+  unity recompile --project-path "$PWD" --timeout 600 --format json
+  unity command --project-path "$PWD" console status --format json
+  unity close "$PWD"
+  ```
+
+- `recompile` reports the error and warning counts; `console status` gives the Console ground truth (`compilationFailed`, `consoleErrors`, `consoleWarnings`). `unity close` exits without saving.
+- Opening the project imports the worktree as it is. Compare `git status --porcelain` before and after, so the import does not silently regenerate deleted `.meta` files or rewrite assets.
 
 ## Interior doors, pool and monster deaths
 
@@ -2116,7 +2146,7 @@ Reimagined only; Classic does not change. None of this exists in the original. C
 - AtlasNoise55poses384 +1padding3072×2688/288PPU in Resources/Reimagined/Monsters/HD withJSON7actions/8directions and crops/pivots. tools/install_noise_hd.py preserves sources and fixes the scale/base59 ofROM0. Classic keeps its own bank; frog-form guards kept.
 - MonsterTurnSpriteView.Reimagined generalized byHdSpeciesName21/23, layout limits variable, per-species LUT resources and cleanup when changing species. Pulunpa tested loading60frames and Noise56 when switching; without reusing wrongframes.
 - Noise uses2distinct contiguous ramps at the original indices:purple6–11,gold2–5. build_monster_hd_variants.py separates those ramps to generate theR/G mask and4LUTs; runtime files installed and imported. A single sheet for allpalettes. docs/MonsterHDColorVariants andHANDOFF updated.
-- Editor withoutPlay:896selections/56action-directions/8LateUpdate/4modechanges/4palettes/guards/species/support passed.6GPUrenders showClassiccolored/HD/enemy-fire-water-wind/flash. The firstClassic preview was reading theatlasindexed asRGB in the test; setup corrected toUseCommunityAtlas, repeated and passed. Import/mask/LUTconfig validated; compile0errors, preexisting warningUAC0005andEditorStyles history out of scope. Validation/NoiseHD andDocumentation/NoiseReimaginedSprites.md. Not tested ingame; the reconstructedHD impact is inherited inference alreadydocumented.
+- Editor withoutPlay:896selections/56action-directions/8LateUpdate/4modechanges/4palettes/guards/species/support passed.6GPUrenders showClassiccolored/HD/enemy-fire-water-wind/flash. The firstClassic preview was reading theatlasindexed asRGB in the test; setup corrected toUseCommunityAtlas, repeated and passed. Import/mask/LUTconfig validated; compile0errors, preexisting warningUAC0005andEditorStyles history out of scope. Validation/NoiseHD and docs/RedesignedSprites.md. Not tested ingame; the reconstructedHD impact is inherited inference alreadydocumented.
 - **Roost's Blume floating and with no collision:** the height map (`MonsbaiyaHeights.bytes`) gives 0,5 for the whole herb field (z 107–112), but the captured town mesh (`ad_model_town_min/Monsbaiya.obj`, world = (x+1)·64, y·64, (1−z)·64) is flat at 0 on the row z 108,5, and the Blume sat half a tile above the ground. The height now comes from that mesh (`RoostBlumeGroundY = 0`). It also started blocking Koh: a circle of 0,35 enters `TownPlayerPositionOpen` (`RoostBlumeBlocks`), and the Blume waits standing still if Koh is in the way. The prefab's own colliders stay off, because they would push the actor. Compiled; not tested in Play.
 
 ## 2026-11-26 — Blume HD reduced study
@@ -2693,7 +2723,7 @@ Built-in imagegen generated21poses each from original native banks tonka (F_act_
 
 Installed PNG/JSON onlyResources/Reimagined/Town/Residents/Retail/tonka andpen; added2names to RetailTownResidentSpriteView.Reimagined allowlist. Existing RetailResidentBanks.Apply routes tonka andconstruction_pen already handle actual spawn. No class/route refactor; no graph rebuild necessary for an allowlist-only extension. Original asset hashes unchanged. Artifacts/prompts/raw/GIF/ZIP in ArtExperiments/TonkaHD/FullSheet-v1 andPenHD/FullSheet-v1;preview ArtExperiments/TonkaPenHD/preview.png.
 
-Editor768weighted/8mode switches/4legacyguards/2actualApply routes/16GPU<=2px passed;offline42alpha/atlas/bounds/sourceSHA/nativeclips/ZIPCRC passed viaTools/check_tonka_pen_hd.py. Compile/currentConsole0errors0warnings. CODE_INDEX regenerated. Tests isolated inactive objects andPreviewRenderUtility,neverPlay/saves;complete live-scene visual review not performed. Painted detail interpretation authored; costumes/colors/views follow originals. docs/RedesignedSprites.md (Tonka, Pen sections).
+Editor768weighted/8mode switches/4legacyguards/2actualApply routes/16GPU<=2px passed;offline42alpha/atlas/bounds/sourceSHA/nativeclips/ZIPCRC passed via tools/check_tonka_pen_hd.py. Compile/currentConsole0errors0warnings. CODE_INDEX regenerated. Tests isolated inactive objects andPreviewRenderUtility,neverPlay/saves;complete live-scene visual review not performed. Painted detail interpretation authored; costumes/colors/views follow originals. docs/RedesignedSprites.md (Tonka, Pen sections).
 
 ## 2026-11-30 — Chero HD
 
@@ -3444,7 +3474,7 @@ Unity outside Play: Validate.cs passed 10 crown batches, 10 trunk, 20 bushes, th
 ## 2026-12-02 - HD portraits of the monsters and Koh on the stats screen (Codex)
 Created via the embedded imagegen 144 portraits, 132 monsters/genders and 12 Koh. References and poses are from the 144 PNG in Sprites/Portraits/ADStateDisplay; hashes preserved in batches.json. Sources/prompts/examples in ArtExperiments/StatusPortraitsHD/Guided-v1. The tool tools/build_status_portraits_hd.py prepares 12 guides 3x4 and crops/packages technically 256x256, without drawing art. New 147 PNG in Resources/Reimagined/Tower: 144 StatusPortraits, KohStatusFaces 1280x512 and 2 aliases frog. UI bilinear/clamp/no mip; compression HQ and WebGL DXT5.
 MonsterStatusPortraitCatalog.cs keeps the serialized array and Classic, in Redesigned it uses AssetMode.Load(Tower/StatusPortraits/native.name) with HD cache/native fallback. Inventory.cs chooses KohStatusFacesTexture with an existing cache cleared on style swap and serialized fallback; the UV 5x2 and KohStatusFace unchanged. The familiar portraits also serve the fusion result. Extra Koh states (cursed/sealed) kept as individual art; it does not change state rules.
-Validated outside Play: Validate.cs PASS 141 slots x 4 styles = 564 queries, 144 files imported 256², 10 Koh crops; Render.cs GPU 144 portraits + 10 crops, alpha inspected in imported-gpu-on-panel.png. Invisible RGB may be multicolored by colour bleed, they are not visible pixels; the composition confirms the alpha. Compilation 0 errors; Console 0 errors/1 warning CS0219 preexisting Floor.cs 255. No gameplay, saves or WebGL build. Backups Validation/StatusPortraitsHD/Before; index regenerated. The Graphify query/update fail uv trampoline, the graph is not updated.
+Validated outside Play: Validate.cs PASS 141 slots x 4 styles = 564 queries, 144 files imported 256², 10 Koh crops; Render.cs GPU 144 portraits + 10 crops, alpha inspected in imported-gpu-on-panel.png. Invisible RGB may be multicolored by color bleed, they are not visible pixels; the composition confirms the alpha. Compilation 0 errors; Console 0 errors/1 warning CS0219 preexisting Floor.cs 255. No gameplay, saves or WebGL build. Backups Validation/StatusPortraitsHD/Before; index regenerated. The Graphify query/update fail uv trampoline, the graph is not updated.
 
 ## 2026-12-02 - Remaining HD objects, doors and shields (Codex)
 Active route audit, considering PNGs and blobs: 1381 interior overlays and 178 keys facades/332 complete mappings; 46 ground media exist; 1148 debug captures excluded. Confirmed gaps: 12 doors and 14 familiar shields (70 views); reviewed active details include Chappy, meat, Volcano/Glacier rocks and entrance door leaves. Does not claim a visual sweep of the whole area: scope documented in ArtExperiments/ObjectHDCompletion/Guided-v1/README.md/audit-final.json.
@@ -3691,9 +3721,30 @@ No media change was needed or independently safe. Audit based on the scripts, sc
 
 ## 2026-12-05 — WebGL HD art halted the player with RuntimeError: unreachable
 
+- Symptom as recorded before the cause was known: after naming the character and skipping the scripted events, the player halted inside Unity's main loop. No HTTP request had failed. The last console lines were `[HalWell] removed 120 well/base triangles and restored grass.`, then `Trying to get length of sound which is not loaded yet.` and `Trying to get metadata of sound which is not loaded.` Those two sound lines are not part of the failure: the working export logs them too when it reaches town.
 - The town stopped the moment it asked for its first streamed HD texture: `RuntimeError: unreachable` in `Runner.Update` <- `StreamedTextures.Pump` <- `PumpDecode` <- `DecodeTexture` <- `GZipStream..ctor` <- `DeflateStreamNative_CreateZStream`. Disassembling that function in the built wasm shows the managed P/Invoke wrapper ends in an unconditional `unreachable`, and the module carries no il2cpp copy of `inflate`/`inflateInit2_`, only Unity's private `unity_z_*` set. Managed `System.IO.Compression` cannot run in a Unity 6 WebGL player, so nothing in the prologue was involved. Evidence: `Build/WebGL-sym-144424` (symbolicated) and the captured stack in the session log.
 - Two defects kept every blob on that path. `WebStreamedTextureDeduplication.RepackBrotli` built the WebGL tools path from `EditorApplication.applicationContentsPath`, which on this install is `Unity.app/Contents`, while `PlaybackEngines` sits one level above the bundle: `Directory.EnumerateFiles(.../Emscripten/node)` threw `DirectoryNotFoundException`, Unity logged the post-processor exception and kept building, so the export shipped with no `StreamingAssets/HdArt/brotli-worker.js` and with every `.dxt5z` still in Gzip. `StreamedTextures` then sent only the `ADBR` and `ADDX` containers to the worker, so the plain Gzip blobs the packager deliberately keeps fell through to managed zlib anyway.
 - `WebGLBuildTools()` now tries both roots. `ShipDecoderWorker(output)` assembles `brotli-worker.js` from `UnityLoader/Brotli.js`, `UnityLoader/Gzip.js` and `tools/webgl_hd_texture_worker.js`, the same layout `tools/repack_webgl_hd_textures.cjs` writes, so the two agree byte for byte: 116,771 bytes, equal to the published port's decoder apart from its trailing carriage return. A missing decoder raises `BuildFailedException` instead of shipping an export that cannot display HD art.
 - The build no longer calls `RepackBrotli`, so blobs stay Gzip and neither the selective Brotli, the XOR families, the scenery reduction nor the chained `dedupe_webgl_media.cjs` runs. The method and its node lookup are kept, and now fail with a clear message when re-enabled.
 - `StreamedTextures.DecodesInWorker` (was `NeedsWorker`) also accepts the gzip magic, so every container a blob can use decodes in the worker. `Assets/Tests/Editor/StreamedTexturesCodecTests.cs` and `Assets/Tests/Editor/WebStreamedTextureWorkerTests.cs` cover the routing table, the assembled worker and the missing-decoder failure.
-- Verified in `Build/WebGL-worker-151624` (`Logs/webgl-worker-151624.log`) served locally: naming the character, holding Q to skip the scripted prologue and walking the town produced no trap, 161 `.dxt5z` blobs were fetched and decoded, HD residents, the HD interior and the full-resolution dialogue portraits rendered on screen, and the console reported no decode failures. Open: a full export with the published verification, the size numbers the packager used to report, and `TowerFloorManager.ReadEmbeddedSecondFloor`, which still inflates an embedded base64 Gzip in managed code — the same trap if `floor_02.bytes` is ever missing.
+- Verified in `Build/WebGL-worker-151624` (`Logs/webgl-worker-151624.log`) served locally: naming the character, holding Q to skip the scripted prologue and walking the town produced no trap, 161 `.dxt5z` blobs were fetched and decoded, HD residents, the HD interior and the full-resolution dialogue portraits rendered on screen, and the console reported no decode failures. Committed as `b556497cd`. Open: a full export with the published verification, the size numbers the packager used to report, and `TowerFloorManager.ReadEmbeddedSecondFloor`, which still inflates an embedded base64 Gzip in managed code — the same trap if `floor_02.bytes` is ever missing.
+
+## 2026-12-05 — WebGL player storage: where saves live and how to move one
+
+- Every write goes through `PlayerPrefs` (`SaveSystem.WriteSlot` calls `PlayerPrefs.Save()`), and the Unity 6 WebGL player persists `PlayerPrefs` into the IDBFS mounted at `/idbfs`. The whole save set is therefore one IndexedDB record, not one per slot: database `/idbfs`, object store `FILE_DATA`, key `/idbfs/<hash>/PlayerPrefs`, bytes in the record's `contents` field beside `mode` and `timestamp`. All `SaveSystem.SlotCount` `ad_checkpoint_<slot>` entries and every `ad_*` preference live inside that one container. `localStorage` was empty on the origins checked. The `UnityCache` database next to `/idbfs` is the downloaded-build cache and needs no backup.
+- Unity flushes MEMFS to IndexedDB on its own after `PlayerPrefs.Save()`, so what actually persisted is verified by reading the record back from a fresh page context. `window.Module` is not reachable from the driving tool's evaluation context, so verification reads IndexedDB rather than the in-memory filesystem.
+- A save is origin-bound twice over. IndexedDB is scoped to scheme, host and port, and the `<hash>` directory is itself per origin: the same build used `7d43682a6882ced9c42a81cfdaa6c1a9` on one local test origin and `f79f3db1e0351948e542df53cc4b253a` on another. Both keys were read; the derivation of the hash was not established. Serving a build on a new test port therefore finds no save and looks under a different key.
+- To move a save to a new origin: boot the build there once so Unity creates `/idbfs` with its own schema, close the page, then replay the captured rows from any page of that origin that does not boot Unity (a path that returns 404 is fine, the origin is what matters). Two traps found the hard way:
+  - `contents` must be a `Uint8Array`. Writing an `ArrayBuffer` makes Unity's mount-time `storeLocalEntry` abort inside `Object.writeFile` with `abort("Unsupported data type")` and the page dies at boot.
+  - Confirm by reading the record back and comparing its sha256 with the captured file, never by trusting the write.
+- A capture that has served well holds: the raw `PlayerPrefs` container as the game wrote it; a variant with the language key pinned (`ad_language=en`, see `GameLanguage.cs`); `idbfs-snapshot.json` with every `FILE_DATA` row base64 encoded plus its `mode` and `timestamp`; `restore.js`, which replays those rows and remaps the hash directory to the target origin; a decoded `ad_checkpoint_0.json` for reading and diffing; and a `README.md` with the steps. The machine-local path and the hashes of the current captures are in `CLAUDE.local.md`, which is not committed.
+- A save the owner has asked to keep is read-only: read the IndexedDB record instead of clearing it, and capture a backup before writing to any origin. Test against a throwaway port.
+
+## 2026-12-05 — Driving the WebGL build in a browser for validation
+
+- A plain `http.server` is not enough to serve an export. It has to send `Content-Encoding: br` for the `.br` artifacts (Unity emits brotli when the build's compression format is brotli), set `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` because the build uses SharedArrayBuffer, and answer range requests with `206 Partial Content` because `VideoPlayer` and the music elements are HTML5 media that seek with `Range`; a `200` full-body answer makes them stall. The helper used this session (`serve_unity_webgl.py`) lives outside the repository; the three requirements are what matter. A `200` versus `206` difference on its own is not a build defect: `StreamingAssets/Media/Reimagined/Music/Town.ogg` is byte-identical in the archived and the local export, so the archived `206` versus local `200` comparison is only worth repeating if music playback itself misbehaves.
+- Console capture has to be installed before the loader runs, so testing goes through a small `debug.html` beside `index.html` that records `console` and error output into page-level arrays and boots the same loader. Boot takes about a minute on a full export; read the recorded tail instead of watching the page.
+- `reload` on a booted page wedges Unity's cache. Close the page and open a new one.
+- Input goes through the driving tool's built-in automation, which delivers trusted page events over CDP (`Input.dispatchKeyEvent`). No OS-level input injection on the owner's Mac and no hand-rolled `KeyboardEvent`/`MouseEvent` dispatch on the canvas: his mouse and keyboard stay his. The built-in key press is down plus up only, so a hold gesture such as the prologue's hold-Q skip cannot be expressed with them; ask the owner instead of reaching for OS input.
+- Do not drive gameplay in the Unity Editor's Play mode on the owner's machine: it writes his `PlayerPrefs`. Gameplay validation runs against a CLI-built export (`unity build` writes `Build/WebGL-<tag>/` with its log in `Logs/`).
+- `unity test --mode EditMode` has 13 pre-existing failures out of 256 on `main`, established by a baseline run of the unmodified tree. A run is green when its failures are exactly that set.
