@@ -6,7 +6,7 @@ crowns. The original positions, nominal heights and green palette are retained.
 The source town's collision remains authoritative. Classic retains its captured
 geometry and materials.
 
-`Tools/build_town_vegetation.py` extracts placements from the captured OBJ into
+`tools/build_town_vegetation.py` extracts placements from the captured OBJ into
 `Resources/Reimagined/Town/Vegetation/placements.json`. It groups the quarter-tile
 canopy tiers by their narrow top tiles and associates trunks at their original
 centers. Two trunk-only objects without this canopy are preserved. On town load,

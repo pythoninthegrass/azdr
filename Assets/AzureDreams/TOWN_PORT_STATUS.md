@@ -6,13 +6,13 @@ ReimaginedDemo now uses Prefabs/Koh.prefab with the visually identified Koh
 walking sheet, preserving the protagonist's gameplay configuration. Source
 meshes are hidden; color-key removal preserves the original RGB image. The
 single available direction and authored playback timing are documented in
-Documentation/ConfirmedSceneVisuals.md. Provisional demo buildings and NPCs
+documentation/ConfirmedSceneVisuals.md. Provisional demo buildings and NPCs
 remain pending identity proof. Native graphics-enabled validation: 48/48 cases
 passed in Logs/ConfirmedVisualPlayMode.xml; rendered screenshot inspected.
 
 ## Community assets integrated and validated (2026-11-04)
 
-Documentation/Community/Integration.md records folder destinations and source
+documentation/Community/Integration.md records folder destinations and source
 crosswalks. Native Unity import verification passed: 8,457 source references,
 44 captured scene models and 2 fonts. The manifest resolves to 6,701 canonical
 assets, with every output hash verified. Building-score references include
@@ -23,7 +23,7 @@ are available for scene integration; existing gameplay was not overwritten.
 
 ## Community reference update (2026-11-04)
 
-Documentation/Community/README.md indexes the supplied ODS, two PDF compendiums,
+documentation/Community/README.md indexes the supplied ODS, two PDF compendiums,
 archived item guide and sprite collection. Structured references preserve 139
 Town/Tower event cells and 16 building-score records with source coordinates.
 The sprite inventory validates 4,419 PNGs and 1191 contiguous animation groups
@@ -43,7 +43,7 @@ samples indexed/direct PS1 textures and tracks missing source coverage.
 The texture extractor replays 39 image/palette uploads from four shared banks
 and variant zero, exporting VRAM plus an explicit known-word mask. Both tools
 authenticate the resident executable and TOWN.BIN before exporting.
-See Documentation/TownTerrainRecovery.md for hashes, source addresses and tests.
+See documentation/TownTerrainRecovery.md for hashes, source addresses and tests.
 Some referenced palettes/uploads remain unresolved. Original meshes, complete
 Town composition and NPC bindings are still pending; the visible scene remains
 the provisional reconstruction. Passing these tests does not establish parity.
@@ -52,11 +52,11 @@ the provisional reconstruction. Passing these tests does not establish parity.
 The current Unity Town suite passes 40/40 tests in
 Logs/TownRetailTerrainPlayMode2.xml. TownRetailTileGrid now ports both direct
 and parity-based halfword tile copies, 128x128 queries, and source-bank reads.
-Tools/extract_town_layout.py verified every payload byte of 27 raw BIN sectors
+tools/extract_town_layout.py verified every payload byte of 27 raw BIN sectors
 and imported the 55,296-byte bank into Resources/Town/Retail, with tile-table
-and initial plot/assignment metadata. Documentation/TownTerrainRecovery.md
+and initial plot/assignment metadata. documentation/TownTerrainRecovery.md
 records the source contracts, offsets, validation and remaining mesh/texture
-bindings. Documentation/TownRetailPlotLayout.svg is a source-data diagram.
+bindings. documentation/TownRetailPlotLayout.svg is a source-data diagram.
 The demo's visible terrain remains provisional; the recovered data is not yet
 bound to a complete retail Town mesh or NPC/script layout.
 ## Native Unity validation (2026-11-04)
@@ -101,7 +101,7 @@ The sound-driver backend and stream resource mapping remain separate; existing
 extracted WAV filenames do not establish an ID-to-track mapping.
 
 Runtime and PlayMode assemblies compile with 0 errors and 18 existing renderer
-warnings. `Tools/VerifyTownRetailManaged.ps1` executed all 16 listed pure managed
+warnings. `tools/VerifyTownRetailManaged.ps1` executed all 16 listed pure managed
 regression methods successfully against the compiled assemblies, recording their
 SHA256 hashes in `Logs/TownRetailManagedResults.json`. This is direct method
 execution outside the Unity test lifecycle. Scene/rendering, audible playback,
@@ -544,9 +544,9 @@ TOWN VRAM preview is represented as a verified NPC texture.
 
 ## Recovered selection table for module 0x3E5000
 
-`Tools/extract_town_selection_table.py` now authenticates the US TOWN.BIN SHA256
+`tools/extract_town_selection_table.py` now authenticates the US TOWN.BIN SHA256
 and checks the actual MIPS instructions in the table consumers before reading
-data. Its output is `Documentation/TownRetailSelectionTable.json`.
+data. Its output is `documentation/TownRetailSelectionTable.json`.
 The load mapping is supported by
 `azure-decomp2/config/link/town/ll34_3e5000_80016000.json`.
 
@@ -599,7 +599,7 @@ file layout or bitmap allocation extent is claimed. The selector remains
 uninvoked in the demo scene until its retail invocation/dispatch mapping is known.
 
 The extraction tool now verifies representative bitmap-helper instructions as
-well as table references; Documentation/TownRetailSelectionTable.json was
+well as table references; documentation/TownRetailSelectionTable.json was
 regenerated successfully against the authenticated TOWN.BIN.
 Runtime and PlayMode test assembly compilation passed with 0 errors and 18
 existing renderer CS0649 warnings; the generated project was restored.

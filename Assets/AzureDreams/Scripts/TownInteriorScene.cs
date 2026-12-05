@@ -184,7 +184,7 @@ namespace AzureDreamsReimagined
         /// <summary>
         /// General Store wallpapers. Like the original (scene_load_variant_texture_set) they swap the wall
         /// palettes of the first and third house; the original loads a single texture set for the second
-        /// house, so its walls never change. Textures: Tools/extract_koh_home_goods.py.
+        /// house, so its walls never change. Textures: tools/extract_koh_home_goods.py.
         /// </summary>
         internal void ApplyHomeWallpaper(string wallpaperId)
         {

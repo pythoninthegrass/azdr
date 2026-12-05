@@ -9,7 +9,7 @@ namespace AzureDreamsReimagined
     /// One retail bath room of Koh's house, drawn with the original rules (town/map/shaded_tile_rendering_g00594.c):
     /// the same tile face chains and culling walk, per-face area 12 lighting, ordering-table painter's order with the
     /// characters inserted at their original depth, semi-transparent water and the scrolling empty-cell backdrop.
-    /// Data: Tools/build_home_bath_rooms.py. Positions are native units (64 = 1 cell; x east, y south, z down).
+    /// Data: tools/build_home_bath_rooms.py. Positions are native units (64 = 1 cell; x east, y south, z down).
     /// </summary>
     internal sealed class HomeBathRoom : IDisposable
     {

@@ -103,7 +103,7 @@ namespace AzureDreamsReimagined
             if (!exactPath && !_resolvedImagePaths.TryGetValue(path, out resolved))
                 _resolvedImagePaths[path] = resolved = AssetMode.ResolveMedia(path);
             if (resolved == null) return null;
-            // Reimagined portraits are also shipped as DXT5 blobs (HdArt/Media/..., Tools/build_streamed_media_art.py):
+            // Reimagined portraits are also shipped as DXT5 blobs (HdArt/Media/..., tools/build_streamed_media_art.py):
             // about a quarter of the video memory of RGBA32 + mips and no main-thread PNG decode. StreamedTextures owns
             // those textures; the PNG stays in StreamingAssets for the Gallery download and as the fallback.
             if (resolved.EndsWith(".png", System.StringComparison.Ordinal))

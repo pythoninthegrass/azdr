@@ -83,7 +83,7 @@ namespace AzureDreamsReimagined
 
         private enum Mixture { None, Sword, Wave, Blade, Summon, Area, DarkWave }
 
-        // Owner-supplied FenLupis chart: Documentation/References/SpellMixtureReference.png.
+        // Owner-supplied FenLupis chart: documentation/References/SpellMixtureReference.png.
         // Dark Wave is absent from that chart; its cost comes from the native alternate_spell_mp_costs table
         // (DUNGEON.BIN foff 1016148, spells 46-48 = 32, shifted by 6 = 2048 raw = 8 MP). The chart's Wall/Mirror 0.5 MP
         // differs from the native 3<<6 = 0.75 MP; the chart value is kept pending the owner's decision.

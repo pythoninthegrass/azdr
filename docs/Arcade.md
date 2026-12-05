@@ -24,8 +24,8 @@ Native fixed-point motion is scaled to the playable lane. Projectiles time out
 after eight seconds to ensure a missed reversing shot cannot stall results.
 The 30 ink objects and shared material are prepared before play and reused.
 
-Reproduce extraction with `Tools/extract_bowling_pins.py` (Pillow) and
-`Tools/extract_arcade_timing.py` (standard library), using the local retail disc
+Reproduce extraction with `tools/extract_bowling_pins.py` (Pillow) and
+`tools/extract_arcade_timing.py` (standard library), using the local retail disc
 and captured scene VRAM. Manifests retain source hashes, palette/UV data and timing.
 
 Validation in an isolated Unity preview scene covered both countdowns, target

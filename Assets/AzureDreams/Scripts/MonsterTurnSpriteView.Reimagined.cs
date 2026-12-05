@@ -42,7 +42,7 @@ namespace AzureDreamsReimagined
         private static readonly Dictionary<string, Texture2D> HdVariantTextures = new();
 
         // Exact genus colours: Resources/Reimagined/Monsters/HD/<Name>_VariantMask + <Name>_Lut_<variant>
-        // (Tools/build_monster_hd_variants.py). Missing files fall back to the old hue shift.
+        // (tools/build_monster_hd_variants.py). Missing files fall back to the old hue shift.
         /// <summary>
         /// Drops the static mask/LUT references (an HD mask is as large as its atlas) so
         /// Resources.UnloadUnusedAssets can free them after an area or floor change.

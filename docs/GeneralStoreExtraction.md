@@ -1,6 +1,6 @@
 # General Store — itens originais extraídos
 
-Reprodução: `Tools/extract_general_store_items.py` (Python + Pillow).
+Reprodução: `tools/extract_general_store_items.py` (Python + Pillow).
 
 Destino: `Assets/AzureDreams/Resources/Town/GeneralStore/`.
 

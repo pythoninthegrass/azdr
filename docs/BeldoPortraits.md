@@ -1,6 +1,6 @@
 # Retratos originais do Beldo
 
-Extração: `Tools/extract_beldo_portraits.py`.
+Extração: `tools/extract_beldo_portraits.py`.
 
 Arquivos: `Assets/StreamingAssets/Media/Portraits/Dialogue/Beldo_variant0_frame0.png`, `Beldo_variant1_frame0.png`, `Beldo_variant2_frame0.png`.
 

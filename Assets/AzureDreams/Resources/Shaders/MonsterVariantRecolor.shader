@@ -1,9 +1,9 @@
 Shader "AzureDreams/MonsterVariantRecolor"
 {
- // HD monster colour variants from ONE sheet painted in the enemy colours (Documentation/MonsterHDColorVariants.md).
+ // HD monster colour variants from ONE sheet painted in the enemy colours (documentation/MonsterHDColorVariants.md).
  // _VariantMask: R = weight of palette ramp A, G = ramp B (B unused, A = sprite alpha), same layout as _MainTex.
  // _VariantLut: 256x4, row 0 = ramp A, row 1 = ramp B. For an input luminance 0..1 the row stores the variant's
- // colour where the ENEMY ramp has that luminance (Tools/build_monster_hd_variants.py), so the original CLUT swap is
+ // colour where the ENEMY ramp has that luminance (tools/build_monster_hd_variants.py), so the original CLUT swap is
  // reproduced on smooth HD shading. Unmasked pixels (horns, eyes, claws...) keep their colour.
  // Project colour space is Gamma: texture values are used as stored, matching the Python preview exactly.
  Properties

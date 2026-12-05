@@ -110,7 +110,7 @@ namespace AzureDreamsReimagined
 
         private static readonly BuildingProject[] BuildingProjects =
         {
-            // Level 2 is rebuilt from the retail tiles (record 2 -> stamp 28, Tools/build_koh_house_lots.py):
+            // Level 2 is rebuilt from the retail tiles (record 2 -> stamp 28, tools/build_koh_house_lots.py):
             // a smaller house whose door recess is centred on x 56 in the front wall at z 53.
             new("home_1", "Expand Koh's house I", "Ampliar a casa do Koh I", 6000, "KohHome",
                 Rect.MinMaxRect(48, 44, 63, 58), Rect.MinMaxRect(52, 48, 60, 53), new(56, 53),

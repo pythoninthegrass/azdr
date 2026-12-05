@@ -3,7 +3,7 @@
 Run from the project root with Python and Pillow installed:
 
 ```powershell
-python Tools/extract_monster_sprites.py '../Azure Dreams.bin' --install
+python tools/extract_monster_sprites.py '../Azure Dreams.bin' --install
 ```
 
 The extractor reads `DUNGEON/DUNGEON.BIN` directly from the raw disc image and verifies its SHA-256 before exporting. The default destination is `../extracted_assets/rom_monster_sprites`: 46 species, 7,602 unique pose chains, PNG sheets, per-species animation commands/ticks, a manifest and a contact sheet. Dynamic source canvases preserve the bounds of local sprite parts. Parts referencing shared VRAM are recorded as omitted; these sheets do not reconstruct shared spell effects.

@@ -129,7 +129,7 @@ namespace AzureDreams.Reimagined.EditorTests
             {
                 string original = Path.Combine(ReimaginedMediaManifest.MediaRoot, "Music", cue);
                 string redesigned = Path.Combine(ReimaginedMediaManifest.OverlayRoot, "Music", cue);
-                Assert.That(File.Exists(original + ".ogg"), $"Classic track missing (rendered from the disc by Tools/adsnd): {cue}");
+                Assert.That(File.Exists(original + ".ogg"), $"Classic track missing (rendered from the disc by tools/adsnd): {cue}");
                 Assert.That(File.Exists(redesigned + ".ogg") || File.Exists(redesigned + ".mp3"), $"Reimagined track missing: {cue}");
             }
         }

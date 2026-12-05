@@ -45,7 +45,7 @@ remains blocked while preparing and playing. Completion, skipping, preparation
 timeout and decoder errors all release the video/texture and return through the
 same homecoming completion path. Controller disable also stops playback.
 
-The recovered `STAFROLL.STR` contains XA audio only. `Tools/build_credits_video.py`
+The recovered `STAFROLL.STR` contains XA audio only. `tools/build_credits_video.py`
 builds a 640x480 H.264/AAC movie from that original audio, the recovered credits
 text, and the original Koh/Kewne animation and seven heroine portraits. Layout
 and timing are a reconstruction, not a frame-accurate recording of the retail

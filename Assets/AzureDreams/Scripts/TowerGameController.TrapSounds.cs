@@ -9,7 +9,7 @@ namespace AzureDreamsReimagined
     {
         // Trap cues as the retail game plays them: each handler of the trap table (D_800DF2A8, decomp
         // src/dungeon/effect/trap.c) has its own, there is no shared trigger sound and Bump is silent.
-        // Resources/Sfx/Retail/Trap*.wav come from Tools/render_trap_sfx.py.
+        // Resources/Sfx/Retail/Trap*.wav come from tools/render_trap_sfx.py.
         private const float RetailTrapTick = 1f / 30f;
         private const int TrapWhistleTick = 12;  // 0x701 while the weight / bars are still falling
         private const int TrapLandingTick = 23;  // 12 + 11: the fall of -0x200 at +2 per tick squared

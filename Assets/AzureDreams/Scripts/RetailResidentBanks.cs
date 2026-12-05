@@ -5,7 +5,7 @@ namespace AzureDreamsReimagined
 {
     /// <summary>
     /// Original (retail) field sprites for town residents, recovered from TOWN.BIN by
-    /// Tools/extract_retail_town_residents.py. Each bank is one native person slot
+    /// tools/extract_retail_town_residents.py. Each bank is one native person slot
     /// (register_person 0x800C3050: slot, idle/walk tables, action tables) rendered with the
     /// CLUT offset its initializer stores in SpriteFrameState.clut. Atlases live in
     /// Resources/Town/Residents/Retail/&lt;bank&gt;.png + .json and are played by

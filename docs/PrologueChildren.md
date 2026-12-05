@@ -1,6 +1,6 @@
 # Young Nico and Young Koh
 
-The prologue children now use field sprites assembled directly from the authenticated NTSC-U disc. `Tools/extract_prologue_children.py --install` reads the executable descriptor table, reconstructs resource 06 and resource 03 VRAM writes, and decodes the children's native TOWN.BIN command chains, CLUTs, texture coordinates, offsets, timing and loop controls.
+The prologue children now use field sprites assembled directly from the authenticated NTSC-U disc. `tools/extract_prologue_children.py --install` reads the executable descriptor table, reconstructs resource 06 and resource 03 VRAM writes, and decodes the children's native TOWN.BIN command chains, CLUTs, texture coordinates, offsets, timing and loop controls.
 
 | Character | register_person call file offset | State tables | Unique frames |
 |---|---|---|---|

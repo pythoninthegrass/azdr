@@ -114,7 +114,7 @@ namespace AzureDreamsReimagined
             var atlas = _homeBathRoom != null && image ? _homeBathRoom.LoadPng(image.bytes) : null;
             if (!atlas)
             {
-                Debug.LogError("Retail bath scene data is missing (Tools/build_home_bath_rooms.py).", this);
+                Debug.LogError("Retail bath scene data is missing (tools/build_home_bath_rooms.py).", this);
                 return false;
             }
             _generated.Add(_homeBathRoom.Root);

@@ -16,7 +16,7 @@ Original verification:
   `ribbon_sprite_entries` (0x800DEAE0). Its eight frames start at 0x800DE258:
   16x32 pixels, TPAGE 0x1B, CLUT 0x7DCD, UV 64/80/96/112 by 64/96.
   Each frame lasts two 30-Hz ticks (15 fps), then loops.
-* `Tools/extract_brazier_flame.py` reconstructs the shared VRAM uploads and
+* `tools/extract_brazier_flame.py` reconstructs the shared VRAM uploads and
   extracts these pixels directly, using the existing verified LZ decoder.
   No image synthesis is used for Classic.
 

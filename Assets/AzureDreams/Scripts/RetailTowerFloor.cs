@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AzureDreamsReimagined
 {
     /// <summary>
-    /// Retail floor tileset (resource types 0x29/0x2A/0x2B, extracted by Tools/extract_tower_retail.py).
+    /// Retail floor tileset (resource types 0x29/0x2A/0x2B, extracted by tools/extract_tower_retail.py).
     /// Same CellFace / MapVertex / MapNormal tables that render_map_cell_mesh.c and
     /// sample_terrain_surface_height (terrain_surface_height_g00351.c) read.
     /// </summary>

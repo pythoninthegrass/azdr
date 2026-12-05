@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AzureDreamsReimagined
 {
     /// <summary>
-    /// Floor 40 Beldo drawn from the retail combat bank (Tools/extract_beldo_boss.py), the same in both art modes:
+    /// Floor 40 Beldo drawn from the retail combat bank (tools/extract_beldo_boss.py), the same in both art modes:
     /// the HD sheet has neither Kewne's arm nor the sword. Retail keeps one actor with several forms (human, Kewne
     /// fused to the arm, arm and sword) and, while a fused form stands idle, plays its laugh from time to time
     /// (update_multi_form_actor_control).

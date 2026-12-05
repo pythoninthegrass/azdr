@@ -4,18 +4,18 @@ namespace AzureDreamsReimagined
 {
     /// <summary>
     /// Prologue music and scene sounds.
-    ///  - "Memories of Hero's Father" (OST 2, TOWN.BIN sequence town_1511, exported by Tools/adsnd/export_extra_cue.py as
+    ///  - "Memories of Hero's Father" (OST 2, TOWN.BIN sequence town_1511, exported by tools/adsnd/export_extra_cue.py as
     ///    Media/Music/MemoriesOfHerosFather.ogg) plays from the birth scene to the end of Guy's talk with young Nico
     ///    and young Koh (user request; the cue -> scene link was not decoded).
     ///  - Scene sounds come from the prologue house bank (TOWN.BIN VAB 0x3D6000; script opcode 1E lo hi plays 0x07hi:lo),
-    ///    extracted as Sfx/Retail/Prologue70X.wav by Tools/extract_retail_sfx.py --scene prologue:
+    ///    extracted as Sfx/Retail/Prologue70X.wav by tools/extract_retail_sfx.py --scene prologue:
     ///      Rain scene (Aunt/Wreath/Grandpa, TOWN.BIN 0x427B17..): 0x705 when the necklace breaks (ominous sting).
     ///      Return in the rain (0x427CDC..): 0x702 four times with waits of 10/60/10/30 ticks (knocks) before
     ///      "A... Guy?"; 0x701 + 0x706 after "......!" (the door opens and the familiar comes in); 0x703 + 0x704 after
     ///      Wreath's "Guy!".
     ///    The rain itself is not a script cue: the looping rain bed (0x704's noise, looped) is the remake's, playing from
     ///    the start of the return scene until the familiar comes in (user request). The fade-in plays once, then only
-    ///    the middle-to-end part repeats (Tools/build_prologue_rain_loop.py).
+    ///    the middle-to-end part repeats (tools/build_prologue_rain_loop.py).
     ///  - Wreath's "Aaaa, ......" / "Guy!" (same window in the original: motions 05 and 09 between the two parts) is
     ///    revealed slowly, and she turns her back to the camera before "Guy!".
     /// </summary>

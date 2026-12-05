@@ -13,7 +13,7 @@ namespace AzureDreamsReimagined
     {
         private const string SelfiMusicCue = "SelfiTheme.mp3";
         // Classic plays Media/Music/<cue>.ogg, rendered from the disc's own KDT sequences and VAB
-        // instruments (Tools/adsnd).  Reimagined prefers Media/Reimagined/Music/<cue>.ogg|.mp3 (see
+        // instruments (tools/adsnd).  Reimagined prefers Media/Reimagined/Music/<cue>.ogg|.mp3 (see
         // AssetMode).  Location and event rules keep using their original cue names; a ".mp3" suffix on
         // a cue is historical and only selects the file stem.
         // Redesigned tracks are shipped as Vorbis/MP3: FMOD cannot decode the Opus-in-MP4 sources.

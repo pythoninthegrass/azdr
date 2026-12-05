@@ -20,7 +20,7 @@ namespace AzureDreamsReimagined
     ///   reaction (KohHomeGoodsView). Wallpapers: TownInteriorScene.ApplyHomeWallpaper.
     /// Adaptation: floor overlays are lifted 0.012 cells instead of 8/64 so they do not hide Koh's feet.
     /// Data: Resources/Town/Home/Goods/goods_layout.json (cells) and koh_goods.json
-    /// (Tools/extract_koh_home_goods.py).
+    /// (tools/extract_koh_home_goods.py).
     /// </summary>
     public sealed partial class TowerGameController
     {

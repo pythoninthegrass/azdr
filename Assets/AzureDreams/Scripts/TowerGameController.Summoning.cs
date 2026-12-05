@@ -26,7 +26,7 @@ namespace AzureDreamsReimagined
 
         private Sprite[] FamiliarLightFrames()
         {
-            // Reimagined: HD blue beam over the retail bag (Tools/build_bag_light_hd.py), 4 growth stages of
+            // Reimagined: HD blue beam over the retail bag (tools/build_bag_light_hd.py), 4 growth stages of
             // 256x712 (8x the native frame). Never used by the Monster Hut light (StoredFamiliarBeamSprite).
             bool hd = AssetMode.IsReimagined;
             var hdSheet = hd ? AssetMode.Load<Texture2D>("Tower/SummoningLightHD") : null;
