@@ -20,9 +20,9 @@ Recordings/
 *.VC.db
 .DS_Store
 Thumbs.db
-Build-Cloudflare/
-Build/
-Builds/
+/Build-Cloudflare/
+/Build/
+/Builds/
 *.zip
 .utmp/
 # IDE / Python caches
