@@ -29,20 +29,62 @@ namespace AzureDreamsReimagined.Editor
             string output = Path.Combine(report.summary.outputPath, "StreamingAssets", StreamedTextures.Folder);
             string source = Path.Combine(Application.streamingAssetsPath, StreamedTextures.Folder);
             var result = Deduplicate(source, output, File.ReadLines(ManifestPath));
-            RepackBrotli(output, Application.streamingAssetsPath);
-            Debug.Log($"WebGL HD textures: {result.aliasCount} aliases, {result.savedBytes:N0} bytes saved.");
+            string worker = ShipDecoderWorker(output);
+            Debug.Log($"WebGL HD textures: {result.aliasCount} aliases, {result.savedBytes:N0} bytes saved, " +
+                      $"{Path.GetFileName(worker)} ({new FileInfo(worker).Length:N0} bytes) shipped.");
+        }
+
+        /// <summary>
+        /// The WebGLSupport tools sit beside the Editor binary on Windows and one level above
+        /// Unity.app/Contents on macOS, so both roots are tried.
+        /// </summary>
+        public static string WebGLBuildTools()
+        {
+            string contents = EditorApplication.applicationContentsPath;
+            foreach (string root in new[] { contents, Path.GetFullPath(Path.Combine(contents, "..", "..")) })
+            {
+                string tools = Path.Combine(root, "PlaybackEngines", "WebGLSupport", "BuildTools");
+                if (Directory.Exists(tools)) return tools;
+            }
+            throw new BuildFailedException($"WebGL build tools not found below {contents}.");
+        }
+
+        /// <summary>
+        /// Writes StreamingAssets/HdArt/brotli-worker.js, the only decoder WebGL has for streamed HD art:
+        /// Unity compiles the managed zlib P/Invoke down to an unreachable instruction, so a build without
+        /// this file cannot display any blob the packager left in Gzip. The two decoders ship with the
+        /// WebGL tools; the logic is tools/webgl_hd_texture_worker.js. Same layout
+        /// tools/repack_webgl_hd_textures.cjs writes, so the two agree byte for byte.
+        /// </summary>
+        public static string ShipDecoderWorker(string output, string buildTools = null)
+        {
+            string loader = Path.Combine(buildTools ?? WebGLBuildTools(), "UnityLoader");
+            string logic = Path.GetFullPath("tools/webgl_hd_texture_worker.js");
+            var sources = new[] { Path.Combine(loader, "Brotli.js"), Path.Combine(loader, "Gzip.js"), logic };
+            var missing = sources.Where(file => !File.Exists(file));
+            string absent = string.Join(", ", missing);
+            if (absent.Length > 0) throw new BuildFailedException($"HD texture decoder is missing: {absent}");
+
+            string worker = $"const requireBrotli = {File.ReadAllText(sources[0])};\n" +
+                            $"const requireGzip = {File.ReadAllText(sources[1])};\n" +
+                            File.ReadAllText(sources[2]);
+            Directory.CreateDirectory(output);
+            string path = Path.Combine(output, "brotli-worker.js");
+            File.WriteAllText(path, worker, new UTF8Encoding(false));
+            return path;
         }
 
         internal static string RepackBrotli(string output) => RepackBrotli(output, null);
 
         private static string RepackBrotli(string output, string streamingSource)
         {
-            string tools = Path.Combine(EditorApplication.applicationContentsPath, "PlaybackEngines", "WebGLSupport", "BuildTools");
+            string tools = WebGLBuildTools();
             string decoder = Path.Combine(tools, "UnityLoader", "Brotli.js");
             string nodeRoot = Path.Combine(tools, "Emscripten", "node");
             string nodeName = Application.platform == RuntimePlatform.WindowsEditor ? "node.exe" : "node";
-            string node = Directory.EnumerateFiles(nodeRoot, nodeName, SearchOption.AllDirectories).First();
-            string script = Path.GetFullPath("Tools/repack_webgl_hd_textures.cjs");
+            string node = Directory.EnumerateFiles(nodeRoot, nodeName, SearchOption.AllDirectories).FirstOrDefault();
+            if (node == null) throw new BuildFailedException($"Node for the HD texture packager is missing: {nodeRoot}");
+            string script = Path.GetFullPath("tools/repack_webgl_hd_textures.cjs");
             string mediaSource = streamingSource == null ? "" : $" \"{Path.GetFullPath(streamingSource)}\"";
 
             using var process = Process.Start(new ProcessStartInfo

@@ -12,7 +12,7 @@ namespace AzureDreamsReimagined
     /// Large Reimagined textures (HD monster atlases + variant masks, interior objects, building
     /// exteriors) live in StreamingAssets/HdArt as gzip-compressed DXT5 mip chains instead of in
     /// Resources, so the WebGL build does not have to download and unpack ~1 GB before the game starts.
-    /// Tools/build_streamed_hd_art.py writes the blobs and Resources/Reimagined/hd_streamed.txt, the
+    /// tools/build_streamed_hd_art.py writes the blobs and Resources/Reimagined/hd_streamed.txt, the
     /// manifest of every streamed path (path, width, height, mips, filter, wrap, linear).
     ///
     /// <see cref="AssetMode.Load{T}"/> routes manifest paths here. On WebGL (or with the PlayerPrefs
@@ -214,7 +214,7 @@ namespace AzureDreamsReimagined
             if (Prefetched.TryGetValue(key, out blob))
             {
                 DropPrefetched(key);
-                if (!NeedsWorker(blob)) return DecodeTexture(key, blob);
+                if (!DecodesInWorker(blob)) return DecodeTexture(key, blob);
                 AddWaiter(key, path);
                 EnqueueDecode(key, blob);
                 return null;
@@ -533,8 +533,14 @@ namespace AzureDreamsReimagined
             Inflight[key] = request;
         }
 
-        private static bool NeedsWorker(byte[] blob) =>
-            blob.Length > 4 && blob[0] == 'A' && blob[1] == 'D' && ((blob[2] == 'B' && blob[3] == 'R') || (blob[2] == 'D' && blob[3] == 'X'));
+        // Every container a blob uses is decoded by StreamingAssets/HdArt/brotli-worker.js: the managed zlib
+        // P/Invoke compiles to an unreachable trap on WebGL, so a blob decoded in C# halts the player.
+        private static bool DecodesInWorker(byte[] blob)
+        {
+            if (blob == null || blob.Length <= 4) return false;
+            if (blob[0] == 'A' && blob[1] == 'D') return (blob[2] == 'B' && blob[3] == 'R') || (blob[2] == 'D' && blob[3] == 'X');
+            return blob[0] == 0x1f && blob[1] == 0x8b;
+        }
 
         private static void EnqueueDecode(string path, byte[] blob)
         {
@@ -570,7 +576,7 @@ namespace AzureDreamsReimagined
             if (DecodeQueue.Count == 0) return;
             var (path, blob) = DecodeQueue.Dequeue();
 #if UNITY_WEBGL && !UNITY_EDITOR
-            if (NeedsWorker(blob))
+            if (DecodesInWorker(blob))
             {
                 _brotliPath = path;
                 _brotliDeadline = Time.unscaledTime + 30f;

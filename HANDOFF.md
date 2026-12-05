@@ -584,3 +584,14 @@ Finished items go to "Done recently"; the full write-up goes in `docs/developmen
 - Mapeamento e fixtures de interiores dos subagentes concluídos pelo root após interrupção deles: referências corrigidas, 42salas/7objetos/palco confirmado validados; evidência final nos relatórios Validation/InteriorDetailsHD de2026-12-01. Não usar o primeiro candidato y3 como palco.
 - [complete] Koh HD base utilizado:85poses guiadas criadas e instaladas soRedesigned em ArtExperiments/KohHDBase/FullSheet-v1. Ver Documentation/KohRedesignedLocomotion.md; ferramentas guides/check permanecem referencias para futuras correcoes. (Codex,2026-12-01)
 - [complete] Koh HD guiado: README-GPT aplicado porpose com smooth/parts/outline +idleHD;85/85IoU>=.80 e136cels8direcoes instaladas. Prompts em FullSheet-v1/Prompts; roteiro reutilizavel em README-GPT.md. (Codex,2026-12-01)
+
+- [complete] WebGL `RuntimeError: unreachable` after the prologue skip was the streamed HD art, not the prologue.
+  Managed `GZipStream` is an unconditional `unreachable` trap in the Unity 6 WebGL player, the post-build packager
+  had been failing silently since the Unity upgrade (`applicationContentsPath` has no `PlaybackEngines` on this
+  install) so no `brotli-worker.js` shipped, and `StreamedTextures` routed only `ADBR`/`ADDX` blobs to the worker.
+  `WebGLBuildTools()` now probes both roots, `ShipDecoderWorker()` ships the decoder (116,771 bytes, the published
+  port's file) and fails the build when it is missing, and `DecodesInWorker` routes gzip to the worker too.
+  Tests in `Assets/Tests/Editor/StreamedTexturesCodecTests.cs` and `WebStreamedTextureWorkerTests.cs`; verified in
+  `Build/WebGL-worker-151624`, where the town loads 161 blobs. Repack (selective Brotli, XOR families, scenery
+  reduction, media dedupe) is switched off for now, and `TowerFloorManager.ReadEmbeddedSecondFloor` still uses
+  managed gzip. Details in docs/development.md, 2026-12-05. (2026-12-05)
