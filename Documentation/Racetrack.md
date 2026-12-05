@@ -99,7 +99,7 @@ horse one of the three routes and follows the leader), HUD layout, the 1.2 s
 input guard on the results window, and the ordering of the two unfinished
 riders. Original race sound effects are not ported yet.
 
-Windows follow `Docs/UI_DESIGN_SYSTEM.md`: ticket and results menus use the
+Windows follow `docs/UI_DESIGN_SYSTEM.md`: ticket and results menus use the
 panel-menu form with a separate speaker window and page corner; the race HUD
 shows lap, place, best lap and the four lap times.
 
