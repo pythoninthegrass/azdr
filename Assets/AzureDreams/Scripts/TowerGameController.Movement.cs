@@ -211,7 +211,8 @@ namespace AzureDreamsReimagined
             _townWasMoving = moving;
             if (moving)
             {
-                if (HasVisibleMessage) _messageStackActivity = Time.unscaledTime;
+                if (HasVisibleMessage) _messageStackActivity =
+                    KeepTownMessageAlive(Time.unscaledTime, _messageStackActivity, _messageStackDeadline);
                 CheckTownEntranceCrossing(before, position);
             }
         }

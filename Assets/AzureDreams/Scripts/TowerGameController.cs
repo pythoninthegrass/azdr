@@ -67,12 +67,17 @@ namespace AzureDreamsReimagined
         private int _townLevel = 1;
         private float _moveTimer;
         private const float MessageIdleSeconds = 5f;
+
+        // Hard bound on how long the town message box may stay up. Walking refreshes the idle timer so a
+        // notice can be read on the way somewhere; without this bound that refresh makes it permanent.
+        private const float MessageMaxVisibleSeconds = 8f;
         private const int MaxVisibleMessages = 4;
         private readonly List<string> _messageStack = new List<string>();
         private int _messageScroll;
         private int _messageRevision;
         private int _messageLineScroll = int.MaxValue;
         private float _messageStackActivity;
+        private float _messageStackDeadline;
         private int _combatMessageLines;
         private string _message
         {
@@ -92,6 +97,9 @@ namespace AzureDreamsReimagined
                 _messageRevision++;
                 _messageStack.Add(value);
                 _messageStackActivity = Time.unscaledTime;
+                // The bound covers town notices. The tower log is a scrolling history the player scrolls
+                // back through, so it stays alive for as long as the player keeps acting on the floor.
+                _messageStackDeadline = _area == Area.Town ? Time.unscaledTime + MessageMaxVisibleSeconds : float.PositiveInfinity;
                 _messageScroll = _messageStack.Count - 1;
                 _messageLineScroll = int.MaxValue;
             }
@@ -116,15 +124,26 @@ namespace AzureDreamsReimagined
             _messageScroll = 0;
             _messageLineScroll = int.MaxValue;
             _messageStackActivity = 0f;
+            _messageStackDeadline = 0f;
         }
+
+        // A dialogue draws its own window over the log, so the log may not expire underneath one.
+        private bool MessageLogHeldByDialogue =>
+            _activeTownNpc || _storySpeaker || KewneMeetingSpeaking || _townObjectDialogueOpen || _rowanOfferPending;
 
         private void ExpireIdleMessageLog()
         {
-            if (_messageStack.Count == 0 || _activeTownNpc || _storySpeaker || KewneMeetingSpeaking ||
-                _townObjectDialogueOpen || _rowanOfferPending || Time.unscaledTime - _messageStackActivity < MessageIdleSeconds)
-                return;
+            if (_messageStack.Count == 0) return;
+            if (!MessageLogExpired(MessageLogHeldByDialogue, Time.unscaledTime, _messageStackActivity, _messageStackDeadline)) return;
             ClearMessageLog();
         }
+
+        internal static bool MessageLogExpired(bool heldByDialogue, float now, float activity, float deadline) =>
+            !heldByDialogue && (now - activity >= MessageIdleSeconds || now >= deadline);
+
+        // The town walk keeps a notice readable, but only until the deadline it was posted with.
+        internal static float KeepTownMessageAlive(float now, float activity, float deadline) =>
+            now < deadline ? now : deadline;
         private bool _showControls;
         private bool _testInvulnerable;
         public bool IsTestInvulnerable => _testInvulnerable;
