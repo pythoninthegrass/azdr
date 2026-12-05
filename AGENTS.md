@@ -50,7 +50,7 @@ Always use Context7 MCP for library/API documentation, code generation, and setu
 
 ## Toolchain resolution over ssh
 
-`command -v` in a non-login ssh shell reports `task`, `rg`, `uv`, `ruff` and `git-lfs` as missing on a machine that has them all, because that shell's `PATH` is only `/usr/bin:/bin:/usr/sbin:/sbin` and mise lives in `~/.local/bin` with its shims elsewhere — probe with `mise exec -- <tool> --version` before concluding a tool is absent. Details, including the stale-shim and `git lfs install` traps and the openrsync `--rsync-path` corollary: [`docs/development.md#toolchain-resolution-in-a-non-login-shell`](docs/development.md#toolchain-resolution-in-a-non-login-shell).
+`command -v` in a non-login ssh shell reports `task`, `rg`, `uv`, `ruff` and `git-lfs` as missing on a machine that has them all, because that shell's `PATH` is only `/usr/bin:/bin:/usr/sbin:/sbin` and mise lives in `~/.local/bin` with its shims elsewhere — probe with `mise exec -- <tool> --version` before concluding a tool is absent. Details, including the stale-shim and `git config --global` probe traps and the openrsync `--rsync-path` corollary: [`docs/development.md#toolchain-resolution-in-a-non-login-shell`](docs/development.md#toolchain-resolution-in-a-non-login-shell).
 
 ## Searching gitignored files
 
