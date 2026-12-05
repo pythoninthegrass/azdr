@@ -5,20 +5,19 @@
 1. Read this `AGENTS.md` before investigating or changing the project, including after resuming or compacting
    context. Open work lives in the Backlog.md project in `backlog/` (`backlog task list`, `backlog task create`);
    `HANDOFF.md` is the historical log, not the task ledger.
-2. **`Documentation/CODE_INDEX.md` is the official, mandatory index** of the C# scripts, their methods, the
-   Python tools and the asset folders. Search it for one word to locate the file responsible before opening
-   several scripts. Then perform the Graphify query required by the workspace AGENTS. Do not load the whole index.
+2. Before opening several scripts to find the one responsible for a feature, perform the Graphify query required
+   by the workspace AGENTS.
 
 ## Where things are
 
 | Need | File |
 |---|---|
 | Full rules, workspace map, and the history of every system (why it is the way it is) | `docs/development.md` (long: search it, don't read it all) |
-| Which script owns a feature (one line per file + its methods) | `Documentation/CODE_INDEX.md` (generated: `python Tools/build_code_index.py`) |
+| Which script owns a feature | Graphify query (see the workspace AGENTS) |
 | Open tasks and work in progress | Backlog.md project in `backlog/` (CLI: `backlog task list`, `backlog task create`) |
 | Historical log: what was tried, where it stopped, offsets, evidence | `HANDOFF.md` |
-| Topic notes (tower, town residents, render, WebGL...) | `Documentation/*.md` |
-| HD monster art and its color variants (enemy/fire/water/wind from ONE sheet) | `Documentation/MonsterHDColorVariants.md` |
+| Topic notes (tower, town residents, render, WebGL...) | `documentation/*.md` |
+| HD monster art and its color variants (enemy/fire/water/wind from ONE sheet) | `documentation/MonsterHDColorVariants.md` |
 
 ## Golden rules (short version of `docs/development.md`)
 
