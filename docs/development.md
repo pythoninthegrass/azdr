@@ -155,6 +155,13 @@ Central code: `Scripts/AssetMode.cs` (+ `TowerGameController.AssetMode.cs`, whic
 - `recompile` reports the error and warning counts; `console status` gives the Console ground truth (`compilationFailed`, `consoleErrors`, `consoleWarnings`). `unity close` exits without saving.
 - Opening the project imports the worktree as it is. Compare `git status --porcelain` before and after, so the import does not silently regenerate deleted `.meta` files or rewrite assets.
 
+### Task runner (`taskfile.yml`)
+
+- The repo root carries a lowercase `taskfile.yml` (go-task discovers it; it is the second-priority name after `Taskfile.yml`) plus the `re:` namespace in `taskfiles/re.yml`. Conventions follow the sibling `azure_dreams_recomp` and `megabonk_mods` repos: mise shims first on PATH, `set: [e, u, pipefail]`, dotenv `.env` (`.env.example` documents the overrides), a `desc`/`summary` per task, and `check` as the sequential gate.
+- Unity workflow: `task recompile` (compile check; opens a windowless Editor only when none is running and closes the one it opened), `task test` (EditMode; exit 2 plus exactly the 13-failure baseline is green, so read the results XML), `task build TAG=<tag>` (WebGL export through the Web profile into `Build/WebGL-<TAG>/`), `task editor:open` / `task editor:close`, and `task check` (recompile + test).
+- Reverse engineering: `task re:layout -- <container>/<row-id>` and `task re:find -- <pattern>` search the decomp checkout (`DECOMP_DIR`, default `../azure-dreams-decomp`; `re:find` also greps the `config/names.tsv` rename ledger), while `task re:disasm` / `task re:decompile` delegate to the sibling `azure_dreams_recomp` repo (`RECOMP_DIR`), which owns the Ghidra project, symbols and scripts — nothing is duplicated here.
+- Python: `.tool-versions` pins python, ruff, task and uv through mise, and `pyproject.toml` declares the tools/ dependency baseline (numpy, pillow), so `uv run tools/<script>.py` resolves it reproducibly; the bare mise python has neither installed.
+
 ## Interior doors, pool and monster deaths
 
 - Exit of each interior = blue mat with an arrow (texture page 149, UV ~0.25,0.63) on the front wall. Centers in `RetailInteriorDoors` (KohHome.cs); Koh spawns 2 houses inward (`InteriorDoorInward`). The pool is the exception: the mat sits on the top edge of the platform and Koh enters downward (+z).

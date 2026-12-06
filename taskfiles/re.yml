@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3.0"
+
+vars:
+  # Sibling checkouts relative to this repo's root; override DECOMP_DIR or
+  # RECOMP_DIR in .env or the environment. The decomp is the first lookup
+  # for anything original (AGENTS.md golden rule); see
+  # docs/DecompilationReference.md.
+  DECOMP: '{{.DECOMP_DIR | default "../azure-dreams-decomp"}}'
+  RECOMP: '{{.RECOMP_DIR | default "../azure_dreams_recomp"}}'
+
+tasks:
+  _require-decomp:
+    internal: true
+    desc: "Fail with the clone hint when the decompilation checkout is missing"
+    cmds:
+      - |
+        if [ ! -d "{{.DECOMP}}" ]; then
+          echo "{{.DECOMP}} not found. Get it with: git clone https://github.com/thingstuffs/azure-dreams-decomp.git {{.DECOMP}}" >&2
+          exit 1
+        fi
+
+  _require-recomp:
+    internal: true
+    desc: "Fail with the clone hint when the psxrecomp sibling checkout is missing"
+    cmds:
+      - |
+        if [ ! -d "{{.RECOMP}}" ]; then
+          echo "{{.RECOMP}} not found; that repo owns the Ghidra project these tasks delegate to. Clone it with: git clone git@github.com:pythoninthegrass/azure_dreams_recomp.git {{.RECOMP}}" >&2
+          exit 1
+        fi
+
+  layout:
+    desc: "Resolve a decomp row ID to its source file, e.g. task re:layout -- town/func_8008D54C"
+    summary: |
+      Usage: task re:layout -- <container>/<row-id>
+
+      Thin wrapper over the decomp's tools/source_layout.py, run from the
+      decomp repo root. Stable row IDs retain disc-container and address
+      identity, so this works without the disc.
+    deps: [_require-decomp]
+    cmds:
+      - (cd "{{.DECOMP}}" && python3 tools/source_layout.py path {{.CLI_ARGS}})
+
+  find:
+    desc: "Search the decomp C, headers and rename ledger for a symbol, e.g. task re:find -- update_actor_proximity_flag"
+    summary: |
+      Usage: task re:find -- <pattern>
+
+      Greps src/, include/ and config/names.tsv together. names.tsv is the
+      rename ledger: when a cited function or file no longer resolves, an
+      upstream accuracy pass renamed or moved it and the ledger records the
+      change with its evidence.
+    deps: [_require-decomp]
+    cmds:
+      - rg -n --max-count 40 "{{.CLI_ARGS}}" "{{.DECOMP}}/src" "{{.DECOMP}}/include" "{{.DECOMP}}/config/names.tsv"
+
+  disasm:
+    desc: "Ghidra disassembly by hex VA, delegated to the sibling psxrecomp repo that owns the Ghidra project, e.g. task re:disasm -- 80033930,8004d6c8"
+    summary: |
+      Usage: task re:disasm -- <va>[,<va>...]
+
+      Delegates to `task re:disasm` in ../azure_dreams_recomp (override with
+      RECOMP_DIR), which owns the imported Ghidra project, symbols.toml and
+      the helper scripts; nothing is duplicated here. The Ghidra MCP server
+      holds an exclusive project lock while connected, so disconnect it
+      before delegating.
+    deps: [_require-recomp]
+    cmds:
+      - task --dir "{{.RECOMP}}" re:disasm -- {{.CLI_ARGS}}
+
+  decompile:
+    desc: "Ghidra decompilation into that repo's analysis tree, delegated, e.g. task re:decompile -- 8004d0ac"
+    summary: |
+      Usage: task re:decompile -- [<va>[,<va>...]]
+
+      With no argument decompiles every function into the sibling repo's
+      analysis tree. Delegates to `task re:decompile` in ../azure_dreams_recomp
+      (override with RECOMP_DIR); see task re:disasm for the lock caveat.
+    deps: [_require-recomp]
+    cmds:
+      - task --dir "{{.RECOMP}}" re:decompile -- {{.CLI_ARGS}}

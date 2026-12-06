@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3.0"
+
+set: ["e", "u", "pipefail"]
+shopt: ["globstar"]
+
+dotenv: [".env"]
+
+env:
+  PATH: "$HOME/.local/share/mise/shims:{{.PATH}}"
+
+includes:
+  re: taskfiles/re.yml
+
+tasks:
+  default:
+    desc: "List available tasks"
+    cmds:
+      - task --list
+
+  editor:open:
+    desc: "Open the project in a windowless batchmode Editor (never enters Play mode, so it never writes the owner's saves); Unity Hub must be running for the license check"
+    summary: |
+      Usage: task editor:open
+
+      Same invocation as the "Compile check and builds with the Unity CLI"
+      flow in docs/development.md. Keep the Editor open across several
+      recompiles to skip the launch; close it with task editor:close.
+    cmds:
+      - unity projects open "$PWD" --batchmode --until-ready --timeout 900 --format json
+
+  editor:close:
+    desc: "Close the running Editor without saving"
+    cmds:
+      - unity close "$PWD" --format json
+
+  recompile:
+    desc: "Compile check: recompile against a running Editor, or open a windowless one, recompile, and close it again if this task opened it"
+    summary: |
+      Usage: task recompile
+
+      `unity recompile` only talks to a running Editor; with none it returns
+      EDITOR_NOT_RUNNING, so the task opens a windowless batchmode Editor
+      first and closes it afterwards. A windowless Editor never enters Play
+      mode and so never writes the owner's PlayerPrefs. `recompile` reports
+      the error and warning counts. Compare `git status --porcelain` before
+      and after: the import can silently regenerate deleted .meta files.
+    cmds:
+      - |
+        rc=0
+        out="$(unity recompile --project-path "$PWD" --timeout 600 --format json 2>&1)" || rc=$?
+        if echo "$out" | rg -q EDITOR_NOT_RUNNING; then
+          unity projects open "$PWD" --batchmode --until-ready --timeout 900 --format json
+          rc=0
+          out="$(unity recompile --project-path "$PWD" --timeout 600 --format json 2>&1)" || rc=$?
+          unity close "$PWD" --format json || true
+        fi
+        echo "$out"
+        exit $rc
+
+  test:
+    desc: "Run the EditMode suite in a self-spawned Editor; green is exactly the 13 documented baseline failures of 265, so read the results XML, not just the exit code"
+    summary: |
+      Usage: task test
+             task test TAG=verify-20261206
+             task test -- --filter FamiliarTurnSequenceTests
+
+      `unity test` spawns its own Editor instance and refuses to run while
+      one is open (task editor:close first, or wait for your own to be shut
+      down). The results XML lands in Logs/editmode-<TAG>.xml (Logs/ is
+      gitignored). The CLI exits 2 whenever any test fails, and the baseline
+      on main is exactly 13 failures of 265 (docs/development.md); a run is
+      green when its failures are exactly that set. Everything after -- is
+      passed through to `unity test`.
+    vars:
+      TAG: '{{.TAG | default (now | date "20060102-150405")}}'
+    cmds:
+      - unity test --mode EditMode --output "Logs/editmode-{{.TAG}}.xml" --timeout 1500 {{.CLI_ARGS}}
+
+  build:
+    desc: "Build the WebGL export with the Web build profile into Build/WebGL-<TAG> (TAG defaults to a timestamp); the build log lands in Logs/webgl-<TAG>.log"
+    summary: |
+      Usage: task build
+             task build TAG=worker-151624
+
+      Unity Hub must be running for the license check. The Web profile
+      (Assets/Settings/Build Profiles/Web.asset) defines the target and the
+      WebOptimizer settings. Gameplay validation runs against this export,
+      never against Play mode on the owner machine. Everything after -- is
+      passed through to `unity build`.
+    vars:
+      TAG: '{{.TAG | default (now | date "20060102-150405")}}'
+    cmds:
+      - unity build --profile "Assets/Settings/Build Profiles/Web.asset" --output "Build/WebGL-{{.TAG}}" --log-file "Logs/webgl-{{.TAG}}.log" {{.CLI_ARGS}}
+
+  check:
+    desc: "Compile check plus the EditMode suite, in sequence; non-zero exit on any failure"
+    summary: |
+      Usage: task check
+
+      Note: if an Editor is still open when the test step starts, `unity
+      test` refuses to run; the recompile step only closes the windowless
+      Editor it opened itself.
+    cmds:
+      - task: recompile
+      - task: test

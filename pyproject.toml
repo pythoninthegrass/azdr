@@ -1,0 +1,9 @@
+[project]
+name = "azure-dreams-tools"
+version = "0.1.0"
+description = "Dependency baseline for the Python helpers under tools/ and ArtExperiments/ (asset extraction, HD art pipelines); run them with uv run tools/<script>.py"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.0",
+    "pillow>=10.0",
+]
