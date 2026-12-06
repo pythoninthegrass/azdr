@@ -69,7 +69,7 @@ The catalog gives Nyuel/Battnel `likesEggs=3`, whereas the guide lists 50. Prese
 
 Additional owner-supplied references: [Jjukil Fusion FAQ and AD Maths, with searchable index](references/README.md). Archived for consultation; importing these documents does not certify or change runtime mechanics.
 
-## Native overlay findings (2026-12-01, decomp C under `azure-dreams-decomp-master/src/dungeon`)
+## Native overlay findings (2026-12-01, decomp C under `azure-dreams-decomp/src/dungeon`)
 
 Source: `actor/select_creature_action_and_target.c`, `actor/state/roll_actor_flag_once.c`, `monster/{golem,tyrant,killer,stealth}/*`, `actor/spell_resource_ids_g01008.c`. MP: native values are raw units (256 = 1 MP). Implemented 2026-12-01 in `TowerGameController.MonsterSpecials.cs` (wild AI and familiar commands) with the provisional values listed below; the table is the verified spec.
 

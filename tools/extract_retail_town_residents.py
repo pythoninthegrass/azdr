@@ -26,7 +26,7 @@ from extract_town_character_packages import EXPECTED_TOWN_SHA, sha256
 
 ROOT = HERE.parents[1]
 PKG = ROOT / "extracted_assets/reimagined_pipeline/TownCharacterPackages"
-SYMBOLS = ROOT / "azure-dreams-decomp-master/include/script_symbols.h"
+SYMBOLS = ROOT / "azure-dreams-decomp/include/script_symbols.h"
 BASE = 0x8007D760
 REGISTER_JAL = 0x0C030C14
 EXCLUDE = {1, 2, 7, 8, 9, 10, 11, 12, 13, 17, 29, 51, 81, 75, 76, 77, 78}  # Koh, Kewne, heroines, Beldo, angel, unresolved, horses

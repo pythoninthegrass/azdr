@@ -8,7 +8,7 @@ Outputs (Assets/AzureDreams/Resources/Tower/Retail/):
   floor_variants.bytes     byte 0x40 of each floor's spawn table (sector 0x3F5E + floor): the texture variant.
   tiles_<set>.png/.bytes   texture atlas per texture set: one 256x256 cell per (tpage, clut) the tileset uses.
                            .bytes: 'ADT1', u16 count, count * (u16 tpage, u16 clut, u16 flags).
-  backdrop_NN.png          128x128 backdrop texture of package NN (create_default_state_object / D_800DEF90).
+  backdrop_NN.png          128x128 backdrop texture of package NN (create_circular_segment_object / D_800DEF90).
 
 Sources: generate.c (setup_run_and_load_track, load_dungeon_layout, load_floor_spawn_tables),
 engine/graphics/run_image_load_commands.c, dungeon/actor/depth_strip_projection_g00337.c.

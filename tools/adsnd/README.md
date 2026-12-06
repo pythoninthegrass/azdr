@@ -4,7 +4,7 @@ A trilha do Azure Dreams (PS1) não existe como áudio no CD. Cada música é um
 (contêiner `KCET → TSDB → KDT2 → "KDT "`), tocada em tempo real pelo driver de som do jogo no SPU, com os
 instrumentos de um banco **VAB** da Sony. As faixas do disco em `STR/` são só vozes e vinhetas.
 
-`adsnd.c` reimplementa o driver a partir do decomp (`azure-dreams-decomp-master/src/engine/audio/sequence`)
+`adsnd.c` reimplementa o driver a partir do decomp (`azure-dreams-decomp/src/engine/audio/sequence`)
 e um SPU (ADPCM com flags de loop, ADSR de hardware, afinação, volume/pan, envio de reverb).
 
 ## Fatos que valem lembrar

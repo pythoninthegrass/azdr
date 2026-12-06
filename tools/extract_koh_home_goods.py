@@ -3,7 +3,7 @@
 Sources (nothing here is drawn by hand):
   AzureDreams_3D_models/ad_model_building_0{1,2,3}_koh_house_*.3dm  RAM + VRAM captures of the three houses
   Azure Dreams.bin                                                 wallpaper texture sets (absolute disc sectors)
-  azure-dreams-decomp-master                                       town_map_mod_yorozu_item, draw_lit_mesh,
+  azure-dreams-decomp                                       town_map_mod_yorozu_item, draw_lit_mesh,
                                                                    scene_load_variant_texture_set
 
 Outputs (Assets/AzureDreams/Resources/Town/Home):

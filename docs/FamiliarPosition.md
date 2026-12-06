@@ -8,9 +8,9 @@ Normal following aims at the chosen cell after Koh moves. Existing pathfinding c
 
 ## Original sources
 
-- `azure-dreams-decomp-master/src/dungeon/menu/select.c`, `update_selection_menu_animation`: 3x3 terrain grid, separate collar selections, center/other selection skipped, confirmation sound `0x503`.
-- `azure-dreams-decomp-master/src/dungeon/player/set_familiar_formation_offset.c`: formation direction stored at actor offset `0x45`.
-- `azure-dreams-decomp-master/src/dungeon/actor/movement_path_g00371.c`: target direction combines the stored offset with Koh's facing and targets a neighboring tile.
+- `azure-dreams-decomp/src/dungeon/menu/select.c`, `update_selection_menu_animation`: 3x3 terrain grid, separate collar selections, center/other selection skipped, confirmation sound `0x503`.
+- `azure-dreams-decomp/src/dungeon/player/set_familiar_formation_offset.c`: formation direction stored at actor offset `0x45`.
+- `azure-dreams-decomp/src/dungeon/actor/movement_path_g00371.c`: target direction combines the stored offset with Koh's facing and targets a neighboring tile.
 - Existing extracted red/blue collar icons and the shared window design are reused; sounds use `RetailSfx.Cursor`, `Confirm` (`0x503`) and `Cancel`.
 
 ## Arrival on another floor

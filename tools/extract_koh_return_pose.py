@@ -9,7 +9,7 @@ from PIL import Image
 workspace = Path(__file__).resolve().parents[2]
 sys.path[:0] = [
     str(workspace / 'extracted_assets/verified_decode'),
-    str(workspace / 'azure-dreams-decomp-master/tools/decoded'),
+    str(workspace / 'azure-dreams-decomp/tools/decoded'),
 ]
 from extract_verified_sprites import color, parse_metadata
 from lz import decode

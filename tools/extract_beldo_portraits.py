@@ -5,7 +5,7 @@ from pathlib import Path
 import sys,struct,json,hashlib,uuid
 from PIL import Image
 P=Path(__file__).resolve().parents[1];W=P.parent
-sys.path.insert(0,str(W/'azure-dreams-decomp-master/tools/decoded'))
+sys.path.insert(0,str(W/'azure-dreams-decomp/tools/decoded'))
 from lz import decode
 OUT=P/'Assets/StreamingAssets/Media/Portraits/Dialogue'
 def main():

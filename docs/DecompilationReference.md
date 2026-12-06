@@ -1,12 +1,13 @@
 # Decompilation Reference (upstream source of truth)
 
-Actionable reference for the C reconstruction of the original game that this project treats as the authority for "original" behavior. It exists because AGENTS.md and docs/development.md make `../azure-dreams-decomp-master/` the first lookup for anything original, and older notes still cite that name.
+Actionable reference for the C reconstruction of the original game that this project treats as the authority for "original" behavior. It exists because AGENTS.md and docs/development.md make `../azure-dreams-decomp/` the first lookup for anything original.
 
 ## What and where
 
 - Upstream repository: <https://github.com/thingstuffs/azure-dreams-decomp>
+- No local clone? Get one with: `git clone https://github.com/thingstuffs/azure-dreams-decomp.git ~/git/azure-dreams-decomp`
 - Local checkout: `~/git/azure-dreams-decomp`, which is `../azure-dreams-decomp` relative to this repo's root.
-- The folder name `azure-dreams-decomp-master` cited in AGENTS.md, docs/development.md and several topic docs no longer exists on this machine. Treat `../azure-dreams-decomp` as the canonical path; the paths inside the tree (`src/...`, `include/...`, `docs/...`) are unchanged, only the top folder was renamed.
+- The folder name `azure-dreams-decomp-master` that older notes cite no longer exists; every citation in this repo was updated to `../azure-dreams-decomp` on 2026-12-06. Paths inside the tree (`src/...`, `include/...`, `docs/...`) are unchanged, only the top folder was renamed.
 - Local HEAD at the time of writing: `07134436a` (2026-12-05). The repo's own `STATUS.md` is generated from its ledger by `tools/status.py`; read it there for live numbers instead of trusting this doc.
 
 ## What it is
@@ -15,10 +16,11 @@ A readable C reconstruction of *Azure Dreams* for PlayStation, NTSC-U (`SLUS_006
 
 ## Why this project uses it
 
-The golden rule in AGENTS.md: "original" means extracted from the source, never invented, and the decomp is the first lookup. It is the authority for original logic — combat formulas, leveling, familiars, items, dungeon and floor generation, monster behavior and spawn tables, town events, trap rooms, text codings. Two standing caveats:
+The golden rule in AGENTS.md: "original" means extracted from the source, never invented, and the decomp is the first lookup. It is the authority for original logic — combat formulas, leveling, familiars, items, dungeon and floor generation, monster behavior and spawn tables, town events, trap rooms, text codings. Standing caveats:
 
 - Function and data names are evidence-backed reconstructions, not recovered original identifiers. Cite them as "the decomp names this X", never as the retail symbol.
 - Values this repo marked provisional (TASK-006: invisibility duration, berserk x1.3, psyched-up x1.5, rocket punch formula, Killer forced crit) are exactly what the decomp can resolve: find the code, read the value, cite the file and function, then update the doc and the task.
+- Upstream renames functions and moves files as its accuracy passes land (r121 renamed `create_default_state_object` to `create_circular_segment_object` and moved `depth_strip_projection_g00337.c` up to `src/dungeon/actor/`). When a citation stops resolving, look the old name up in the upstream `config/names.tsv`, which records every rename with its evidence.
 
 ## How to navigate it
 

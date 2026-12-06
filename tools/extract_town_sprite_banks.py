@@ -18,7 +18,7 @@ from PIL import Image, ImageOps
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parents[1]
 sys.path[:0] = [str(WORKSPACE / "extracted_assets/verified_decode"),
-                str(WORKSPACE / "azure-dreams-decomp-master/tools/decoded")]
+                str(WORKSPACE / "azure-dreams-decomp/tools/decoded")]
 
 from extract_verified_sprites import color, detile_4bpp, parse_metadata
 from lz import decode as decode_lz

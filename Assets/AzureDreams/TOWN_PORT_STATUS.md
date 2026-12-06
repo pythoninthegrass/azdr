@@ -176,7 +176,7 @@ The decompilation documents these event subfiles as loading into
 | `0x2D9800` | `0x1000` bytes | Header word is `0x0F`; it is not proven to be an actor ID. The first command is `CALL_NATIVE` (`0x4C`) to `0x8001E98C`, followed by page-break/end. Decoded text covers a monster-tamer encounter, familiar recruitment choices, and a tower tutorial. Scene 0x2AB800's event table at `0x8001C1AC` loads this subfile into `0x8001DCD0`. | The native routine's branch/flag effects, actor/object placement, choice-result wiring, and required story flags. |
 
 The offsets are corroborated by
-`../../../azure-dreams-decomp-master/docs/evidence/town_prototypes_run7/owner_audit.md`
+`../../../azure-dreams-decomp/docs/evidence/town_prototypes_run7/owner_audit.md`
 and the authenticated row-base records for `town_ovl_2d3f0c` and
 `town_ovl_2da5e4`. The text itself uses fullwidth Shift-JIS glyphs with
 interleaved bytecode; scanning decoded strings alone is not enough to bind

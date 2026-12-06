@@ -21,7 +21,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parents[1]
-sys.path[:0] = [str(HERE), str(WORKSPACE / "azure-dreams-decomp-master/tools/decoded")]
+sys.path[:0] = [str(HERE), str(WORKSPACE / "azure-dreams-decomp/tools/decoded")]
 
 from lz import decode as decode_lz
 from psx_disc import DiscImage

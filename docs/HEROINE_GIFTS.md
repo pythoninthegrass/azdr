@@ -4,7 +4,7 @@ Interact with Nico, Selfi, Fur, Mia, Patty, Vivian or Cherrl while holding an in
 
 ## Original evidence
 
-- `azure-dreams-decomp-master/src/town/event/item_query_checks_g01145.c`: `get_group_record_table_entry`, `filter_entry_by_kind`, `classify_listed_entry_type`, `classify_item_check_result`, and the clamped counter increment.
+- `azure-dreams-decomp/src/town/event/item_query_checks_g01145.c`: `get_group_record_table_entry`, `filter_entry_by_kind`, `classify_listed_entry_type`, `classify_item_check_result`, and the clamped counter increment.
 - TOWN overlay RAM `0x800D1038`: seven response-matrix pointers. Each matrix contains 16 script pointers, starting at `0x800D0E78`.
 - `0x800D1054`: recipient group IDs 11, 7, 9, 10, 8, 12, 13 (Nico, Selfi, Fur, Mia, Patty, Vivian, Cherrl).
 - `0x800D1064`: their existing love flags. Quarrel flags 4602/4603 and Mia flags 1274/1275 also affect response selection.

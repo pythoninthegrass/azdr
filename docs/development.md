@@ -11,7 +11,8 @@ with redesigned graphics and media.
 When the user asks for something **original** (text, rule, table, stats, position, timing, sound, sprite),
 **do not invent**: search the extracted sources, in this order:
 
-1. `../azure-dreams-decomp-master/` — **C** reconstruction of the game code (`src/`, `include/`, `docs/`, `tools/`).
+1. `../azure-dreams-decomp/` — **C** reconstruction of the game code (`src/`, `include/`, `docs/`, `tools/`).
+   Remote: https://github.com/thingstuffs/azure-dreams-decomp; navigation and lookup notes in docs/DecompilationReference.md.
    It is the logic reference: formulas, tables, AI, events, state machines.
 2. `../extracted_assets/` — data and graphics already extracted from the disc (textures, VRAM, audio, models, `azure_main/items_and_spells.json` etc.).
 3. Disc folders at the root: `../MAIN`, `../TOWN`, `../DUNGEON`, `../STR`, `../STRT`, `../SLUS_006.14`.
@@ -41,7 +42,7 @@ from the disc or the decompilation.
 |---|---|---|
 | `Azure Dreams Reimagined/` | **This Unity project** (git repository) | yes — this is where the code is written |
 | `_Redesigned assets/` | **New** art/media (Genus, Portraits, item_icons, music) | yes — source of the redesigned assets |
-| `azure-dreams-decomp-master/` | C decompilation | yes — original logic reference |
+| `azure-dreams-decomp/` | C decompilation | yes — original logic reference |
 | `extracted_assets/` | Output of the extractors (raw) | yes — original data reference |
 | `extracted_assets/reimagined_pipeline/` | Intermediates of the `tools/` scripts (old `Extracted/` of the project) | via tools only |
 | `AzureDreams/` | Pure C# core (`AzureDreams.Core`) compiled to `Assets/Plugins/AzureDreams.Core.dll` | via `tools/sync_core.py` |
@@ -697,7 +698,7 @@ library project `AzureDreams/AzureDreams.Core/Combat.cs` (compiled
 into `AzureDreams.Core.dll`, referenced as a plugin by Unity). That
 file is itself a commented line-by-line translation of the
 decomp function `resolve_attack_damage_and_effects`
-(`azure-dreams-decomp-master/src/dungeon/effect/screen/change.c`, definition
+(`azure-dreams-decomp/src/dungeon/effect/screen/change.c`, definition
 at line 271) and of `prepare_directional_attack` (same file, line 626).
 
 ### What was checked and matches the original exactly
@@ -3167,7 +3168,7 @@ Offline52water/atlasfingerprints,seams,alpha,unchangedHDregionspassed. Editor26a
 
 ## 2026-12-01 — Positioning and decision AI for monsters and familiars
 Request: make the behavior as close as possible to the original; familiars got lost when Koh walked diagonally and enemies did not attack diagonally.
-Sources: `azure-dreams-decomp-master` (`update_actor_proximity_flag`, `select_creature_action_and_target`, `choose_best_eligible_entry`, `choose_usable_ability_or_attack`, `check_diagonal_side_height`, `choose_and_step_actor_path`, `select_actor_route_target`, `get_rounded_facing_and_rounding_flag`).
+Sources: `azure-dreams-decomp` (`update_actor_proximity_flag`, `select_creature_action_and_target`, `choose_best_eligible_entry`, `choose_usable_ability_or_attack`, `check_diagonal_side_height`, `choose_and_step_actor_path`, `select_actor_route_target`, `get_rounded_facing_and_rounding_flag`).
 - Causes: Manhattan distance (a diagonal counted as 2) in contact, in attack and in pursuit; the Core's turn solver blocked diagonals next to a non-walkable block (only Koh was exempt).
 - New `TowerGameController.ActorAI.cs`: distance in squares (Chebyshev), perception with hysteresis (regains it in the same room or at less than 3; loses it from 6 outside the room), a hit in the 8 directions (height lower than 2 blocks, no wall beside the diagonal), step loop 0/±45/±90/±135/180, door-to-door and along-corridor route, target choice (same room; in a corridor only a neighbor), open corners only during `ResolveTurn`.
 - AI values in the original (mapping inferred from the menu texts and the `switch`): 0 aggressive, 1 direct, 2 magic support, 3 follow, 4 stand still.

@@ -18,7 +18,7 @@ It reuses the GPU upload decoder in `extract_town_character_packages.py`.
   `0x800CCB0C`, `0x800CCB6C`, `0x800CCBD0`. The common dispatcher subtracts
   22 from private action IDs. These are the developer symbols
   `SSTP_VIVIAN_TURN_R_INIT` (22), `TURN_L_INIT` (23), `DANCE_A_INIT` (24),
-  `DANCE_B_INIT` (25) in `azure-dreams-decomp-master/include/script_symbols.h`.
+  `DANCE_B_INIT` (25) in `azure-dreams-decomp/include/script_symbols.h`.
 - Selector **6**, LBA **6752**, 30 sectors, supplies the two original CLUTs:
   `0x76C0` (head) and `0x76C1` (body), at VRAM word `(0,475)` and `(16,475)`.
 - Selector **1**, LBA **6782**, 21 sectors, supplies the 4bpp pieces at VRAM

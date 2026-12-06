@@ -34,7 +34,7 @@ invalidate the directional rectangles. Regenerate these copies with
 `tools/build_arcade_children.py` (Pillow).
 No high-resolution portrait images were changed.
 
-Gameplay references in `../azure-dreams-decomp-master/src/town/minigame/`:
+Gameplay references in `../azure-dreams-decomp/src/town/minigame/`:
 
 - `initialize_mogura_minigame.c`: initial count 30 and a four-entry pattern.
 - `object/advance_object_spawning_displays_high.c`: rotating spawn pattern and

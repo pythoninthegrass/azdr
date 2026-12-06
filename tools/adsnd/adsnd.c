@@ -5,7 +5,7 @@
  * container) played at run time by the game's sound driver through the PlayStation SPU, using the
  * instruments of a Sony VAB bank. This program re-implements both halves:
  *
- *   Sequencer — follows the decompiled driver (azure-dreams-decomp-master/src/engine/audio/sequence):
+ *   Sequencer — follows the decompiled driver (azure-dreams-decomp/src/engine/audio/sequence):
  *     initialize_audio_sequence_tracks, audio_tick_sequence_tracks, audio_read_compact_sequence_event,
  *     audio_dispatch_midi_event, audio_apply_channel_control, apply_tone_parameter_command,
  *     start_channel_note, audio_sequence_note_off, audio_compute_voice_stereo_volumes,

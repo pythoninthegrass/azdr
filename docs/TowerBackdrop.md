@@ -1,6 +1,6 @@
 # Tower backdrop: retail correction
 
-Evidence: `azure-dreams-decomp-master/src/dungeon/actor/state/advance_object_phase_counters.c`, `create_default_state_object.c`, and `depth_strip_projection_g00337.c`; the raw DUNGEON.BIN instruction at `0x800AFCA4` is `lbu ...,6(...)`, confirming that the angle consumes the low byte of the phase counter. Eight texture records at resident address `0x800DEF90` confirm alternating 32x64 half-quads in a 128x128 page.
+Evidence: `azure-dreams-decomp/src/dungeon/actor/state/advance_object_phase_counters.c`, `create_circular_segment_object.c` (renamed from `create_default_state_object`), and `src/dungeon/actor/depth_strip_projection_g00337.c`; the raw DUNGEON.BIN instruction at `0x800AFCA4` is `lbu ...,6(...)`, confirming that the angle consumes the low byte of the phase counter. Eight texture records at resident address `0x800DEF90` confirm alternating 32x64 half-quads in a 128x128 page.
 
 - Normal angular counter: +2 per 30 Hz tick, or 5.2734375 degrees/second (4096 angular units/turn). Beldo: +4, or 10.546875 degrees/second. Low-byte wrapping is seamless because the texture pattern repeats after two 0x80 segments.
 - Normal vertical phase does not move. Second-tower mode advances vertical phase by 0x40 modulo 0x1C00, without spinning.
