@@ -4,12 +4,12 @@ title: Regenerate rom_monster_sprites from the disc
 status: To Do
 assignee: []
 created_date: '2026-12-06 20:40'
-updated_date: '2026-12-06 20:40'
+updated_date: '2026-12-06 22:57'
 labels:
   - tooling
   - extraction
 dependencies:
-  - TASK-023
+  - TASK-022
 references:
   - docs/MonsterRomSprites.md
 priority: medium
@@ -33,7 +33,13 @@ Tier 3a. tools/extract_monster_sprites.py (in-repo) reads DUNGEON/DUNGEON.BIN ou
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The export produces 46 species with manifest under extracted_assets/rom_monster_sprites from the raw BIN
+- [x] #1 The export produces 46 species with manifest under extracted_assets/rom_monster_sprites from the raw BIN
 - [ ] #2 check_arachne_hd.py runs against the regenerated data as a spot check
-- [ ] #3 No Assets/ change: the runtime atlases stay untouched and --install is not run
+- [x] #3 No Assets/ change: the runtime atlases stay untouched and --install is not run
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-06: Ran tools/extract_monster_sprites.py against the retail BIN (DUNGEON.BIN SHA-256 verified): 46 species, 7,602 poses, manifest and contact sheet in ../extracted_assets/rom_monster_sprites; --install not run, Assets/ untouched. AC #2 is blocked: tools/check_arachne_hd.py needs ArtExperiments/ArachneHD/FullSheet-v1/source-map.json and Validation/ArachneHD/gpu-result.json, which are not on this machine. Blocked on TASK-022 (restore the sibling data workspaces).
+<!-- SECTION:NOTES:END -->
