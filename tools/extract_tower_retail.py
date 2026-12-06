@@ -13,7 +13,6 @@ Outputs (Assets/AzureDreams/Resources/Tower/Retail/):
 Sources: generate.c (setup_run_and_load_track, load_dungeon_layout, load_floor_spawn_tables),
 engine/graphics/run_image_load_commands.c, dungeon/actor/depth_strip_projection_g00337.c.
 """
-import importlib.util
 import json
 import struct
 from pathlib import Path
@@ -22,6 +21,7 @@ import numpy as np
 from PIL import Image
 
 from psx_disc import disc_container
+from verified_decode import verify_container_reports as lz
 
 PROJECT = Path(__file__).resolve().parents[1]
 WORKSPACE = PROJECT.parent
@@ -29,9 +29,6 @@ OUT = PROJECT / "Assets/AzureDreams/Resources/Tower/Retail"
 DUNGEON = disc_container(PROJECT, "DUNGEON/DUNGEON.BIN").read_bytes()
 EXE = disc_container(PROJECT, "SLUS_006.14").read_bytes()
 DUNGEON_LBA = 12310
-spec = importlib.util.spec_from_file_location("vlz", WORKSPACE / "extracted_assets/verified_decode/verify_container_reports.py")
-lz = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(lz)
 
 
 def exe(va, n):

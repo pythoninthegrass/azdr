@@ -1,13 +1,13 @@
 """Recover a Town geometry resource using the original resident lookup and chunk loader."""
 import argparse
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 import struct
 
 from psx_disc import DiscImage
 from extract_town_selection_table import EXPECTED_SHA256
+from verified_decode.verify_container_reports import decode_lz
 
 PROJECT = Path(__file__).resolve().parents[1]
 WORKSPACE = PROJECT.parent
@@ -48,10 +48,6 @@ def recover(disc_path, type_index, output):
     if not 0 < chunks <= 64 or not 0 < lists <= 16384 or not 0 < first_sectors <= 511:
         raise ValueError('Invalid geometry load metadata')
 
-    spec = importlib.util.spec_from_file_location('verified_container_decode',
-        WORKSPACE / 'extracted_assets/verified_decode/verify_container_reports.py')
-    decoder = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(decoder)
     parts = []
     chunk_reports = []
     # runtime_load_packed_resource_chunks advances the LBA by 0x10 each time,
@@ -63,7 +59,7 @@ def recover(disc_path, type_index, output):
         source_offset = (lba - town_entry['lba']) * 2048
         if source_offset < 0 or raw != town[source_offset:source_offset + len(raw)]:
             raise ValueError('Geometry chunk differs from the authenticated Town file')
-        decoded, consumed = decoder.decode_lz(raw)
+        decoded, consumed = decode_lz(raw)
         parts.append(decoded)
         chunk_reports.append(dict(lba=lba, sectors=sectors, town_file_offset=hex(source_offset),
                                   input_bytes_consumed=consumed, decoded_bytes=len(decoded),

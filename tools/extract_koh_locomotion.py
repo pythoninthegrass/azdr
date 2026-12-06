@@ -6,15 +6,11 @@ import sys
 
 from PIL import Image
 from psx_disc import disc_container
+from verified_decode.extract_verified_sprites import color, parse_metadata
+from verified_decode.verify_container_reports import decode_lz as decode
 
 project = Path(__file__).resolve().parents[1]
 workspace = project.parent
-sys.path[:0] = [
-    str(workspace / 'extracted_assets/verified_decode'),
-    str(workspace / 'azure-dreams-decomp/tools/decoded'),
-]
-from extract_verified_sprites import color, parse_metadata
-from lz import decode
 
 BANK_OFFSET = 0x4DB800
 CELL = 64

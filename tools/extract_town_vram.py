@@ -1,12 +1,12 @@
 """Reconstruct the VRAM writes made by scene_load_variant_texture_set."""
 import argparse
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 import struct
 from psx_disc import DiscImage
 from extract_town_selection_table import EXPECTED_SHA256
+from verified_decode.verify_container_reports import decode_lz
 
 PROJECT = Path(__file__).resolve().parents[1]
 WORKSPACE = PROJECT.parent
@@ -21,9 +21,6 @@ def recover(disc_path, variant, output):
     if hashlib.sha256(town).hexdigest() != EXPECTED_SHA256:
         raise ValueError('Unrecognized Town image')
     base = struct.unpack_from('<I', exe, 24)[0]
-    spec = importlib.util.spec_from_file_location('verified_lz', WORKSPACE / 'extracted_assets/verified_decode/verify_container_reports.py')
-    decoder = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(decoder)
     vram = bytearray(1024 * 512 * 2)
     written = bytearray(1024 * 512)
     reports = []
@@ -56,7 +53,7 @@ def recover(disc_path, variant, output):
             flags = w
             if cmd in (1, 5):
                 if cmd == 1:
-                    data, consumed = decoder.decode_lz(data)
+                    data, consumed = decode_lz(data)
                 rect = (x, y, w, h)
                 upload(*rect, data)
             elif cmd in (2, 6, 7, 8):

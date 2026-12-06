@@ -23,6 +23,7 @@ from PIL import Image
 import extract_monster_sprites as monsters
 import render_trap_sfx as sfx
 from psx_disc import disc_container
+from verified_decode.verify_container_reports import decode_lz
 
 BANK = 0x904800
 SYMBOL_CHAIN, SYMBOL_PAGE = 0x941F30, 0x942000
@@ -228,14 +229,9 @@ def export_boss(dungeon, output):
     print(f"Boss.png {size}x{size}, {len(frames)} poses, ground y={ground - ORIGIN[1]}")
 
 
-def export_symbol(dungeon, output, root):
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(
-        "containers", root / "extracted_assets/verified_decode/verify_container_reports.py")
-    containers = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(containers)
+def export_symbol(dungeon, output):
     page_data = dungeon[SYMBOL_PAGE:SYMBOL_PAGE + 0x1000]
-    pixels = containers.decode_lz(page_data[0x44:])[0]
+    pixels, _ = decode_lz(page_data[0x44:])
     palette = struct.unpack_from("<16H", page_data, 0x24)
     page = Image.new("RGBA", (128, 128))
     page.putdata([colour(palette[pixels[y * 64 + x // 2] >> 4 if x & 1 else pixels[y * 64 + x // 2] & 15])
@@ -274,7 +270,7 @@ def main():
     resources = project / "Assets/AzureDreams/Resources"
     output = resources / "Tower/Retail/Beldo"
     export_boss(dungeon, output)
-    export_symbol(dungeon, output, args.root if args.root is not None else project.parent)
+    export_symbol(dungeon, output)
     export_sound(project, args.root, resources / "Sfx/Retail")
 
 

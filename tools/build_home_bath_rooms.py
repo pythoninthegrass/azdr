@@ -15,7 +15,6 @@ The face chains are exported whole; the culling walk runs at runtime.
 
 Usage: python3 tools/build_home_bath_rooms.py   (from the Unity project folder)
 """
-import importlib.util
 import io
 import json
 import struct
@@ -24,6 +23,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from psx_disc import disc_container
+from verified_decode.verify_container_reports import decode_lz
 
 UNITY = Path(__file__).resolve().parents[1]
 ROOT = UNITY.parent
@@ -40,14 +40,6 @@ TYPE_BANK = {37: (0x6FC000, 3), 35: (0x701800, 7), 33: (0x718800, 3)}
 COMMON_BANKS = ((0x234000, 10), (0x87C000, 57), (0x898800, 22))
 
 BACKGROUND_PAGE, BACKGROUND_CLUT = 0x2D, 0x75C1  # empty-cell quads
-
-
-def load_lz():
-    path = ROOT / 'extracted_assets/verified_decode/verify_container_reports.py'
-    spec = importlib.util.spec_from_file_location('container_reports', path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.decode_lz
 
 
 def build_vram(town, geometry_type, decode_lz):
@@ -281,7 +273,6 @@ def export(level, geometry_type, town, layout, decode_lz):
 def main():
     town = disc_container(UNITY, 'TOWN/TOWN.BIN').read_bytes()
     layout = (RETAIL / 'town_layout_bank.bytes').read_bytes()
-    decode_lz = load_lz()
     for level, geometry_type in enumerate(LEVELS):
         export(level, geometry_type, town, layout, decode_lz)
 

@@ -6,17 +6,13 @@ eight 16x32 frames at 0x800DE258: TPAGE 0x1B, CLUT 0x7DCD,
 UV (64,64)..(112,96), two 30-Hz ticks per frame. No painted replacement.
 Uses only Python's standard library and the existing verified LZ decoder.
 """
-import importlib.util
 import struct
 import zlib
 from pathlib import Path
 from psx_disc import disc_container
+from verified_decode import verify_container_reports as lz
 
 PROJECT = Path(__file__).resolve().parents[1]
-ROOT = PROJECT.parent
-spec = importlib.util.spec_from_file_location('vlz', ROOT/'extracted_assets/verified_decode/verify_container_reports.py')
-lz = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(lz)
 disc = disc_container(PROJECT, 'DUNGEON/DUNGEON.BIN').read_bytes()
 exe = disc_container(PROJECT, 'SLUS_006.14').read_bytes()
 vram = bytearray(1024*512*2)
