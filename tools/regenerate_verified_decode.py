@@ -65,8 +65,8 @@ def exe_slice(exe: bytes, va: int, count: int) -> bytes:
     return exe[offset:offset + count]
 
 
-def decode_type29(dungeon: bytes, exe: bytes) -> tuple[dict, bytes, bytes]:
-    """Decode the type-0x29 stream two ways and return the verification record, payload, and raw blob."""
+def decode_type29(dungeon: bytes, exe: bytes) -> tuple[dict, bytes]:
+    """Decode the type-0x29 stream two ways and return the verification record and payload."""
     record = struct.unpack("<I", exe_slice(exe, 0x8006E7F0 + 0x29 * 4, 4))[0]
     desc, chunks, count, off8, offA, offC, offE = struct.unpack("<IHH4H", exe_slice(exe, record, 16))
     packed, lba = struct.unpack("<II", exe_slice(exe, desc, 8))
@@ -80,7 +80,6 @@ def decode_type29(dungeon: bytes, exe: bytes) -> tuple[dict, bytes, bytes]:
     direct, consumed = decode_lz(dungeon[file_offset:], 0x200000)
     if bytes(chained) != direct:
         raise ValueError("Chained and direct type-0x29 decodes differ")
-    blob = struct.pack("<4sHHIIIII", b"ADG1", count, 0, off8 * 4, offA * 4, offC * 4, offE * 4, len(direct)) + direct
     verification = dict(
         decoded_bytes=len(direct),
         decoded_sha256=sha(direct),
@@ -97,15 +96,15 @@ def decode_type29(dungeon: bytes, exe: bytes) -> tuple[dict, bytes, bytes]:
         exe_packed_descriptor_va=f"0x{desc:X}",
         adg1=dict(count=count, faces=off8 * 4, vertices=offA * 4, normals=offC * 4, aux=offE * 4),
     )
-    return verification, bytes(direct), blob
+    return verification, bytes(direct)
 
 
-def write_reports(out_root: Path, manifest: dict, verification: dict, blob: bytes, payload: bytes) -> None:
+def write_reports(out_root: Path, manifest: dict, verification: dict, payload: bytes) -> None:
     sprites = out_root / "sprites"
     report_dir = out_root / "report_verification"
     report_dir.mkdir(parents=True, exist_ok=True)
     (sprites / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    (report_dir / "floor_tileset_type29_decoded.bin").write_bytes(blob)
+    (report_dir / "floor_tileset_type29_decoded.bin").write_bytes(payload)
     parent = dict(
         regenerated="2026-12-06",
         purpose="Reproducible verification for the type-0x29 floor tileset decode.",
@@ -135,11 +134,11 @@ def write_reports(out_root: Path, manifest: dict, verification: dict, blob: byte
         f"{verification['compressed_bytes_consumed']} bytes and decoded to {verification['decoded_bytes']} bytes.\n\n"
         f"- Decoded payload SHA-256: `{verification['decoded_sha256']}` (matches the historically reported "
         f"46,951-byte decode recorded in docs/VerifiedDecodeReconstruction.md).\n"
-        f"- Raw blob with the ADG1 header: `report_verification/floor_tileset_type29_decoded.bin` "
-        f"({len(blob)} bytes = 28-byte header + payload; header count {verification['adg1']['count']}, "
+        f"- Bare payload: `report_verification/floor_tileset_type29_decoded.bin` ({len(payload)} bytes, no header). "
+        f"The ADG1 header values are recorded in `parent_verified_report.json` (count {verification['adg1']['count']}, "
         f"faces {verification['adg1']['faces']}, vertices {verification['adg1']['vertices']}, "
-        f"normals {verification['adg1']['normals']}, aux {verification['adg1']['aux']}). The same header and "
-        f"payload appear in the checked-in Assets/AzureDreams/Resources/Tower/Retail/geometry_29.bytes.\n"
+        f"normals {verification['adg1']['normals']}, aux {verification['adg1']['aux']}); the checked-in "
+        f"Assets/AzureDreams/Resources/Tower/Retail/geometry_29.bytes is a 28-byte ADG1 header followed by this payload.\n"
         f"- Reproducible verification: `report_verification/parent_verified_report.json`.\n\n"
         "Not established by this decode: mesh export, texture binding, or floor rendering (unchanged from "
         "docs/PsxRenderIntegration.md). The tower extractor consumes the same stream through the executable "
@@ -156,7 +155,7 @@ def write_reports(out_root: Path, manifest: dict, verification: dict, blob: byte
         "atlas_indices.png (detiled 4bpp 256x256), and clut_rgb555_le.bin (256 little-endian RGB555/STP words).\n"
         "- `sprites/manifest.json`: the import list. The PsxRender bridge imports exactly these resources "
         "and never the quarantine (resources 047, 048, 051-054 are excluded by design).\n"
-        "- `report_verification/`: the type-0x29 floor tileset blob and its reproducible verification.\n"
+        "- `report_verification/`: the type-0x29 floor tileset payload and its reproducible verification.\n"
         "- `kcet_report.md`, `geometry_report.md`: classification reports; the KCET one is historical.\n\n"
         f"Sprite source: DUNGEON/DUNGEON.BIN (SHA-256 {manifest['source']['dungeon_sha256']}); "
         f"SLUS_006.14 (SHA-256 {manifest['source']['exe_sha256']}).\n",
@@ -178,7 +177,7 @@ def main() -> None:
         path = PROJECT / "Assets/AzureDreams/Sprites/DungeonCreatures" / f"resource_{species:03d}"
         if path.is_dir():
             entries.append(export_resource(dungeon, species, args.output / "sprites"))
-    verification, payload, blob = decode_type29(dungeon, exe)
+    verification, payload = decode_type29(dungeon, exe)
     if (verification["decoded_bytes"], verification["decoded_sha256"]) != (46951, TYPE29_SHA):
         raise ValueError(f"Type-0x29 decode does not match the recorded decode: {verification}")
     manifest = dict(
@@ -192,7 +191,7 @@ def main() -> None:
         type29=dict(report="report_verification/parent_verified_report.json",
                     decoded_sha256=verification["decoded_sha256"], decoded_bytes=verification["decoded_bytes"]),
     )
-    write_reports(args.output, manifest, verification, blob, payload)
+    write_reports(args.output, manifest, verification, payload)
     print(f"{len(entries)} resources exported under {args.output}/sprites")
     print(f"type-0x29: {verification['decoded_bytes']} bytes, {verification['compressed_bytes_consumed']} consumed, "
           f"sha256 {verification['decoded_sha256'][:16]}...")

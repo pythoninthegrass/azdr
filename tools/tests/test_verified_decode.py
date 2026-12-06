@@ -1,10 +1,12 @@
 import struct
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verified_decode.extract_verified_sprites import color, detile_4bpp, parse_metadata
+from regenerate_verified_decode import write_reports
 from verified_decode.verify_container_reports import decode_lz
 
 
@@ -67,3 +69,18 @@ class VerifiedDecodeTests(unittest.TestCase):
         bank[72] &= 0x7F
         with self.assertRaisesRegex(ValueError, "Unterminated"):
             parse_metadata(bank)
+
+    def test_type29_report_file_is_the_bare_payload(self):
+        payload = bytes(range(251)) * 3
+        verification = dict(
+            source_file_offset_hex="0x7E4000", source_lba=1, chunks=1, compressed_bytes_consumed=2,
+            decoded_bytes=len(payload), decoded_sha256="00",
+            adg1=dict(count=1, faces=2, vertices=3, normals=4, aux=5),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "sprites").mkdir()
+            write_reports(out, dict(source=dict(dungeon_sha256="00", exe_sha256="00")), verification, payload)
+            written = (out / "report_verification" / "floor_tileset_type29_decoded.bin").read_bytes()
+        self.assertEqual(written, payload)
+
