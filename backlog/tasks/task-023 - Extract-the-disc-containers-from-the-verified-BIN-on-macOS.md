@@ -1,11 +1,11 @@
 ---
 id: TASK-023
 title: Extract the disc containers from the verified BIN on macOS
-status: In Progress
+status: Done
 assignee:
   - Assistant
 created_date: '2026-12-06 20:40'
-updated_date: '2026-12-06 21:11'
+updated_date: '2026-12-06 21:15'
 labels:
   - tooling
   - extraction
@@ -27,9 +27,9 @@ Tier 1. Put SLUS_006.14, TOWN/TOWN.BIN, DUNGEON/DUNGEON.BIN, MAIN/MAIN.BIN, and 
 <!-- DOD:BEGIN -->
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Acceptance Criteria
@@ -71,4 +71,14 @@ The EditMode XML has 265 results: 250 passed, 13 failed, and two inconclusive. T
 The normal Git checkout later finished fetching all pinned submodules. It built successfully and produced five byte-identical extracted files, confirming the documented primary route. Default sound extraction also rendered theater cue 700 and tower cue 806 to a temporary directory.
 
 Checked the Unity editor log for compiler warnings; none appeared. Git sees only the `.tools/disc/.gitkeep` marker and ignores all five installed containers. The decomp worktree has no tracked changes.
+
+The implementation was committed as `bf8474481` with only `.tools/disc/.gitkeep` tracked under the local tools tree. The WebGL build succeeded and the isolated Chrome smoke test rendered the intro with no browser console errors. Compressed Wasm and data returned HTTP 200 and the title videos returned HTTP 206. Stopped both isolated services after the check.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Restored the five verified NTSC-U containers into the Reimagined checkout's gitignored `.tools/disc/` and kept `.tools/disc/.gitkeep` as the only tracked file there. Built pinned and patched arm64 dumpsxiso on macOS. All five container SHA-1 values and both required SHA-256 values matched. Updated the extractor defaults to prefer repo-local containers while keeping explicit path arguments and historical sources usable. Documented the build and extraction steps in `docs/DecompilationReference.md` and recorded evidence in `Validation/DiscContainersMacOS/checks.md`.
+
+Two Python regression tests passed; the town selection report and sound renders worked through their default CLI paths. Unity EditMode matched the exact 13-test baseline, and the CLI-built WebGL export rendered the intro in an isolated browser smoke test without browser console errors.
+<!-- SECTION:FINAL_SUMMARY:END -->
