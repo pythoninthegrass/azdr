@@ -4,7 +4,7 @@ title: Restore the community raw-sources folder
 status: To Do
 assignee: []
 created_date: '2026-12-06 20:40'
-updated_date: '2026-12-06 20:40'
+updated_date: '2026-12-06 23:18'
 labels:
   - tooling
   - community
@@ -35,6 +35,12 @@ Tier 3c. ~/git/community/ held the raw community references read on 2026-11-04 (
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The five committed source documents are present in ~/git/community/ with SHA-256s matching source_manifest.json
-- [ ] #2 The sprite PNG pack is restored with hashes matching sprite_inventory.json or documented as unavailable with the reason
-- [ ] #3 index_community_references.py and read_community_sources.py run against the restored folder
+- [x] #2 The sprite PNG pack is restored with hashes matching sprite_inventory.json or documented as unavailable with the reason
+- [x] #3 index_community_references.py and read_community_sources.py run against the restored folder
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Restored ~/git/community/ from hash-verified committed bytes only (tools/restore_community_sources.py, commit d66ab1d4b). AC1 partial: the ODS, both PDFs, and the five root PNGs (guy.png, kewne.png, koh-walking-animation.png, monsters.png, monsters2.png) are present with SHA-256 and size matching source_manifest.json; the Thundercleese Items List MHTML is withheld because its committed bytes (519,581 bytes, 48eb478f...) have never matched the manifest record (531,817 bytes, f7a592a0...) in any commit of either repository - decision 1 in DECISIONS-028.md. AC2 partial: 2,658 of the 4,414 inventory frames restored, every file hash-verified against sprite_inventory.json (0 mismatches); the other 1,756 frames exist only as hashes with no source URL in HANDOFF.md, docs/SpritersResourceAssets.md, sprite_inventory.json, git history, or anywhere on this machine - documented as unavailable, decision 2 in DECISIONS-028.md. AC3 met: read_community_sources.py and index_community_references.py ran exit 0 against the restored folder (plus extract_skrybe_mechanics.py and index_quest_objectives.py, exit 0); all tracked files under docs/community and Assets/AzureDreams/Data/Community byte-identical afterwards except the one SkrybeMechanics.json rewrite, reverted. integrate_community_assets.py not run: writes into Assets/ and needs ad_state_display/, azure_dreams_3d_models/, azure_main/ which do not exist on this machine (decision 3). Evidence: Validation/CommunityRestore/ (checks.md, restored_files.sha256, scratch logs). No Assets/ changes, no Unity, no Play mode.
+<!-- SECTION:NOTES:END -->
