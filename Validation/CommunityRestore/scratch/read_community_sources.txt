@@ -1,0 +1,71 @@
+SHEET Girlfriends rows 42
+[{'row': 1, 'cells': [{'column': 1, 'text': 'Day', 'repeat': 1}, {'column': 2, 'text': 'Location', 'repeat': 1}, {'column': 3, 'text': 'Nico', 'repeat': 1}, {'column': 4, 'text': 'Selfi', 'repeat': 1}, {'column': 5, 'text': 'Fur', 'repeat': 1}, {'column': 8, 'text': 'Patty', 'repeat': 1}, {'column': 9, 'text': 'Vivian', 'repeat': 1}, {'column': 11, 'text': 'Mia', 'repeat': 1}, {'column': 12, 'text': 'Cherrl', 'repeat': 1}, {'column': 14, 'text': 'Temple, Alley & Casino\n[Casino can also be built in Vivian story]', 'repeat': 1}, {'column': 15, 'text': 'Circuit', 'repeat': 1}, {'column': 16, 'text': 'Arcade', 'repeat': 1}, {'column': 17, 'text': 'Gym', 'repeat': 1}, {'column': 18, 'text': 'Windmills', 'repeat': 1}], 'repeat': 1}, {'row': 2, 'cells': [{'column': 5, 'text': 'Path 1', 'repeat': 1}, {'column': 6, 'text': 'Path 2', 'repeat': 1}, {'column': 7, 'text': 'Path 3', 'repeat': 1}, {'column': 9, 'text': 'Path 1', 'repeat': 1}, {'column': 10, 'text': 'Path 2', 'repeat': 1}, {'column': 12, 'text': 'Path 1', 'repeat': 1}, {'column': 13, 'text': 'Path 2', 'repeat': 1}], 'repeat': 1}, {'row': 3, 'cells': [{'column': 1, 'text': '0', 'repeat': 1}, {'column': 2, 'text': 'Town', 'repeat': 1}, {'column': 3, 'text': "Go to Nico's House and talk to her dad. Nico will show up and talk about culture.", 'repeat': 1}, {'column': 5, 'text': 'Go to Fur Store and buy/sell any item.\n[STEP 0]', 
+SHEET Buildings score rows 17
+[{'row': 1, 'cells': [{'column': 1, 'text': 'Building ID', 'repeat': 1}, {'column': 2, 'text': 'Building ID hex', 'repeat': 1}, {'column': 3, 'text': 'Name', 'repeat': 1}, {'column': 4, 'text': 'Score', 'repeat': 1}], 'repeat': 1}, {'row': 2, 'cells': [{'column': 1, 'text': '2', 'repeat': 1}, {'column': 2, 'text': '0x02', 'repeat': 1}, {'column': 3, 'text': "Koh's house LV 1", 'repeat': 1}, {'column': 4, 'text': '1', 'repeat': 1}, {'column': 6, 'text': 'Total score is just sum of all the buildings that you built.', 'repeat': 1}], 'repeat': 1}, {'row': 3, 'cells': [{'column': 1, 'text': '3', 'repeat': 1}, {'column': 2, 'text': '0x03', 'repeat': 1}, {'column': 3, 'text': "Koh's house LV 2", 'repeat': 1}, {'column': 4, 'text': '2', 'repeat': 1}, {'column': 6, 'text': 'In practice, every upgrade gives you +1 to score.', 'repeat': 1}], 'repeat': 1}]
+SHEET Notes rows 2
+[{'row': 1, 'cells': [{'column': 1, 'text': '#', 'repeat': 1}, {'column': 2, 'text': 'Name', 'repeat': 1}, {'column': 3, 'text': 'Note', 'repeat': 1}], 'repeat': 1}, {'row': 2, 'cells': [{'column': 1, 'text': '1', 'repeat': 1}, {'column': 2, 'text': 'Game fountain donation glitch', 'repeat': 1}, {'column': 3, 'text': 'Donating more than you have still counts towards the target, as if you and Ghosh donated. E.g. If you have less than 1000G and decide to donate 1000G, game will still count a donation of 2001G (Ghosh matches your donation plus 1G). Fountain is built when total donations are at least 3000G after you make a donation which you can afford. If you make donations total go to 3000G+ without actually donating and leave town, Nico will not spawn anymore in Town and you will NOT be able to build Fountain. But if you have less than 1000G, you can donate 1000G twice and then immediately (without leaving town) donate 1G. That is enough to build Fountain and can be done in one day, rather than normal at least 2 days.', 'repeat': 1}], 'repeat': 1}]
+SHEET History log rows 3
+[{'row': 1, 'cells': [{'column': 1, 'text': 'Version', 'repeat': 1}, {'column': 2, 'text': 'Log', 'repeat': 1}], 'repeat': 1}, {'row': 2, 'cells': [{'column': 1, 'text': '0.1', 'repeat': 1}, {'column': 2, 'text': 'Initial version', 'repeat': 1}], 'repeat': 1}, {'row': 3, 'cells': [{'column': 1, 'text': '0.2', 'repeat': 1}, {'column': 2, 'text': 'Added the rest of building upgrades and quests.\nFixed a mistake where Carpented was called Blacksmith.', 'repeat': 1}], 'repeat': 1}]
+Baldwin's Enemy Monster Compendium - Google Planilhas.pdf pages 16
+Notes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                           1F
+
+
+Noise                   Pulunpa               Troll, Hammer
+
+
+Wind                      Water                      Fire
+Level 1                   Level 1                   Level 2
+                                  HP: 9                        HP: 8                        HP: 13
+                                 MP: 70                       MP: 40                        MP: 60
+                                 ATK: 6                        ATK: 4                       ATK: 5
+                                 DEF: 5                        DEF: 4                       DEF: 6
+                            Seal spell ability
+                                Seal proof
+
+             
+JustDevin's Azure Dreams Stuff - Google Planilhas.pdf pages 6
+                                                                   Source: https://adrando.com/guide/
+  Monster       Type    Special Diet     Abilities     Spell     Spell+ [1]    Trait      HP [2]      MP        ATK      DEF      Luck   Lift Push  Evolves
+Arachne        Water   -                            DeMirror                Strength+ [   9  162    70        6   171    5  158    70                Ashra
+Ashra          Water   -                            DeMirror                Strength+ [
+                                                                   Source: https://adrando.com/guide/
+  Monster       Type    Special Diet     Abilities      Spell    Spell+ [1]     Trait     HP [2]      MP        ATK       DEF     Luck   Lift Push   Evolves
+Naplass         Fire    -              Sleep [35]                 Rise      HP+ [36]     11   211   80         6  171    6   180    60
+Noise           Wind    -              Flute [37]                 LoSleep   SpellProof    9   150   70    
+GUIDE 12977 Azure Dreams (for Playstation)
+Game mechanics guide v1.0
+6/24/2017
+by Skrybe (skrybezero@yahoo.com)
+
+This guide may be reproduced freely, without permission.
+
+---
+
+At the time I am writing this, Azure Dreams is just short of twenty years old.
+So why write a guide for a game from nearly two decades ago, that already has
+a small handful of solid, comprehensive FAQs and guides?  Because, despite
+its age, there is still a lot about Azure Dreams that isn't known.  No
+English language sources have really dug into the workings of the game, and
+the game itself can be very opaque about many of its mech

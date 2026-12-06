@@ -1,0 +1,2 @@
+{'building_scores': 16, 'event_cells': 139, 'pngs': 2663, 'animation_groups': 906, 'monster_ids': 46, 'noncontiguous': 274}
+Town score records: [('0x02', "Koh's house LV 1", 1), ('0x03', "Koh's house LV 2", 2), ('0x05', 'Founain', 1), ('0x06', 'Casino', 1), ('0x07', 'Library', 1), ('0x08', 'Gym', 1), ('0x09', 'Arcade', 1), ('0x0a', 'Racetrack', 1), ('0x0b', 'Theater', 1), ('0x0c', 'Alley', 1), ('0x10', 'Hospital', 1), ('0x12', 'Temple', 1), ('0x26', 'Monster hut LV 1', 1), ('0x27', 'Monster hut LV 2', 2), ('0x28', 'Monster hut LV 3', 2), ('0x29', 'Monster hut LV 4', 3)]

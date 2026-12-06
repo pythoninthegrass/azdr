@@ -1,0 +1,11 @@
+FAIL: committed copy of Azure Dreams - Items List - PlayStation - By Thundercleese - GameFAQs.mhtml does not match the manifest (48eb478ff3d04b40530dd04b9c26ea37f863669f3083787812ddf341c3c65afa)
+already present: AzureDreams_GameObjectives.ods
+already present: Baldwin's Enemy Monster Compendium - Google Planilhas.pdf
+already present: JustDevin's Azure Dreams Stuff - Google Planilhas.pdf
+already present: guy.png
+already present: kewne.png
+already present: koh-walking-animation.png
+already present: monsters.png
+already present: monsters2.png
+init-commit frames processed: 2658
+counts: {'restored': 0, 'already present': 2666}
