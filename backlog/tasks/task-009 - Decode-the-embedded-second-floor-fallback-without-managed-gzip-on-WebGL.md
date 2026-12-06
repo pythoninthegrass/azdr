@@ -4,6 +4,7 @@ title: Decode the embedded second-floor fallback without managed gzip on WebGL
 status: To Do
 assignee: []
 created_date: '2026-12-05 21:30'
+updated_date: '2026-12-06 00:45'
 labels:
   - webgl
   - tower
@@ -24,3 +25,10 @@ TowerFloorManager.ReadEmbeddedSecondFloor (Assets/AzureDreams/Scripts/TowerFloor
 <!-- SECTION:PLAN:BEGIN -->
 Prefer shipping floor_02.bytes through StreamingAssets or Resources so the fallback never runs on WebGL, or precompute the bytes as a plain base64 array. Confirm which, then cover it with an EditMode test that the fallback path does not call System.IO.Compression on WebGL.
 <!-- SECTION:PLAN:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 TowerFloorManager.ReadEmbeddedSecondFloor never calls System.IO.Compression on WebGL (ship floor_02.bytes through StreamingAssets or Resources, or precompute plain base64, per the plan)
+- [ ] #2 An EditMode test covers that the fallback path does not reach System.IO.Compression on WebGL
+- [ ] #3 The fallback still produces a valid second floor when floor_02.bytes is missing on a platform where the decode path works, or the WebGL behavior is documented as unreachable by design
+<!-- AC:END -->
