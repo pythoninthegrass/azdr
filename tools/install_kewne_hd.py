@@ -5,6 +5,7 @@ from pathlib import Path
 from PIL import Image
 import numpy as np
 from normalize_kewne_hd import head_bounds
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
 SOURCE = PROJECT / 'ArtExperiments/KewneSpriteHD/FullSheet-v2-aligned'
@@ -16,7 +17,7 @@ def main():
     metadata = json.loads((SOURCE / 'Kewne-HD-full-8directions.json').read_text())
     poses = json.loads((SOURCE / 'source-map.json').read_text())['used']
     indices = {pose: index for index, pose in enumerate(poses)}
-    native = Image.open(PROJECT.parent / 'extracted_assets/rom_monster_sprites/02_Kewne.png').convert('RGBA')
+    native = Image.open(TOOLS_DATA / 'extracted_assets/rom_monster_sprites/02_Kewne.png').convert('RGBA')
     classic = Image.open(PROJECT / 'Assets/AzureDreams/Sprites/Characters/kewne-locomotion.png').convert('RGBA')
     anchors = []
     for d in range(5):

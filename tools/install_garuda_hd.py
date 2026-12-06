@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 import build_monster_hd_variants as variants
+from workspace_paths import TOOLS_DATA
 
 PROJECT=Path(__file__).resolve().parents[1]
 ROOT=PROJECT/'ArtExperiments/GarudaHD/FullSheet-v1'
@@ -28,7 +29,7 @@ def main():
     for pose,index in [(37,18),(39,23),(40,18)]:cells[pose]=rear[index//5,index%5]
     rest=split(ROOT/'raw/batch-2.png')[0];cells[172]=rest[0,3]
     classic=Image.open(PROJECT/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_29.png').convert('RGBA')
-    native=Image.open(PROJECT.parent/'extracted_assets/rom_monster_sprites/41_Garuda.png').convert('RGBA')
+    native=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/41_Garuda.png').convert('RGBA')
     def box(p):return native.crop((p%16*112,p//16*112,(p%16+1)*112,(p//16+1)*112)).getchannel('A').getbbox()
     (ROOT/'frames').mkdir(exist_ok=True);frames={};atlas=Image.new('RGBA',(3840,3072));rects=[]
     for i,p in enumerate(poses):

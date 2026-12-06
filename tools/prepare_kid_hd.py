@@ -2,8 +2,9 @@
 import json
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/KidHD/FullSheet-v1';(R/'raw').mkdir(parents=True,exist_ok=True)
-n=json.loads((P.parent/'extracted_assets/rom_monster_sprites/04_Kid.json').read_text())
+n=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/04_Kid.json').read_text())
 native=[[1,2,3,0,2]]+[[d*6-1,d*6,d*6+1,d*6+2,d*6+3]for d in range(1,5)]
 used=list(range(25))+list(range(100,115))+list(range(200,210))+list(range(300,315))+list(range(400,410))
 def direction(p):return p//5 if p<25 else (p-100)//3 if p<200 else (p-200)//2 if p<300 else (p-300)//3 if p<400 else (p-400)//2
@@ -20,7 +21,7 @@ actions['magic']=[[dict(frame=200+d*2+k,ticks=10)for k in range(2)]for d in rang
 actions['sleep']=[[dict(frame=300+d*3+k,ticks=e['ticks'])for k,e in enumerate(n['animations'][10+d])if e['frame']is not None]for d in range(5)]
 actions['hit']=[[dict(frame=400+d*2+k,ticks=4)for k in range(2)]for d in range(5)]
 actions['defeated']=[[dict(frame=p,ticks=8)for p in [400+d*2,401+d*2,300+d*3,302+d*3]]for d in range(5)]
-im=Image.open(P.parent/'extracted_assets/rom_monster_sprites/04_Kid.png').convert('RGBA');batches=[]
+im=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/04_Kid.png').convert('RGBA');batches=[]
 for b,start in enumerate(range(0,len(used),25)):
  poses=used[start:start+25];out=Image.new('RGBA',(1500,1500))
  for i,p in enumerate(poses):

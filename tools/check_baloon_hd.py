@@ -2,6 +2,7 @@
 import hashlib,json,zipfile
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/BaloonHD/FullSheet-v1'
 source=json.loads((R/'source-map.json').read_text());layout=json.loads((R/'Baloon-HD-complete.json').read_text());atlas=Image.open(R/'Baloon-HD-complete.png')
 for pose in source['used']:
@@ -18,7 +19,7 @@ for a in layout['actions']:
   assert all(0<=f<85 for f in d['frames']);entries+=len(d['frames'])
 gpu=json.loads((P/'Validation/BaloonHD/gpu-result.json').read_text());bounds=[r['bounds']for r in gpu['rows'][:2]]
 assert max(abs(a-b)for a,b in zip(*bounds))<=1,bounds
-paths=[P.parent/'extracted_assets/rom_monster_sprites/25_Baloon.png',P.parent/'extracted_assets/rom_monster_sprites/25_Baloon.json',P/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_19.png']
+paths=[TOOLS_DATA/'extracted_assets/rom_monster_sprites/25_Baloon.png',TOOLS_DATA/'extracted_assets/rom_monster_sprites/25_Baloon.json',P/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_19.png']
 result=dict(poses=85,rectangles=90,sequenceEntries=entries,alphaAndBounds=True,classicHdBounds=bounds,sourceSha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest()for p in paths})
 (R/'validation.json').write_text(json.dumps(result,indent=2))
 with zipfile.ZipFile(R/'Baloon-HD-complete.zip','w',zipfile.ZIP_DEFLATED)as z:

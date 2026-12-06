@@ -15,6 +15,7 @@ from extract_town_character_packages import (
 )
 from extract_retail_town_residents import Town, render
 from repair_resident_grounding import repair_bank
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
 JOBS = {'YoungNico': (11, 0x4EECC, 0x800D6DF8, 0x800D6E00),
@@ -24,8 +25,8 @@ CELL, OX, OY = 96, 48, 64
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--disc', type=Path, default=PROJECT.parent / 'Azure Dreams.bin')
-    parser.add_argument('--output', type=Path, default=PROJECT.parent / 'extracted_assets/reimagined_pipeline/PrologueChildren')
+    parser.add_argument('--disc', type=Path, default=DISC_IMAGE)
+    parser.add_argument('--output', type=Path, default=TOOLS_DATA / 'extracted_assets/reimagined_pipeline/PrologueChildren')
     parser.add_argument('--install', action='store_true')
     parser.add_argument('--guy', action='store_true', help='Extract Guy instead of the children')
     args = parser.parse_args()

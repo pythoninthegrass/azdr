@@ -3,9 +3,10 @@ from pathlib import Path
 import sys,struct,json,re,uuid
 from PIL import Image,ImageOps
 from psx_disc import disc_container
+from workspace_paths import TOOLS_DATA
 
 p=Path(__file__).resolve().parents[1]
-source=p.parent/'extracted_assets/verified_decode/sprites/resource_022'
+source=TOOLS_DATA/'extracted_assets/verified_decode/sprites/resource_022'
 m=json.loads((source/'metadata.json').read_text())
 d=disc_container(p,'DUNGEON/DUNGEON.BIN').read_bytes()
 bank=(0x56d6-12310+21*43)*2048

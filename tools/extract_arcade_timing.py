@@ -2,11 +2,12 @@
 from pathlib import Path
 import struct,json,hashlib,uuid
 from psx_disc import DiscImage, disc_container
-p=Path(__file__).resolve().parents[1];root=p.parent
+from workspace_paths import DISC_IMAGE
+p=Path(__file__).resolve().parents[1]
 town=disc_container(p,'TOWN/TOWN.BIN').read_bytes()
 packed,lba=struct.unpack_from('<II',town,0x800D4740-0x8007D760)
 assert packed&0x7fffff==0x20000
-overlay=DiscImage(root/'Azure Dreams.bin').read_data(lba,packed>>23)
+overlay=DiscImage(DISC_IMAGE).read_data(lba,packed>>23)
 records=[]
 for index in range(20):
     offset=0x6f80+index*40

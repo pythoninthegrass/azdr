@@ -22,9 +22,9 @@ from PIL import Image
 
 from psx_disc import disc_container
 from verified_decode import verify_container_reports as lz
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-WORKSPACE = PROJECT.parent
 OUT = PROJECT / "Assets/AzureDreams/Resources/Tower/Retail"
 DUNGEON = disc_container(PROJECT, "DUNGEON/DUNGEON.BIN").read_bytes()
 EXE = disc_container(PROJECT, "SLUS_006.14").read_bytes()
@@ -369,7 +369,7 @@ def main():
     for package in range(1, 27):
         backdrop(package)
     write_metas()
-    (WORKSPACE / "extracted_assets/tower_research/extract_report.json").write_text(json.dumps(report, indent=1, default=str))
+    (TOOLS_DATA / "extracted_assets/tower_research/extract_report.json").write_text(json.dumps(report, indent=1, default=str))
     print("ok")
 
 

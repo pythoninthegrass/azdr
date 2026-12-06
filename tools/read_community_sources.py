@@ -1,12 +1,13 @@
 from pathlib import Path
 import sys,json,zipfile,xml.etree.ElementTree as ET,hashlib,email.policy,email,re
-ROOT=Path.cwd();sys.path.insert(0,str(ROOT/'.tools/community_readers'))
+from workspace_paths import COMMUNITY, TOOLS_DATA
+ROOT=Path.cwd();sys.path.insert(0,str(TOOLS_DATA/'community_readers'))
 from pypdf import PdfReader
 from bs4 import BeautifulSoup
 from PIL import Image
 out=ROOT/'Azure Dreams Reimagined/docs/community';out.mkdir(parents=True,exist_ok=True)
 manifest=[]
-for f in (ROOT/'community').iterdir():
+for f in (COMMUNITY).iterdir():
  if not f.is_file():continue
  manifest.append(dict(file=f.name,bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
  if f.suffix=='.pdf':

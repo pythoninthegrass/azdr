@@ -6,10 +6,11 @@ import struct,json
 from PIL import Image
 from psx_disc import disc_container
 import extract_vivian_town_sprites as v
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1]
 def main():
- b=disc_container(P,'TOWN/TOWN.BIN',P.parent/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
- vr=(P.parent/'extracted_assets/azure_dreams_3d_models/ad_model_town_min/vram.bin').read_bytes()
+ b=disc_container(P,'TOWN/TOWN.BIN',TOOLS_DATA/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
+ vr=(TOOLS_DATA/'extracted_assets/azure_dreams_3d_models/ad_model_town_min/vram.bin').read_bytes()
  v.CELL=128;v.ORIGIN_X=64;v.ORIGIN_Y=100
  out=P/'Assets/AzureDreams/Resources/Town/AuraBike';out.mkdir(parents=True,exist_ok=True)
  def chain(cp):

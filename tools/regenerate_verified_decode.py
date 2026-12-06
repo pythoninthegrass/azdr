@@ -15,9 +15,9 @@ from PIL import Image  # pyright: ignore[reportMissingImports] -- Pillow is decl
 from psx_disc import disc_container
 from verified_decode.extract_verified_sprites import detile_4bpp, parse_metadata
 from verified_decode.verify_container_reports import decode_lz
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-WORKSPACE = PROJECT.parent
 DUNGEON = disc_container(PROJECT, "DUNGEON/DUNGEON.BIN")
 EXE = disc_container(PROJECT, "SLUS_006.14")
 EXE_SHA = "ae19d8d4bdd2db9a933b1e44d70dd61be670781e441d7cb37da85250a7aed31f"
@@ -164,7 +164,7 @@ def write_reports(out_root: Path, manifest: dict, verification: dict, payload: b
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=WORKSPACE / "extracted_assets/verified_decode")
+    parser.add_argument("--output", type=Path, default=TOOLS_DATA / "extracted_assets/verified_decode")
     args = parser.parse_args()
     dungeon = DUNGEON.read_bytes()
     exe = EXE.read_bytes()

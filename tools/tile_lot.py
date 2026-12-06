@@ -17,11 +17,12 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
 WORKSPACE = PROJECT.parent
 RETAIL = PROJECT / "Assets/AzureDreams/Resources/Town/Retail"
-GEOMETRY = WORKSPACE / "extracted_assets/reimagined_pipeline/TownGeometry/town_geometry_type_0"
+GEOMETRY = TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownGeometry/town_geometry_type_0"
 TILE = 64.0
 
 

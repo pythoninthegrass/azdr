@@ -4,9 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-SOURCE = PROJECT.parent / "community" / "monster_animations"
+SOURCE = TOOLS_DATA / "community" / "monster_animations"
 OUTPUT = PROJECT / "Assets/AzureDreams/Resources/Monsters/Community"
 RETAIL_ACTION_OUTPUT = PROJECT / "Assets/AzureDreams/Resources/Monsters/RetailActions"
 STREAMING_OUTPUT = PROJECT / "Assets/StreamingAssets/Monsters/Community"

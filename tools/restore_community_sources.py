@@ -4,11 +4,12 @@ import hashlib
 import json
 import subprocess
 import sys
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-MAIN_REPO = PROJECT.parent / "azure-dreams-reimagined"
+MAIN_REPO = TOOLS_DATA.parent
 INIT_COMMIT = "2caca86271e1da668050b4f5cd1fe2d4a0d2ad8b"
-COMMUNITY = PROJECT.parent / "community"
+COMMUNITY = TOOLS_DATA / "community"
 SOURCES = PROJECT / "docs/community/sources"
 DOCS = ["Azure Dreams - Items List - PlayStation - By Thundercleese - GameFAQs.mhtml",
         "AzureDreams_GameObjectives.ods",

@@ -2,8 +2,9 @@
 import json
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/GriffonHD/FullSheet-v1';R.mkdir(parents=True,exist_ok=True);(R/'raw').mkdir(exist_ok=True)
-n=json.loads((P.parent/'extracted_assets/rom_monster_sprites/08_Griffon.json').read_text())
+n=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/08_Griffon.json').read_text())
 used=list(range(25))+list(range(55,75))+list(range(75,85,2))+list(range(135,145))
 def seq(i):return [dict(frame=e['frame'],ticks=e['ticks'])for e in n['animations'][i]if e['frame']is not None]
 # Existing retail builder species8 uses attack20, sleep30, magic50 with
@@ -11,7 +12,7 @@ def seq(i):return [dict(frame=e['frame'],ticks=e['ticks'])for e in n['animations
 # of promoting detached/shared spell effects to anatomical body frames.
 actions={name:[seq(start+d)for d in range(5)]for name,start in [('idle',0),('walk',5),('attack',20),('magic',15),('sleep',30),('hit',60)]}
 actions['defeated']=[[dict(frame=136+2*d,ticks=8)]for d in range(5)]
-im=Image.open(P.parent/'extracted_assets/rom_monster_sprites/08_Griffon.png').convert('RGBA');batches=[]
+im=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/08_Griffon.png').convert('RGBA');batches=[]
 for b,start in enumerate(range(0,len(used),25)):
  poses=used[start:start+25];out=Image.new('RGBA',(1500,1500))
  for i in range(25):

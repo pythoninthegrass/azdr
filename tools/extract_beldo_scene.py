@@ -10,9 +10,9 @@ from pathlib import Path
 import array, struct, subprocess, tempfile, wave
 from PIL import Image
 from psx_disc import disc_container
+from workspace_paths import DISC_IMAGE
 
 P = Path(__file__).resolve().parents[1]
-W = P.parent
 OUT = P / "Assets/AzureDreams/Resources/Tower/Retail/Beldo"
 VOICE_LBA = 31452  # STR/Q_GUY_M.STR
 # Voice number: (first sector, last sector, channel, XA file), as written in the script.
@@ -69,7 +69,7 @@ def decode_xa(sectors):
 
 
 def voices():
-    with (W / "Azure Dreams.bin").open("rb") as disc:
+    with (DISC_IMAGE).open("rb") as disc:
         for number, (first, last, channel, file) in VOICES.items():
             sectors = []
             for index in range(first, last + 1, 8):

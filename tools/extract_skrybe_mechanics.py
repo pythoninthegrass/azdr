@@ -7,12 +7,13 @@ import json
 import re
 import sys
 
+from workspace_paths import COMMUNITY, TOOLS_DATA
+
 project = Path(__file__).resolve().parents[1]
-workspace = project.parent
-sys.path.insert(0, str(workspace / ".tools/community_readers"))
+sys.path.insert(0, str(TOOLS_DATA / "community_readers"))
 from bs4 import BeautifulSoup
 
-source = next((workspace / "community").glob("*Skrybezero*.mhtml"))
+source = next(COMMUNITY.glob("*Skrybezero*.mhtml"))
 raw = source.read_bytes()
 archive = BytesParser(policy=policy.default).parsebytes(raw)
 guide = next(pre.get_text() for part in archive.walk()

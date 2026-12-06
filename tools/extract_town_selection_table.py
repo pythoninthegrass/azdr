@@ -6,6 +6,7 @@ from pathlib import Path
 import struct
 
 from psx_disc import disc_container
+from workspace_paths import TOOLS_DATA
 
 EXPECTED_SHA256 = '907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18'
 
@@ -72,7 +73,7 @@ if __name__ == '__main__':
     relative = 'TOWN/TOWN.BIN'
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=disc_container(
-        project, relative, project.parent / 'extracted_assets/files' / relative))
+        project, relative, TOOLS_DATA / 'extracted_assets/files' / relative))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     report = json.dumps(extract(args.source), indent=2) + '\n'

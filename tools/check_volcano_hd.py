@@ -3,10 +3,11 @@ import hashlib,json,zipfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/VolcanoHD/FullSheet-v1'
 O=P/'Assets/AzureDreams/Resources/Reimagined/Monsters/HD'
 for file,sha in json.loads((R/'source-hashes.json').read_text()).items():assert hashlib.sha256(Path(file).read_bytes()).hexdigest()==sha,file
-layout=json.loads((O/'Volcano.json').read_text());source=json.loads((R/'source-map.json').read_text());native=json.loads((P.parent/'extracted_assets/rom_monster_sprites/28_Volcano.json').read_text())
+layout=json.loads((O/'Volcano.json').read_text());source=json.loads((R/'source-map.json').read_text());native=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/28_Volcano.json').read_text())
 atlas=Image.open(O/'Volcano.png');assert atlas.size==(3840,3072)
 assert len(layout['frameRects'])==80
 for p in range(75):

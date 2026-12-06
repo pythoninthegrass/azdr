@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 import build_monster_hd_variants as variants
+from workspace_paths import TOOLS_DATA
 
 PROJECT=Path(__file__).resolve().parents[1]
 ROOT=PROJECT/'ArtExperiments/BarongHD/FullSheet-v1'
@@ -29,7 +30,7 @@ def main():
         cells[801+d*3]=cells[800+d*3].copy();cells[802+d*3]=cells[800+d*3].copy()
         cells[901+d*2]=cells[900+d*2].copy()
     classic=Image.open(PROJECT/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_1f.png').convert('RGBA')
-    native=Image.open(PROJECT.parent/'extracted_assets/rom_monster_sprites/31_Barong.png').convert('RGBA')
+    native=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/31_Barong.png').convert('RGBA')
     def box(p):return native.crop((p%16*96,p//16*96,(p%16+1)*96,(p//16+1)*96)).getchannel('A').getbbox()
     (ROOT/'frames').mkdir(exist_ok=True);frames={};atlas=Image.new('RGBA',(3840,3840));rects=[]
     for i,p in enumerate(poses):

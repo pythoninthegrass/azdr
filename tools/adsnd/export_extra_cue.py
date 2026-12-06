@@ -14,9 +14,11 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import export_classic as ec  # noqa: E402
+from workspace_paths import TOOLS_DATA  # noqa: E402
 
-RENDERS = Path("extracted_assets/music_rendered")
+RENDERS = TOOLS_DATA / "extracted_assets/music_rendered"
 
 
 def main():

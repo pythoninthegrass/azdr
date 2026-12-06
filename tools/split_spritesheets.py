@@ -4,9 +4,10 @@ Split Spriters Resource sprite sheets into individual sprites and copy to Unity.
 import os
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-SRC = PROJECT.parent / 'extracted_assets' / 'spriters_resource'
+SRC = TOOLS_DATA / 'extracted_assets' / 'spriters_resource'
 DST = PROJECT / 'Assets' / 'AzureDreams' / 'SpritersResource'
 
 def split_vertical_strip(path, frame_width, frame_height, prefix, name_pattern=None):

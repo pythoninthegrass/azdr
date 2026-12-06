@@ -20,9 +20,9 @@ from extract_town_character_packages import (
     EXPECTED_SLUS_SHA, EXPECTED_TOWN_SHA, parse_package, rgba, table_entries,
 )
 from psx_disc import DiscImage
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-ROOT = PROJECT.parent
 BASE = 0x8007D760
 CELL, ORIGIN_X, ORIGIN_Y = 64, 32, 56
 TABLES = {
@@ -138,8 +138,8 @@ def write_meta(path: Path, kind: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--disc", type=Path, default=ROOT / "Azure Dreams.bin")
-    parser.add_argument("--output", type=Path, default=ROOT / "extracted_assets/reimagined_pipeline/TownResidents/Vivian")
+    parser.add_argument("--disc", type=Path, default=DISC_IMAGE)
+    parser.add_argument("--output", type=Path, default=TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownResidents/Vivian")
     parser.add_argument("--install", action="store_true", help="Copy the atlas and playback data into Unity; never touches portraits")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)

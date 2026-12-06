@@ -9,11 +9,12 @@ from pathlib import Path
 import struct
 import numpy as np
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-SOURCE = PROJECT.parent / "extracted_assets/reimagined_pipeline/TownGeometry"
-OUTPUT = PROJECT.parent / "extracted_assets/reimagined_pipeline/TownGeometry/meshes"
-CAPTURE_VRAM = PROJECT.parent / "extracted_assets/azure_dreams_3d_models/ad_model_building_01_koh_house_1/vram.bin"
+SOURCE = TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownGeometry"
+OUTPUT = TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownGeometry/meshes"
+CAPTURE_VRAM = TOOLS_DATA / "extracted_assets/azure_dreams_3d_models/ad_model_building_01_koh_house_1/vram.bin"
 MAX_FACES_PER_LIST = 20000
 VRAM_WORDS = 1024 * 512
 _vram = None

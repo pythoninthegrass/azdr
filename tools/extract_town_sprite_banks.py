@@ -16,9 +16,9 @@ from PIL import Image, ImageOps
 from psx_disc import DiscImage
 from verified_decode.extract_verified_sprites import color, detile_4bpp, parse_metadata
 from verified_decode.verify_container_reports import decode_lz
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
 HERE = Path(__file__).resolve().parent
-WORKSPACE = HERE.parents[1]
 
 EXPECTED_TOWN_SHA = "907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18"
 EXPECTED_SLUS_SHA = "ae19d8d4bdd2db9a933b1e44d70dd61be670781e441d7cb37da85250a7aed31f"
@@ -232,9 +232,9 @@ def export_bank(disc: DiscImage, location: dict, output: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--disc", type=Path, default=WORKSPACE / "Azure Dreams.bin")
+    parser.add_argument("--disc", type=Path, default=DISC_IMAGE)
     parser.add_argument("--output", type=Path,
-                        default=WORKSPACE / "extracted_assets/reimagined_pipeline/TownSpriteBanks")
+                        default=TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownSpriteBanks")
     args = parser.parse_args()
     disc = DiscImage(args.disc)
     exe, exe_record = disc.read_file("SLUS_006.14")

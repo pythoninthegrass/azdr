@@ -7,9 +7,10 @@ import wave
 
 from psx_disc import DiscImage
 from extract_retail_sfx import RATE, render
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
 project = Path(__file__).resolve().parents[1]
-town, record = DiscImage(project.parent / 'Azure Dreams.bin').read_file('TOWN/TOWN.BIN')
+town, record = DiscImage(DISC_IMAGE).read_file('TOWN/TOWN.BIN')
 digest = hashlib.sha256(town).hexdigest()
 assert digest == '907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18'
 # Original dialogue starts with script_sound_command (1E), little-endian 0700,
@@ -29,7 +30,7 @@ provenance = dict(source='TOWN/TOWN.BIN', source_sha256=digest, iso_record=recor
                   seconds=len(pcm) / RATE,
                   identification='Birth dialogue explicitly calls 0x700; opening bank 13 tone 0/sample 1 contains the paired vocal cries. Other candidate scene banks were inspected before selection.',
                   renderer='extract_retail_sfx.render: native ADPCM, selected note/pitch and VAB volumes; short release, without full SPU ADSR emulation')
-report = project.parent / 'extracted_assets/reimagined_pipeline/PrologueChildren/BabyCry-source.json'
+report = TOOLS_DATA / 'extracted_assets/reimagined_pipeline/PrologueChildren/BabyCry-source.json'
 report.parent.mkdir(parents=True, exist_ok=True)
 report.write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8')
 print(f'BabyCry: {len(pcm) / RATE:.3f}s mono PCM, native cue {cue:03X}, bank 13')

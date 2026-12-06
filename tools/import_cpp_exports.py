@@ -1,18 +1,19 @@
 from pathlib import Path
 import shutil,json,hashlib,os
+from workspace_paths import TOOLS_DATA
 root=Path.cwd(); project=root/'Azure Dreams Reimagined'; assets=project/'Assets'; target=assets/'AzureDreams'; records=[]
 def copy(src,dst,transform=None):
  dst.parent.mkdir(parents=True,exist_ok=True)
  if transform: dst.write_text(transform(src.read_text()),encoding='utf8')
  else: shutil.copy2(src,dst)
  records.append(dict(source=str(src.relative_to(root)),asset=str(dst.relative_to(project)).replace('\\','/'),sha256=hashlib.sha256(dst.read_bytes()).hexdigest(),adapted=bool(transform)))
-for f in (root/'extracted_assets/ad_resources_dumper').iterdir():
+for f in (TOOLS_DATA/'extracted_assets/ad_resources_dumper').iterdir():
  if not f.is_file(): continue
  if f.name=='town_vram.png': dest=target/'Textures/Extracted/AdResourcesDumper/TownVRAM'/f.name
  elif f.suffix=='.png': dest=target/'Sprites/Portraits/AdResourcesDumper'/('Components' if '_element' in f.stem else 'Frames')/f.name
  else: dest=target/'Data/Extracted/AdResourcesDumper'/f.name
  copy(f,dest)
-source=root/'extracted_assets/virtual_monsbaia'
+source=TOOLS_DATA/'extracted_assets/virtual_monsbaia'
 for f in source.rglob('*'):
  if not f.is_file(): continue
  rel=f.relative_to(source)

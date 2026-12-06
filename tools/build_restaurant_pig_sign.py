@@ -19,11 +19,11 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-WORKSPACE = PROJECT.parent
-GEOMETRY = WORKSPACE / "extracted_assets/reimagined_pipeline/TownGeometry"
-VRAM = WORKSPACE / "extracted_assets/azure_dreams_3d_models/ad_model_town_min/vram.bin"
+GEOMETRY = TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownGeometry"
+VRAM = TOOLS_DATA / "extracted_assets/azure_dreams_3d_models/ad_model_town_min/vram.bin"
 OUTPUT = PROJECT / "Assets/AzureDreams/Resources/Town/Retail/RestaurantSign"
 META_TEMPLATE = (PROJECT / "Assets/AzureDreams/Textures/Town/CapturedScenes/"
                  "ad_model_town_min/textures/page_13_clut_32256.png.meta")

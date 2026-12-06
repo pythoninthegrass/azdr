@@ -23,6 +23,7 @@ from PIL import Image
 import extract_monster_sprites as monsters
 import render_trap_sfx as sfx
 from psx_disc import disc_container
+from workspace_paths import TOOLS_DATA
 from verified_decode.verify_container_reports import decode_lz
 
 BANK = 0x904800
@@ -248,7 +249,7 @@ def export_symbol(dungeon, output):
 def export_sound(project, root, output):
     command = 0x819
     filename, header, body = sfx.BANKS[command >> 8]
-    legacy = (root if root is not None else project.parent) / "extracted_assets/files" / filename
+    legacy = (root if root is not None else TOOLS_DATA) / "extracted_assets/files" / filename
     source = legacy if root is not None else disc_container(project, filename, legacy)
     left, right = sfx.render(command, source.read_bytes(), header, body)
     channels = 1 if left == right else 2

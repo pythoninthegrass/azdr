@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 import build_monster_hd_variants as variants
+from workspace_paths import TOOLS_DATA
 
 PROJECT=Path(__file__).resolve().parents[1]
 ROOT=PROJECT/'ArtExperiments/KidHD/FullSheet-v1'
@@ -24,7 +25,7 @@ def main():
         else:order=[k*5+d for d in range(5)for k in range(3)]+[15+k*5+d for d in range(5)for k in range(2)]
         cells.update({p:grid[order[i]//5,order[i]%5]for i,p in enumerate(batch['poses'])})
     classic=Image.open(PROJECT/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_04.png').convert('RGBA')
-    native=Image.open(PROJECT.parent/'extracted_assets/rom_monster_sprites/04_Kid.png').convert('RGBA')
+    native=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/04_Kid.png').convert('RGBA')
     def box(p):return native.crop((p%16*96,p//16*96,(p%16+1)*96,(p//16+1)*96)).getchannel('A').getbbox()
     (ROOT/'frames').mkdir(exist_ok=True);frames={};atlas=Image.new('RGBA',(3840,3072));rects=[]
     for i,p in enumerate(poses):

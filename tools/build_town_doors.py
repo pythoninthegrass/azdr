@@ -8,6 +8,7 @@ import sys
 import uuid
 
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 
 project = Path(__file__).resolve().parents[1]
 assets = project / "Assets/AzureDreams"
@@ -31,7 +32,7 @@ def write_meta(path, template):
 
 if len(sys.argv) > 1:
     ffmpeg = sys.argv[1]
-    video = project.parent / "community/town.mp4"
+    video = TOOLS_DATA / "community/town.mp4"
     import io
     template = (assets / "Sprites/Characters/Koh/koh-retail-lift.png.meta").read_text()
     template = re.sub(r"(?m)^  spriteMode: \d+", "  spriteMode: 0", template)

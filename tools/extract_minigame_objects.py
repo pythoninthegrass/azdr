@@ -6,8 +6,9 @@ from pathlib import Path
 import json,struct,uuid,sys
 from PIL import Image
 from psx_disc import disc_container
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];W=P.parent
-SRC=W/'extracted_assets/reimagined_pipeline/TownGeometry'
+SRC=TOOLS_DATA/'extracted_assets/reimagined_pipeline/TownGeometry'
 OUT=P/'Assets/AzureDreams/Resources/Town/Minigames'
 JOBS={'GymEmblem':(29,52,'08_gym'),'GymDumbbell':(29,53,'08_gym'), 'SlotLever':(30,44,'2b_casino_1'), 'RouletteWheel':(31,45,'06_casino_2'), 'Roulette6':(31,42,'06_casino_2'),'Roulette3':(31,43,'06_casino_2'),'Roulette2':(31,44,'06_casino_2')}
 def meta(p,texture=False):
@@ -47,7 +48,7 @@ def main():
   m=json.loads((SRC/f'town_geometry_type_{typ}_metadata.json').read_text());d=(SRC/f'town_geometry_type_{typ}.bytes').read_bytes();r=m['region_offsets']
   vs=[struct.unpack_from('<3h',d,r['vertices']+i*8) for i in range(m['vertex_records'])]
   pos=struct.unpack_from('<I',d,r['face_list_pointers']+idx*4)[0];groups={}
-  vram=(W/f'extracted_assets/azure_dreams_3d_models/ad_model_building_{scene}/vram.bin').read_bytes()
+  vram=(TOOLS_DATA/f'extracted_assets/azure_dreams_3d_models/ad_model_building_{scene}/vram.bin').read_bytes()
   count=0
   while pos+24<=r['face_list_pointers']:
    vi=struct.unpack_from('<4H',d,pos);uv0,uv1,n,attr=struct.unpack_from('<4I',d,pos+8)
@@ -78,13 +79,13 @@ def main():
  # The thrown barbell is a native sprite chain, not one of the decorative meshes.
  import extract_vivian_town_sprites as resident
  resident.CELL=128;resident.ORIGIN_X=64;resident.ORIGIN_Y=100
- town=disc_container(P,'TOWN/TOWN.BIN',W/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
- gym_vram=(W/'extracted_assets/azure_dreams_3d_models/ad_model_building_08_gym/vram.bin').read_bytes()
+ town=disc_container(P,'TOWN/TOWN.BIN',TOOLS_DATA/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
+ gym_vram=(TOOLS_DATA/'extracted_assets/azure_dreams_3d_models/ad_model_building_08_gym/vram.bin').read_bytes()
  image=resident.render(resident.read_chain(town,0x800F9B40),gym_vram,bytes([1])*524288)
  path=OUT/'GymBarbell.png';image.crop((32,84,96,108)).save(path);meta(path,True)
  # Casino minigame_pickup_sprite_sources (0x8002445C) references these resident descriptors.
  exe=disc_container(P,'SLUS_006.14').read_bytes()
- vr=(W/'extracted_assets/azure_dreams_3d_models/ad_model_building_06_casino_2/vram.bin').read_bytes()
+ vr=(TOOLS_DATA/'extracted_assets/azure_dreams_3d_models/ad_model_building_06_casino_2/vram.bin').read_bytes()
  for denomination,ptr in enumerate([0x80077BF0,0x80077824,0x80077818]):
   flags,mode,x,y,page,clut,u,t,width,height=struct.unpack_from('<BBbbHH4B',exe,ptr-0x8002d000+0x800)
   assert (width,height)==(16,16)
