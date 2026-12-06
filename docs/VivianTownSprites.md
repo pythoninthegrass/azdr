@@ -56,7 +56,7 @@ source GPU commands; the extractor fails if any are unresolved. It also fails
 on unknown commands, invalid control entries, missing loops or cropped frames.
 
 The full extraction and provenance are saved outside Unity at
-`../extracted_assets/reimagined_pipeline/TownResidents/Vivian/`, including
+`.tools/extracted_assets/reimagined_pipeline/TownResidents/Vivian/`, including
 `manifest.json`, separate frames, palette words and a contact sheet.
 
 ## Runtime integration and regeneration

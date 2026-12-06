@@ -7,7 +7,7 @@ The prologue children now use field sprites assembled directly from the authenti
 | Young Nico, slot 11 | 0x4EECC | 0x800D6DF8 / 0x800D6E00 | 13 |
 | Young Koh, slot 1 | 0x4F134 | 0x800D6E90 / 0x800D6E98 | 8 |
 
-Each bank retains twelve native clips, including the eight-entry timed walking cycle. Repeated side-view direction pointers remain repeated; front/back poses are not invented. Per-frame source commands and package hashes are retained in each JSON. Complete extraction and cycle previews are saved outside Assets at `../extracted_assets/reimagined_pipeline/PrologueChildren`.
+Each bank retains twelve native clips, including the eight-entry timed walking cycle. Repeated side-view direction pointers remain repeated; front/back poses are not invented. Per-frame source commands and package hashes are retained in each JSON. Complete extraction and cycle previews are saved outside Assets at `.tools/extracted_assets/reimagined_pipeline/PrologueChildren`.
 
 `TownCharacterSpriteView` selects the native bank before the old community sheet dimensions and fixed rectangles are examined. It wires `RetailTownResidentSpriteView` into the existing locomotion path. The arcade's distinct child banks remain separate. Prologue scaling measures opaque body height so atlas padding does not make a child smaller. Both art modes receive the corrected extraction through the existing AssetMode loader.
 
