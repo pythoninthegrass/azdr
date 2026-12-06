@@ -2,14 +2,14 @@
 from pathlib import Path
 import struct
 
+from workspace_paths import tools_data
+
 
 def disc_container(project: Path, relative: str, legacy: Path | None = None) -> Path:
-    """Prefer the repo-local container, then the caller's historical path."""
-    local = project / ".tools/disc" / relative
-    if local.is_file():
+    """Prefer the repo-local container, then the caller's historical path if one is given."""
+    local = tools_data(project) / "disc" / relative
+    if local.is_file() or legacy is None:
         return local
-    if legacy is None:
-        legacy = project.parent / relative
     return legacy if legacy.is_file() else local
 
 
