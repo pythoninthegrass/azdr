@@ -1,0 +1,39 @@
+---
+id: TASK-026
+title: Regenerate rom_monster_sprites from the disc
+status: To Do
+assignee: []
+created_date: '2026-12-06 20:40'
+updated_date: '2026-12-06 20:40'
+labels:
+  - tooling
+  - extraction
+dependencies:
+  - TASK-023
+references:
+  - docs/MonsterRomSprites.md
+priority: medium
+ordinal: 30400
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Tier 3a. tools/extract_monster_sprites.py (in-repo) reads DUNGEON/DUNGEON.BIN out of the raw disc image, verifies its SHA-256 and exports 46 species, 7,602 unique pose chains, PNG sheets, per-species animation commands/ticks, a manifest and a contact sheet to extracted_assets/rom_monster_sprites (default destination ../extracted_assets/rom_monster_sprites). Run it with uv (the pyproject baseline provides Pillow). The check_*_hd.py scripts consume those JSON/PNG files. Do NOT pass --install yet: it rebuilds the 39 indexed runtime action atlases under Assets/ (a Unity-side change needing compile and test verification); those atlases already exist in the repo per docs/MonsterRomSprites.md, so file a separate task if a rebuild is ever wanted.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
+- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+<!-- DOD:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The export produces 46 species with manifest under extracted_assets/rom_monster_sprites from the raw BIN
+- [ ] #2 check_arachne_hd.py runs against the regenerated data as a spot check
+- [ ] #3 No Assets/ change: the runtime atlases stay untouched and --install is not run
+<!-- AC:END -->
