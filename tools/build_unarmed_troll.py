@@ -1,11 +1,18 @@
 """Assemble the Troll body from verified retail sprite commands, omitting the separate equipment CLUT."""
 from pathlib import Path
 import sys,struct,json,re,uuid
-r=Path(__file__).resolve().parents[2]
 from PIL import Image,ImageOps
-p=r/'Azure Dreams Reimagined';m=json.loads((r/'extracted_assets/verified_decode/sprites/resource_022/metadata.json').read_text());d=(r/'DUNGEON/DUNGEON.BIN').read_bytes();bank=(0x56d6-12310+21*43)*2048
+from psx_disc import disc_container
+
+p=Path(__file__).resolve().parents[1]
+source=p.parent/'extracted_assets/verified_decode/sprites/resource_022'
+m=json.loads((source/'metadata.json').read_text())
+d=disc_container(p,'DUNGEON/DUNGEON.BIN').read_bytes()
+bank=(0x56d6-12310+21*43)*2048
 assert list(struct.unpack_from('<10I',d,bank))==m['header_words']
-idx=Image.open(r/'extracted_assets/verified_decode/sprites/resource_022/atlas_indices.png').convert('L');words=struct.unpack('<256H',(r/'extracted_assets/verified_decode/sprites/resource_022/clut_rgb555_le.bin').read_bytes());chains={c['pointer']:c['parts'] for c in m['chains']}
+idx=Image.open(source/'atlas_indices.png').convert('L')
+words=struct.unpack('<256H',(source/'clut_rgb555_le.bin').read_bytes())
+chains={c['pointer']:c['parts'] for c in m['chains']}
 def rgb(w):return tuple((((w>>s)&31)<<3)|(((w>>s)&31)>>2) for s in [0,5,10])+(255 if w else 0,)
 def frame(ptr):
  out=Image.new('RGBA',(64,64))

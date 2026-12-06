@@ -22,6 +22,7 @@ from PIL import Image
 
 import extract_monster_sprites as monsters
 import render_trap_sfx as sfx
+from psx_disc import disc_container
 
 BANK = 0x904800
 SYMBOL_CHAIN, SYMBOL_PAGE = 0x941F30, 0x942000
@@ -248,10 +249,12 @@ def export_symbol(dungeon, output, root):
     print("Symbol.png 96x96")
 
 
-def export_sound(files, output):
+def export_sound(project, root, output):
     command = 0x819
     filename, header, body = sfx.BANKS[command >> 8]
-    left, right = sfx.render(command, (files / filename).read_bytes(), header, body)
+    legacy = (root if root is not None else project.parent) / "extracted_assets/files" / filename
+    source = legacy if root is not None else disc_container(project, filename, legacy)
+    left, right = sfx.render(command, source.read_bytes(), header, body)
     channels = 1 if left == right else 2
     samples = left if channels == 1 else [v for frame in zip(left, right) for v in frame]
     with wave.open(str(output / "819.wav"), "wb") as wav:
@@ -263,14 +266,16 @@ def export_sound(files, output):
 def main():
     project = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=project.parent)
+    parser.add_argument("--root", type=Path)
     args = parser.parse_args()
-    dungeon = (args.root / "DUNGEON/DUNGEON.BIN").read_bytes()
+    relative = "DUNGEON/DUNGEON.BIN"
+    source = args.root / relative if args.root is not None else disc_container(project, relative)
+    dungeon = source.read_bytes()
     resources = project / "Assets/AzureDreams/Resources"
     output = resources / "Tower/Retail/Beldo"
     export_boss(dungeon, output)
-    export_symbol(dungeon, output, args.root)
-    export_sound(args.root / "extracted_assets/files", resources / "Sfx/Retail")
+    export_symbol(dungeon, output, args.root if args.root is not None else project.parent)
+    export_sound(project, args.root, resources / "Sfx/Retail")
 
 
 if __name__ == "__main__":

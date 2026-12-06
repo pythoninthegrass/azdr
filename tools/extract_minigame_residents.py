@@ -5,12 +5,14 @@ sprite chains. Palette overrides come from each original constructor.
 from pathlib import Path
 import sys,struct,json
 from PIL import Image,ImageDraw
+from psx_disc import disc_container
 import extract_vivian_town_sprites as v
 P=Path(__file__).resolve().parents[1];W=P.parent
 JOBS={'Kim':(0x800D5EF4,'08_gym',0),'CasinoGambler':(0x800D5DD4,'06_casino_2',0),'CasinoBroke':(0x800D5774,'06_casino_2',0),'RouletteAttendant':(0x800D6C4C,'06_casino_2',0x2c0),'CasinoLoser':(0x800D7238,'06_casino_2',0),'SlotAttendant':(0x800D5240,'2b_casino_1',0),'CasinoWoman':(0x800D71C4,'2b_casino_1',0),'CasinoOldMan':(0x800D6C4C,'2b_casino_1',0)}
 JOBS.update({"ArcadeBoy":(0x800D63BC,"09_arcade_1",0), "ArcadeGirl":(0x800D5E80,"09_arcade_1",0)})
 def main():
- b=(W/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes();v.CELL=128;v.ORIGIN_X=64;v.ORIGIN_Y=100
+ b=disc_container(P,'TOWN/TOWN.BIN',W/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
+ v.CELL=128;v.ORIGIN_X=64;v.ORIGIN_Y=100
  out=P/'Assets/AzureDreams/Resources/Town/Residents';out.mkdir(parents=True,exist_ok=True)
  report=[];preview=Image.new('RGBA',(640,len(JOBS)*128),(50,50,60,255));draw=ImageDraw.Draw(preview)
  for row,(name,(table,scene,clut_delta)) in enumerate(JOBS.items()):

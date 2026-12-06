@@ -23,6 +23,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from psx_disc import disc_container
 
 UNITY = Path(__file__).resolve().parents[1]
 ROOT = UNITY.parent
@@ -122,7 +123,7 @@ def decode_texels(vram, page, clut, semi, u0, v0, u1, v1):
 
 
 def face_light(normal):
-    """Area 12 NCCS result relative to the neutral texture colour 0x80."""
+    """Area 12 NCCS result relative to the neutral texture color 0x80."""
     i0 = (-0x800 * normal[0] + 0x800 * normal[1] - 0x800 * normal[2]) / 4096
     c = 0xA00 + (0x200 * max(0, i0) - 0x100 * max(0, -i0)) / 4096
     return min(255, 128 * c / 4096) / 128
@@ -278,7 +279,7 @@ def export(level, geometry_type, town, layout, decode_lz):
 
 
 def main():
-    town = (ROOT / 'TOWN/TOWN.BIN').read_bytes()
+    town = disc_container(UNITY, 'TOWN/TOWN.BIN').read_bytes()
     layout = (RETAIL / 'town_layout_bank.bytes').read_bytes()
     decode_lz = load_lz()
     for level, geometry_type in enumerate(LEVELS):

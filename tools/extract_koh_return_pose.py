@@ -5,8 +5,10 @@ import struct
 import sys
 
 from PIL import Image
+from psx_disc import disc_container
 
-workspace = Path(__file__).resolve().parents[2]
+project = Path(__file__).resolve().parents[1]
+workspace = project.parent
 sys.path[:0] = [
     str(workspace / 'extracted_assets/verified_decode'),
     str(workspace / 'azure-dreams-decomp/tools/decoded'),
@@ -29,7 +31,7 @@ def opaque_bottoms(atlas):
 
 
 def main():
-    dungeon = (workspace / 'DUNGEON/DUNGEON.BIN').read_bytes()
+    dungeon = disc_container(project, 'DUNGEON/DUNGEON.BIN').read_bytes()
     assert dungeon[0xF7858:0xF7868] == bytes([2, 1, 0, 1, 2, 3, 4, 3, 7, 6, 5, 6, 7, 8, 9, 8])
     bank = dungeon[BANK_OFFSET:]
     meta = parse_metadata(bank)
@@ -70,7 +72,7 @@ def main():
             tile.putdata([palette[indices[y * stride + x]] for y in range(height) for x in range(width)])
             yield tile, CELL // 2 + part['x'], 53 + part['y']
 
-    output=workspace/'Azure Dreams Reimagined/ArtExperiments/KohReturnPoseHD/Guided-v1'
+    output=project/'ArtExperiments/KohReturnPoseHD/Guided-v1'
     output.mkdir(parents=True,exist_ok=True)
     groups=list(range(54,59));seqs=[];timings=[]
     for group in groups:

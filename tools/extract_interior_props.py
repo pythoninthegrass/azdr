@@ -6,6 +6,7 @@ Source scene identity is resolved through the native area-12 CD descriptors.
 from pathlib import Path
 import sys,struct,json,uuid
 from PIL import Image,ImageDraw
+from psx_disc import disc_container
 import extract_vivian_town_sprites as v
 P=Path(__file__).resolve().parents[1];W=P.parent
 SOURCES={92:('Bottle',0x800F8A4C),155:('Glass',0x800F8B6C),164:('TableProp',0x800F8A58)}
@@ -26,7 +27,8 @@ def support(room,x,z):
    if ground-.05<=y<=ground+1:ys.append(y)
  return max(ys)
 def main():
- b=(W/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes();out=P/'Assets/AzureDreams/Resources/Town/InteriorProps';out.mkdir(parents=True,exist_ok=True)
+ b=disc_container(P,'TOWN/TOWN.BIN',W/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
+ out=P/'Assets/AzureDreams/Resources/Town/InteriorProps';out.mkdir(parents=True,exist_ok=True)
  v.CELL=128;v.ORIGIN_X=64;v.ORIGIN_Y=80
  vr=(W/'extracted_assets/azure_dreams_3d_models/ad_model_building_19_generic_building/vram.bin').read_bytes()
  lifts={}

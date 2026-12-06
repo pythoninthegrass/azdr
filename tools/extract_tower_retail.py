@@ -21,11 +21,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from psx_disc import disc_container
+
 PROJECT = Path(__file__).resolve().parents[1]
 WORKSPACE = PROJECT.parent
 OUT = PROJECT / "Assets/AzureDreams/Resources/Tower/Retail"
-DUNGEON = (WORKSPACE / "DUNGEON/DUNGEON.BIN").read_bytes()
-EXE = (WORKSPACE / "SLUS_006.14").read_bytes()
+DUNGEON = disc_container(PROJECT, "DUNGEON/DUNGEON.BIN").read_bytes()
+EXE = disc_container(PROJECT, "SLUS_006.14").read_bytes()
 DUNGEON_LBA = 12310
 spec = importlib.util.spec_from_file_location("vlz", WORKSPACE / "extracted_assets/verified_decode/verify_container_reports.py")
 lz = importlib.util.module_from_spec(spec)
@@ -156,7 +158,7 @@ class Vram:
             pos += size
 
     def page(self, tpage, clut, scroll_rows=None):
-        """256x256 RGBA of a texture page, decoded with a CLUT; colour 0 transparent (PSX rule)."""
+        """256x256 RGBA of a texture page, decoded with a CLUT; color 0 transparent (PSX rule)."""
         depth = (tpage >> 7) & 3
         x0 = (tpage & 15) * 64
         y0 = ((tpage >> 4) & 1) * 256

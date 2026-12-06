@@ -4,12 +4,13 @@ Follows the original speaker table and resource descriptors; never replaces rede
 from pathlib import Path
 import sys,struct,json,hashlib,uuid
 from PIL import Image
+from psx_disc import disc_container
 P=Path(__file__).resolve().parents[1];W=P.parent
 sys.path.insert(0,str(W/'azure-dreams-decomp/tools/decoded'))
 from lz import decode
 OUT=P/'Assets/StreamingAssets/Media/Portraits/Dialogue'
 def main():
- exe=(W/'SLUS_006.14').read_bytes();town=(W/'TOWN/TOWN.BIN').read_bytes()
+ exe=disc_container(P,'SLUS_006.14').read_bytes();town=disc_container(P,'TOWN/TOWN.BIN').read_bytes()
  assert hashlib.sha256(exe).hexdigest()=='ae19d8d4bdd2db9a933b1e44d70dd61be670781e441d7cb37da85250a7aed31f'
  assert hashlib.sha256(town).hexdigest()=='907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18'
  eo=lambda a:a-0x8002d000+0x800

@@ -4,8 +4,10 @@ import json,struct,uuid,re
 from PIL import Image
 from build_retail_monster_actions import frame_parts,CELL,ORIGIN
 from repair_resident_grounding import repair_bank
-root=Path(__file__).resolve().parents[2];p=root/'Azure Dreams Reimagined';src=p/'Assets/AzureDreams/Sprites';out=p/'Assets/AzureDreams/Resources/Town/Residents/Retail'
-b=(root/'DUNGEON/DUNGEON.BIN').read_bytes();bank=(0x56D6-12310+49*43)*2048
+from psx_disc import disc_container
+p=Path(__file__).resolve().parents[1];src=p/'Assets/AzureDreams/Sprites';out=p/'Assets/AzureDreams/Resources/Town/Residents/Retail'
+b=disc_container(p,'DUNGEON/DUNGEON.BIN').read_bytes()
+bank=(0x56D6-12310+49*43)*2048
 metadata=json.loads((src/'DungeonCreatures/resource_050/metadata.json').read_text());header=struct.unpack_from('<10I',b,bank);assert list(header)==metadata['header_words']
 offsets=struct.unpack_from('<48I',b,bank+40)+(header[2],);chains={c['pointer']:c['parts'] for c in metadata['chains']};indices=Image.open(src/'Indexed/resource_050/atlas_indices.png').convert('L');words=struct.unpack_from('<256H',b,bank+26*2048+0x8000)
 palette=[((w&31)*255//31,((w>>5)&31)*255//31,((w>>10)&31)*255//31,255 if w else 0) for w in words]

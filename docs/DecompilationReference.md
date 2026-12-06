@@ -50,7 +50,41 @@ Other useful entry points: `docs/BUGS.md` (known game bugs mapped to code), `doc
 
 ## Building it
 
-Linux x86_64 only, and it needs your own NTSC-U BIN/CUE placed in `bin/` as `Azure Dreams.bin` / `Azure Dreams.cue` (bring your own disc; nothing disc-derived is distributed). From the repo root: `bash tools/setup.sh`, then `make configure`, `make -j4`, `make check`. On this macOS machine, reading, grepping and citing the C works anywhere; only the build itself requires a Linux host.
+The full decomp build requires Linux x86_64 and your own NTSC-U BIN/CUE in `bin/` as `Azure Dreams.bin` and `Azure Dreams.cue`. From the decomp root: `bash tools/setup.sh`, then `make configure`, `make -j4`, and `make check`.
+
+### Extracting retail disc containers on macOS
+
+Build the patched `dumpsxiso` on macOS with CMake, Ninja, and the Xcode command-line tools. From the decomp root, build the revision in `tools/toolchain.lock.json` once:
+
+```sh
+lock=tools/toolchain.lock.json
+src="$PWD/toolchain/src/mkpsxiso-macos"
+git clone "$(jq -r .mkpsxiso.repo "$lock")" "$src"
+git -C "$src" checkout --detach "$(jq -r .mkpsxiso.commit "$lock")"
+git -C "$src" submodule update --init --recursive
+git -C "$src" apply "$PWD/$(jq -r .mkpsxiso.patch "$lock")"
+cmake -S "$src" -B "$src/build" -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build "$src/build" --target dumpsxiso
+mkdir -p toolchain/bin
+install -m 755 "$src/build/dumpsxiso" toolchain/bin/dumpsxiso
+```
+
+If Git stalls fetching a pinned submodule, use the exact revision from `git -C "$src" ls-tree HEAD <submodule>` and the repository URL in `.gitmodules`. Export the pinned mkpsxiso checkout with `git archive HEAD` to a fresh directory under `toolchain/src/`, then populate its submodule directories with archives of the pinned revisions. For a GitHub submodule, use `https://codeload.github.com/<owner>/<repo>/tar.gz/<commit>` and strip the archive's top-level directory. Apply the same decomp patch and build `dumpsxiso` from that source directory. Both routes produced identical extracted files on Apple silicon.
+
+Pass the path to your retail BIN directly. `extract` checks the image SHA-1 and regenerates the decomp checkout's gitignored `work/disc/extract/`, `work/disc/containers/`, and `baserom/slus_006.14`. Compare all five reported container hashes with the lock before copying: `SLUS_006.14`, `MAIN_MAIN.BIN`, `TOWN_TOWN.BIN`, `DUNGEON_DUNGEON.BIN`, and `OVMOVIE.BIN`.
+
+```sh
+disc="$HOME/Downloads/azure_dreams/Azure Dreams (USA).bin"
+"$(mise which python)" tools/disc.py extract --disc "$disc"
+```
+
+Place the five verified files from `work/disc/extract/` in the Reimagined checkout under `.tools/disc/`, preserving the disc-relative paths: `SLUS_006.14`, `MAIN/MAIN.BIN`, `TOWN/TOWN.BIN`, `DUNGEON/DUNGEON.BIN`, and `OVMOVIE.BIN`. If a destination exists, compare its hash before making any changes. Maintained scripts live in `tools/`; `.tools/disc/.gitkeep` is the only tracked file under the local disc directory. Extractors with a container default use the repo-local file first and can fall back to the historical path. Explicit source arguments still take precedence. The raw BIN can stay at its original location; tools that read the entire image use their own disc path or `--disc` argument.
+
+To verify that a Reimagined extractor finds and authenticates the local `TOWN.BIN`, run this from the Reimagined root. It writes the report to stdout.
+
+```sh
+"$(mise which python)" tools/extract_town_selection_table.py
+```
 
 ## Legal boundaries
 

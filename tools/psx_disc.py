@@ -3,6 +3,16 @@ from pathlib import Path
 import struct
 
 
+def disc_container(project: Path, relative: str, legacy: Path | None = None) -> Path:
+    """Prefer the repo-local container, then the caller's historical path."""
+    local = project / ".tools/disc" / relative
+    if local.is_file():
+        return local
+    if legacy is None:
+        legacy = project.parent / relative
+    return legacy if legacy.is_file() else local
+
+
 class DiscImage:
     def __init__(self, path):
         self.path = Path(path)

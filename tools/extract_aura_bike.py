@@ -4,10 +4,11 @@ The zero-sized flag-0x20 command is a dynamic rider marker, not a texture quad.
 from pathlib import Path
 import struct,json
 from PIL import Image
+from psx_disc import disc_container
 import extract_vivian_town_sprites as v
 P=Path(__file__).resolve().parents[1]
 def main():
- b=(P.parent/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
+ b=disc_container(P,'TOWN/TOWN.BIN',P.parent/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
  vr=(P.parent/'extracted_assets/azure_dreams_3d_models/ad_model_town_min/vram.bin').read_bytes()
  v.CELL=128;v.ORIGIN_X=64;v.ORIGIN_Y=100
  out=P/'Assets/AzureDreams/Resources/Town/AuraBike';out.mkdir(parents=True,exist_ok=True)

@@ -2,7 +2,7 @@
 
 Unlike extract_retail_sfx.py this emulates the SPU voice that start_sound_effect_program_voices (decomp
 src/engine/audio/sequence) keys on: sample looping from the ADPCM block flags, the VAB tone's ADSR envelope,
-libspu's centre-note/fine pitch, the driver's volume formula and, for tones with mode bit 4 (0x817/0x818), the
+libspu's center-note/fine pitch, the driver's volume formula and, for tones with mode bit 4 (0x817/0x818), the
 reverb set up by init_audio_subsystem (SPU_REV_MODE_STUDIO_C, depth 0x3C00).
 Approximations: the SPU's 4-point Gaussian table is replaced by a computed Gaussian kernel, and the reverb's
 22.05 kHz resampling filter by a two-sample average / linear interpolation.
@@ -15,6 +15,7 @@ import struct
 import wave
 
 from extract_retail_sfx import BANKS, PREDICTORS, RATE
+from psx_disc import disc_container
 
 TRAP_COMMANDS = (0x50D, 0x520, 0x601, 0x608, 0x611, 0x612, 0x613, 0x614, 0x615, 0x701, 0x705, 0x70A, 0x817, 0x818)
 TICK = RATE // 30            # dungeon logic tick
@@ -247,7 +248,7 @@ def render(command, data, header, body, starts=(0,)):
 def main():
     project = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--files", type=Path, default=project.parent / "extracted_assets/files")
+    parser.add_argument("--files", type=Path)
     parser.add_argument("--output", type=Path, default=project / "Assets/AzureDreams/Resources/Sfx/Retail")
     args = parser.parse_args()
     banks = {}
@@ -255,7 +256,11 @@ def main():
     jobs.append((0x818, "Trap818x4", tuple(tick * TICK for tick in SHAKE_TICKS)))
     for command, name, starts in jobs:
         filename, header, body = BANKS[command >> 8]
-        data = banks.setdefault(filename, (args.files / filename).read_bytes())
+        if filename not in banks:
+            source = (args.files / filename if args.files is not None else
+                      disc_container(project, filename, project.parent / "extracted_assets/files" / filename))
+            banks[filename] = source.read_bytes()
+        data = banks[filename]
         left, right = render(command, data, header, body, starts)
         channels = 1 if left == right else 2
         samples = left if channels == 1 else [v for frame in zip(left, right) for v in frame]

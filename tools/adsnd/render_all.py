@@ -1,7 +1,7 @@
 """Render every Azure Dreams music sequence from the disc with adsnd.
 
-Run from the workspace root (Projetos Pessoais/Azure):
-    python "Azure Dreams Reimagined/tools/adsnd/render_all.py" <adsnd-binary> <out-dir> [passes] [fade]
+Run from the project root:
+    python tools/adsnd/render_all.py <adsnd-binary> <out-dir> [passes] [fade]
 
 Town songs use the town music bank (TOWN.BIN VAB at sector 1245); tower songs use the dungeon bank
 (DUNGEON.BIN VAB at sector 3780). Both pairings were derived from the programs each KDT sequence uses.
@@ -12,6 +12,9 @@ import struct
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from psx_disc import disc_container
 
 BANKS = {"TOWN/TOWN.BIN": 1245 * 2048, "DUNGEON/DUNGEON.BIN": 3780 * 2048}
 
@@ -38,14 +41,16 @@ def main():
     fade = sys.argv[4] if len(sys.argv) > 4 else "8"
     out_dir.mkdir(parents=True, exist_ok=True)
     songs = []
+    project = Path(__file__).resolve().parents[2]
     for disc_file, bank in BANKS.items():
-        data = Path(disc_file).read_bytes()
+        source = disc_container(project, disc_file, Path(disc_file))
+        data = source.read_bytes()
         area = Path(disc_file).stem.lower()
         for name, kdt in find_sequences(data):
             if area == "dungeon" and name == "0000":
                 continue  # same sequence as town sector 0
             wav = out_dir / f"{area}_{name}.wav"
-            result = subprocess.run([binary, disc_file, hex(bank), hex(kdt), str(wav), passes, fade],
+            result = subprocess.run([binary, str(source), hex(bank), hex(kdt), str(wav), passes, fade],
                                     check=True, capture_output=True, text=True)
             info = json.loads(result.stdout)
             info.update(file=wav.name, disc=disc_file, name=name, kdt=kdt, bank=bank)

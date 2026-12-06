@@ -25,7 +25,7 @@
 - Unity 6000.6.7f1 project (URP, target WebGL). Remake of the PS1 game Azure Dreams (NTSC-U `SLUS_006.14`).
 - **"Original" means extracted from the source**, never invented. Look in this order: `../azure-dreams-decomp/`
   (C decompilation; remote https://github.com/thingstuffs/azure-dreams-decomp, see docs/DecompilationReference.md),
-  `../extracted_assets/`, the disc folders `../TOWN`, `../DUNGEON`, `../MAIN`, `../SLUS_006.14`, then
+  `../extracted_assets/`, the retail disc containers in `.tools/disc/`, then
   `../community/` (provisional). If there is no evidence, say so and mark the guess as an inference.
 - **Classic vs Reimagined:** originals live at the normal path; redesigned art uses the same relative path under a
   `Reimagined/` folder and is loaded with `AssetMode.Load` (never `Resources.Load` at runtime). Graphics extras are Reimagined-only.

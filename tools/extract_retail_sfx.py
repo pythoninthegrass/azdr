@@ -5,6 +5,8 @@ from pathlib import Path
 import struct
 import wave
 
+from psx_disc import disc_container
+
 
 # Offsets in the user-data files extracted from the original NTSC disc.
 BANKS = {
@@ -98,12 +100,18 @@ def render(command, data, header, body):
 def main():
     project = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--files", type=Path, default=project.parent / "extracted_assets/files")
+    parser.add_argument("--files", type=Path)
     parser.add_argument("--output", type=Path, default=project / "Assets/AzureDreams/Resources/Sfx/Retail")
     parser.add_argument("--scene", choices=sorted(TOWN_SCENE_BANKS),
                         help="render 0x7xx selectors from this town scene bank (output <Scene><id>.wav)")
     parser.add_argument("commands", nargs="+", type=lambda value: int(value, 16))
     args = parser.parse_args()
+
+    def source(filename):
+        if args.files is not None:
+            return args.files / filename
+        return disc_container(project, filename, project.parent / "extracted_assets/files" / filename)
+
     args.output.mkdir(parents=True, exist_ok=True)
     banks = {}
     for command in args.commands:
@@ -112,7 +120,7 @@ def main():
         if args.scene:
             header = TOWN_SCENE_BANKS[args.scene]
             if "town" not in banks:
-                banks["town"] = (args.files / "TOWN/TOWN.BIN").read_bytes()
+                banks["town"] = source("TOWN/TOWN.BIN").read_bytes()
             data = banks["town"]
             programs = struct.unpack_from("<H", data, header + 0x12)[0]
             body = (header + 0x820 + programs * 512 + 512 + 0x7FF) & ~0x7FF
@@ -121,7 +129,7 @@ def main():
         else:
             filename, header, body = BANKS[bank]
             if bank not in banks:
-                banks[bank] = (args.files / filename).read_bytes()
+                banks[bank] = source(filename).read_bytes()
             pcm = render(command, banks[bank], header, body)
         with wave.open(str(args.output / f"{name}.wav"), "wb") as wav:
             wav.setparams((1, 2, RATE, 0, "NONE", "not compressed"))

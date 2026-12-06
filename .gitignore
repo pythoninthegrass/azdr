@@ -314,3 +314,9 @@ __marimo__/
 # INCLUDE
 !**/.gitkeep
 !**/*.example
+
+# Local tools and retail disc files. Only the directory marker is tracked.
+/.tools/*
+!/.tools/disc/
+/.tools/disc/*
+!/.tools/disc/.gitkeep

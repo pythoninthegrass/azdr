@@ -1,8 +1,10 @@
 """Extract the retail seven-heroine gift matrices and response scripts (no invented responses)."""
 from pathlib import Path
 import struct,json,unicodedata,uuid
-root=Path(__file__).resolve().parents[2];project=root/'Azure Dreams Reimagined'
-t=(root/'TOWN/TOWN.BIN').read_bytes();exe=(root/'extracted_assets/files/SLUS_006.14').read_bytes()
+from psx_disc import disc_container
+project=Path(__file__).resolve().parents[1]
+t=disc_container(project,'TOWN/TOWN.BIN').read_bytes()
+exe=disc_container(project,'SLUS_006.14',project.parent/'extracted_assets/files/SLUS_006.14').read_bytes()
 tbase=0x8007d760;ebase=struct.unpack_from('<I',exe,0x18)[0]-0x800
 names=['nico','selfi','fur','mia','patty','vivian','cherrl'];groups=list(struct.unpack_from('<7h',t,0x800d1054-tbase));flags=list(struct.unpack_from('<7h',t,0x800d1064-tbase))
 matrices=[list(struct.unpack_from('<16I',t,p-tbase)) for p in struct.unpack_from('<7I',t,0x800d1038-tbase)]

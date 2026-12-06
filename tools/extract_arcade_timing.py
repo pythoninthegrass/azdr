@@ -1,9 +1,9 @@
 """Recover the two native Takopoo schedules from the CD-loaded minigame overlay."""
 from pathlib import Path
 import struct,json,hashlib,uuid
-from psx_disc import DiscImage
+from psx_disc import DiscImage, disc_container
 p=Path(__file__).resolve().parents[1];root=p.parent
-town=(root/'TOWN/TOWN.BIN').read_bytes()
+town=disc_container(p,'TOWN/TOWN.BIN').read_bytes()
 packed,lba=struct.unpack_from('<II',town,0x800D4740-0x8007D760)
 assert packed&0x7fffff==0x20000
 overlay=DiscImage(root/'Azure Dreams.bin').read_data(lba,packed>>23)

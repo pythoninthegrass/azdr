@@ -10,9 +10,10 @@ P=Path(__file__).resolve().parents[1]; W=P.parent
 sys.path.insert(0,str(W/'Validation/python-packages'))
 import extract_vivian_town_sprites as native
 from PIL import Image
+from psx_disc import disc_container
 
 def extract(name,scene,tables):
-    town=(W/'TOWN/TOWN.BIN').read_bytes()
+    town=disc_container(P,'TOWN/TOWN.BIN').read_bytes()
     vram_path=W/f'extracted_assets/azure_dreams_3d_models/ad_model_building_{scene}/vram.bin'
     vram=vram_path.read_bytes()
     native.CELL=64;native.ORIGIN_X=32;native.ORIGIN_Y=48

@@ -5,8 +5,10 @@ import struct
 import sys
 
 from PIL import Image
+from psx_disc import disc_container
 
-workspace = Path(__file__).resolve().parents[2]
+project = Path(__file__).resolve().parents[1]
+workspace = project.parent
 sys.path[:0] = [
     str(workspace / 'extracted_assets/verified_decode'),
     str(workspace / 'azure-dreams-decomp/tools/decoded'),
@@ -29,7 +31,7 @@ def opaque_bottoms(atlas):
 
 
 def main(hit_only=False, warming_only=False):
-    dungeon = (workspace / 'DUNGEON/DUNGEON.BIN').read_bytes()
+    dungeon = disc_container(project, 'DUNGEON/DUNGEON.BIN').read_bytes()
     assert dungeon[0xF7858:0xF7868] == bytes([2, 1, 0, 1, 2, 3, 4, 3, 7, 6, 5, 6, 7, 8, 9, 8])
     bank = dungeon[BANK_OFFSET:]
     meta = parse_metadata(bank)
@@ -82,7 +84,7 @@ def main(hit_only=False, warming_only=False):
             for column, pointer in enumerate(sequence):
                 for tile, x, y in body(pointer):
                     atlas.alpha_composite(tile, (column * CELL + x, row * CELL + y))
-        target = workspace / 'Azure Dreams Reimagined/Assets/AzureDreams/Resources/Tower/koh-retail-warming.bytes'
+        target = project / 'Assets/AzureDreams/Resources/Tower/koh-retail-warming.bytes'
         atlas.save(target, format='PNG')
         target.with_name('koh-retail-warming-timings.json').write_text(json.dumps(dict(columns=columns, sit=timings[0], warm=timings[1], stand=timings[2])) + '\n', encoding='utf-8')
         return
@@ -97,7 +99,7 @@ def main(hit_only=False, warming_only=False):
         for column, pointer in enumerate(sequence):
             for tile, x, y in body(pointer):
                 hit.alpha_composite(tile, (column * CELL + x, row * CELL + y))
-    hit_target = workspace / 'Azure Dreams Reimagined/Assets/AzureDreams/Resources/Tower/koh-retail-hit.bytes'
+    hit_target = project / 'Assets/AzureDreams/Resources/Tower/koh-retail-hit.bytes'
     hit.save(hit_target, format='PNG')
     if hit_only:
         return
@@ -107,7 +109,7 @@ def main(hit_only=False, warming_only=False):
         for phase in range(3):
             for tile, x, y in body(next(frames(group + phase))):
                 attack.alpha_composite(tile, (phase * CELL + x, row * CELL + y))
-    attack.save(workspace / 'Azure Dreams Reimagined/Assets/AzureDreams/Sprites/Characters/Koh/koh-retail-attack.png')
+    attack.save(project / 'Assets/AzureDreams/Sprites/Characters/Koh/koh-retail-attack.png')
 
     atlas = Image.new('RGBA', (CELL * 17, CELL * 5))
     for row in range(5):
@@ -118,7 +120,7 @@ def main(hit_only=False, warming_only=False):
             for tile, x, y in body(pointer):
                 assert 0 <= x <= CELL - tile.width and 0 <= y <= CELL - tile.height
                 atlas.alpha_composite(tile, (column * CELL + x, row * CELL + y))
-    target = workspace / 'Azure Dreams Reimagined/Assets/AzureDreams/Sprites/Characters/Koh/koh-retail-locomotion.png'
+    target = project / 'Assets/AzureDreams/Sprites/Characters/Koh/koh-retail-locomotion.png'
     atlas.save(target)
     # NTSC lift and carry groups, ordered front to back.
     carrying = Image.new('RGBA', (CELL * 19, CELL * 5))
@@ -144,7 +146,7 @@ def main(hit_only=False, warming_only=False):
             for tile, x, y in body(pointer):
                 assert 0 <= x <= CELL - tile.width and 0 <= y <= CELL - tile.height
                 sleep.alpha_composite(tile, (column * CELL + x, row * CELL + y))
-    sleep_target = workspace / 'Azure Dreams Reimagined/Assets/AzureDreams/Resources/Tower/koh-retail-sleep.bytes'
+    sleep_target = project / 'Assets/AzureDreams/Resources/Tower/koh-retail-sleep.bytes'
     sleep.save(sleep_target, format='PNG')
     grounding = {name: opaque_bottoms(sheet) for name, sheet in
                  (('locomotion', atlas), ('attack', attack), ('lift', carrying), ('sleep', sleep))}

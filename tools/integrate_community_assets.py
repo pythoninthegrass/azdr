@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,hashlib,shutil,os,re,collections
-ROOT=Path.cwd();P=ROOT/'Azure Dreams Reimagined';A=P/'Assets';BASE=A/'AzureDreams';D=BASE/'Data/Community';D.mkdir(parents=True,exist_ok=True);records=[]
+from psx_disc import disc_container
+ROOT=Path.cwd();P=Path(__file__).resolve().parents[1];A=P/'Assets';BASE=A/'AzureDreams';D=BASE/'Data/Community';D.mkdir(parents=True,exist_ok=True);records=[]
 def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 existing=collections.defaultdict(list)
 for f in A.rglob('*.png'):existing[sha(f)].append(f)
@@ -50,7 +51,7 @@ for name in ('items_and_spells.json','credits.json'):
 # Source record IDs and capture filename IDs are deliberately separate.
 scores=json.loads((D/'building_scores.json').read_text(encoding='utf8'));layout=json.loads((BASE/'Resources/Town/Retail/town_layout_metadata.json').read_text())
 rawrecords={r['record_id']:r for r in layout['referenced_building_records']} if 'referenced_building_records' in layout else {}
-town_blob=(ROOT/'extracted_assets/files/TOWN/TOWN.BIN').read_bytes()
+town_blob=disc_container(P,'TOWN/TOWN.BIN',ROOT/'extracted_assets/files/TOWN/TOWN.BIN').read_bytes()
 town_hash=hashlib.sha256(town_blob).hexdigest()
 assert town_hash=='907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18'
 def source_building_record(record_id):

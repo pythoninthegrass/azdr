@@ -1,7 +1,7 @@
 """Extract the pictures and voices of Beldo's floor-40 scene from the PS1 disc.
 
 Pictures: DUNGEON.BIN sectors 156+9*N (N = 0..17), loaded by the scene functions at 0x8016F834/0x8016F8A4:
-resource pack with a raw 8bpp 128x128 image (rect 0x340,0x100,0x40,0x80) and a 256-colour CLUT.
+resource pack with a raw 8bpp 128x128 image (rect 0x340,0x100,0x40,0x80) and a 256-color CLUT.
 Voices: XA clips named by script opcode 0x1D (start sector, channel, end sector, file) inside STR/Q_GUY_M.STR
 (disc LBA 31452), one sector in eight, 37.8 kHz stereo 4-bit ADPCM.
 Writes Resources/Tower/Retail/Beldo/Scene00..17.png and Voice1..6.ogg.
@@ -9,6 +9,7 @@ Writes Resources/Tower/Retail/Beldo/Scene00..17.png and Voice1..6.ogg.
 from pathlib import Path
 import array, struct, subprocess, tempfile, wave
 from PIL import Image
+from psx_disc import disc_container
 
 P = Path(__file__).resolve().parents[1]
 W = P.parent
@@ -26,7 +27,7 @@ VOICES = {
 
 
 def pictures():
-    data = (W / "DUNGEON/DUNGEON.BIN").read_bytes()
+    data = disc_container(P, "DUNGEON/DUNGEON.BIN").read_bytes()
     for index in range(18):
         pack = data[(156 + 9 * index) * 2048:(165 + 9 * index) * 2048]
         kind, _, offset = struct.unpack_from("<HHI", pack, 0)

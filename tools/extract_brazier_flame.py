@@ -1,7 +1,7 @@
 """Extract the PS1 brazier flame directly from the shared VRAM uploads.
 
 Module 0 callback list 0x800F8A58 calls create_positioned_view_marker at the
-eight tile-111 centres. Its ribbon_sprite_entries (0x800DEAE0) references
+eight tile-111 centers. Its ribbon_sprite_entries (0x800DEAE0) references
 eight 16x32 frames at 0x800DE258: TPAGE 0x1B, CLUT 0x7DCD,
 UV (64,64)..(112,96), two 30-Hz ticks per frame. No painted replacement.
 Uses only Python's standard library and the existing verified LZ decoder.
@@ -10,14 +10,15 @@ import importlib.util
 import struct
 import zlib
 from pathlib import Path
+from psx_disc import disc_container
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parent
 spec = importlib.util.spec_from_file_location('vlz', ROOT/'extracted_assets/verified_decode/verify_container_reports.py')
 lz = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lz)
-disc = (ROOT/'DUNGEON/DUNGEON.BIN').read_bytes()
-exe = (ROOT/'SLUS_006.14').read_bytes()
+disc = disc_container(PROJECT, 'DUNGEON/DUNGEON.BIN').read_bytes()
+exe = disc_container(PROJECT, 'SLUS_006.14').read_bytes()
 vram = bytearray(1024*512*2)
 
 def upload(x,y,w,h,data):

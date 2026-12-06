@@ -5,6 +5,7 @@ initialize_casino_minigame (45 and D_80024444:42/43/44). Native units:64/tile.
 from pathlib import Path
 import json,struct,uuid,sys
 from PIL import Image
+from psx_disc import disc_container
 P=Path(__file__).resolve().parents[1];W=P.parent
 SRC=W/'extracted_assets/reimagined_pipeline/TownGeometry'
 OUT=P/'Assets/AzureDreams/Resources/Town/Minigames'
@@ -77,12 +78,12 @@ def main():
  # The thrown barbell is a native sprite chain, not one of the decorative meshes.
  import extract_vivian_town_sprites as resident
  resident.CELL=128;resident.ORIGIN_X=64;resident.ORIGIN_Y=100
- town=(W/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
+ town=disc_container(P,'TOWN/TOWN.BIN',W/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
  gym_vram=(W/'extracted_assets/azure_dreams_3d_models/ad_model_building_08_gym/vram.bin').read_bytes()
  image=resident.render(resident.read_chain(town,0x800F9B40),gym_vram,bytes([1])*524288)
  path=OUT/'GymBarbell.png';image.crop((32,84,96,108)).save(path);meta(path,True)
  # Casino minigame_pickup_sprite_sources (0x8002445C) references these resident descriptors.
- exe=(W/'SLUS_006.14').read_bytes()
+ exe=disc_container(P,'SLUS_006.14').read_bytes()
  vr=(W/'extracted_assets/azure_dreams_3d_models/ad_model_building_06_casino_2/vram.bin').read_bytes()
  for denomination,ptr in enumerate([0x80077BF0,0x80077824,0x80077818]):
   flags,mode,x,y,page,clut,u,t,width,height=struct.unpack_from('<BBbbHH4B',exe,ptr-0x8002d000+0x800)

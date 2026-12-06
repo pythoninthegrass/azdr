@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import struct
 
+from psx_disc import disc_container
+
 EXPECTED_SHA256 = '907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18'
 
 
@@ -66,9 +68,11 @@ def extract(source):
 
 
 if __name__ == '__main__':
+    project = Path(__file__).resolve().parents[1]
+    relative = 'TOWN/TOWN.BIN'
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[2]
-                        / 'extracted_assets/files/TOWN/TOWN.BIN')
+    parser.add_argument('--source', type=Path, default=disc_container(
+        project, relative, project.parent / 'extracted_assets/files' / relative))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     report = json.dumps(extract(args.source), indent=2) + '\n'

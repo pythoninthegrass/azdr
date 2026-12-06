@@ -4,6 +4,7 @@ No guessed furniture models or redesigned images are used. Most furniture shares
 from pathlib import Path
 import hashlib,json,struct,unicodedata,uuid
 from PIL import Image,ImageDraw
+from psx_disc import disc_container
 ROOT=Path(__file__).resolve().parents[1];WORK=ROOT.parent
 OUT=ROOT/'Assets/AzureDreams/Resources/Town/GeneralStore'
 DELTA=0x8007D760
@@ -37,7 +38,7 @@ def icon(exe,vram,index,dest):
  im.save(dest);meta(dest)
  return dict(index=index,descriptor=hex(pointer),tpage=page,clut=clut,u=u,v=v,width=w,height=h)
 def main():
- town=(WORK/'TOWN/TOWN.BIN').read_bytes();exe=(WORK/'SLUS_006.14').read_bytes()
+ town=disc_container(ROOT,'TOWN/TOWN.BIN').read_bytes();exe=disc_container(ROOT,'SLUS_006.14').read_bytes()
  assert hashlib.sha256(town).hexdigest()=='907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18'
  assert hashlib.sha256(exe).hexdigest()=='ae19d8d4bdd2db9a933b1e44d70dd61be670781e441d7cb37da85250a7aed31f'
  vram=(WORK/'extracted_assets/azure_dreams_3d_models/ad_model_building_16_general_store/vram.bin').read_bytes()

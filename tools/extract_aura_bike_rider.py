@@ -1,9 +1,11 @@
 from pathlib import Path
 import json,struct
 from PIL import Image
+from psx_disc import disc_container
 P=Path(__file__).resolve().parents[1];root=P.parent
 s=root/'extracted_assets/reimagined_pipeline/TownSpriteBanks/town_koh';g=json.loads((s/'animations.json').read_text())['groups'];frames={f['pointer']:f for f in json.loads((s/'frames.json').read_text())}
-b=(root/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes();ids=list(b[0x800d0c50-0x8007d760:0x800d0c50-0x8007d760+8]);entries=[];directions=[]
+b=disc_container(P,'TOWN/TOWN.BIN',root/'extracted_assets/full_disc/files/TOWN/TOWN.BIN').read_bytes()
+ids=list(b[0x800d0c50-0x8007d760:0x800d0c50-0x8007d760+8]);entries=[];directions=[]
 for group in ids:
  seq=[e for e in g[group]['entries'] if 'frame_png' in e];start=len(entries);entries+=seq;directions.append(dict(frames=list(range(start,len(entries))),ticks=[max(1,e['ticks_raw']) for e in seq]))
 atlas=Image.new('RGBA',(8*96,((len(entries)+7)//8)*96))
