@@ -32,7 +32,6 @@ Thumbs.db
 # Unity Test Runner temp scenes
 InitTestScene*.unity*
 *.unitypackage
-graphify-out/
 
 # General
 .DS_Store

@@ -2,18 +2,14 @@
 
 ## Mandatory before every task
 
-1. Read this `AGENTS.md` before investigating or changing the project, including after resuming or compacting
-   context. Open work lives in the Backlog.md project in `backlog/` (`backlog task list`, `backlog task create`);
-   `HANDOFF.md` is the historical log, not the task ledger.
-2. Before opening several scripts to find the one responsible for a feature, perform the Graphify query required
-   by the workspace AGENTS.
+Read this `AGENTS.md` before investigating or changing the project, including after resuming or compacting context. Open work lives in the Backlog.md project in `backlog/` (`backlog task list`, `backlog task create`); `HANDOFF.md` is the historical log, not the task ledger.
 
 ## Where things are
 
 | Need | File |
 |---|---|
 | Full rules, workspace map, and the history of every system (why it is the way it is) | `docs/development.md` (long: search it, don't read it all) |
-| Which script owns a feature | Graphify query (see the workspace AGENTS) |
+| Which script owns a feature | Search by symbol or filename in `Assets/Scripts/` and `tools/` |
 | Open tasks and work in progress | Backlog.md project in `backlog/` (CLI: `backlog task list`, `backlog task create`) |
 | Historical log: what was tried, where it stopped, offsets, evidence | `HANDOFF.md` |
 | Topic notes (tower, town residents, render, WebGL...) | `docs/*.md` |
