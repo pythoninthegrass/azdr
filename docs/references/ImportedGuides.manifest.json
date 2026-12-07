@@ -17,5 +17,16 @@
     "searchable_copy": "AD_Maths.search.txt",
     "equations_marked": 90,
     "embedded_media": 1
+  },
+  {
+    "file": "../walkthrough.md",
+    "source": "~/git/azure-dreams-remake/docs/walkthrough.md (BSauls Azure Dreams FAQ v3.0, GameFAQs, 1999-06-23, reformatted as markdown)",
+    "bytes": 128280,
+    "sha256": "bd4a9508a8dce9e49702dd68f2c231818a3bfbc7cc15deb277cbbe64e695a18b",
+    "imported": "2026-12-07",
+    "status": "reference_not_runtime_verified",
+    "original_sha256": "ee95c8ac1225337cc4315a9cff0d7fc06ad5a6e600d73b6d0ba3e2fb736ed279",
+    "original_bytes": 128173,
+    "modification": "provenance note inserted under the title; RetroArch cross-reference removed; 'Begining' heading spelling corrected"
   }
 ]

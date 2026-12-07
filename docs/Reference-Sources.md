@@ -34,12 +34,13 @@ Every file in the two folders, with its role.
 | `community/sources/` | Original documents: `AzureDreams_GameObjectives.ods`, both PDFs, the Items List MHTML and a Game Mechanics Guide MHTML (by Skrybezero, GameFAQs) |
 | `references/README.md` | Reference index, consolidated here |
 | `references/azuredreams_10.txt` | Fusion FAQ (text) |
+| `walkthrough.md` | Community walkthrough (BSauls v3.0): items, monsters, Monster Book, fusion, traps, town builds |
 | `references/AD_Maths.docx`, `references/AD_Maths.search.txt` | Formula document and its searchable copy |
 | `references/ClayHaloAzureDreamsSpellGuide.txt` | Spell guide |
 | `references/ClayHaloAzureDreamsTraitsAbilitiesGuide.txt` | Traits and abilities guide |
 | `references/SpellMixtureReference.png` | Spell and mixture table image |
 | `references/Azure-Dreams-trap-rooms.pdf` | Trap room probabilities and contents |
-| `references/ImportedGuides.manifest.json` | Size, SHA-256 and import status of `azuredreams_10.txt` and `AD_Maths.docx` |
+| `references/ImportedGuides.manifest.json` | Size, SHA-256 and import status of `azuredreams_10.txt`, `AD_Maths.docx` and `walkthrough.md` |
 
 The Game Mechanics Guide MHTML in `community/sources/` is not described in the original community notes and has no lookup file; its use is undocumented. The five image files named in `source_manifest.json` are not present in the folder listing of `community/` itself (sprites live in the project and in `sprite_inventory.json`).
 
@@ -132,6 +133,7 @@ Files supplied by the owner and kept as lookup material. Values and community re
 | Reference | Topics and search terms |
 |---|---|
 | Azure Dreams Fusion FAQ (`azuredreams_10.txt`), Jjukil, v1.4, 2002-02-24 | Fusion, traits, talents, spell inheritance, combinations, monsters, tips and glitches |
+| Community Walkthrough (`walkthrough.md`, one level above `references/`), BSauls, v3.0, 1999-06-23 | Items, weapons, shields, floor monsters, Monster Book stat blocks, fusion, familiar magic, traps, town buildings and girlfriends; used as a text oracle until save states exist |
 | AD Maths (`AD_Maths.docx`, searchable copy `AD_Maths.search.txt`) | Defense formulas, elements, physical damage, spells, Sword/Wave mix, abilities by species, min and RngRoll; author not identified in this import |
 | Clay Halo Spell Guide (`ClayHaloAzureDreamsSpellGuide.txt`) | Spells, levels, elements and mixing |
 | Spell and mixture table (`SpellMixtureReference.png`) | MP costs, power, areas and names by element |

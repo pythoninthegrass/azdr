@@ -1,5 +1,7 @@
 # Azure Dreams (NA PS1) — Community Walkthrough
 
+> Imported from the `azure-dreams-remake` repository (`git clone git@github.com:zookinheimer/azure-dreams-remake.git ~/git/azure-dreams-remake`; copied from `main` at `4890668`). Paths and IDs in this file that do not resolve in this repository (`ref/`, `tools/`, `AD-0xx` task IDs, and `docs/` files not copied here) refer to that repository.
+
 External reference, reformatted for agent consumption. This is **not** a
 repository design doc — it is the BSauls "Azure Dreams FAQ" v3.0
 (GameFAQs, updated 06/23/1999), reformatted from a single fixed-width
@@ -16,7 +18,25 @@ bottom of this file for what was stripped and why.
 
 ## How to use this file (for agents)
 
-Don't `Read` it whole. `rg -n '^#{2,5} ' docs/walkthrough.md` lists headings, `rg -n '<term>'` finds an item or monster, then `Read` with `offset`/`limit`. The Topic Index below maps common lookups to anchors. Full guidance: [`development.md`](development.md#community-walkthrough).
+Don't `Read` this whole file — it's long. Instead:
+
+1. `rg -n '^#{2,5} ' docs/walkthrough.md` to list every heading with its
+   line number, or `rg -n '<term>' docs/walkthrough.md` to find a specific
+   item/monster/keyword directly.
+2. `Read` with `offset`/`limit` around the matched line to pull just that
+   section into context.
+3. The [Topic Index](#topic-index) below maps common lookups (dangerous
+   floor monsters, item effects, fusion, town builds, weapon/shield
+   progression) straight to a heading anchor.
+
+Data blocks (item tables, monster stat blocks) are wrapped in fenced code
+blocks and kept in the source's original fixed-width column alignment —
+grep the item/monster name, then read just that fence.
+
+## Cross-references
+
+- Reverse-engineering conventions and disc/executable facts:
+  `docs/reverse-engineering.md`.
 
 ## Topic Index
 
