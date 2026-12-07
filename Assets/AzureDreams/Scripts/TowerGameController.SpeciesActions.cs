@@ -47,6 +47,7 @@ namespace AzureDreamsReimagined
             MonsterSpecies.VIPER => T("Bite", "Mordida"),
             MonsterSpecies.BLUME => T("Brainwash", "Lavagem cerebral"),
             MonsterSpecies.STEALTH => IsInvisible(actor) ? T("Appear", "Aparecer") : T("Vanish", "Sumir"),
+            MonsterSpecies.PICKET => T("Throw up", "Vomitar"),
             _ => string.Empty
         };
 
@@ -443,6 +444,7 @@ namespace AzureDreamsReimagined
             _invisibleActors.Clear();
             _viperCarriedEgg.Clear();
             _enemyStolenItems.Clear();
+            _picketCarriedItems.Clear();
             _pendingEnemyThefts.Clear();
             _thiefFollowUps.Clear();
             _thiefMidCells.Clear();

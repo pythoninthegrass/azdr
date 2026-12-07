@@ -162,6 +162,9 @@ namespace AzureDreamsReimagined
                     if (IsInvisible(actor)) { RevealActor(actor); used = true; }
                     else used = TryVanish(actor, view, direction == Vector2Int.zero ? _towerFacing : direction);
                     break;
+                case MonsterSpecies.PICKET:
+                    used = TryPicketThrowUp(actor, view);
+                    break;
                 case MonsterSpecies.BALOON:
                     used = QueueBaloonFlight(actor, view, direction == Vector2Int.zero ? _towerFacing : direction);
                     break;
