@@ -1,0 +1,30 @@
+name: Asset policy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  asset-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check committed files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -n "$BASE" ]] && git merge-base --is-ancestor "$BASE" HEAD 2>/dev/null; then
+            python3 tools/release_assets.py guard --base "$BASE"
+          else
+            python3 tools/release_assets.py guard
+          fi
+      - name: Test bundle restore
+        run: python3 -m unittest tools.tests.test_release_assets

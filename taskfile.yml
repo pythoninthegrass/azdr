@@ -12,6 +12,7 @@ env:
 
 includes:
   re: taskfiles/re.yml
+  bundle: taskfiles/bundle.yml
 
 tasks:
   default:

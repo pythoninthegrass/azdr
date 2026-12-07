@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3.0"
+
+tasks:
+  pack:
+    desc: "Pack Unity media and HD assets and update the committed checksum lock"
+    env:
+      BUNDLE_ARCHIVE: '{{.ARCHIVE | default ".tools/bundles/unity-assets.zip"}}'
+    cmds:
+      - python tools/release_assets.py pack "$BUNDLE_ARCHIVE"
+
+  restore:
+    desc: "Restore and verify the locked Unity assets before opening the Editor"
+    summary: |
+      Usage: task bundle:restore
+             task bundle:restore ARCHIVE=/path/to/unity-assets.zip
+             task bundle:restore -- --tag v0.1.0
+
+      With ARCHIVE omitted, downloads from the release matching version.txt.
+    env:
+      LOCAL_ARCHIVE: '{{.ARCHIVE}}'
+    cmds:
+      - |
+        if [ -n "$LOCAL_ARCHIVE" ]; then
+          python tools/release_assets.py restore --archive "$LOCAL_ARCHIVE"
+        else
+          python tools/release_assets.py restore {{.CLI_ARGS}}
+        fi
+
+  upload:
+    desc: "Attach the locked Unity archive to the draft release matching version.txt"
+    env:
+      BUNDLE_ARCHIVE: '{{.ARCHIVE | default ".tools/bundles/unity-assets.zip"}}'
+    cmds:
+      - python tools/release_assets.py upload "$BUNDLE_ARCHIVE"
+
+  check:
+    desc: "Check Git for tracked Unity payloads, local inputs, and files over 5 MiB"
+    cmds:
+      - python tools/release_assets.py guard {{.CLI_ARGS}}

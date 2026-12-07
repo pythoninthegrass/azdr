@@ -44,8 +44,19 @@ The file does **not** contain a conventional file-index or central directory. It
 
 ## Open and run
 
-1. Open this folder in Unity **6000.6.7f1** (the newest editor installed on the build machine when this project was created). Unity Package Manager resolves the Input System 1.20.1 dependency on first open.
-2. Open `Assets/AzureDreams/Scenes/ReimaginedDemo.unity` and press Play.
+1. On a fresh clone, run `task bundle:restore` before opening Unity. It downloads `unity-assets.zip` from the release matching `version.txt` and checks its SHA-256 against `unity-assets.lock.json`. For an existing local archive, use `task bundle:restore ARCHIVE=/path/to/unity-assets.zip`.
+2. Open this folder in Unity **6000.6.7f1**. Unity Package Manager resolves the Input System 1.20.1 dependency on first open.
+3. Open `Assets/AzureDreams/Scenes/ReimaginedDemo.unity` and press Play.
+
+### Release assets
+
+`Assets/` and the embedded packages keep editable Unity source and `.meta` sidecars in Git. The release archive carries textures (including HD art), audio, video, models, fonts, package binaries, and generated runtime data. The retail disc image and local extraction workspace stay under `.tools/` or outside the project.
+
+1. For asset changes, stage any added or removed `.meta` files and run `task bundle:pack` in a fully restored checkout. Commit `unity-assets.lock.json` and the sidecar changes with a conventional commit. Keep the ZIP from that exact lock in `.tools/bundles/`; it is ignored. If the lock did not change, reuse the ZIP from the previous release.
+2. Release Please opens a changelog and version PR. Merge the PR to create the draft release. Set the repository's `RELEASE_PLEASE_TOKEN` secret as in `megabonk_mods`; the workflow needs permission to write contents, pull requests, and labels.
+3. Update your checkout to the release PR's merge commit and run `task bundle:upload`. It verifies the archive against the draft target commit and attaches it to that draft. Publish the draft after the asset appears. If `main` is ahead of the last published bundle, restore from the matching local ZIP or use `task bundle:restore -- --tag <published-tag>` when that release has the same checksum.
+
+`task bundle:check` checks the committed tree; CI also checks new commits in pull requests. Stage new sidecars normally and leave matching payloads ignored. The check rejects tracked payloads, local inputs, and individual blobs over 5 MiB.
 
 ## Prototype controls
 

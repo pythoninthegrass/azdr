@@ -1,0 +1,14 @@
+{
+  "bootstrap-sha": "ff37be8bc5033e14c65617ad02e2d31b2bcb53cb",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "include-component-in-tag": false,
+      "draft": true,
+      "force-tag-creation": true,
+      "bump-minor-pre-major": true,
+      "exclude-paths": [".agents", ".claude"]
+    }
+  },
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json"
+}
