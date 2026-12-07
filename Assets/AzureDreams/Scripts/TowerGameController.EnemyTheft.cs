@@ -27,9 +27,11 @@ namespace AzureDreamsReimagined
         private bool TryQueuePicketTheft(CreatureState creature, Vector2Int kohCell, bool canAct)
         {
             // Retail select_creature_action_and_target: empty-handed, next to Koh,
-            // roll_actor_flag_once(..., 2), then special action 0x8009.
+            // roll_actor_flag_once(..., 2), then special action 0x8009. Empty-handed covers
+            // items already taken by a commanded steal (PicketCommands.cs), so it does not steal again.
             if (!canAct || creature.Actor.Species != (byte)MonsterSpecies.PICKET ||
                 creature.CarriesWaterMedal || _enemyStolenItems.ContainsKey(creature.Actor) ||
+                _picketCarriedItems.ContainsKey(creature.Actor) ||
                 SpeciesDistance(creature.Cell, kohCell) != 1 || IsSacredTile(kohCell) ||
                 !CanTowerStep(creature.Cell, kohCell - creature.Cell) ||
                 !RollSpeciesAiOnce(creature.Actor, 2)) return false;
@@ -204,8 +206,10 @@ namespace AzureDreamsReimagined
 
         private void DropEnemyStolenItem(ActorRecord actor, Vector2Int cell)
         {
+            // A commanded steal (PicketCommands.cs) drops its item here too, on the same death path.
             if (_enemyStolenItems.TryGetValue(actor, out var item) && DropTowerReward(cell, item))
                 _enemyStolenItems.Remove(actor);
+            DropPicketCarriedItem(actor, cell);
         }
     }
 }

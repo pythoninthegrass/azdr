@@ -24,7 +24,8 @@ namespace AzureDreamsReimagined
         // como comando no menu da coleira.
         private static bool HasSpeciesCommand(ActorRecord actor) =>
             actor != null && (IsDirectionalSpecies(actor) || (MonsterSpecies)actor.Species is
-                MonsterSpecies.U_BOAT or MonsterSpecies.MANOEVA or MonsterSpecies.BALOON or MonsterSpecies.STEALTH);
+                MonsterSpecies.U_BOAT or MonsterSpecies.MANOEVA or MonsterSpecies.BALOON or MonsterSpecies.STEALTH or
+                MonsterSpecies.PICKET);
 
         private string SpeciesCommandLabel(ActorRecord actor) => (MonsterSpecies)actor.Species switch
         {
@@ -44,6 +45,7 @@ namespace AzureDreamsReimagined
             MonsterSpecies.TYRANT => T("Berserk", "Fúria"),
             MonsterSpecies.KILLER => T("Psych Up", "Golpe poderoso"),
             MonsterSpecies.STEALTH => IsInvisible(actor) ? T("Appear", "Aparecer") : T("Vanish", "Sumir"),
+            MonsterSpecies.PICKET => IsPicketHoldingItem(actor) ? T("Throw up", "Vomit") : T("Steal something", "Roubar"),
             _ => string.Empty
         };
 
@@ -440,6 +442,7 @@ namespace AzureDreamsReimagined
             _invisibleActors.Clear();
             _viperCarriedEgg.Clear();
             _enemyStolenItems.Clear();
+            _picketCarriedItems.Clear();
             _pendingEnemyThefts.Clear();
             _thiefFollowUps.Clear();
             _thiefMidCells.Clear();
