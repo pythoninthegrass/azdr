@@ -164,6 +164,16 @@ Central code: `Scripts/AssetMode.cs` (+ `TowerGameController.AssetMode.cs`, whic
 - Reverse engineering: `task re:layout -- <container>/<row-id>` and `task re:find -- <pattern>` search the decomp checkout (`DECOMP_DIR`, default `../azure-dreams-decomp`; `re:find` also greps the `config/names.tsv` rename ledger), while `task re:disasm` / `task re:decompile` delegate to the sibling `azure_dreams_recomp` repo (`RECOMP_DIR`), which owns the Ghidra project, symbols and scripts — nothing is duplicated here.
 - Python: `.tool-versions` pins python, ruff, task and uv through mise, and `pyproject.toml` declares the tools/ dependency baseline (numpy, pillow), so `uv run tools/<script>.py` resolves it reproducibly; the bare mise python has neither installed.
 
+## Release workflow
+
+Unity media and HD art ship as `unity-assets.zip` on GitHub Releases. Editable Unity source and `.meta` sidecars stay in Git. The retail disc image and local extraction files stay out of the bundle.
+
+1. **Prepare the bundle if assets changed.** In a fully restored checkout, stage any added or removed `.meta` files, run `task bundle:pack`, and commit the sidecar changes and `unity-assets.lock.json` before merging the release PR. Keep the generated ZIP at `.tools/bundles/unity-assets.zip`. If the lock is unchanged, reuse the previous release's exact ZIP.
+2. **Approve the release.** Merge the Release Please PR into `main` and wait for its workflow to create the draft. Keep `"draft": true` in `release-please-config.json` so the release waits for its bundle.
+3. **Attach and publish.** Pull the release PR's merge commit so `version.txt` matches the draft, then run `task bundle:upload` from the repo root. The task uploads the ZIP if needed, checks GitHub's attachment SHA-256 against the release commit's lock, and publishes automatically. It reuses a matching attachment on retry. There is no separate publish step.
+
+After publication, run `task bundle:restore` in a fresh checkout before opening Unity. Use `task bundle:restore ARCHIVE=/path/to/unity-assets.zip` if you already have the matching ZIP. The restore checks the archive against the checkout's lock.
+
 ## Interior doors, pool and monster deaths
 
 - Exit of each interior = blue mat with an arrow (texture page 149, UV ~0.25,0.63) on the front wall. Centers in `RetailInteriorDoors` (KohHome.cs); Koh spawns 2 houses inward (`InteriorDoorInward`). The pool is the exception: the mat sits on the top edge of the platform and Koh enters downward (+z).

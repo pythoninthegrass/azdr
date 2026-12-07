@@ -17,6 +17,7 @@
 | Open tasks and work in progress | Backlog.md project in `backlog/` (CLI: `backlog task list`, `backlog task create`) |
 | Historical log: what was tried, where it stopped, offsets, evidence | `HANDOFF.md` |
 | Topic notes (tower, town residents, render, WebGL...) | `docs/*.md` |
+| Publishing a release and restoring its Unity asset bundle | [Release workflow](docs/development.md#release-workflow) |
 | Driving a WebGL build in a real browser (chrome-devtools-axi: boot checks, session cleanup) | `docs/development.md` (search "Driving the WebGL build in a browser") |
 | HD monster art and its color variants (enemy/fire/water/wind from ONE sheet) | `docs/MonsterHDColorVariants.md` |
 

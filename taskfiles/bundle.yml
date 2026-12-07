@@ -29,7 +29,7 @@ tasks:
         fi
 
   upload:
-    desc: "Attach the locked Unity archive to the draft release matching version.txt"
+    desc: "Attach and verify the locked Unity archive, then publish the matching draft release"
     env:
       BUNDLE_ARCHIVE: '{{.ARCHIVE | default ".tools/bundles/unity-assets.zip"}}'
     cmds:

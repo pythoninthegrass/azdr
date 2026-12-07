@@ -54,7 +54,7 @@ The file does **not** contain a conventional file-index or central directory. It
 
 1. For asset changes, stage any added or removed `.meta` files and run `task bundle:pack` in a fully restored checkout. Commit `unity-assets.lock.json` and the sidecar changes with a conventional commit. Keep the ZIP from that exact lock in `.tools/bundles/`; it is ignored. If the lock did not change, reuse the ZIP from the previous release.
 2. Release Please opens a changelog and version PR. Merge the PR to create the draft release. Set the repository's `RELEASE_PLEASE_TOKEN` secret as in `megabonk_mods`; the workflow needs permission to write contents, pull requests, and labels.
-3. Update your checkout to the release PR's merge commit and run `task bundle:upload`. It verifies the archive against the draft target commit and attaches it to that draft. Publish the draft after the asset appears. If `main` is ahead of the last published bundle, restore from the matching local ZIP or use `task bundle:restore -- --tag <published-tag>` when that release has the same checksum.
+3. Update your checkout to the release PR's merge commit and run `task bundle:upload`. It verifies the archive against the draft target commit, attaches it if needed, and publishes the release only after GitHub reports the matching SHA-256. If `main` is ahead of the last published bundle, restore from the matching local ZIP or use `task bundle:restore -- --tag <published-tag>` when that release has the same checksum.
 
 `task bundle:check` checks the committed tree; CI also checks new commits in pull requests. Stage new sidecars normally and leave matching payloads ignored. The check rejects tracked payloads, local inputs, and individual blobs over 5 MiB.
 

@@ -154,16 +154,33 @@ def upload(root, archive, expected_digest):
         raise ValueError(f"release asset must be named {BUNDLE}")
     verify(archive, expected_digest)
     tag = release_tag(root)
-    release = json.loads(gh("view", tag, "--json", "isDraft,targetCommitish"))
-    if not release["isDraft"]:
-        raise ValueError(f"{tag} is not a draft release")
+    view = ("view", tag, "--json", "isDraft,targetCommitish,assets")
+    release = json.loads(gh(*view))
     target = release["targetCommitish"]
     if not re.fullmatch(r"[0-9a-f]{40}", target):
         raise ValueError(f"{tag} must target an exact Git commit")
     release_lock = json.loads(git(root, "show", f"{target}:{LOCK}"))
     if release_lock["sha256"] != expected_digest:
         raise ValueError(f"bundle does not match the lock at {tag}'s target commit")
-    return gh("upload", tag, str(archive))
+
+    if release["isDraft"] and all(
+        asset["name"] != BUNDLE for asset in release["assets"]
+    ):
+        gh("upload", tag, str(archive))
+        release = json.loads(gh(*view))
+        if release["targetCommitish"] != target:
+            raise ValueError(f"{tag}'s target commit changed during upload")
+
+    if not any(
+        asset["name"] == BUNDLE
+        and asset["state"] == "uploaded"
+        and asset["digest"] == f"sha256:{expected_digest}"
+        for asset in release["assets"]
+    ):
+        raise ValueError(f"could not verify the uploaded {BUNDLE} on {tag}")
+    if not release["isDraft"]:
+        return f"{tag} is already published with the verified {BUNDLE}.\n"
+    return gh("edit", tag, "--draft=false")
 
 
 def main():
@@ -181,7 +198,8 @@ def main():
         "--tag", help="Download the archive from a different release tag"
     )
     upload_command = commands.add_parser(
-        "upload", help="Attach the locked archive to the current draft"
+        "upload",
+        help="Attach the locked archive, verify it on GitHub, and publish the draft",
     )
     upload_command.add_argument("archive", type=Path)
     guard = commands.add_parser(

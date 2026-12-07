@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from tools import release_assets
 
@@ -97,32 +97,87 @@ class ReleaseAssetsTest(unittest.TestCase):
             release_assets.pack(self.root, self.archive, ["Assets/missing.png"])
         self.assertEqual(release_assets.digest(self.archive), digest)
 
-    def test_upload_uses_the_draft_target_lock(self):
+    def test_upload_publishes_only_after_verifying_the_attachment(self):
         self.write(self.texture, b"original")
         self.write("version.txt", b"0.1.0\n")
         release_assets.pack(self.root, self.archive, [self.texture])
         digest = release_assets.digest(self.archive)
         target = "a" * 40
-        draft = json.dumps({"isDraft": True, "targetCommitish": target})
+        draft = {"isDraft": True, "targetCommitish": target, "assets": []}
+        attachment = {
+            "name": self.archive.name,
+            "state": "uploaded",
+            "digest": f"sha256:{digest}",
+        }
+        ready = {**draft, "assets": [attachment]}
+        view = call("view", "v0.1.0", "--json", "isDraft,targetCommitish,assets")
+        publish = call("edit", "v0.1.0", "--draft=false")
 
         with (
-            patch.object(release_assets, "gh", side_effect=[draft, "attached"]) as gh,
+            patch.object(
+                release_assets,
+                "gh",
+                side_effect=[json.dumps(draft), "", json.dumps(ready), "published"],
+            ) as gh,
             patch.object(
                 release_assets, "git", return_value=json.dumps({"sha256": digest})
             ) as git,
         ):
             self.assertEqual(
-                release_assets.upload(self.root, self.archive, digest), "attached"
+                release_assets.upload(self.root, self.archive, digest), "published"
             )
             git.assert_called_once_with(
                 self.root, "show", f"{target}:{release_assets.LOCK}"
             )
-            gh.assert_called_with("upload", "v0.1.0", str(self.archive))
+            self.assertEqual(
+                gh.call_args_list,
+                [view, call("upload", "v0.1.0", str(self.archive)), view, publish],
+            )
 
         with (
-            patch.object(release_assets, "gh", return_value=draft) as gh,
+            patch.object(release_assets, "gh", return_value=json.dumps(draft)) as gh,
             patch.object(release_assets, "git", return_value='{"sha256": "different"}'),
         ):
             with self.assertRaisesRegex(ValueError, "does not match the lock"):
                 release_assets.upload(self.root, self.archive, digest)
             gh.assert_called_once()
+
+        with patch.object(
+            release_assets, "git", return_value=json.dumps({"sha256": digest})
+        ):
+            for existing, expected_calls in (
+                (ready, [view, publish]),
+                ({**ready, "isDraft": False}, [view]),
+            ):
+                with (
+                    self.subTest(is_draft=existing["isDraft"]),
+                    patch.object(
+                        release_assets, "gh", return_value=json.dumps(existing)
+                    ) as gh,
+                ):
+                    release_assets.upload(self.root, self.archive, digest)
+                    self.assertEqual(gh.call_args_list, expected_calls)
+
+            for bad_asset in (
+                {**attachment, "digest": "sha256:wrong"},
+                {**attachment, "digest": None},
+                {**attachment, "state": "starter"},
+            ):
+                with (
+                    self.subTest(asset=bad_asset),
+                    patch.object(
+                        release_assets,
+                        "gh",
+                        side_effect=[
+                            json.dumps(draft),
+                            "",
+                            json.dumps({**draft, "assets": [bad_asset]}),
+                        ],
+                    ) as gh,
+                ):
+                    with self.assertRaisesRegex(ValueError, "could not verify"):
+                        release_assets.upload(self.root, self.archive, digest)
+                    self.assertEqual(
+                        gh.call_args_list,
+                        [view, call("upload", "v0.1.0", str(self.archive)), view],
+                    )
