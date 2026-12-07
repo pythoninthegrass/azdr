@@ -4,7 +4,7 @@ title: Add the missing familiar manual commands
 status: To Do
 assignee: []
 created_date: '2026-12-06 00:46'
-updated_date: '2026-12-06 00:46'
+updated_date: '2026-12-07 00:42'
 labels:
   - tower
   - monsters
@@ -21,7 +21,7 @@ ordinal: 15000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The traits/abilities audit (TASK-002) lists manual commands the retail game has but the remake lacks: Golem, Tyrant, Killer, Stealth, Pulunpa and Blume. Trace the native dispatch, costs and targets in the decomp first (TASK-002 output, with TASK-006 confirming the uncertain values), then implement each command with its native cost and targeting rules.
+TASK-002 traced the native manual commands (docs/MonsterTraitsAndAbilities.md, 'Native manual commands, costs and targets'). The remake already has Golem, Tyrant, Killer and Stealth commands; Pulunpa has none in retail. The missing commands are Blume Brainwash, Manoeva Transform and Disguise/Duplicate, Barong Change item, Picket Steal and Throw up, Viper Bite, Naplass Sleep, Garuda Abduct and the U-Boat Scout command, tracked as subtasks 15.01 to 15.08. Volcano's manual command has a label and aiming but no case in TryFamiliarSpeciesAbility; verify it as part of this parent.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Definition of Done
@@ -35,7 +35,8 @@ The traits/abilities audit (TASK-002) lists manual commands the retail game has 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Golem, Tyrant, Killer, Stealth, Pulunpa and Blume gain their native manual commands with costs and targets per the TASK-002 trace
-- [ ] #2 EditMode tests cover command dispatch and costs
-- [ ] #3 The commands appear in the familiar command UI
+- [ ] #1 EditMode tests cover command dispatch and costs
+- [ ] #2 The commands appear in the familiar command UI
+- [ ] #3 Each subtask is Done and its command appears in the familiar command UI with the native cost and target rules
+- [ ] #4 Volcano's manual Create a rock command is verified or fixed (no case exists in TryFamiliarSpeciesAbility)
 <!-- AC:END -->
