@@ -788,15 +788,18 @@ namespace AzureDreamsReimagined
             _pendingSpeciesEffects.Clear();
         }
 
-        // Brainwash: 16 MP to confuse an adjacent party actor within the native height limit
-        // (height difference under 0x21 = 33) that is not already brainwashed.
+        // Brainwash: 16 MP to brainwash an adjacent enemy within the native height limit
+        // (height difference under 0x21 = 33) that is not already brainwashed. Native
+        // try_toggle_brainwash_status skips player-side targets, so Koh and allies are never chosen.
         private bool TryFamiliarBrainwash(ActorRecord actor, GameObject view, Vector2Int from)
         {
             for (int heading = 0; heading < 8; heading++)
             {
                 var cell = from + HeadingStep(heading);
                 if (!CanStrike(from, cell)) continue;
-                if (!TryActorAt(cell, actor, out var target)) continue;
+                int enemy = CreatureAt(cell);
+                if (enemy < 0) continue;
+                var target = _creatures[enemy].Actor;
                 if (IsSubmerged(target) || Combat.HasStatus(target, StatusId.BRAINWASH))
                     continue; // skip already brainwashed
                 if (Mathf.Abs(TowerTileHeight(cell) - TowerTileHeight(from)) > 32)
