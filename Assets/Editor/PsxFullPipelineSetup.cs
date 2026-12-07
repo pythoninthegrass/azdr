@@ -27,9 +27,6 @@ namespace AzureDreamsReimagined.Editor
             // 6. Create texture streaming config
             SetupTextureStreaming();
 
-            // 7. Create WebGL player settings (documentation)
-            CreateWebGLSettingsDoc();
-
             Debug.Log("[PsxFullPipelineSetup] Full pipeline setup complete.");
         }
 
@@ -123,43 +120,6 @@ namespace AzureDreamsReimagined.Editor
                 }
             }
             Debug.Log($"Texture streaming enabled on {streamed} textures");
-        }
-
-        private static void CreateWebGLSettingsDoc()
-        {
-            string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-            string docPath = Path.Combine(projectRoot, "docs", "WebGLSettings.md");
-            File.WriteAllText(docPath, @"# WebGL Player Settings
-
-## Required Settings (ProjectSettings/ProjectSettings.asset)
-- m_ColorSpace: 0 (Gamma, for WebGL compatibility)
-- m_GraphicsJobs: 0 (disabled for WebGL)
-- m_MTRendering: 1 (enabled)
-
-## WebGL Template
-- Use Default template (not Minimal)
-- Enable Data Caching
-- Enable Threads (Unity 6)
-- Memory Size: 512MB
-
-## Build Settings
-- Compression: Gzip (not Brotli for compatibility)
-- Name Files As Hashes: Enabled
-- Development Build: Disabled (for release)
-
-## Quality Settings
-- Default: Medium
-- Very Low: for low-end devices
-- High: for desktop browsers
-
-## How to Apply
-1. Edit > Project Settings > Player > WebGL
-2. Set Memory Size to 512
-3. Enable Data Caching
-4. Enable Threads
-5. Set Compression to Gzip
-");
-            Debug.Log("WebGL settings doc created: " + docPath);
         }
     }
 }
