@@ -174,6 +174,10 @@ Unity media and HD art ship as `unity-assets.zip` on GitHub Releases. Editable U
 
 After publication, run `task bundle:restore` in a fresh checkout before opening Unity. Use `task bundle:restore ARCHIVE=/path/to/unity-assets.zip` if you already have the matching ZIP. The restore checks the archive against the checkout's lock.
 
+### Missing `AzureDreams.Core.dll`
+
+`Assets/Plugins/AzureDreams.Core.dll` ships only in the asset bundle; Git carries just its `.meta`. In a checkout that was never restored, Unity cannot compile (`error CS0246` for `ActorRecord`, `RetailRng` and the `AzureDreams` namespace) and `task test` exits with code 1 before running any test. Running Unity in that state also deletes the tracked `.meta` files whose assets are absent, thousands of them. Run `task bundle:restore` first. If the current release is still a draft with no `unity-assets.zip` attached, pass a matching ZIP with `ARCHIVE=` (for example one from another checkout's `.tools/bundles/`). If a run has already deleted the sidecars, restore them with `git ls-files -d -z | xargs -0 git checkout --`. Unity can also rewrite `Assets/UniversalRenderPipelineGlobalSettings.asset` (empty `m_RuntimeSettings`) when assets are missing; revert it with `git checkout` instead of committing it. Git worktrees need the same restore, since the bundle contents are gitignored.
+
 ## Interior doors, pool and monster deaths
 
 - Exit of each interior = blue mat with an arrow (texture page 149, UV ~0.25,0.63) on the front wall. Centers in `RetailInteriorDoors` (KohHome.cs); Koh spawns 2 houses inward (`InteriorDoorInward`). The pool is the exception: the mat sits on the top edge of the platform and Koh enters downward (+z).

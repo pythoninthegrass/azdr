@@ -13,6 +13,7 @@ Read this `AGENTS.md` before investigating or changing the project, including af
 | Open tasks and work in progress | Backlog.md project in `backlog/` (CLI: `backlog task list`, `backlog task create`) |
 | Topic notes (tower, town residents, render, WebGL...) | `docs/*.md` |
 | Publishing a release and restoring its Unity asset bundle | [Release workflow](docs/development.md#release-workflow) |
+| Unity won't compile or `task test` exits 1 with `CS0246` (missing `AzureDreams.Core.dll`), or `.meta` files got deleted | `docs/development.md` ([Missing AzureDreams.Core.dll](docs/development.md#missing-azuredreamscoredll)); run `task bundle:restore` before opening Unity |
 | Driving a WebGL build in a real browser (chrome-devtools-axi: boot checks, session cleanup) | `docs/development.md` (search "Driving the WebGL build in a browser") |
 | Adding or changing a familiar manual command (which methods, the Viper Bite pattern, native costs and targets) | `docs/Monsters-Familiars.md` ("Species actions and native manual commands" and "Where the familiar manual commands live in the remake") |
 | HD monster art and its color variants (enemy/fire/water/wind from ONE sheet) | `docs/Monsters-Familiars.md` |
