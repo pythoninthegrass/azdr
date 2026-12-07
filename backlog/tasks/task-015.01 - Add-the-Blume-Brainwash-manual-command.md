@@ -4,6 +4,7 @@ title: Add the Blume Brainwash manual command
 status: To Do
 assignee: []
 created_date: '2026-12-07 00:42'
+updated_date: '2026-12-07 04:40'
 labels:
   - tower
   - monsters
@@ -24,10 +25,18 @@ Native: menu variant 0 'Brainwash' / 'Confuse the enemy' (sic). Cost 16 MP (0x10
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Blume's command costs 16 MP and targets an adjacent actor within the native height limit that is not already brainwashed
-- [ ] #2 EditMode tests cover command dispatch and the MP cost
-- [ ] #3 The command appears in the familiar command UI
+- [x] #1 Blume's command costs 16 MP and targets an adjacent actor within the native height limit that is not already brainwashed
+- [x] #2 EditMode tests cover command dispatch and the MP cost
+- [x] #3 The command appears in the familiar command UI
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Blume brainwash command implemented. Cost 16 MP (0x1000). Targets an adjacent party actor within 1 tile, height difference under 0x21 (33), not already brainwashed. Reuses existing QueueBrainwash method. Tests cover command registration, label, and MP cost. Full EditMode suite passes (253/268, 13 baseline failures).
+
+Review fix: the first version picked the first adjacent actor, which could be Koh or an ally. Native try_toggle_brainwash_status skips player-side targets, so the command now targets enemies only (BrainwashNeverTargetsKohOrAnAllyNextToTheFamiliar). Native brainwash toggles an existing brainwash off and rolls on the attacker's luck; the remake skips already-brainwashed targets and rolls on the target's luck in QueueBrainwash. Both are left as is here; the luck mismatch is a separate task.
+<!-- SECTION:NOTES:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->

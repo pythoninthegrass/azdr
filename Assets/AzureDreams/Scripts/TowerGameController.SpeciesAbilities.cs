@@ -155,6 +155,9 @@ namespace AzureDreamsReimagined
                 case MonsterSpecies.VIPER:
                     used = TryFamiliarBite(actor, view, from, direction);
                     break;
+                case MonsterSpecies.BLUME:
+                    used = TryFamiliarBrainwash(actor, view, from);
+                    break;
                 case MonsterSpecies.STEALTH:
                     if (IsInvisible(actor)) { RevealActor(actor); used = true; }
                     else used = TryVanish(actor, view, direction == Vector2Int.zero ? _towerFacing : direction);
@@ -820,6 +823,29 @@ namespace AzureDreamsReimagined
             foreach (var (caster, effect) in _pendingSpeciesEffects)
                 if (caster.Hp > 0) effect();
             _pendingSpeciesEffects.Clear();
+        }
+
+        // Brainwash: 16 MP to brainwash an adjacent enemy within the native height limit
+        // (height difference under 0x21 = 33) that is not already brainwashed. Native
+        // try_toggle_brainwash_status skips player-side targets, so Koh and allies are never chosen.
+        private bool TryFamiliarBrainwash(ActorRecord actor, GameObject view, Vector2Int from)
+        {
+            for (int heading = 0; heading < 8; heading++)
+            {
+                var cell = from + HeadingStep(heading);
+                if (!CanStrike(from, cell)) continue;
+                int enemy = CreatureAt(cell);
+                if (enemy < 0) continue;
+                var target = _creatures[enemy].Actor;
+                if (IsSubmerged(target) || Combat.HasStatus(target, StatusId.BRAINWASH))
+                    continue; // skip already brainwashed
+                if (Mathf.Abs(TowerTileHeight(cell) - TowerTileHeight(from)) > 32)
+                    continue; // height difference must be under 0x21 (33)
+                return QueueBrainwash(actor, view, cell - from, target);
+            }
+            AddSpeciesMessage(T("The familiar could not find anyone to brainwash.",
+                "O familiar não encontrou ninguém para lavar o cérebro."));
+            return false;
         }
     }
 }
