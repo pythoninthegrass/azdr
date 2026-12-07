@@ -1,0 +1,25 @@
+# Installed agent skills and settings and Backlog.md task files: managed by their tools, so reformatting is churn
+.agents/**
+.claude/**
+backlog/**
+recomp/backlog/**
+
+# Machine-local notes, excluded by a global gitignore; linting them makes lint results depend on the developer's machine
+**/CLAUDE.local.md
+# Symlink to AGENTS.md; scanning both reports every issue twice
+CLAUDE.md
+
+# Rewritten by release-please on every release, so hand formatting is lost
+CHANGELOG.md
+
+# Vendored Unity packages and the psxrecomp submodule: third-party files that cannot be changed from this repository
+Packages/**
+recomp/psxrecomp/**
+
+# Unity and tooling output, gitignored
+Library/**
+Logs/**
+Temp/**
+Build/**
+.tools/**
+**/node_modules/**
