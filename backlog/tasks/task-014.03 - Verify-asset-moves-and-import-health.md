@@ -11,8 +11,8 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/SpritersResourceAssets.md
-  - docs/community/README.md
+  - docs/Sprites.md
+  - docs/Reference-Sources.md
 parent_task_id: TASK-014
 priority: medium
 ordinal: 14300

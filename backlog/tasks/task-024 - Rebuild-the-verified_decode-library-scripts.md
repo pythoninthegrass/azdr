@@ -12,10 +12,10 @@ labels:
 dependencies:
   - TASK-023
 references:
-  - docs/PsxRenderIntegration.md
-  - docs/DecompilationReference.md
+  - docs/Decomp-and-Rendering.md
+  - docs/Decomp-and-Rendering.md
 documentation:
-  - docs/VerifiedDecodeReconstruction.md
+  - docs/Decomp-and-Rendering.md
   - Validation/VerifiedDecode/checks.md
 modified_files:
   - tools/verified_decode/verify_container_reports.py
@@ -30,7 +30,7 @@ modified_files:
   - tools/extract_town_geometry.py
   - tools/extract_town_sprite_banks.py
   - tools/extract_town_vram.py
-  - docs/VerifiedDecodeReconstruction.md
+  - docs/Decomp-and-Rendering.md
   - Validation/VerifiedDecode/checks.md
 priority: high
 ordinal: 30200
@@ -39,7 +39,7 @@ ordinal: 30200
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Tier 2a. extracted_assets/verified_decode is lost with the old machine and is being reconstructed, not restored: the upstream maintainer neither committed nor uploaded it (decision 2026-12-06) and it never existed in this repo's git history. It hosted the library scripts tools/ imports: verify_container_reports.py, loaded as module vlz/verified_lz via importlib by extract_town_vram.py, extract_tower_retail.py, extract_brazier_flame.py, extract_town_geometry.py, build_home_bath_rooms.py and extract_beldo_boss.py; and extract_verified_sprites.py, providing color, parse_metadata and detile_4bpp to extract_koh_locomotion.py, extract_koh_return_pose.py, extract_town_sprite_banks.py, extract_retail_town_residents.py and others. Rebuild both to the exact import surface: inventory every consumer under tools/ with rg and make each imported name resolve with a compatible signature. Format ground truth is the decomp C (navigation in docs/DecompilationReference.md) plus its tools/decoded/lz.py for LZ decompression; the containers from the disc-extraction subtask supply real bytes to verify against. The old folder's README (offsets, CLUTs, loaders, corrections) is lost too; docs/PsxRenderIntegration.md preserves the surviving notes (11 KCET/TSDB/KDT2 audio containers, the type-0x29 geometry resource decoded from DUNGEON offset 0x7E4000, and the rule that the PsxRender bridge imports only the sprites listed in the manifest).
+Tier 2a. extracted_assets/verified_decode is lost with the old machine and is being reconstructed, not restored: the upstream maintainer neither committed nor uploaded it (decision 2026-12-06) and it never existed in this repo's git history. It hosted the library scripts tools/ imports: verify_container_reports.py, loaded as module vlz/verified_lz via importlib by extract_town_vram.py, extract_tower_retail.py, extract_brazier_flame.py, extract_town_geometry.py, build_home_bath_rooms.py and extract_beldo_boss.py; and extract_verified_sprites.py, providing color, parse_metadata and detile_4bpp to extract_koh_locomotion.py, extract_koh_return_pose.py, extract_town_sprite_banks.py, extract_retail_town_residents.py and others. Rebuild both to the exact import surface: inventory every consumer under tools/ with rg and make each imported name resolve with a compatible signature. Format ground truth is the decomp C (navigation in docs/Decomp-and-Rendering.md) plus its tools/decoded/lz.py for LZ decompression; the containers from the disc-extraction subtask supply real bytes to verify against. The old folder's README (offsets, CLUTs, loaders, corrections) is lost too; docs/Decomp-and-Rendering.md preserves the surviving notes (11 KCET/TSDB/KDT2 audio containers, the type-0x29 geometry resource decoded from DUNGEON offset 0x7E4000, and the rule that the PsxRender bridge imports only the sprites listed in the manifest).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Definition of Done
@@ -66,7 +66,7 @@ Approved by Lance.
 1. Inventory direct imports and transitive callers with `rg` under `tools/`. Verify the API and metadata schema against those callers, surviving fixtures, the decomp C loaders, and `tools/decoded/lz.py` in the sibling decomp checkout.
 2. Add focused regression tests and confirm they fail for the missing modules. Rebuild `verify_container_reports.py` and `extract_verified_sprites.py` under the tracked `tools/verified_decode/` directory. Reuse the decomp LZ implementation through a compatibility adapter; reconstruct sprite metadata, CLUT previews, and 4bpp detiling from source evidence. Update consumers to use the tracked modules and preserve supported input paths and output formats.
 3. Run the regression suite and verify the direct and transitive imports. Exercise normal consumers against the verified `.tools/disc/` inputs with outputs isolated from Unity assets. Check decoded sizes, offsets, and sprite results against independent evidence wherever available; keep disc-derived bytes out of Git.
-4. Record recovered offsets, CLUTs, loaders, corrections, and remaining unknowns in `docs/VerifiedDecodeReconstruction.md`, with validation evidence under `Validation/VerifiedDecode/`. Verify the Unity EditMode baseline and CLI-built WebGL smoke check without entering Editor Play mode, then commit and close the task.
+4. Record recovered offsets, CLUTs, loaders, corrections, and remaining unknowns in `docs/Decomp-and-Rendering.md`, with validation evidence under `Validation/VerifiedDecode/`. Verify the Unity EditMode baseline and CLI-built WebGL smoke check without entering Editor Play mode, then commit and close the task.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -84,5 +84,5 @@ The completed CLI WebGL build played the intro in isolated Chrome on loopback po
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Reconstructed both verified_decode libraries in `tools/verified_decode/` and moved all nine direct consumers to tracked imports. Container decompression delegates to the sibling decomp decoder; sprite metadata, CLUT previews, and 4bpp detiling were verified against surviving fixtures and the authenticated retail disc. The Town VRAM and geometry payloads, three tower geometry payloads, 51 metadata fixtures, and four sprite previews matched existing outputs. The type-0x29 stream at DUNGEON offset 0x7E4000 decoded to 46,951 bytes.
 
-All six Python tests passed. Unity EditMode matched the exact 13-failure baseline without compiler warnings, and the CLI WebGL build rendered the intro in isolated Chrome with no console errors. Reconstruction notes: `docs/VerifiedDecodeReconstruction.md`. Evidence: `Validation/VerifiedDecode/checks.md`. Commit: `a6a337058`.
+All six Python tests passed. Unity EditMode matched the exact 13-failure baseline without compiler warnings, and the CLI WebGL build rendered the intro in isolated Chrome with no console errors. Reconstruction notes: `docs/Decomp-and-Rendering.md`. Evidence: `Validation/VerifiedDecode/checks.md`. Commit: `a6a337058`.
 <!-- SECTION:FINAL_SUMMARY:END -->

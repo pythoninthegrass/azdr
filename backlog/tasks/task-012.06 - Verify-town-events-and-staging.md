@@ -12,9 +12,9 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/Fountain.md
-  - docs/NicoStoryEvents.md
-  - docs/TownEventFollowups.md
+  - docs/Story-Events.md
+  - docs/Story-Events.md
+  - docs/Story-Events.md
 parent_task_id: TASK-012
 priority: high
 ordinal: 12600

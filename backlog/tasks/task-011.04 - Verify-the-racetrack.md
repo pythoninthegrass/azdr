@@ -11,7 +11,7 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/Racetrack.md
+  - docs/Town-Minigames.md
 parent_task_id: TASK-011
 priority: medium
 ordinal: 11400

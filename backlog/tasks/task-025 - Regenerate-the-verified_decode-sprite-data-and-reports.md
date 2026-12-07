@@ -12,8 +12,8 @@ dependencies:
   - TASK-023
   - TASK-024
 references:
-  - docs/PsxRenderIntegration.md
-  - docs/SpritersResourceAssets.md
+  - docs/Decomp-and-Rendering.md
+  - docs/Sprites.md
 priority: medium
 ordinal: 30300
 ---
@@ -21,7 +21,7 @@ ordinal: 30300
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Tier 2b. After the library rebuild, regenerate the data the consumers read under extracted_assets/verified_decode: the sprites/resource_NNN/ trees (metadata.json, atlas_indices.png, clut_rgb555_le.bin, parts) listed in sprites/manifest.json - the PsxRender bridge imports only manifest-listed resources and never the quarantine; report_verification/floor_tileset_type29_decoded.bin (46,951 bytes per docs/SpritersResourceAssets.md; type-0x29 geometry decoded from DUNGEON offset 0x7E4000, reproducible verification in report_verification/parent_verified_report.json); and the kcet_report.md / geometry_report.md classifications.
+Tier 2b. After the library rebuild, regenerate the data the consumers read under extracted_assets/verified_decode: the sprites/resource_NNN/ trees (metadata.json, atlas_indices.png, clut_rgb555_le.bin, parts) listed in sprites/manifest.json - the PsxRender bridge imports only manifest-listed resources and never the quarantine; report_verification/floor_tileset_type29_decoded.bin (46,951 bytes per docs/Sprites.md; type-0x29 geometry decoded from DUNGEON offset 0x7E4000, reproducible verification in report_verification/parent_verified_report.json); and the kcet_report.md / geometry_report.md classifications.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Definition of Done
@@ -50,5 +50,5 @@ Verification: all 51 metadata fixtures match the checked-in DungeonCreatures fix
 
 Decision recorded in DECISIONS-025.md (not committed): the task description lists a parts/ tree, but no surviving evidence attests to one; the generator writes the three consumer-required files only, and the part-chain data is embedded in metadata.json. Recommendation: accept the three-file layout.
 
-2026-12-06 owner decisions: floor decode written as the bare 46,951-byte payload (matches docs/SpritersResourceAssets.md); no parts/ tree, the three-file sprite layout stands.
+2026-12-06 owner decisions: floor decode written as the bare 46,951-byte payload (matches docs/Sprites.md); no parts/ tree, the three-file sprite layout stands.
 <!-- SECTION:NOTES:END -->

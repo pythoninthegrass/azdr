@@ -2,7 +2,7 @@
 
 ## Mandatory before every task
 
-Read this `AGENTS.md` before investigating or changing the project, including after resuming or compacting context. Open work lives in the Backlog.md project in `backlog/` (`backlog task list`, `backlog task create`); `HANDOFF.md` is the historical log, not the task ledger.
+Read this `AGENTS.md` before investigating or changing the project, including after resuming or compacting context. Open work lives in the Backlog.md project in `backlog/` (`backlog task list`, `backlog task create`).
 
 ## Where things are
 
@@ -11,18 +11,17 @@ Read this `AGENTS.md` before investigating or changing the project, including af
 | Full rules, workspace map, and the history of every system (why it is the way it is) | `docs/development.md` (long: search it, don't read it all) |
 | Which script owns a feature | Search by symbol or filename in `Assets/Scripts/` and `tools/` |
 | Open tasks and work in progress | Backlog.md project in `backlog/` (CLI: `backlog task list`, `backlog task create`) |
-| Historical log: what was tried, where it stopped, offsets, evidence | `HANDOFF.md` |
 | Topic notes (tower, town residents, render, WebGL...) | `docs/*.md` |
 | Publishing a release and restoring its Unity asset bundle | [Release workflow](docs/development.md#release-workflow) |
 | Driving a WebGL build in a real browser (chrome-devtools-axi: boot checks, session cleanup) | `docs/development.md` (search "Driving the WebGL build in a browser") |
-| Adding or changing a familiar manual command (which methods, the Viper Bite pattern, native costs and targets) | `docs/MonsterTraitsAndAbilities.md` ("Native manual commands, costs and targets" and "Where the familiar manual commands live in the remake") |
-| HD monster art and its color variants (enemy/fire/water/wind from ONE sheet) | `docs/MonsterHDColorVariants.md` |
+| Adding or changing a familiar manual command (which methods, the Viper Bite pattern, native costs and targets) | `docs/Monsters-Familiars.md` ("Species actions and native manual commands" and "Where the familiar manual commands live in the remake") |
+| HD monster art and its color variants (enemy/fire/water/wind from ONE sheet) | `docs/Monsters-Familiars.md` |
 
 ## Golden rules (short version of `docs/development.md`)
 
 - Unity 6000.6.7f1 project (URP, target WebGL). Remake of the PS1 game Azure Dreams (NTSC-U `SLUS_006.14`).
 - **"Original" means extracted from the source**, never invented. Look in this order: `../azure-dreams-decomp/`
-  (C decompilation; remote https://github.com/thingstuffs/azure-dreams-decomp, see docs/DecompilationReference.md),
+  (C decompilation; remote https://github.com/thingstuffs/azure-dreams-decomp, see docs/Decomp-and-Rendering.md),
   `.tools/extracted_assets/`, the retail disc containers in `.tools/disc/`, then
   `.tools/community/` (provisional). If there is no evidence, say so and mark the guess as an inference.
 - **Classic vs Reimagined:** originals live at the normal path; redesigned art uses the same relative path under a

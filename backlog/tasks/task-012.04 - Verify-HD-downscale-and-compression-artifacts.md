@@ -11,8 +11,8 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/InteriorSurfacesHD.md
-  - docs/MonsterHDCoverageAudit.md
+  - docs/HD-Art.md
+  - docs/Monsters-Familiars.md
 parent_task_id: TASK-012
 priority: medium
 ordinal: 12400

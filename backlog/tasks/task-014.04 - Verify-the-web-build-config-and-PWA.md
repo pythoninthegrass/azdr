@@ -13,7 +13,7 @@ dependencies:
   - TASK-010
 references:
   - HANDOFF.md
-  - docs/WebGLSettings.md
+  - docs/Runtime-and-UI.md
   - docs/development.md
 parent_task_id: TASK-014
 priority: high

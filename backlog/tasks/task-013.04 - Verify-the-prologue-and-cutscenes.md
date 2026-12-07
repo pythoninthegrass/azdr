@@ -12,8 +12,8 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/ProloguePresentationPolish.md
-  - docs/PrologueChildren.md
+  - docs/Story-Events.md
+  - docs/Story-Events.md
 parent_task_id: TASK-013
 priority: high
 ordinal: 13400

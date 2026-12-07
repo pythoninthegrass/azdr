@@ -116,7 +116,7 @@ def write_reports(out_root: Path, manifest: dict, verification: dict, payload: b
     (out_root / "kcet_report.md").write_text(
         "# KCET/TSDB/KDT2 container report (regenerated as historical)\n\n"
         "Historical classification, regenerated 2026-12-06 from the surviving integration notes "
-        "(docs/PsxRenderIntegration.md) and docs/VerifiedDecodeReconstruction.md. The original report and "
+        "(docs/Decomp-and-Rendering.md). The original report and "
         "its 20-record audit were lost with the old machine and were not repeated here; the container "
         "locations and record offsets are not recorded anywhere surviving and stay unknown.\n\n"
         "What is known: the 11 KCET/TSDB/KDT2 containers in DUNGEON.BIN were classified as audio sequence "
@@ -133,7 +133,7 @@ def write_reports(out_root: Path, manifest: dict, verification: dict, payload: b
         f"the authenticated container. {verification['chunks']} compressed chunk consumed "
         f"{verification['compressed_bytes_consumed']} bytes and decoded to {verification['decoded_bytes']} bytes.\n\n"
         f"- Decoded payload SHA-256: `{verification['decoded_sha256']}` (matches the historically reported "
-        f"46,951-byte decode recorded in docs/VerifiedDecodeReconstruction.md).\n"
+        f"46,951-byte decode recorded in docs/Decomp-and-Rendering.md).\n"
         f"- Bare payload: `report_verification/floor_tileset_type29_decoded.bin` ({len(payload)} bytes, no header). "
         f"The ADG1 header values are recorded in `parent_verified_report.json` (count {verification['adg1']['count']}, "
         f"faces {verification['adg1']['faces']}, vertices {verification['adg1']['vertices']}, "
@@ -141,7 +141,7 @@ def write_reports(out_root: Path, manifest: dict, verification: dict, payload: b
         f"Assets/AzureDreams/Resources/Tower/Retail/geometry_29.bytes is a 28-byte ADG1 header followed by this payload.\n"
         f"- Reproducible verification: `report_verification/parent_verified_report.json`.\n\n"
         "Not established by this decode: mesh export, texture binding, or floor rendering (unchanged from "
-        "docs/PsxRenderIntegration.md). The tower extractor consumes the same stream through the executable "
+        "docs/Decomp-and-Rendering.md). The tower extractor consumes the same stream through the executable "
         "descriptor table (tools/extract_tower_retail.py, `geometry()`); its geometry blobs for 0x29, 0x2A "
         "and 0x2B match the checked-in Assets bytes.\n",
         encoding="utf-8")
@@ -149,7 +149,7 @@ def write_reports(out_root: Path, manifest: dict, verification: dict, payload: b
     (out_root / "README.md").write_text(
         "# Verified decode data (regenerated)\n\n"
         "Regenerated 2026-12-06 by tools/regenerate_verified_decode.py from the authenticated retail NTSC-U "
-        "containers. Reconstruction notes live in docs/VerifiedDecodeReconstruction.md; this folder holds "
+        "containers. Reconstruction notes live in docs/Decomp-and-Rendering.md; this folder holds "
         "only disc-derived data and generated reports.\n\n"
         "- `sprites/resource_NNN/`: metadata.json (parse_metadata output plus the source bank), "
         "atlas_indices.png (detiled 4bpp 256x256), and clut_rgb555_le.bin (256 little-endian RGB555/STP words).\n"

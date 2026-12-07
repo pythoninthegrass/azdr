@@ -9,8 +9,8 @@ labels:
   - monsters
 dependencies: []
 references:
-  - docs/MonsterTraitsAndAbilities.md
-  - docs/DecompilationReference.md
+  - docs/Monsters-Familiars.md
+  - docs/Decomp-and-Rendering.md
 parent_task_id: TASK-15
 priority: medium
 ordinal: 32600
@@ -19,12 +19,12 @@ ordinal: 32600
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Native: variant 0 'Transform' / 'Transforms into object in front'; variant 1 'Disguise as ally' / 'Duplicates adjacent familiar' (docs/MonsterTraitsAndAbilities.md). The remake only has Revert Form. No special MP spend was found in monster/manoeva, so the cost is unresolved: dump Manoeva's action-9 and action-10 callbacks from DUNGEON.BIN and read the spend before implementing.
+Native: variant 0 'Transform' / 'Transforms into object in front'; variant 1 'Disguise as ally' / 'Duplicates adjacent familiar' (docs/Monsters-Familiars.md). The remake only has Revert Form. No special MP spend was found in monster/manoeva, so the cost is unresolved: dump Manoeva's action-9 and action-10 callbacks from DUNGEON.BIN and read the spend before implementing.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The native MP cost and target rules for both Manoeva commands are traced from the action-9 and action-10 callbacks and recorded in docs/MonsterTraitsAndAbilities.md
+- [ ] #1 The native MP cost and target rules for both Manoeva commands are traced from the action-9 and action-10 callbacks and recorded in docs/Monsters-Familiars.md
 - [ ] #2 EditMode tests cover command dispatch and the MP cost
 - [ ] #3 The command appears in the familiar command UI
 <!-- AC:END -->

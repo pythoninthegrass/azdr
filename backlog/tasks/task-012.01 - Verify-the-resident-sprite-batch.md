@@ -12,8 +12,8 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/RetailTownResidents.md
-  - docs/VivianTownSprites.md
+  - docs/Town-Locations.md
+  - docs/Town-Locations.md
 parent_task_id: TASK-012
 priority: medium
 ordinal: 12100

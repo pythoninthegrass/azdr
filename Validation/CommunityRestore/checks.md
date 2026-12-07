@@ -22,7 +22,7 @@ Counts: 2,667 files in `~/git/community/` (8 root files plus 2,658 frames under 
 
 ## Sprite pack completeness
 
-`sprite_inventory.json` records 4,419 images: 5 root PNGs plus 4,414 animation frames in 1,191 groups across 46 monster IDs. The restore covers the 5 root PNGs and 2,658 of the 4,414 frames. The remaining 1,756 frames (for example `monster_02_animation_11_frame_00.png`) exist only as hashes and dimensions in the inventory: the inventory carries no source URL, no copy exists in either repository's history, in `~/git/extracted_assets/`, in Spotlight (`mdfind`), or anywhere else searched on this machine. The pack is therefore restored partially and the missing frames are documented as unavailable. Provenance searches: `HANDOFF.md` and `docs/SpritersResourceAssets.md` record Spriters Resource downloads for the separate `Assets/AzureDreams/SpritersResource/` folder (109 PNGs), not for this pack; `docs/community/README.md` states the pack has no recorded source URL. No URL was invented.
+`sprite_inventory.json` records 4,419 images: 5 root PNGs plus 4,414 animation frames in 1,191 groups across 46 monster IDs. The restore covers the 5 root PNGs and 2,658 of the 4,414 frames. The remaining 1,756 frames (for example `monster_02_animation_11_frame_00.png`) exist only as hashes and dimensions in the inventory: the inventory carries no source URL, no copy exists in either repository's history, in `~/git/extracted_assets/`, in Spotlight (`mdfind`), or anywhere else searched on this machine. The pack is therefore restored partially and the missing frames are documented as unavailable. Provenance searches: `docs/Sprites.md` records Spriters Resource downloads for the separate `Assets/AzureDreams/SpritersResource/` folder (109 PNGs), not for this pack; `docs/Reference-Sources.md` states the pack has no recorded source URL. No URL was invented.
 
 ## Items List MHTML: manifest conflict, not restored
 
@@ -30,7 +30,7 @@ Counts: 2,667 files in `~/git/community/` (8 root files plus 2,658 frames under 
 
 ## Consumer runs (all exit 0, tracked files byte-identical afterwards)
 
-Run from this checkout with `community/` symlinked to `~/git/community/` and `.tools/community_readers/` (a local uv venv with pypdf, beautifulsoup4, pillow, matching the historical layout in `docs/community/README.md`):
+Run from this checkout with `community/` symlinked to `~/git/community/` and `.tools/community_readers/` (a local uv venv with pypdf, beautifulsoup4, pillow, matching the historical layout in `docs/Reference-Sources.md`):
 
 - `tools/read_community_sources.py`: exit 0. Re-extracted the ODS (4 sheets), both PDFs (16 and 6 pages), and the Items guide from the restored folder. Every processed output except `source_manifest.json` came back byte-identical to the committed version. The regenerated manifest lists exactly the 8 files in the restored folder, each with the hash and size the committed manifest recorded for that file; the committed manifest also listed the Items List MHTML (the manifest-conflicting file, deliberately absent from the restored folder) and nothing else.
 - `tools/index_community_references.py`: exit 0. Reported `{'building_scores': 16, 'event_cells': 139, 'pngs': 2663, 'animation_groups': 906, 'monster_ids': 46, 'noncontiguous': 274}`; the committed inventory's 4,419/1,191/46 counts reduce to the restored subset with all 46 monster IDs still covered.

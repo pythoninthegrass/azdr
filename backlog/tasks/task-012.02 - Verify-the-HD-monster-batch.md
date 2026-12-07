@@ -12,8 +12,8 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/MonsterHDColorVariants.md
-  - docs/MonsterHDCoverageAudit.md
+  - docs/Monsters-Familiars.md
+  - docs/Monsters-Familiars.md
 parent_task_id: TASK-012
 priority: medium
 ordinal: 12200

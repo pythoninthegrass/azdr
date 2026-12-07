@@ -9,8 +9,8 @@ labels:
   - monsters
 dependencies: []
 references:
-  - docs/MonsterTraitsAndAbilities.md
-  - docs/DecompilationReference.md
+  - docs/Monsters-Familiars.md
+  - docs/Decomp-and-Rendering.md
 parent_task_id: TASK-15
 priority: medium
 ordinal: 38600
@@ -24,7 +24,7 @@ Native: variant 0 'Scout' / 'Scouts and draw the map'; variant 1 'Float and sink
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The Scout map effect is traced and recorded in docs/MonsterTraitsAndAbilities.md
+- [ ] #1 The Scout map effect is traced and recorded in docs/Monsters-Familiars.md
 - [ ] #2 EditMode tests cover command dispatch and the MP cost
 - [ ] #3 The command appears in the familiar command UI
 <!-- AC:END -->

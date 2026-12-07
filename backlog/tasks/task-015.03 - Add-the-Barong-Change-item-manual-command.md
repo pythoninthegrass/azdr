@@ -9,8 +9,8 @@ labels:
   - monsters
 dependencies: []
 references:
-  - docs/MonsterTraitsAndAbilities.md
-  - docs/DecompilationReference.md
+  - docs/Monsters-Familiars.md
+  - docs/Decomp-and-Rendering.md
 parent_task_id: TASK-15
 priority: medium
 ordinal: 33600
@@ -24,7 +24,7 @@ Native: 'Change item' / 'Change item into another item'. Cost 16 MP (0x1000, mon
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Barong's command costs 16 MP and replaces an item per the traced native rule, which is recorded in docs/MonsterTraitsAndAbilities.md
+- [ ] #1 Barong's command costs 16 MP and replaces an item per the traced native rule, which is recorded in docs/Monsters-Familiars.md
 - [ ] #2 EditMode tests cover command dispatch and the MP cost
 - [ ] #3 The command appears in the familiar command UI
 <!-- AC:END -->

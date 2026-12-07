@@ -63,7 +63,7 @@ Shader "AzureDreams/ActorSpriteDepth"
    TEXTURE2D(_AlphaTex); SAMPLER(sampler_AlphaTex);
    TEXTURE2D(_HdVariantMask); SAMPLER(sampler_HdVariantMask);
    TEXTURE2D(_HdVariantLut); SAMPLER(sampler_HdVariantLut);
-   // Exact genus colours for painted HD monsters (docs/MonsterHDColorVariants.md, same maths as
+   // Exact genus colours for painted HD monsters (docs/Monsters-Familiars.md, same maths as
    // AzureDreams/MonsterVariantRecolor): the mask picks the palette ramp, the LUT maps luminance to the variant's ramp.
    half3 AzHdVariantRecolor(half3 rgb,float2 uv)
    {

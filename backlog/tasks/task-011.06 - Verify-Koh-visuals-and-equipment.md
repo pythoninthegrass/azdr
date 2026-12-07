@@ -12,8 +12,8 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/KohRedesignedLocomotion.md
-  - docs/FamiliarEquipment.md
+  - docs/Sprites.md
+  - docs/Monsters-Familiars.md
 parent_task_id: TASK-011
 priority: medium
 ordinal: 11600

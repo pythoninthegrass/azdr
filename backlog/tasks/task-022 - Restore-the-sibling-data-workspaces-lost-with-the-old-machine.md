@@ -11,7 +11,7 @@ labels:
 dependencies: []
 references:
   - docs/development.md
-  - docs/DecompilationReference.md
+  - docs/Decomp-and-Rendering.md
 priority: high
 ordinal: 30000
 ---

@@ -9,8 +9,8 @@ labels:
   - monsters
 dependencies: []
 references:
-  - docs/MonsterTraitsAndAbilities.md
-  - docs/DecompilationReference.md
+  - docs/Monsters-Familiars.md
+  - docs/Decomp-and-Rendering.md
 parent_task_id: TASK-15
 priority: medium
 ordinal: 37600
@@ -24,7 +24,7 @@ Native: 'Abduct' / 'Warps with a life-form in front'. Wild: 1/16 on a linked par
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The native cost and the target rule of the familiar-side Abduct are traced and recorded in docs/MonsterTraitsAndAbilities.md
+- [ ] #1 The native cost and the target rule of the familiar-side Abduct are traced and recorded in docs/Monsters-Familiars.md
 - [ ] #2 EditMode tests cover command dispatch and the MP cost
 - [ ] #3 The command appears in the familiar command UI
 <!-- AC:END -->

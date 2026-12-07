@@ -11,7 +11,7 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/TownConstruction.md
+  - docs/Town-Locations.md
 parent_task_id: TASK-012
 priority: medium
 ordinal: 12500

@@ -12,8 +12,8 @@ dependencies:
   - TASK-002
   - TASK-006
 references:
-  - docs/MonsterTraitsAndAbilities.md
-  - docs/DecompilationReference.md
+  - docs/Monsters-Familiars.md
+  - docs/Decomp-and-Rendering.md
 priority: medium
 ordinal: 15000
 ---
@@ -21,7 +21,7 @@ ordinal: 15000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-TASK-002 traced the native manual commands (docs/MonsterTraitsAndAbilities.md, 'Native manual commands, costs and targets'). The remake already has Golem, Tyrant, Killer and Stealth commands; Pulunpa has none in retail. The missing commands are Blume Brainwash, Manoeva Transform and Disguise/Duplicate, Barong Change item, Picket Steal and Throw up, Viper Bite, Naplass Sleep, Garuda Abduct and the U-Boat Scout command, tracked as subtasks 15.01 to 15.08. Volcano's manual command has a label and aiming but no case in TryFamiliarSpeciesAbility; verify it as part of this parent.
+TASK-002 traced the native manual commands (docs/Monsters-Familiars.md, 'Native manual commands, costs and targets'). The remake already has Golem, Tyrant, Killer and Stealth commands; Pulunpa has none in retail. The missing commands are Blume Brainwash, Manoeva Transform and Disguise/Duplicate, Barong Change item, Picket Steal and Throw up, Viper Bite, Naplass Sleep, Garuda Abduct and the U-Boat Scout command, tracked as subtasks 15.01 to 15.08. Volcano's manual command has a label and aiming but no case in TryFamiliarSpeciesAbility; verify it as part of this parent.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Definition of Done

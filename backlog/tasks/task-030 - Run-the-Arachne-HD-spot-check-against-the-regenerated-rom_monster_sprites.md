@@ -12,7 +12,7 @@ dependencies:
   - TASK-026
 references:
   - tools/check_arachne_hd.py
-  - docs/MonsterRomSprites.md
+  - docs/Monsters-Familiars.md
 priority: low
 ordinal: 40600
 ---

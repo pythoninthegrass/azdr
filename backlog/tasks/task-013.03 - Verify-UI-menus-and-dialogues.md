@@ -11,9 +11,9 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/UI_DESIGN_SYSTEM.md
-  - docs/SaveIconsHD.md
-  - docs/TitleCrystalHD.md
+  - docs/Runtime-and-UI.md
+  - docs/HD-Art.md
+  - docs/HD-Art.md
 parent_task_id: TASK-013
 priority: medium
 ordinal: 13300

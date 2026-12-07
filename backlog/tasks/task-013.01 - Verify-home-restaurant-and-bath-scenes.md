@@ -11,9 +11,9 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/HomeBathCorrection.md
-  - docs/RestaurantBillScenes.md
-  - docs/RestaurantDishesHD.md
+  - docs/Town-Locations.md
+  - docs/Story-Events.md
+  - docs/HD-Art.md
 parent_task_id: TASK-013
 priority: medium
 ordinal: 13100

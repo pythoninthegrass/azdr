@@ -11,7 +11,7 @@ labels:
 dependencies:
   - TASK-023
 references:
-  - docs/MonsterRomSprites.md
+  - docs/Monsters-Familiars.md
 priority: medium
 ordinal: 30400
 ---
@@ -19,7 +19,7 @@ ordinal: 30400
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Tier 3a. tools/extract_monster_sprites.py (in-repo) reads DUNGEON/DUNGEON.BIN out of the raw disc image, verifies its SHA-256 and exports 46 species, 7,602 unique pose chains, PNG sheets, per-species animation commands/ticks, a manifest and a contact sheet to extracted_assets/rom_monster_sprites (default destination ../extracted_assets/rom_monster_sprites). Run it with uv (the pyproject baseline provides Pillow). The check_*_hd.py scripts consume those JSON/PNG files. Do NOT pass --install yet: it rebuilds the 39 indexed runtime action atlases under Assets/ (a Unity-side change needing compile and test verification); those atlases already exist in the repo per docs/MonsterRomSprites.md, so file a separate task if a rebuild is ever wanted.
+Tier 3a. tools/extract_monster_sprites.py (in-repo) reads DUNGEON/DUNGEON.BIN out of the raw disc image, verifies its SHA-256 and exports 46 species, 7,602 unique pose chains, PNG sheets, per-species animation commands/ticks, a manifest and a contact sheet to extracted_assets/rom_monster_sprites (default destination ../extracted_assets/rom_monster_sprites). Run it with uv (the pyproject baseline provides Pillow). The check_*_hd.py scripts consume those JSON/PNG files. Do NOT pass --install yet: it rebuilds the 39 indexed runtime action atlases under Assets/ (a Unity-side change needing compile and test verification); those atlases already exist in the repo per docs/Monsters-Familiars.md, so file a separate task if a rebuild is ever wanted.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Definition of Done

@@ -21,6 +21,6 @@ Source: HANDOFF.md (Open / blocked).
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The mirroring is confirmed or refuted against original video frames showing the bar and the pig relative to the restaurant, with side-by-side evidence
-- [ ] #2 If confirmed, the root cause is identified (camera yaw, layout data or art) and the fix plan respects docs/TownOriginalObjectPlacements.md
+- [ ] #2 If confirmed, the root cause is identified (camera yaw, layout data or art) and the fix plan respects docs/Town-Locations.md
 - [ ] #3 No layout change is committed without an explicit owner decision on the intended orientation
 <!-- AC:END -->

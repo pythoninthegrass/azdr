@@ -12,8 +12,8 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/TrapRoomProbabilities.md
-  - docs/MonsterTraitsAndAbilities.md
+  - docs/Tower.md
+  - docs/Monsters-Familiars.md
 parent_task_id: TASK-011
 priority: medium
 ordinal: 11100
@@ -38,7 +38,7 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Every species action and monster special in the covered HANDOFF.md entries is observed in the wild and as a familiar
-- [ ] #2 Each trap cue is heard per the retail selector table (docs/TrapRoomProbabilities.md)
+- [ ] #2 Each trap cue is heard per the retail selector table (docs/Tower.md)
 - [ ] #3 Dark Wave cost, Picket theft and flee, Go Up/Down motion, egg warming, terraform, spawn alignment and Viper behave as their entries claim
 - [ ] #4 Discrepancies are recorded with capture evidence; values that stay uncertain are cross-referenced to TASK-006
 <!-- AC:END -->

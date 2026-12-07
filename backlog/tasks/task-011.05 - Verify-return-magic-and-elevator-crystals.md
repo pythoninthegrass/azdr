@@ -11,7 +11,7 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/FamiliarMagic.md
+  - docs/Monsters-Familiars.md
 parent_task_id: TASK-011
 priority: medium
 ordinal: 11500

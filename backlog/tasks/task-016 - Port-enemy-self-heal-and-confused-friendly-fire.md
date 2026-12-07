@@ -12,7 +12,7 @@ dependencies:
   - TASK-006
 references:
   - HANDOFF.md
-  - docs/DecompilationReference.md
+  - docs/Decomp-and-Rendering.md
 priority: medium
 ordinal: 16000
 ---

@@ -11,9 +11,9 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/CasinoRouletteFixes.md
-  - docs/SoilclawArcadePresentation.md
-  - docs/TshirtStall.md
+  - docs/Town-Minigames.md
+  - docs/Town-Minigames.md
+  - docs/Town-Minigames.md
 parent_task_id: TASK-013
 priority: medium
 ordinal: 13200

@@ -6,7 +6,7 @@ vars:
   # Paths relative to this repo's root; override DECOMP_DIR or
   # RECOMP_DIR in .env or the environment. The decomp is the first lookup
   # for anything original (AGENTS.md golden rule); see
-  # docs/DecompilationReference.md.
+  # docs/Decomp-and-Rendering.md.
   DECOMP: '{{.DECOMP_DIR | default "../azure-dreams-decomp"}}'
   RECOMP: '{{.RECOMP_DIR | default "recomp"}}'
 

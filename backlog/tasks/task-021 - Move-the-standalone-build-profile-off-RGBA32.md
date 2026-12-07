@@ -9,7 +9,7 @@ labels:
   - build
 dependencies: []
 references:
-  - docs/WebGLSettings.md
+  - docs/Runtime-and-UI.md
 priority: low
 ordinal: 21000
 ---

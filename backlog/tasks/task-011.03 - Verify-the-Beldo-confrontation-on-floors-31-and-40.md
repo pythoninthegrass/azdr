@@ -12,8 +12,8 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/BeldoHomecoming.md
-  - docs/BeldoPortraits.md
+  - docs/Story-Events.md
+  - docs/Story-Events.md
 parent_task_id: TASK-011
 priority: high
 ordinal: 11300

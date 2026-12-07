@@ -11,7 +11,7 @@ labels:
   - extraction
 dependencies: []
 references:
-  - docs/DecompilationReference.md
+  - docs/Decomp-and-Rendering.md
   - docs/development.md
 priority: high
 ordinal: 30100
@@ -38,7 +38,7 @@ Tier 1. Put SLUS_006.14, TOWN/TOWN.BIN, DUNGEON/DUNGEON.BIN, MAIN/MAIN.BIN, and 
 - [x] #2 All five containers in `.tools/disc/` match their toolchain.lock.json SHA-1 values
 - [x] #3 `.tools/disc/SLUS_006.14` and `.tools/disc/TOWN/TOWN.BIN` match the SHA-256 values the extraction tools assert
 - [x] #4 `.tools/disc/.gitkeep` preserves the directory and no disc-derived bytes are committed to either repo
-- [x] #5 docs/DecompilationReference.md records the macOS dumpsxiso-only extraction path and where its outputs land
+- [x] #5 docs/Decomp-and-Rendering.md records the macOS dumpsxiso-only extraction path and where its outputs land
 - [x] #6 Tier 1 tool defaults resolve the repo-local inputs while preserving supported explicit paths and legacy sibling layouts; a read-only extraction runs against the new layout
 <!-- AC:END -->
 
@@ -50,7 +50,7 @@ Approved by Lance. Use repo-local ignored assets.
 1. Keep maintained source in `tools/`. Put the five verified Tier 1 containers under `.tools/disc/` at their original disc-relative paths. Ignore the local tree by default and track only `.tools/disc/.gitkeep` to preserve the destination in a fresh checkout. Do not create copies or symlinks under `~/git`.
 2. Verify the input BIN against the decomp lock, build the pinned and patched `dumpsxiso` on macOS, and use the decomp extraction driver. Keep its scratch files ignored and preserve any preexisting files at the destination. Verify all five SHA-1 digests and the EXE and TOWN.BIN SHA-256 digests before and after placing the outputs.
 3. Inventory and migrate Tier 1 tool defaults to the repo-local destination, preserving explicit CLI paths and existing sibling-layout callers where supported. Cover the path change with a focused regression test and run a read-only extractor through its normal entry point against the new layout. Later-tier data migration is outside this task.
-4. Document the tested macOS commands and repo-local paths in `docs/DecompilationReference.md`. Record verification under `Validation/` and confirm that only the directory marker, no disc bytes, is eligible for tracking.
+4. Document the tested macOS commands and repo-local paths in `docs/Decomp-and-Rendering.md`. Record verification under `Validation/` and confirm that only the directory marker, no disc bytes, is eligible for tracking.
 
 When Git stalled fetching the shallow submodules, used a source snapshot of the same pinned mkpsxiso commit and exact submodule revisions; only the source acquisition method changed.
 <!-- SECTION:PLAN:END -->
@@ -78,7 +78,7 @@ The implementation was committed as `bf8474481` with only `.tools/disc/.gitkeep`
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Restored the five verified NTSC-U containers into the Reimagined checkout's gitignored `.tools/disc/` and kept `.tools/disc/.gitkeep` as the only tracked file there. Built pinned and patched arm64 dumpsxiso on macOS. All five container SHA-1 values and both required SHA-256 values matched. Updated the extractor defaults to prefer repo-local containers while keeping explicit path arguments and historical sources usable. Documented the build and extraction steps in `docs/DecompilationReference.md` and recorded evidence in `Validation/DiscContainersMacOS/checks.md`.
+Restored the five verified NTSC-U containers into the Reimagined checkout's gitignored `.tools/disc/` and kept `.tools/disc/.gitkeep` as the only tracked file there. Built pinned and patched arm64 dumpsxiso on macOS. All five container SHA-1 values and both required SHA-256 values matched. Updated the extractor defaults to prefer repo-local containers while keeping explicit path arguments and historical sources usable. Documented the build and extraction steps in `docs/Decomp-and-Rendering.md` and recorded evidence in `Validation/DiscContainersMacOS/checks.md`.
 
 Two Python regression tests passed; the town selection report and sound renders worked through their default CLI paths. Unity EditMode matched the exact 13-test baseline, and the CLI-built WebGL export rendered the intro in an isolated browser smoke test without browser console errors.
 <!-- SECTION:FINAL_SUMMARY:END -->

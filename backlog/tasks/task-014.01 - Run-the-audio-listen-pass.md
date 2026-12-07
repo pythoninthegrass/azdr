@@ -11,7 +11,7 @@ labels:
 dependencies: []
 references:
   - HANDOFF.md
-  - docs/Arcade.md
+  - docs/Town-Minigames.md
 parent_task_id: TASK-014
 priority: low
 ordinal: 14100

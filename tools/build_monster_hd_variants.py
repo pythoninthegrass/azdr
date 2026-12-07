@@ -19,7 +19,7 @@ Usage (from the Unity project root):
   python tools/build_monster_hd_variants.py ramps   21
   python tools/build_monster_hd_variants.py all     21 <hd_sheet.png> <out_dir>
   python tools/build_monster_hd_variants.py custom  21 shadow <out_dir> "#e0e0f0" "#9090b0" "#404060" "#101018"
-Species is decimal (Pulunpa = 21 = 0x15). See docs/MonsterHDColorVariants.md.
+Species is decimal (Pulunpa = 21 = 0x15). See docs/Monsters-Familiars.md.
 """
 import colorsys
 import json
