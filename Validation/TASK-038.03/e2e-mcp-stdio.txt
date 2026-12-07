@@ -1,0 +1,47 @@
+tools: ['close_build', 'command', 'log_tail', 'log_wait', 'open_build', 'ping', 'screenshot', 'state']
+Tool 'open_build' failed: "Error executing tool open_build: /Users/lance/git/azdr/Build/WebGL-harness02-release was built with 'Assets/Settings/Build Profiles/Web.asset', not the Web-Dev profile; run `task build:dev` (the release build has no harness bridge)"
+## open_build release (expect refusal) is_error=True
+Error executing tool open_build: /Users/lance/git/azdr/Build/WebGL-harness02-release was built with 'Assets/Settings/Build Profiles/Web.asset', not the Web-Dev profile; run `task build:dev` (the release build has no harness bridge)
+Tool 'ping' failed: 'Error executing tool ping: no build is open; call open_build first'
+## ping before open (expect error) is_error=True
+Error executing tool ping: no build is open; call open_build first
+## open_build dev is_error=False
+{
+  "url": "http://127.0.0.1:56756/index.html"
+}
+## ping is_error=False
+{
+  "pong": true
+}
+## state is_error=False
+{
+  "harnessVersion": 1,
+  "scene": "ReimaginedDemo",
+  "build": {
+    "appVersion": "1.0",
+    "unityVersion": "6000.6.7f1",
+    "platform": "WebGLPlayer",
+    "debug": false
+  }
+}
+Tool 'command' failed: 'Error executing tool command: nope: unknown harness command: nope'
+## command unknown (expect error) is_error=True
+Error executing tool command: nope: unknown harness command: nope
+Tool 'open_build' failed: 'Error executing tool open_build: a build is already open; call close_build first (a booted page is never reloaded)'
+## open_build again (expect refusal) is_error=True
+Error executing tool open_build: a build is already open; call close_build first (a booted page is never reloaded)
+## log_wait is_error=False
+[log] [UnityMemory] Configuration Parameters - Can be set up in boot.config
+Tool 'log_wait' failed: "Error executing tool log_wait: log_wait: invalid pattern '(x': missing ), unterminated subpattern at position 0"
+## log_wait bad regex is_error=True
+Error executing tool log_wait: log_wait: invalid pattern '(x': missing ), unterminated subpattern at position 0
+## log_tail is_error=False
+[log] Trying to get length of sound which is not loaded yet.
+[log] Trying to get metadata of sound which is not loaded.
+## screenshot is_error=False
+<image image/png 500936 b64 chars>
+Saved screenshot to /Users/lance/git/azdr/Logs/harness/screenshots/20261207T173736-e2e.png
+## close_build is_error=False
+{
+  "closed": true
+}

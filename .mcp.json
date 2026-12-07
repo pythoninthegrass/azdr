@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "azdr-harness": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "tools/azdr_harness_mcp.py"
+      ]
+    }
+  }
+}
