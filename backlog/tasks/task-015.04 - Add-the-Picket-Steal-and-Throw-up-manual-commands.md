@@ -25,10 +25,12 @@ Native: variant 0 'Steal something' / 'Steal an item from enemy'; variant 1 'Thr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Steal and Throw up each cost 2 MP and follow the native holding-item rules (Throw up only while carrying a stolen item)
+- [ ] #1 Steal and Throw up each cost 2 MP and follow the native holding-item rules (Throw up only while carrying a stolen item)
 - [x] #2 EditMode tests cover command dispatch and the MP cost
-- [x] #3 The command appears in the familiar command UI
+- [ ] #3 The command appears in the familiar command UI
 <!-- AC:END -->
+
+
 
 ## Implementation Notes
 
