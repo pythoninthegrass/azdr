@@ -99,7 +99,7 @@ class ReleaseAssetsTest(unittest.TestCase):
 
     def test_upload_publishes_only_after_verifying_the_attachment(self):
         self.write(self.texture, b"original")
-        self.write("version.txt", b"0.1.0\n")
+        self.write("CHANGELOG.md", b"# Changelog\n\n## 0.1.0 (2026-12-07)\n")
         release_assets.pack(self.root, self.archive, [self.texture])
         digest = release_assets.digest(self.archive)
         target = "a" * 40
@@ -181,3 +181,17 @@ class ReleaseAssetsTest(unittest.TestCase):
                         gh.call_args_list,
                         [view, call("upload", "v0.1.0", str(self.archive)), view],
                     )
+
+    def test_release_tag_uses_first_version_heading_with_a_compare_link(self):
+        self.write(
+            "CHANGELOG.md",
+            b"# Changelog\n\n## Unreleased\n\n"
+            b"## [0.2.0](https://example.com/compare/v0.1.0...v0.2.0) (2026-12-08)\n\n"
+            b"## 0.1.0 (2026-12-07)\n",
+        )
+        self.assertEqual(release_assets.release_tag(self.root), "v0.2.0")
+
+    def test_release_tag_reports_missing_version_heading(self):
+        self.write("CHANGELOG.md", b"# Changelog\n\n## Unreleased\n")
+        with self.assertRaisesRegex(ValueError, "version heading.*CHANGELOG.md"):
+            release_assets.release_tag(self.root)

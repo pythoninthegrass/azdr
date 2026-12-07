@@ -17,7 +17,8 @@ tasks:
              task bundle:restore ARCHIVE=/path/to/unity-assets.zip
              task bundle:restore -- --tag v0.1.0
 
-      With ARCHIVE omitted, downloads from the release matching version.txt.
+      With ARCHIVE and --tag omitted, downloads from the release matching the
+      first version heading in CHANGELOG.md.
     env:
       LOCAL_ARCHIVE: '{{.ARCHIVE}}'
     cmds:
@@ -30,6 +31,7 @@ tasks:
 
   upload:
     desc: "Attach and verify the locked Unity archive, then publish the matching draft release"
+    summary: "Uses the first version heading in CHANGELOG.md to select the draft release."
     env:
       BUNDLE_ARCHIVE: '{{.ARCHIVE | default ".tools/bundles/unity-assets.zip"}}'
     cmds:

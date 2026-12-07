@@ -44,7 +44,7 @@ The file does **not** contain a conventional file-index or central directory. It
 
 ## Open and run
 
-1. On a fresh clone, run `task bundle:restore` before opening Unity. It downloads `unity-assets.zip` from the release matching `version.txt` and checks its SHA-256 against `unity-assets.lock.json`. For an existing local archive, use `task bundle:restore ARCHIVE=/path/to/unity-assets.zip`.
+1. On a fresh clone, run `task bundle:restore` before opening Unity. It downloads `unity-assets.zip` from the release matching the first version heading in `CHANGELOG.md` and checks its SHA-256 against `unity-assets.lock.json`. For an existing local archive, use `task bundle:restore ARCHIVE=/path/to/unity-assets.zip`.
 2. Open this folder in Unity **6000.6.7f1**. Unity Package Manager resolves the Input System 1.20.1 dependency on first open.
 3. Open `Assets/AzureDreams/Scenes/ReimaginedDemo.unity` and press Play.
 

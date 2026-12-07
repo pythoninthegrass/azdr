@@ -170,7 +170,7 @@ Unity media and HD art ship as `unity-assets.zip` on GitHub Releases. Editable U
 
 1. **Prepare the bundle if assets changed.** In a fully restored checkout, stage any added or removed `.meta` files, run `task bundle:pack`, and commit the sidecar changes and `unity-assets.lock.json` before merging the release PR. Keep the generated ZIP at `.tools/bundles/unity-assets.zip`. If the lock is unchanged, reuse the previous release's exact ZIP.
 2. **Approve the release.** Merge the Release Please PR into `main` and wait for its workflow to create the draft. Keep `"draft": true` in `release-please-config.json` so the release waits for its bundle.
-3. **Attach and publish.** Pull the release PR's merge commit so `version.txt` matches the draft, then run `task bundle:upload` from the repo root. The task uploads the ZIP if needed, checks GitHub's attachment SHA-256 against the release commit's lock, and publishes automatically. It reuses a matching attachment on retry. There is no separate publish step.
+3. **Attach and publish.** Pull the release PR's merge commit so the first version heading in `CHANGELOG.md` matches the draft's tag, then run `task bundle:upload` from the repo root. The task uploads the ZIP if needed, checks GitHub's attachment SHA-256 against the release commit's lock, and publishes automatically. It reuses a matching attachment on retry. There is no separate publish step.
 
 After publication, run `task bundle:restore` in a fresh checkout before opening Unity. Use `task bundle:restore ARCHIVE=/path/to/unity-assets.zip` if you already have the matching ZIP. The restore checks the archive against the checkout's lock.
 

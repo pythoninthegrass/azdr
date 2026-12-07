@@ -140,7 +140,17 @@ def check_tree(root, revision):
 
 
 def release_tag(root):
-    return "v" + (root / "version.txt").read_text().strip()
+    changelog = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+    version = r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?"
+    heading = re.search(
+        rf"^## (?:({version})|\[({version})\]\([^\n]+\))"
+        r"(?: \([0-9]{4}-[0-9]{2}-[0-9]{2}\))?[ \t]*$",
+        changelog,
+        re.MULTILINE,
+    )
+    if not heading:
+        raise ValueError("No release version heading found in CHANGELOG.md")
+    return "v" + (heading[1] or heading[2])
 
 
 def gh(*args):
