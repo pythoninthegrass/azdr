@@ -1,4 +1,5 @@
-python    3.14.5
-ruff      0.15.20
-task      3.49.1
-uv        0.11.32
+prek   0.3.2
+python 3.14.5
+ruff   0.15.20
+task   3.49.1
+uv     0.11.32

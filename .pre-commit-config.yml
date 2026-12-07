@@ -1,0 +1,38 @@
+fail_fast: true
+
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check
+        entry: ruff check
+        language: system
+        files: ^(?:tools|recomp/(?:scripts|tools))/.*\.py$
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=5120, --enforce-all]
+        exclude: &recomp-overlays ^recomp/generated/overlays_static(?:_[0-9]{4})?\.c$
+      - id: check-added-large-files
+        alias: check-recomp-overlay-size
+        name: Check generated recomp overlay size
+        args: [--maxkb=40960, --enforce-all]
+        files: *recomp-overlays
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: detect-private-key
+      - id: end-of-file-fixer
+        files: &maintained-text ^(?:\.claude/|\.github/workflows/|docs/|taskfiles/|tools/).*\.(?:json|md|py|sh|ya?ml)$
+      - id: fix-byte-order-marker
+        files: *maintained-text
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        files: *maintained-text
+      - id: check-toml
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-json
+        files: ^\.claude/settings\.json$
