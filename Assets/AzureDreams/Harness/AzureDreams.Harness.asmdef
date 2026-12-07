@@ -1,0 +1,20 @@
+{
+    "name": "AzureDreams.Harness",
+    "rootNamespace": "AzureDreams.Harness",
+    "references": [
+        "AzureDreams.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "AZDR_HARNESS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
