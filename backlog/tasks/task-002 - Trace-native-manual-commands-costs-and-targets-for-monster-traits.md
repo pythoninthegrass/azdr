@@ -1,10 +1,10 @@
 ---
 id: TASK-002
 title: 'Trace native manual commands, costs and targets for monster traits'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-05 19:14'
-updated_date: '2026-12-07 00:29'
+updated_date: '2026-12-07 01:36'
 labels: []
 dependencies: []
 references:

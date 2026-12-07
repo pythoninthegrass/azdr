@@ -1,10 +1,10 @@
 ---
 id: TASK-027
 title: Re-create the reimagined_pipeline intermediates the tools need
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-06 20:40'
-updated_date: '2026-12-06 23:05'
+updated_date: '2026-12-07 01:36'
 labels:
   - tooling
 dependencies:

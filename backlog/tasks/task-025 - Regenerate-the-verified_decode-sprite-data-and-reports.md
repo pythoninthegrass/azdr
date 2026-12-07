@@ -1,10 +1,10 @@
 ---
 id: TASK-025
 title: Regenerate the verified_decode sprite data and reports
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-06 20:40'
-updated_date: '2026-12-06 23:49'
+updated_date: '2026-12-07 01:36'
 labels:
   - tooling
   - reverse-engineering

@@ -1,10 +1,10 @@
 ---
 id: TASK-006
 title: Revisit unconfirmed monster special values against the decomp
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-05 19:14'
-updated_date: '2026-12-07 00:24'
+updated_date: '2026-12-07 01:36'
 labels: []
 dependencies: []
 priority: low
