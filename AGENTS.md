@@ -15,6 +15,7 @@ Read this `AGENTS.md` before investigating or changing the project, including af
 | Topic notes (tower, town residents, render, WebGL...) | `docs/*.md` |
 | Publishing a release and restoring its Unity asset bundle | [Release workflow](docs/development.md#release-workflow) |
 | Driving a WebGL build in a real browser (chrome-devtools-axi: boot checks, session cleanup) | `docs/development.md` (search "Driving the WebGL build in a browser") |
+| Adding or changing a familiar manual command (which methods, the Viper Bite pattern, native costs and targets) | `docs/MonsterTraitsAndAbilities.md` ("Native manual commands, costs and targets" and "Where the familiar manual commands live in the remake") |
 | HD monster art and its color variants (enemy/fire/water/wind from ONE sheet) | `docs/MonsterHDColorVariants.md` |
 
 ## Golden rules (short version of `docs/development.md`)
