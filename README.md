@@ -67,7 +67,7 @@ The file does **not** contain a conventional file-index or central directory. It
 - **R**: return to town from a tower floor, banking the salvage.
 - Walk onto the azure gate in town to start a run; walk onto the stairs to climb.
 
-Current loop: outpost exploration and NPC dialogue → procedurally varied tower rooms → turn-based creature encounter → salvage → return and grow the town's coin/level counter. The tower gate now follows the decompiled door interaction shape: proximity, explicit interaction input, and facing are required before the area transition. The current town map, building placement, dialogue text, and service behavior remain a prototype; retail scene tables and map/event resources have not yet been decoded into Unity content. There is no complete story, full item catalogue, party/egg lifecycle, boss floor, or polished combat animation yet.
+Current loop: outpost exploration and NPC dialogue → procedurally varied tower rooms → turn-based creature encounter → salvage → return and grow the town's coin/level counter. The tower gate now follows the decompiled door interaction shape: proximity, explicit interaction input, and facing are required before the area transition. The current town map, building placement, dialogue text, and service behavior remain a prototype; retail scene tables and map/event resources have not yet been decoded into Unity content. There is no complete story, full item catalog, party/egg lifecycle, boss floor, or polished combat animation yet.
 
 ## Editable content
 
@@ -86,21 +86,13 @@ The supplied 284.7 MB file is a raw PlayStation CD image with 2,352-byte sectors
 
 ## Unity references
 
-- Unity 6.3 LTS Manual — [Prefabs](https://docs.unity3d.com/6000.3/Documentation/Manual/Prefabs.html): reusable configured GameObjects and variants.
-- Unity 6.3 LTS Manual — [ScriptableObject](https://docs.unity3d.com/6000.3/Documentation/Manual/class-ScriptableObject.html): authoring-time shared data assets.
-- Unity 6.3 LTS Manual — [Input](https://docs.unity3d.com/6000.3/Documentation/Manual/Input.html): recommends the Input System package for new projects.
-- Unity 6.3 LTS Manual — [Physics optimization](https://docs.unity3d.com/6000.3/Documentation/Manual/physics-optimization.html): profile actual bottlenecks; this prototype is grid-driven and does not simulate physical movement.
-- Input System 1.20.1 — [Quickstart](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.20/manual/QuickstartGuide.html).
+See [Unity references](docs/unity.md) for the manual links and Editor version note.
 
-Unity web documentation verified the 6.3 LTS manual family; the Unity Editor available on the machine for project generation was 6000.6.7f1.
+## Retail extraction status
 
-## Missing pieces (not invented, still blocked on extraction)
-
-- **TMD 3D models** — dungeon actors are TMD; no working TMD importer yet
-- **KONAMI.STR video** — no MPEG sync found; format unknown
-- **Full dungeon generation** — needs TMD + TIM + collision data from DUNGEON.BIN
-- **Audio** — VAG streams on the ISO; no extractor written yet
-- **RE.bin.gzf container** — the 384 MB deflate stream is a RE/decompilation dump (Ghidra 12.2 + IDA metadata) rather than a simple file archive; it embeds PS2-era assets (TIM2/TMD2/VAG) without a conventional file index, so extraction needs either the original indexing metadata or new per-format parsers
+- **Tower and creatures** — [Retail tower data](docs/development.md#retail-tower-maps-tiles-backdrop) supplies tilesets, textures, fixed layouts, and backdrops. Procedural floors use a port of the retail floor generator. Dungeon creatures use [retail sprites](docs/MonsterRomSprites.md); they do not require a TMD importer.
+- **Audio and video** — [`tools/extract_retail_sfx.py`](tools/extract_retail_sfx.py) extracts retail sound effects. The title and prologue use encoded video files, including `Title/KONAMI.mp4`. In-game audio and video verification are tracked in `TASK-014.01` and `TASK-014.02`, respectively. The format of the original `KONAMI.STR` remains unverified here.
+- **`RE.bin.gzf`** — See the [container analysis above](#rebingzf-analysis) for the limits of per-file extraction from this research dataset. The maintained retail extraction workflow uses [verified disc containers](docs/DecompilationReference.md).
 
 ## Tools used
 
@@ -123,9 +115,6 @@ Unity web documentation verified the 6.3 LTS manual family; the Unity Editor ava
 - `Assets/AzureDreams/Scripts/ActorView.cs` — material property block applier
 - `Assets/AzureDreams/Scripts/TowerGameController.cs` — main game loop, map generation, spawner
 
-## Next steps
+## Project backlog
 
-1. Reverse-engineer DUNGEON.BIN TSDB/KDT archive layout
-2. Write a TIM texture importer for dungeon walls/floors
-3. Write a TMD model importer for dungeon creatures
-4. Hook up dungeon spawner in `TowerGameController`
+Open tasks and work in progress are tracked in [Backlog.md](backlog/). Run `backlog task list` from the repository root to see the current task list.
