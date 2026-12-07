@@ -9,7 +9,7 @@ milestone: m-1
 dependencies:
   - TASK-018
 documentation:
-  - docs/walkthrough.md
+  - ../docs/walkthrough.md
   - >-
     backlog/tasks/task-018 -
     Reachable-game-state-anchors-for-scripted-verification.md

@@ -4,7 +4,7 @@ This file provides guidance to AI agents when working with code in this reposito
 
 ## Community walkthrough reference
 
-[`docs/walkthrough.md`](docs/walkthrough.md) is a reformatted GameFAQs FAQ (item effects, per-floor monsters, fusing, town builds, quest items). It is community knowledge, not verified disc fact. Don't `Read` it whole (about 128 KB): `rg -n '^#{2,5} ' docs/walkthrough.md` for headings, or grep a name, then `Read` with `offset`/`limit`. Details: [`docs/development.md#community-walkthrough`](docs/development.md#community-walkthrough).
+[`../docs/walkthrough.md`](../docs/walkthrough.md) is a reformatted GameFAQs FAQ (item effects, per-floor monsters, fusing, town builds, quest items). It is community knowledge, not verified disc fact. Don't `Read` it whole (about 128 KB): `rg -n '^#{2,5} ' ../docs/walkthrough.md` for headings, or grep a name, then `Read` with `offset`/`limit`. Details: [`docs/development.md#community-walkthrough`](docs/development.md#community-walkthrough).
 
 ## TCP debug servers (native and Beetle)
 

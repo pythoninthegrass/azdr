@@ -14,7 +14,7 @@ The same PATH gap explains a remote `rsync` failing when artifacts are copied be
 
 ## Community walkthrough
 
-[`docs/walkthrough.md`](walkthrough.md) is the BSauls GameFAQs FAQ (v3.0, updated 1999-06-23), reformatted into headed markdown so one section can be loaded without the rest. It covers item effects, per-floor monster threats, familiar raising and fusing, town build order, girlfriends, quest items, weapon and shield progression, and known game bugs. Imported from the sister `azure-dreams-remake` repo.
+[`../docs/walkthrough.md`](../../docs/walkthrough.md) is the BSauls GameFAQs FAQ (v3.0, updated 1999-06-23), reformatted into headed markdown so one section can be loaded without the rest. It covers item effects, per-floor monster threats, familiar raising and fusing, town build order, girlfriends, quest items, weapon and shield progression, and known game bugs. Imported from the sister `azure-dreams-remake` repo.
 
 It is player-facing community knowledge, not a verified source of disc or executable facts. Treat a figure from it as a lead, and confirm anything load-bearing against the running game through the [TCP debug servers](mcp.md) or against the Beetle oracle.
 
@@ -22,8 +22,8 @@ It is player-facing community knowledge, not a verified source of disc or execut
 
 The file is about 128 KB, so don't `Read` it whole. Search first, then read a slice.
 
-1. List every heading with its line number: `rg -n '^#{2,5} ' docs/walkthrough.md`.
-2. Or grep a specific item, monster, or keyword: `rg -n -i 'barong' docs/walkthrough.md`.
+1. List every heading with its line number: `rg -n '^#{2,5} ' ../docs/walkthrough.md`.
+2. Or grep a specific item, monster, or keyword: `rg -n -i 'barong' ../docs/walkthrough.md`.
 3. `Read` with `offset` and `limit` around the matched line.
 4. For common lookups, the file's own Topic Index (lines 21-45) maps a topic straight to a heading anchor: controls, saving, town builds, girlfriends, tower navigation, traps, the most dangerous monster per floor, edibles, weapons, usables, balls and eggs, quest items, rare items and Barong, familiar raising and fusing, monster stats by element, familiar magic, weapon and shield progression, keeping the party alive, and programming bugs.
 
