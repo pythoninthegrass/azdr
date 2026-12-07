@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="28" result="Passed" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.3792134">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="313" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.379213" total="28" passed="28" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1034" name="AzureDreams.Harness.Tests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Harness.Tests.dll" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.042318" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21385" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1035" name="AzureDreams" fullname="AzureDreams" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.041959" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1036" name="Harness" fullname="AzureDreams.Harness" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.041697" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1037" name="Tests" fullname="AzureDreams.Harness.Tests" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.041496" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1002" name="DevHarnessTests" fullname="AzureDreams.Harness.Tests.DevHarnessTests" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.038707" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1023" name="HarnessResult_ToJson_HasStableShape" fullname="AzureDreams.Harness.Tests.DevHarnessTests.HarnessResult_ToJson_HasStableShape" methodname="HarnessResult_ToJson_HasStableShape" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1637023588" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.010584" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="HarnessTypes_ExistOnlyBecauseTheDefineIsSet" fullname="AzureDreams.Harness.Tests.DevHarnessTests.HarnessTypes_ExistOnlyBecauseTheDefineIsSet" methodname="HarnessTypes_ExistOnlyBecauseTheDefineIsSet" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1029018755" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000555" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="Ping_IsRegisteredAndReplies" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Ping_IsRegisteredAndReplies" methodname="Ping_IsRegisteredAndReplies" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1184492477" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.001946" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1022" name="Register_DuplicateName_Throws" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Register_DuplicateName_Throws" methodname="Register_DuplicateName_Throws" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="2059583095" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.001549" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1021" name="Run_HandlerReturningNull_IsSuccessWithNullResult" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_HandlerReturningNull_IsSuccessWithNullResult" methodname="Run_HandlerReturningNull_IsSuccessWithNullResult" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="919902445" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000619" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1017" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.004866" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1012" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;{not json&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;{not json&quot;)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1507578594" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.002195" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;&quot;)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1777372665" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000075" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1014" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(null)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(null)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="2021749392" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1015" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;[1,2]&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;[1,2]&quot;)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1980890824" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000458" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1016" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;{}&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;{}&quot;)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1798723898" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000388" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1020" name="Run_RegisteredHandler_ReceivesArgsAndItsResultIsReturned" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_RegisteredHandler_ReceivesArgsAndItsResultIsReturned" methodname="Run_RegisteredHandler_ReceivesArgsAndItsResultIsReturned" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1757297276" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000248" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="Run_ThrowingHandler_IsCaughtAndReported" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_ThrowingHandler_IsCaughtAndReported" methodname="Run_ThrowingHandler_IsCaughtAndReported" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="358046284" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000344" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="Run_UnknownCommand_ReturnsFailureNamingTheCommand" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_UnknownCommand_ReturnsFailureNamingTheCommand" methodname="Run_UnknownCommand_ReturnsFailureNamingTheCommand" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1812090121" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000083" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="State_ReportsSceneBuildInfoAndHarnessVersion" fullname="AzureDreams.Harness.Tests.DevHarnessTests.State_ReportsSceneBuildInfoAndHarnessVersion" methodname="State_ReportsSceneBuildInfoAndHarnessVersion" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1226178853" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000984" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="TryParse_ReadsNameAndArgs" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_ReadsNameAndArgs" methodname="TryParse_ReadsNameAndArgs" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1478961383" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.001226" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1011" name="TryParse_RejectsBadInputWithReadableError" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.001676" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1004" name="TryParse_RejectsBadInputWithReadableError(&quot;{not json&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;{not json&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="2109787515" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000145" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="TryParse_RejectsBadInputWithReadableError(&quot;&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1815820192" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000090" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1006" name="TryParse_RejectsBadInputWithReadableError(&quot;[1,2]&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;[1,2]&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="57596660" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000054" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="TryParse_RejectsBadInputWithReadableError(&quot;42&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;42&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1226890507" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000127" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="TryParse_RejectsBadInputWithReadableError(&quot;{}&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;{}&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1016846966" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="TryParse_RejectsBadInputWithReadableError(&quot;{\&quot;command\&quot;:\&quot;\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;{\&quot;command\&quot;:\&quot;\&quot;}&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="57025839" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000041" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="TryParse_RejectsBadInputWithReadableError(&quot;{\&quot;command\&quot;:7}&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;{\&quot;command\&quot;:7}&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="102242172" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000035" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1027" name="HarnessBridgeTests" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.002187" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1033" name="ReadyFlagName_IsTheDocumentedGlobal" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.ReadyFlagName_IsTheDocumentedGlobal" methodname="ReadyFlagName_IsTheDocumentedGlobal" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1779226749" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000110" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1032" name="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000677" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1029" name="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(&quot;{bad&quot;)" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(&quot;{bad&quot;)" methodname="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1510778170" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000211" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1030" name="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(&quot;&quot;)" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(&quot;&quot;)" methodname="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1853881506" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000033" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1031" name="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(null)" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(null)" methodname="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1618118462" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000039" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1028" name="Receive_Ping_ReturnsOkJson" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_Ping_ReturnsOkJson" methodname="Receive_Ping_ReturnsOkJson" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="148688984" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.000080" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1382" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="286" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.332777" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="21385" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1385" name="AzureDreams" fullname="AzureDreams" runstate="Runnable" testcasecount="189" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.330828" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1386" name="Reimagined" fullname="AzureDreams.Reimagined" runstate="Runnable" testcasecount="189" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.330462" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1387" name="EditorTests" fullname="AzureDreams.Reimagined.EditorTests" runstate="Runnable" testcasecount="189" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.330020" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1191" name="HarnessGatingTests" fullname="AzureDreams.Reimagined.EditorTests.HarnessGatingTests" classname="AzureDreams.Reimagined.EditorTests.HarnessGatingTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.325186" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1192" name="NoLoadedAssembly_ContainsHarnessTypes_UnlessTheDefineIsSet" fullname="AzureDreams.Reimagined.EditorTests.HarnessGatingTests.NoLoadedAssembly_ContainsHarnessTypes_UnlessTheDefineIsSet" methodname="NoLoadedAssembly_ContainsHarnessTypes_UnlessTheDefineIsSet" classname="AzureDreams.Reimagined.EditorTests.HarnessGatingTests" runstate="Runnable" seed="1889680970" result="Passed" start-time="2026-12-07 22:54:54Z" end-time="2026-12-07 22:54:54Z" duration="0.324725" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

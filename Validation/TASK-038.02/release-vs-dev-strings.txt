@@ -1,0 +1,2 @@
+WebGL-harness02-release framework azdrHarness: 0  AzureHarnessInstall: 0  wasm DevHarness: 0
+WebGL-dev-harness-check framework azdrHarness: 1  AzureHarnessInstall: 1  wasm DevHarness: 1

@@ -1,0 +1,10 @@
+# ping
+result: "\"{\\\"command\\\":\\\"ping\\\",\\\"ok\\\":true,\\\"result\\\":{\\\"pong\\\":true}}\""
+# state
+result: "\"{\\\"command\\\":\\\"state\\\",\\\"ok\\\":true,\\\"result\\\":{\\\"harnessVersion\\\":1,\\\"scene\\\":\\\"ReimaginedDemo\\\",\\\"build\\\":{\\\"appVersion\\\":\\\"1.0\\\",\\\"unityVersion\\\":\\\"6000.6.7f1\\\",\\\"platform\\\":\\\"WebGLPlayer\\\",\\\"debug\\\":false}}}\""
+# malformed
+result: "\"{\\\"command\\\":null,\\\"ok\\\":false,\\\"error\\\":\\\"malformed command JSON: Unexpected end while parsing unquoted property name. Path '', line 1, position 4.\\\"}\""
+# unknown
+result: "\"{\\\"command\\\":\\\"nope\\\",\\\"ok\\\":false,\\\"error\\\":\\\"unknown harness command: nope\\\"}\""
+# ready + type
+result: "\"function true\""

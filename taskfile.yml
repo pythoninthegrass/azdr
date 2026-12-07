@@ -95,6 +95,21 @@ tasks:
     cmds:
       - unity build --profile "Assets/Settings/Build Profiles/Web.asset" --output "Build/WebGL-{{.TAG}}" --log-file "Logs/webgl-{{.TAG}}.log" {{.CLI_ARGS}}
 
+  build:dev:
+    desc: "Build the WebGL export with the Web-Dev profile (AZDR_HARNESS defined, harness bridge included) into Build/WebGL-dev-<TAG>; the build log lands in Logs/webgl-dev-<TAG>.log"
+    summary: |
+      Usage: task build:dev
+             task build:dev TAG=harness-check
+
+      Same as `task build` but with Assets/Settings/Build Profiles/Web-Dev.asset,
+      which sets the AZDR_HARNESS scripting define so the page exposes
+      window.azdrHarness. Never ship this export: the release Web profile has no
+      harness code. Everything after -- is passed through to `unity build`.
+    vars:
+      TAG: '{{.TAG | default (now | date "20060102-150405")}}'
+    cmds:
+      - unity build --profile "Assets/Settings/Build Profiles/Web-Dev.asset" --output "Build/WebGL-dev-{{.TAG}}" --log-file "Logs/webgl-dev-{{.TAG}}.log" {{.CLI_ARGS}}
+
   check:
     desc: "Compile check plus the EditMode suite, in sequence; non-zero exit on any failure"
     summary: |
