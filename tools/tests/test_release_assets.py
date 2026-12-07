@@ -46,6 +46,29 @@ class ReleaseAssetsTest(unittest.TestCase):
         ):
             self.assertFalse(release_assets.is_payload(name), name)
 
+    def test_guard_allows_only_expected_generated_overlay_sizes(self):
+        allowed = (
+            ("recomp/generated/overlays_static.c", 40 * 1024 * 1024),
+            ("recomp/generated/overlays_static_0003.c", 35 * 1024 * 1024),
+        )
+        rejected = (
+            ("recomp/generated/overlays_static_0004.c", 40 * 1024 * 1024 + 1),
+            ("recomp/generated/overlays_static_0003.bin", 6 * 1024 * 1024),
+            ("generated/overlays_static_0003.c", 6 * 1024 * 1024),
+            ("recomp/other/overlays_static.c", 6 * 1024 * 1024),
+        )
+        listing = b"".join(
+            f"100644 blob {'0' * 40} {size}\t{path}\0".encode()
+            for path, size in (*allowed, *rejected)
+        )
+        with patch.object(release_assets, "git", return_value=listing):
+            violations = list(release_assets.check_tree(self.root, "HEAD"))
+
+        self.assertEqual(
+            [problem.split(": ")[-1] for problem in violations],
+            [path for path, _ in rejected],
+        )
+
     def test_round_trip_is_repeatable_and_preserves_sidecar(self):
         texture = self.write(self.texture, b"original")
         meta = self.write(self.texture + ".meta", b"guid: existing")

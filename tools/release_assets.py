@@ -17,6 +17,9 @@ REPOSITORY = "pythoninthegrass/azdr"
 BUNDLE = "unity-assets.zip"
 LOCK = "unity-assets.lock.json"
 MAX_GIT_BLOB = 5 * 1024 * 1024
+MAX_RECOMP_OVERLAY = 40 * 1024 * 1024
+RECOMP_IMPORT = "1d14a94b8453b3cd4141aa31d86fd56e978a60d6"
+RECOMP_OVERLAY = re.compile(r"recomp/generated/overlays_static(?:_[0-9]{4})?\.c")
 PAYLOAD_PATTERN = (
     r"^(?:(?:Assets/|Packages/(?!.*(?:^|/)Documentation~/)).*\.(?i:3dm|aif|aiff|bmp|bytes|dds|dll|dxt5z|exr|"
     r"fbx|flac|gif|jpeg|jpg|mov|mp3|mp4|obj|ogg|otf|png|psd|tga|tif|tiff|ttf|wav|webm|webp)"
@@ -124,19 +127,30 @@ def local_payloads(root):
     }
 
 
-def check_tree(root, revision):
+def check_tree(root, revision, *, legacy_recomp=False):
     for entry in git(root, "ls-tree", "-rlz", revision).split(b"\0"):
         if not entry:
             continue
         header, path = entry.split(b"\t", 1)
         _, kind, _, size = header.split()
         name = os.fsdecode(path)
+        policy_name = f"recomp/{name}" if legacy_recomp else name
         if is_payload(name) or (
-            name.startswith(".tools/") and name != ".tools/disc/.gitkeep"
+            name.startswith(".tools/")
+            and name != ".tools/disc/.gitkeep"
+            and not (legacy_recomp and name == ".tools/.gitkeep")
         ):
             yield f"{revision[:12]}: bundle or local-only file is tracked: {name}"
-        elif kind == b"blob" and int(size) > MAX_GIT_BLOB:
-            yield f"{revision[:12]}: file exceeds 5 MiB: {name}"
+        elif kind == b"blob":
+            limit = (
+                MAX_RECOMP_OVERLAY
+                if RECOMP_OVERLAY.fullmatch(policy_name)
+                else MAX_GIT_BLOB
+            )
+            if int(size) > limit:
+                yield (
+                    f"{revision[:12]}: file exceeds {limit // (1024 * 1024)} MiB: {name}"
+                )
 
 
 def release_tag(root):
@@ -226,8 +240,18 @@ def main():
                 git(ROOT, "rev-list", f"{args.base}..HEAD").decode().splitlines()
                 or revisions
             )
+        # Only the imported second-parent history used the standalone layout.
+        legacy_revisions = set()
+        if RECOMP_IMPORT in revisions:
+            legacy_revisions.update(
+                git(ROOT, "rev-list", f"{RECOMP_IMPORT}^2").decode().splitlines()
+            )
         violations = [
-            problem for revision in revisions for problem in check_tree(ROOT, revision)
+            problem
+            for revision in revisions
+            for problem in check_tree(
+                ROOT, revision, legacy_recomp=revision in legacy_revisions
+            )
         ]
         if violations:
             parser.exit(1, "\n".join(violations) + "\n")
