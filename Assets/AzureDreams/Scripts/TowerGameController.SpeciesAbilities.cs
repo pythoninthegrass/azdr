@@ -156,7 +156,7 @@ namespace AzureDreamsReimagined
                     else used = TryVanish(actor, view, direction == Vector2Int.zero ? _towerFacing : direction);
                     break;
                 case MonsterSpecies.PICKET:
-                    used = IsPicketHoldingItem(actor) ? TryPicketThrowUp(actor, view) : TryPicketSteal(actor, view);
+                    used = TryPicketThrowUp(actor, view);
                     break;
                 case MonsterSpecies.BALOON:
                     used = QueueBaloonFlight(actor, view, direction == Vector2Int.zero ? _towerFacing : direction);

@@ -10,8 +10,8 @@ using CoreActor = AzureDreams.Core.ActorRecord;
 using CoreDungeon = AzureDreams.Core.DungeonGenerator;
 namespace AzureDreamsReimagined.Tests
 {
-    // Picket's "Steal something" and "Throw up" collar commands: 2 MP each (native 0x200),
-    // Steal only while empty-handed and Throw up only while carrying a stolen item.
+    // Picket's "Throw up" collar command: 2 MP (native 0x200), only while carrying a stolen item.
+    // "Steal something" is held back until enemies can carry items (TASK-015.04 notes).
     public class PicketCommandTests
     {
         private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
@@ -90,92 +90,53 @@ namespace AzureDreamsReimagined.Tests
         }
 
         [Test]
-        public void StealIsTheDefaultPicketCommandLabel()
+        public void ThrowUpIsTheOnlyPicketCommandLabelForNow()
         {
-            Assert.That(Call("HasSpeciesCommand", _picket), Is.EqualTo(true), "Steal must be a collar command.");
-            Assert.That((string)Call("SpeciesCommandLabel", _picket), Does.Contain("Steal"));
-            Assert.That(Call("IsDirectionalSpecies", _picket), Is.EqualTo(false),
-                "The Picket commands aim themselves, like the native dash.");
-        }
-
-        [Test]
-        public void ThrowUpTakesOverTheLabelOnlyWhileCarryingAStolenItem()
-        {
-            StockedBag();
-            Assert.That(Steal(), Is.EqualTo(true), "The setup steal must land so the label can flip.");
             Assert.That((string)Call("SpeciesCommandLabel", _picket), Does.Contain("Throw"));
-        }
-
-        [Test]
-        public void StealCostsTwoMpAndMovesOneItemOutOfTheBag()
-        {
-            var bag = StockedBag();
-            int before = _picket.MpRaw;
-            Assert.That(Steal(), Is.EqualTo(true), "The steal command was not dispatched.");
-            Assert.That(_picket.MpRaw, Is.EqualTo(before - PicketMpRaw), "Steal must cost the native 2 MP.");
-            Assert.That(bag.DungeonItems, Is.Empty, "Steal must take exactly one item out of the bag.");
-            Assert.That(Messages() ?? string.Empty, Does.Contain("stole"),
-                "A successful steal announces the stolen item.");
-        }
-
-        [Test]
-        public void StealIsRefusedWhileAlreadyCarryingAndWhileOutOfMp()
-        {
-            var bag = StockedBag();
-            Assert.That(Steal(), Is.EqualTo(true), "The setup steal must land for the refusal checks.");
-            // A carrying Picket dispatches Throw up, so the steal refusal is checked directly.
-            Assert.That(StealDirect(), Is.EqualTo(false), "A Picket that already carries cannot steal again.");
-            Assert.That(bag.DungeonItems, Is.Empty, "The refused steal must not empty the bag either.");
-
-            var second = new Inventory();
-            second.AddDungeonItem(ItemSystem.CreateFloorItem(1, ItemKind.Herb, 0));
-            Field("_runInventory").SetValue(_controller, second);
-            _picket.MpRaw = 0;
-            Assert.That(StealDirect(), Is.EqualTo(false),
-                "SpendMonsterMp refuses an exhausted familiar, so nothing is spent or taken.");
-            Assert.That(second.DungeonItems, Has.Count.EqualTo(1), "The exhausted steal must not touch the bag.");
+            Assert.That(Call("HasSpeciesCommand", _picket), Is.EqualTo(false),
+                "No collar row until Steal can put an item in the Picket's hands.");
+            Assert.That(Call("IsDirectionalSpecies", _picket), Is.EqualTo(false),
+                "The Picket command aims itself, like the native dash.");
         }
 
         [Test]
         public void ThrowUpCostsTwoMpAndDropsTheCarriedItem()
         {
-            var bag = StockedBag();
-            Steal();
-            _picket.MpRaw = 10 * 256;
+            Carry(ItemSystem.CreateFloorItem(1, ItemKind.Herb, 0));
             int before = _picket.MpRaw;
-            Assert.That(Call("TryFamiliarSpeciesAbility", _picket, _view, new Vector2Int(5, 5), Vector2Int.zero),
-                Is.EqualTo(true), "The throw up command was not dispatched.");
+            Assert.That(ThrowUp(), Is.EqualTo(true), "The throw up command was not dispatched.");
             Assert.That(_picket.MpRaw, Is.EqualTo(before - PicketMpRaw), "Throw up must cost the native 2 MP.");
             Assert.That(Messages() ?? string.Empty, Does.Contain("threw up"),
                 "A successful throw up announces the vomited item.");
+            Assert.That(IsCarrying(), Is.False, "The item leaves the Picket once thrown up.");
         }
 
         [Test]
         public void ThrowUpIsRefusedEmptyHandedAndSavesTheMp()
         {
-            StockedBag();
-            Assert.That(Steal(), Is.EqualTo(true), "The setup steal must land so the Picket starts empty-handed.");
-            // Spend the carried item first; the next dispatch is the empty-handed throw up.
-            Assert.That(Call("TryFamiliarSpeciesAbility", _picket, _view, new Vector2Int(5, 5), Vector2Int.zero),
-                Is.EqualTo(true));
             int before = _picket.MpRaw;
-            Assert.That(Call("TryFamiliarSpeciesAbility", _picket, _view, new Vector2Int(5, 5), Vector2Int.zero),
-                Is.EqualTo(true), "The command is dispatched for the Picket species.");
+            Assert.That(ThrowUp(), Is.EqualTo(true), "The command is dispatched for the Picket species.");
             Assert.That(_picket.MpRaw, Is.EqualTo(before),
                 "An empty-handed Picket must not spend the throw up cost.");
         }
 
-        private Inventory StockedBag()
+        [Test]
+        public void ThrowUpIsRefusedWithNoMpLeftAndKeepsTheItem()
         {
-            var bag = (Inventory)Field("_runInventory").GetValue(_controller);
-            bag.AddDungeonItem(ItemSystem.CreateFloorItem(1, ItemKind.Herb, 0));
-            return bag;
+            Carry(ItemSystem.CreateFloorItem(1, ItemKind.Herb, 0));
+            _picket.MpRaw = 0;
+            Assert.That(ThrowUp(), Is.EqualTo(true), "The command is dispatched for the Picket species.");
+            Assert.That(IsCarrying(), Is.True, "An exhausted Picket keeps the item it carries.");
         }
 
-        private bool Steal() => (bool)Call("TryFamiliarSpeciesAbility", _picket, _view, new Vector2Int(5, 5),
-            Vector2Int.zero);
+        private void Carry(DungeonItemEntry item) =>
+            ((IDictionary)Field("_picketCarriedItems").GetValue(_controller))[_picket] = item;
 
-        private bool StealDirect() => (bool)Call("TryPicketSteal", _picket, _view);
+        private bool IsCarrying() =>
+            ((IDictionary)Field("_picketCarriedItems").GetValue(_controller)).Contains(_picket);
+
+        private bool ThrowUp() => (bool)Call("TryFamiliarSpeciesAbility", _picket, _view, new Vector2Int(5, 5),
+            Vector2Int.zero);
 
         private string Messages() => (string)Field("_speciesActionMessages").GetValue(_controller);
 
