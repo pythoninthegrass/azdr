@@ -151,6 +151,9 @@ namespace AzureDreamsReimagined
                     used = QueueHeavyStrike(actor, view, from, direction, PsychedMp, 0x606, PsychedNum, PsychedDen,
                         T("revealed its true power!", "revelou seu verdadeiro poder!"));
                     break;
+                case MonsterSpecies.BLUME:
+                    used = TryFamiliarBrainwash(actor, view, from);
+                    break;
                 case MonsterSpecies.STEALTH:
                     if (IsInvisible(actor)) { RevealActor(actor); used = true; }
                     else used = TryVanish(actor, view, direction == Vector2Int.zero ? _towerFacing : direction);
@@ -783,6 +786,26 @@ namespace AzureDreamsReimagined
             foreach (var (caster, effect) in _pendingSpeciesEffects)
                 if (caster.Hp > 0) effect();
             _pendingSpeciesEffects.Clear();
+        }
+
+        // Brainwash: 16 MP to confuse an adjacent party actor within the native height limit
+        // (height difference under 0x21 = 33) that is not already brainwashed.
+        private bool TryFamiliarBrainwash(ActorRecord actor, GameObject view, Vector2Int from)
+        {
+            for (int heading = 0; heading < 8; heading++)
+            {
+                var cell = from + HeadingStep(heading);
+                if (!CanStrike(from, cell)) continue;
+                if (!TryActorAt(cell, actor, out var target)) continue;
+                if (IsSubmerged(target) || Combat.HasStatus(target, StatusId.BRAINWASH))
+                    continue; // skip already brainwashed
+                if (Mathf.Abs(TowerTileHeight(cell) - TowerTileHeight(from)) > 32)
+                    continue; // height difference must be under 0x21 (33)
+                return QueueBrainwash(actor, view, cell - from, target);
+            }
+            AddSpeciesMessage(T("The familiar could not find anyone to brainwash.",
+                "O familiar não encontrou ninguém para lavar o cérebro."));
+            return false;
         }
     }
 }

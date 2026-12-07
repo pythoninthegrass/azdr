@@ -24,7 +24,8 @@ namespace AzureDreamsReimagined
         // como comando no menu da coleira.
         private static bool HasSpeciesCommand(ActorRecord actor) =>
             actor != null && (IsDirectionalSpecies(actor) || (MonsterSpecies)actor.Species is
-                MonsterSpecies.U_BOAT or MonsterSpecies.MANOEVA or MonsterSpecies.BALOON or MonsterSpecies.STEALTH);
+                MonsterSpecies.U_BOAT or MonsterSpecies.MANOEVA or MonsterSpecies.BALOON or MonsterSpecies.STEALTH or
+                MonsterSpecies.BLUME);
 
         private string SpeciesCommandLabel(ActorRecord actor) => (MonsterSpecies)actor.Species switch
         {
@@ -43,6 +44,7 @@ namespace AzureDreamsReimagined
             MonsterSpecies.GOLEM => T("Rocket Punch", "Soco à distância"),
             MonsterSpecies.TYRANT => T("Berserk", "Fúria"),
             MonsterSpecies.KILLER => T("Psych Up", "Golpe poderoso"),
+            MonsterSpecies.BLUME => T("Brainwash", "Lavagem cerebral"),
             MonsterSpecies.STEALTH => IsInvisible(actor) ? T("Appear", "Aparecer") : T("Vanish", "Sumir"),
             _ => string.Empty
         };
