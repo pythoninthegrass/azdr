@@ -1,0 +1,4 @@
+[submodule "psxrecomp"]
+	path = psxrecomp
+	url = git@github.com:pythoninthegrass/psxrecomp.git
+	branch = master
