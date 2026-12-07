@@ -30,8 +30,15 @@ Optional box art under `launcher_assets/img/` may come from
 
 ## Quick start (dev)
 
+From the azdr repository root, initialize the framework:
+
 ```bash
-git submodule update --init --recursive
+git submodule update --init --recursive -- recomp/psxrecomp
+```
+
+Run the remaining commands from `recomp/`:
+
+```bash
 ./psxrecomp/tools/ci/build_emitters.sh
 python3 psxrecomp/psxrecomp_cli.py generate \
   --config game.toml --project-root . --disc disc/<your>.cue

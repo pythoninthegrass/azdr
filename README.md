@@ -14,6 +14,8 @@ The [Unlicense](LICENSE) applies to this project's own contributions. Upstream c
 
 Run `task check` for compilation and EditMode tests, or `task build TAG=local` for a WebGL export. See the [development guide](docs/development.md) for the project layout and [release workflow](docs/development.md#release-workflow) for packaging and publishing.
 
+The [static recompilation project](recomp/README.md) lives in `recomp/`. Its setup covers the native build and reverse-engineering tools.
+
 ## Unity references
 
 See [Unity references](docs/unity.md) for the Editor version and manual links.

@@ -3,12 +3,12 @@
 version: "3.0"
 
 vars:
-  # Sibling checkouts relative to this repo's root; override DECOMP_DIR or
+  # Paths relative to this repo's root; override DECOMP_DIR or
   # RECOMP_DIR in .env or the environment. The decomp is the first lookup
   # for anything original (AGENTS.md golden rule); see
   # docs/DecompilationReference.md.
   DECOMP: '{{.DECOMP_DIR | default "../azure-dreams-decomp"}}'
-  RECOMP: '{{.RECOMP_DIR | default "../azure_dreams_recomp"}}'
+  RECOMP: '{{.RECOMP_DIR | default "recomp"}}'
 
 tasks:
   _require-decomp:
@@ -23,11 +23,11 @@ tasks:
 
   _require-recomp:
     internal: true
-    desc: "Fail with the clone hint when the psxrecomp sibling checkout is missing"
+    desc: "Fail when the recomp project is missing"
     cmds:
       - |
         if [ ! -d "{{.RECOMP}}" ]; then
-          echo "{{.RECOMP}} not found; that repo owns the Ghidra project these tasks delegate to. Clone it with: git clone git@github.com:pythoninthegrass/azure_dreams_recomp.git {{.RECOMP}}" >&2
+          echo "{{.RECOMP}} not found. Check that the recomp project is present or set RECOMP_DIR to its location." >&2
           exit 1
         fi
 
@@ -57,11 +57,11 @@ tasks:
       - rg -n --max-count 40 "{{.CLI_ARGS}}" "{{.DECOMP}}/src" "{{.DECOMP}}/include" "{{.DECOMP}}/config/names.tsv"
 
   disasm:
-    desc: "Ghidra disassembly by hex VA, delegated to the sibling psxrecomp repo that owns the Ghidra project, e.g. task re:disasm -- 80033930,8004d6c8"
+    desc: "Ghidra disassembly by hex VA, delegated to the recomp project, e.g. task re:disasm -- 80033930,8004d6c8"
     summary: |
       Usage: task re:disasm -- <va>[,<va>...]
 
-      Delegates to `task re:disasm` in ../azure_dreams_recomp (override with
+      Delegates to `task re:disasm` in recomp/ (override with
       RECOMP_DIR), which owns the imported Ghidra project, symbols.toml and
       the helper scripts; nothing is duplicated here. The Ghidra MCP server
       holds an exclusive project lock while connected, so disconnect it
@@ -75,8 +75,8 @@ tasks:
     summary: |
       Usage: task re:decompile -- [<va>[,<va>...]]
 
-      With no argument decompiles every function into the sibling repo's
-      analysis tree. Delegates to `task re:decompile` in ../azure_dreams_recomp
+      With no argument decompiles every function into the recomp project's
+      analysis tree. Delegates to `task re:decompile` in recomp/
       (override with RECOMP_DIR); see task re:disasm for the lock caveat.
     deps: [_require-recomp]
     cmds:
