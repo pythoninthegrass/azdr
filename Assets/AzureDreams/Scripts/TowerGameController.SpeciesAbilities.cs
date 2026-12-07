@@ -20,6 +20,7 @@ namespace AzureDreamsReimagined
         private const int SleepSpellCue = 37;       // LaSleep: reaproveita o visual de sono
         private const sbyte SpeciesStatusTurns = 16;
         private const int HeightRiseLimit = 32;
+        private const int BiteMpRaw = 256;   // native plain attack spend_actor_mp(actor, 0x100)
 
         private readonly struct SpeciesTarget
         {
@@ -151,6 +152,9 @@ namespace AzureDreamsReimagined
                     used = QueueHeavyStrike(actor, view, from, direction, PsychedMp, 0x606, PsychedNum, PsychedDen,
                         T("revealed its true power!", "revelou seu verdadeiro poder!"));
                     break;
+                case MonsterSpecies.VIPER:
+                    used = TryFamiliarBite(actor, view, from, direction);
+                    break;
                 case MonsterSpecies.STEALTH:
                     if (IsInvisible(actor)) { RevealActor(actor); used = true; }
                     else used = TryVanish(actor, view, direction == Vector2Int.zero ? _towerFacing : direction);
@@ -258,6 +262,39 @@ namespace AzureDreamsReimagined
                         "became confused", "ficou confuso");
                 })) return false;
             QueueSpellCue(0, UnitElement(caster), from, target.Cell); // 0 = giro sem magia
+            return true;
+        }
+
+        // Bite: the native Viper attack (plain strike plus roll_actor_stack_split), aimed at the
+        // enemy in the ordered direction and, failing that, at the nearest enemy in reach.
+        private bool TryFamiliarBite(ActorRecord actor, GameObject view, Vector2Int from, Vector2Int direction)
+        {
+            var front = direction == Vector2Int.zero ? from : from + direction;
+            if (CreatureAt(front) >= 0 && CanStrike(from, front)) return QueueViperStrike(actor, view, from, front);
+            for (int heading = 0; heading < 8; heading++)
+            {
+                var cell = from + HeadingStep(heading);
+                if (CreatureAt(cell) >= 0 && CanStrike(from, cell)) return QueueViperStrike(actor, view, from, cell);
+            }
+            AddSpeciesMessage(T("The familiar could not find anything to bite.",
+                "O familiar não encontrou nada para morder."));
+            return false;
+        }
+
+        // The native hint, "Decreases HP with poison.", does not match the code: the hit lowers ATK
+        // (MonsterTraits). Only the plain attack cost is ported here; the hit itself is reused.
+        private bool QueueViperStrike(ActorRecord actor, GameObject view, Vector2Int from, Vector2Int cell)
+        {
+            int enemy = CreatureAt(cell);
+            // Retail spends whatever MP is left; only a player-ordered familiar must afford the cost.
+            if (actor.MpRaw < BiteMpRaw && !_mpProtection.ContainsKey(actor)) return false;
+            if (!SpendMonsterMp(actor, BiteMpRaw)) return false;
+            RevertManoevaDisguise(actor);
+            QueueMonsterSpriteAction(view, cell - from);
+            if (enemy < 0) return true;
+            // The contact hit is what queues the ATK roll (QueueCreatureDamage -> QueueViperAttackDown).
+            QueueCreatureDamage(actor, enemy, WithItemCombatEffects(actor, FamiliarWeaponDamage(),
+                _creatures[enemy].Actor, from, cell), contact: true);
             return true;
         }
 
