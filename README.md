@@ -1,120 +1,23 @@
-# Azure Dreams Reimagined
+# Azure Dreams Reversed
 
-Unity 6.6+ WebGL project reverse-engineered from the PlayStation 1 title *Azure Dreams* (SLUS_006.14).
+A Unity/WebGL recreation of the PlayStation game *Azure Dreams* (NTSC-U `SLUS_006.14`). Thanks to [tecbravin and Azure Dreams Reimagined](https://github.com/tecbravin/azure-dreams-reimagined) for the WebGL implementation and the groundwork for this project.
 
-## What's inside
+The [Unlicense](LICENSE) applies to this project's own contributions. Upstream code, third-party packages, and game assets retain their existing terms.
 
-- **Real extracted assets** from `Azure Dreams (1793334431308).bin`
-  - Town VRAM portraits (12 textures) extracted via the ad_resources_dumper format port
-  - ISO9660 raw extraction with pycdlib
-- **Editable prefabs** for the three actor kinds
-- **ScriptableObject-driven stats** (`ActorDefinition`) so health, attack, move delay, tint, and albedo texture are all Inspector-editable
-- **WebGL player settings** pre-configured (960×600, WASM 2023, memory growth mode)
+## Quickstart
 
-## How the extraction was done
+1. Clone `https://github.com/pythoninthegrass/azdr` and enter the `azdr` directory.
+2. Run `task bundle:restore` to download and verify the Unity assets. If you have the matching ZIP, run `task bundle:restore ARCHIVE=/path/to/unity-assets.zip`.
+3. Open the project in Unity **6000.6.7f1**, then open `Assets/AzureDreams/Scenes/ReimaginedDemo.unity` and press Play.
 
-1. Stripped PlayStation Mode 2 Form 1 headers (24-byte offset, 2048-byte sectors) to produce `azure_dreams_extracted.iso`
-2. Parsed ISO9660 with pycdlib and extracted all files
-3. Identified town VRAM resource block at CD sector 6752 via the shifted MemoryLoadInfo format:
-   - address = `(raw >> 2) & 0x7fffff`
-   - sectors = `(raw >> 21) & 0x3ff`
-4. Ported the ad_resources_dumper LZ unpacker (bit order: LSB-first control bits)
-5. Parsed `ResourceType1Header` (rect + packed image) and `ResourceType2Header` (palette position)
-6. Unpacked all 12 town portraits and saved as PNG
+## Development
 
-## Extracted texture mapping
-
-| Unity Texture | Extracted Source | VRAM Rect |
-|---------------|------------------|-----------|
-| `Player_Albedo.png` | texture_0 | (512, 256, 32, 128) |
-| `Townsperson_Albedo.png` | texture_9 | (480, 384, 32, 128) |
-| `Familiar_Albedo.png` | texture_6 | (704, 256, 32, 128) |
-
-## RE.bin.gzf analysis
-
-The supplied `Azure Dreams RE.bin.gzf` (193.1 MB) is a Java-serialized object containing a ZIP entry named `FOLDER_ITEM`. The embedded deflate stream (wbits=-15, starting at offset 0x65) decompresses to **390,725,632 bytes** of game data. The data descriptor at the end of the archive confirms the sizes.
-
-Decompression reveals a **reverse-engineering/decompilation dataset**, not a simple asset archive. The blob contains:
-
-- **Ghidra/IDA metadata**: `Program Information`, `Created With Ghidra Version 12.2`, `BigRefList`, `IndexKey`, `Range Map`, `Bookmarks`, `SCOPE ADDRESSES`, `Property Map`, `RefID`, plus 873 `Function` entries and 8,583 `Address` references.
-- **Game assets**: 8 TIM textures, 12 TMD models, 24 VAG audio, 5 SND, 15 IMG, 8 MDL, 6 ANM, 7 SPR, 12 FNT, 11 MAP, 12 SCR, 19 SEQ, 27 XA, 11 VAB, 6 HVQ.
-- **Platform strings**: `PS2` (7×) and `PSX` (18×), confirming cross-platform or PS2-era asset formats.
-
-The file does **not** contain a conventional file-index or central directory. It appears to be a raw memory/dump export from a RE toolchain, so per-file extraction requires either the original indexing metadata or custom parsers for each embedded asset type (TIM2/TMD2/VAG/etc.). Dungeon textures (381 TIMs) and town portraits have already been validated by vision analysis and copied into the Unity project.
-
-## Open and run
-
-1. On a fresh clone, run `task bundle:restore` before opening Unity. It downloads `unity-assets.zip` from the release matching the first version heading in `CHANGELOG.md` and checks its SHA-256 against `unity-assets.lock.json`. For an existing local archive, use `task bundle:restore ARCHIVE=/path/to/unity-assets.zip`.
-2. Open this folder in Unity **6000.6.7f1**. Unity Package Manager resolves the Input System 1.20.1 dependency on first open.
-3. Open `Assets/AzureDreams/Scenes/ReimaginedDemo.unity` and press Play.
-
-### Release assets
-
-`Assets/` and the embedded packages keep editable Unity source and `.meta` sidecars in Git. The release archive carries textures (including HD art), audio, video, models, fonts, package binaries, and generated runtime data. The retail disc image and local extraction workspace stay under `.tools/` or outside the project.
-
-1. For asset changes, stage any added or removed `.meta` files and run `task bundle:pack` in a fully restored checkout. Commit `unity-assets.lock.json` and the sidecar changes with a conventional commit. Keep the ZIP from that exact lock in `.tools/bundles/`; it is ignored. If the lock did not change, reuse the ZIP from the previous release.
-2. Release Please opens a changelog and version PR. Merge the PR to create the draft release. Set the repository's `RELEASE_PLEASE_TOKEN` secret as in `megabonk_mods`; the workflow needs permission to write contents, pull requests, and labels.
-3. Update your checkout to the release PR's merge commit and run `task bundle:upload`. It verifies the archive against the draft target commit, attaches it if needed, and publishes the release only after GitHub reports the matching SHA-256. If `main` is ahead of the last published bundle, restore from the matching local ZIP or use `task bundle:restore -- --tag <published-tag>` when that release has the same checksum.
-
-`task bundle:check` checks the committed tree; CI also checks new commits in pull requests. Stage new sidecars normally and leave matching payloads ignored. The check rejects tracked payloads, local inputs, and individual blobs over 5 MiB.
-
-## Prototype controls
-
-- **WASD / arrow keys**: move on the grid; each movement advances the tower creature.
-- **E**: interact with a nearby town object/person; face the tower gate and press E to enter.
-- **Escape**: cancel a pending town shop purchase.
-- **Space**: wait one turn in the tower.
-- **R**: return to town from a tower floor, banking the salvage.
-- Walk onto the azure gate in town to start a run; walk onto the stairs to climb.
-
-Current loop: outpost exploration and NPC dialogue → procedurally varied tower rooms → turn-based creature encounter → salvage → return and grow the town's coin/level counter. The tower gate now follows the decompiled door interaction shape: proximity, explicit interaction input, and facing are required before the area transition. The current town map, building placement, dialogue text, and service behavior remain a prototype; retail scene tables and map/event resources have not yet been decoded into Unity content. There is no complete story, full item catalog, party/egg lifecycle, boss floor, or polished combat animation yet.
-
-## Editable content
-
-- `Assets/AzureDreams/Prefabs/Wanderer.prefab`
-- `Assets/AzureDreams/Prefabs/Mossling.prefab` (tower creature/familiar prototype)
-- `Assets/AzureDreams/Prefabs/Mira.prefab` (reusable townsperson)
-- `Assets/AzureDreams/Definitions/*.asset`: actor kind, name, health, damage, movement delay, tint, and albedo texture.
-- `Assets/AzureDreams/Textures/*.png`: real extracted 32×128 albedo maps from the ISO; replace them with your own original art.
-- `Assets/AzureDreams/Materials/*.mat`: body, accents, and environment materials.
-
-Prefabs use component composition; shared actor stats and visual choices live in ScriptableObject definitions. The grid prototype deliberately avoids unnecessary Rigidbody physics. The runtime uses Unity's Input System actions and only creates the simple level geometry during area/floor transitions.
-
-## Reverse-engineering notes and limits
-
-The supplied 284.7 MB file is a raw PlayStation CD image with 2,352-byte sectors. Its ISO-9660 primary volume descriptor identifies the volume as `KONAMI`; the file tree includes `SLUS_006.14`, `MAIN/MAIN.BIN`, `DUNGEON/DUNGEON.BIN`, `TOWN/TOWN.BIN`, and movie streams. The general REA binary loader rejected the raw CD image and its extracted PS-X executable, so this project does **not** claim decompiled gameplay code or a complete binary-derived design. The implementation is a clean, original prototype based on the familiar high-level loop (town, tower, turn-based movement/combat, loot return) rather than a faithful asset/code port. The disc image remains outside the Unity project.
+Run `task check` for compilation and EditMode tests, or `task build TAG=local` for a WebGL export. See the [development guide](docs/development.md) for the project layout and [release workflow](docs/development.md#release-workflow) for packaging and publishing.
 
 ## Unity references
 
-See [Unity references](docs/unity.md) for the manual links and Editor version note.
-
-## Retail extraction status
-
-- **Tower and creatures** — [Retail tower data](docs/development.md#retail-tower-maps-tiles-backdrop) supplies tilesets, textures, fixed layouts, and backdrops. Procedural floors use a port of the retail floor generator. Dungeon creatures use [retail sprites](docs/MonsterRomSprites.md); they do not require a TMD importer.
-- **Audio and video** — [`tools/extract_retail_sfx.py`](tools/extract_retail_sfx.py) extracts retail sound effects. The title and prologue use encoded video files, including `Title/KONAMI.mp4`. In-game audio and video verification are tracked in `TASK-014.01` and `TASK-014.02`, respectively. The format of the original `KONAMI.STR` remains unverified here.
-- **`RE.bin.gzf`** — See the [container analysis above](#rebingzf-analysis) for the limits of per-file extraction from this research dataset. The maintained retail extraction workflow uses [verified disc containers](docs/DecompilationReference.md).
-
-## Tools used
-
-- `pycdlib` — ISO9660 parsing
-- Custom `extract_azure.py` — MemoryLoadInfo parser, VRAM resource iterator, LZ unpacker, PNG export
-- `psxprev` (rickomax) — built but could not run (missing .NET Framework 4.5.1)
-- `ad_resources_dumper` (czajowaty) — reference for MemoryLoadInfo / ResourceType1Header / ResourceType2Header formats
-- `azure-decomp` (forestbelton) / `azure-decomp2` (thingstuffs) — address references
-
-## Scripts
-
-- `extract_azure.py` — standalone town VRAM extraction tool
-- `Assets/Scripts/CharacterStats.cs` — base stats component
-- `Assets/Scripts/PlayerController.cs` — player input/movement/interaction
-- `Assets/Scripts/NPCController.cs` — patrol + dialogue
-- `Assets/Scripts/MonsterAI.cs` — vision, chase, attack state machine
-- `Assets/Scripts/DialogueManager.cs` — simple TMP dialogue UI
-- `Assets/Scripts/Interactable.cs` — interface for interactable objects
-- `Assets/AzureDreams/Scripts/ActorDefinition.cs` — ScriptableObject data container
-- `Assets/AzureDreams/Scripts/ActorView.cs` — material property block applier
-- `Assets/AzureDreams/Scripts/TowerGameController.cs` — main game loop, map generation, spawner
+See [Unity references](docs/unity.md) for the Editor version and manual links.
 
 ## Project backlog
 
-Open tasks and work in progress are tracked in [Backlog.md](backlog/). Run `backlog task list` from the repository root to see the current task list.
+Run `backlog task list` from the repository root or browse [Backlog.md](backlog/).

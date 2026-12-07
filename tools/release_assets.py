@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "pythoninthegrass/azure-dreams-reimagined"
+REPOSITORY = "pythoninthegrass/azdr"
 BUNDLE = "unity-assets.zip"
 LOCK = "unity-assets.lock.json"
 MAX_GIT_BLOB = 5 * 1024 * 1024
