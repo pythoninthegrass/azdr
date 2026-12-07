@@ -106,3 +106,19 @@ tasks:
     cmds:
       - task: recompile
       - task: test
+
+  psxrecomp:bump:
+    desc: "Pin recomp/psxrecomp to its current commit (or a given ref) and commit only that pointer"
+    summary: |
+      Usage: task psxrecomp:bump
+             task psxrecomp:bump -- origin/master
+
+      Commit and push inside recomp/psxrecomp first. The task refuses a
+      submodule with uncommitted changes or a HEAD that is not on a remote
+      branch, so the pin always resolves for other clones. With a ref it
+      fetches and checks that ref out before pinning. It then syncs the
+      nested submodules and commits only the gitlink, whatever else is
+      staged. It does not push; push with `git push` (push.recurseSubmodules
+      is set to check).
+    cmds:
+      - python tools/bump_submodule.py {{.CLI_ARGS}}
