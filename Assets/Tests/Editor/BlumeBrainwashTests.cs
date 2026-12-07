@@ -95,6 +95,57 @@ namespace AzureDreamsReimagined.Tests
             Assert.That(_blume.MpRaw, Is.Zero, "SpendMonsterMp refuses an exhausted familiar, so nothing is spent.");
         }
 
+        // Native roll: rand % attacker luck + attacker level / 4 >= 0x30, so the target's luck never matters.
+        [Test]
+        public void CommandedBlumeRollsOnItsOwnLuckAndLandsWithHighLuck()
+        {
+            _blume.Luck = 255;
+            _blume.Level = 180;
+            _target.Luck = 1;
+            Assert.That(Brainwash(), Is.True);
+            Call("ResolveSpeciesEffects");
+            Assert.That(Combat.HasStatus(_target, StatusId.BRAINWASH), Is.True,
+                "A high-luck Blume must land brainwash even on a 1-luck target.");
+        }
+
+        [Test]
+        public void CommandedBlumeRollsOnItsOwnLuckAndResistsWithLowLuck()
+        {
+            _blume.Luck = 1;
+            _target.Luck = 255;
+            Assert.That(Brainwash(), Is.True);
+            Call("ResolveSpeciesEffects");
+            Assert.That(Combat.HasStatus(_target, StatusId.BRAINWASH), Is.False,
+                "A 1-luck Blume rolls 0 + level / 4, below 0x30, whatever the target's luck.");
+        }
+
+        [Test]
+        public void WildBlumeRollsOnItsOwnLuckAndLandsWithHighLuck()
+        {
+            var wild = new CoreActor { Species = (byte)MonsterSpecies.BLUME, Hp = 20, MaxHp = 20,
+                MaxMp = 20, MpRaw = 20 * 256, Level = 180, Luck = 255 };
+            _blume.Luck = 1;
+            Assert.That(QueueBrainwash(wild, _blume), Is.True);
+            Call("ResolveSpeciesEffects");
+            Assert.That(Combat.HasStatus(_blume, StatusId.BRAINWASH), Is.True,
+                "A high-luck wild Blume must land brainwash even on a 1-luck familiar.");
+        }
+
+        [Test]
+        public void WildBlumeRollsOnItsOwnLuckAndResistsWithLowLuck()
+        {
+            var wild = new CoreActor { Species = (byte)MonsterSpecies.BLUME, Hp = 20, MaxHp = 20,
+                MaxMp = 20, MpRaw = 20 * 256, Level = 16, Luck = 1 };
+            _blume.Luck = 255;
+            Assert.That(QueueBrainwash(wild, _blume), Is.True);
+            Call("ResolveSpeciesEffects");
+            Assert.That(Combat.HasStatus(_blume, StatusId.BRAINWASH), Is.False,
+                "A 1-luck wild Blume rolls 0 + level / 4, below 0x30, whatever the familiar's luck.");
+        }
+
+        private bool QueueBrainwash(CoreActor caster, CoreActor target) => (bool)Call("QueueBrainwash", caster, _view,
+            Vector2Int.right, target);
+
         private bool Brainwash() => (bool)Call("TryFamiliarSpeciesAbility", _blume, _view, new Vector2Int(5, 5),
             Vector2Int.right);
 

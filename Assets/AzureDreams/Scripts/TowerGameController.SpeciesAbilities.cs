@@ -332,14 +332,14 @@ namespace AzureDreamsReimagined
                     $"{TowerCombatName(target)} recuperou o apetite."));
             });
 
-        // Lavagem cerebral: rand % sorte do alvo + nivel/4 >= 48.
+        // Lavagem cerebral: rand % sorte do atacante + nivel/4 >= 48.
         private bool QueueBrainwash(ActorRecord caster, GameObject view, Vector2Int direction, ActorRecord target)
         {
             int bonus = caster.Level / 4;
             return QueueSpeciesAbility(caster, view, direction, 16, (int)RetailSfx.Spell, true, () =>
             {
                 if (target.Hp == 0) return;
-                int luck = TargetLuck(target);
+                int luck = caster.Luck;
                 if ((luck > 0 ? RollSpawnRange(luck) : 0) + bonus < 48 ||
                     !InflictSpeciesStatus(target, StatusId.BRAINWASH, SpeciesStatusTurns))
                     AddSpeciesMessage(T($"{TowerCombatName(target)} resisted.", $"{TowerCombatName(target)} resistiu."));
