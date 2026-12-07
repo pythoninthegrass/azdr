@@ -9,6 +9,7 @@ import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT / 'ArtExperiments/PulunpaHD/FullSheet-v1'
@@ -45,7 +46,7 @@ def choose_frame(sequence, phase):
 
 def main():
     source_map = json.loads((ROOT / 'source-map.json').read_text())
-    native_path = PROJECT.parent / 'extracted_assets/rom_monster_sprites/21_Pulunpa.png'
+    native_path = TOOLS_DATA / 'extracted_assets/rom_monster_sprites/21_Pulunpa.png'
     native = Image.open(native_path).convert('RGBA')
     if hashlib.sha256(native_path.read_bytes()).hexdigest() != source_map['source_sha256']:
         raise ValueError('Original sprite atlas changed')

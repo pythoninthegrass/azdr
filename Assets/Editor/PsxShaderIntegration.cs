@@ -43,7 +43,7 @@ namespace AzureDreamsReimagined.Editor
         public static void ImportVerifiedSprites()
         {
             string project = Directory.GetParent(Application.dataPath).FullName;
-            string source = Path.Combine(Directory.GetParent(project).FullName, "extracted_assets/verified_decode/sprites");
+            string source = Path.Combine(project, ".tools/extracted_assets/verified_decode/sprites");
             string reportDir = Path.Combine(project, "Logs/PsxShaders");
             Directory.CreateDirectory(reportDir);
             var report = new Report { status = "started", unityVersion = Application.unityVersion,

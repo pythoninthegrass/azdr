@@ -2,7 +2,8 @@
 from pathlib import Path
 import struct,json,hashlib,zlib
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[2]; exe=ROOT/'ADStateDisplay_v5.0/ADStateDisplay.exe'; b=exe.read_bytes(); out=ROOT/'extracted_assets/ad_state_display'; out.mkdir(parents=True,exist_ok=True)
+from workspace_paths import TOOLS_DATA
+ROOT=Path(__file__).resolve().parents[2]; exe=ROOT/'ADStateDisplay_v5.0/ADStateDisplay.exe'; b=exe.read_bytes(); out=TOOLS_DATA/'extracted_assets/ad_state_display'; out.mkdir(parents=True,exist_ok=True)
 pe=struct.unpack_from('<I',b,60)[0]; _,n,_,ptr,count,opt,_=struct.unpack_from('<HHIIIHH',b,pe+4); st=ptr+count*18; symbols={}
 for i in range(count):
  p=ptr+i*18; name=b[p:p+8]

@@ -3,13 +3,14 @@ import json, uuid
 from pathlib import Path
 from PIL import Image
 from extract_town_sprite_banks import DiscImage, bundle_locations, export_bank, sha, EXPECTED_SLUS_SHA
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
 ROOT = Path(__file__).resolve().parents[2]
-disc = DiscImage(ROOT / 'Azure Dreams.bin')
+disc = DiscImage(DISC_IMAGE)
 exe, _ = disc.read_file('SLUS_006.14')
 assert sha(exe) == EXPECTED_SLUS_SHA
 location = next(p for p in bundle_locations(exe) if p['name'] == 'town_koh_alternate')
-source_root = ROOT / 'extracted_assets/reimagined_pipeline/TownSpriteBanks'
+source_root = TOOLS_DATA / 'extracted_assets/reimagined_pipeline/TownSpriteBanks'
 result = export_bank(disc, location, source_root)
 source = source_root / location['name']
 groups = json.loads((source / 'animations.json').read_text())['groups']

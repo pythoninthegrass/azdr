@@ -31,4 +31,4 @@ python3 "Azure Dreams Reimagined/tools/adsnd/export_classic.py" /tmp/render     
 `export_classic.py` contém o mapeamento cue → sequência e grava `Media/Music/<cue>.ogg` (um ciclo exato,
 com crossfade de 46 ms na emenda, −16 LUFS) e `Resources/Music/LevelUp.ogg`.
 Todos os renders, inclusive variações ainda não usadas pelo jogo (tema da cidade por nível 1–5, casa do
-Koh por reforma, Pub/Vivian, Temple 1/2), ficam em `../extracted_assets/music_rendered/`.
+Koh por reforma, Pub/Vivian, Temple 1/2), ficam em `.tools/extracted_assets/music_rendered/`.

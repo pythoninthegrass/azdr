@@ -8,9 +8,9 @@ import xml.etree.ElementTree as ET
 
 from extract_town_selection_table import EXPECTED_SHA256
 from psx_disc import disc_container
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
-WORKSPACE = PROJECT.parent
 NATIVE_DELTA = 0x8007D760
 
 
@@ -116,8 +116,8 @@ def extract(source, disc, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=disc_container(
-        PROJECT, 'TOWN/TOWN.BIN', WORKSPACE / 'extracted_assets/files/TOWN/TOWN.BIN'))
-    parser.add_argument('--disc', type=Path, default=WORKSPACE / 'Azure Dreams.bin')
+        PROJECT, 'TOWN/TOWN.BIN', TOOLS_DATA / 'extracted_assets/files/TOWN/TOWN.BIN'))
+    parser.add_argument('--disc', type=Path, default=DISC_IMAGE)
     parser.add_argument('--output-dir', type=Path, default=PROJECT / 'Assets/AzureDreams/Resources/Town/Retail')
     args = parser.parse_args()
     extract(args.source, args.disc, args.output_dir)

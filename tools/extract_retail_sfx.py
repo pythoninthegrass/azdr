@@ -6,6 +6,7 @@ import struct
 import wave
 
 from psx_disc import disc_container
+from workspace_paths import TOOLS_DATA
 
 
 # Offsets in the user-data files extracted from the original NTSC disc.
@@ -110,7 +111,7 @@ def main():
     def source(filename):
         if args.files is not None:
             return args.files / filename
-        return disc_container(project, filename, project.parent / "extracted_assets/files" / filename)
+        return disc_container(project, filename, TOOLS_DATA / "extracted_assets/files" / filename)
 
     args.output.mkdir(parents=True, exist_ok=True)
     banks = {}

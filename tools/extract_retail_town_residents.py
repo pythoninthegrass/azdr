@@ -23,9 +23,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from psx_disc import DiscImage
 from extract_town_character_packages import EXPECTED_TOWN_SHA, sha256
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
 ROOT = HERE.parents[1]
-PKG = ROOT / "extracted_assets/reimagined_pipeline/TownCharacterPackages"
+PKG = TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownCharacterPackages"
 SYMBOLS = ROOT / "azure-dreams-decomp/include/script_symbols.h"
 BASE = 0x8007D760
 REGISTER_JAL = 0x0C030C14
@@ -146,8 +147,8 @@ def render(parts, vram, wr, cell, ox, oy):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--disc", type=Path, default=ROOT / "Azure Dreams.bin")
-    ap.add_argument("--output", type=Path, default=ROOT / "extracted_assets/reimagined_pipeline/TownResidents/Retail")
+    ap.add_argument("--disc", type=Path, default=DISC_IMAGE)
+    ap.add_argument("--output", type=Path, default=TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownResidents/Retail")
     ap.add_argument("--install", action="store_true")
     ap.add_argument("--only",type=int,help="Extract only this native person slot")
     ap.add_argument("--initializer", type=lambda value: int(value, 0), help="Select a scene-specific person initializer")

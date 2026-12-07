@@ -63,12 +63,12 @@ A captura usa isolamento de cena por culling mask temporário (sem renderizar os
 4. Inspecionar visualmente `Logs/PsxShaders/resource_001_gpu.png` e comparar com a extração original.
 5. Executar os testes GPU/Editor do Game Tester; resultados devem ser arquivos reais, não apenas inspeção de substrings.
 
-A ponte importa somente os recursos listados em `../../extracted_assets/verified_decode/sprites/manifest.json`. Não importa a quarentena. `../../extracted_assets/verified_decode/README.md` documenta offsets, CLUTs, loaders e as correções da engenharia reversa.
+A ponte importa somente os recursos listados em `.tools/extracted_assets/verified_decode/sprites/manifest.json`. Não importa a quarentena. `.tools/extracted_assets/verified_decode/README.md` documenta offsets, CLUTs, loaders e as correções da engenharia reversa.
 
 ## Fora da validação atual
 
-- Os 11 KCET/TSDB/KDT2 foram classificados como contêineres de sequências de áudio, não texturas: `../../extracted_assets/verified_decode/kcet_report.md`. A verificação independente dos 20 registros passou com os comprimentos das pistas e limites dos contêineres.
-- O recurso geométrico proprietário tipo 0x29 foi localizado e descomprimido a partir de DUNGEON offset 0x7E4000: `../../extracted_assets/verified_decode/geometry_report.md`. O payload bruto e a verificação reproduzível estão em `report_verification/parent_verified_report.json` e `report_verification/floor_tileset_type29_decoded.bin` sob verified_decode. Não há ainda exportação de mesh, vinculação das texturas nem renderização do piso.
+- Os 11 KCET/TSDB/KDT2 foram classificados como contêineres de sequências de áudio, não texturas: `.tools/extracted_assets/verified_decode/kcet_report.md`. A verificação independente dos 20 registros passou com os comprimentos das pistas e limites dos contêineres.
+- O recurso geométrico proprietário tipo 0x29 foi localizado e descomprimido a partir de DUNGEON offset 0x7E4000: `.tools/extracted_assets/verified_decode/geometry_report.md`. O payload bruto e a verificação reproduzível estão em `report_verification/parent_verified_report.json` e `report_verification/floor_tileset_type29_decoded.bin` sob verified_decode. Não há ainda exportação de mesh, vinculação das texturas nem renderização do piso.
 - Os antigos PNGs grayscale 128×192 e supostos TMDs de 512 vértices não são assets validados.
 - Texturas de chão/parede, geometria original, IDs de recursos em quarentena e seleção/animação de partes no runtime continuam exigindo investigação separada.
 - Não foi executado build WebGL nem verificação no navegador. Configurações compatíveis com WebGL não equivalem a um build validado.

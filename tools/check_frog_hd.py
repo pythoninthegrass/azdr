@@ -2,6 +2,7 @@
 import hashlib,json,zipfile
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/FrogHD/FullSheet-v1'
 for name,sha in json.loads((R/'source-hashes.json').read_text()).items():assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==sha,name
 source=json.loads((R/'source-map.json').read_text());layout=json.loads((R/'Frog-HD-complete.json').read_text());atlas=Image.open(R/'Frog-HD-complete.png')
@@ -19,7 +20,7 @@ for a in layout['actions']:
   assert all(0<=f<25 for f in d['frames']);entries+=len(d['frames'])
 gpu=json.loads((P/'Validation/FrogHD/gpu-result.json').read_text());bounds=[r['bounds']for r in gpu['rows'][:2]]
 assert max(abs(a-b)for a,b in zip(*bounds))<=1,bounds
-paths=[P.parent/'extracted_assets/rom_monster_sprites/46_Frog.png',P.parent/'extracted_assets/rom_monster_sprites/46_Frog.json',P/'Assets/AzureDreams/Sprites/Monsters/Community/FrogActions.png']
+paths=[TOOLS_DATA/'extracted_assets/rom_monster_sprites/46_Frog.png',TOOLS_DATA/'extracted_assets/rom_monster_sprites/46_Frog.json',P/'Assets/AzureDreams/Sprites/Monsters/Community/FrogActions.png']
 result=dict(poses=25,rectangles=25,sequenceEntries=entries,alphaAndBounds=True,classicHdBounds=bounds,sourceSha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest()for p in paths})
 (R/'validation.json').write_text(json.dumps(result,indent=2))
 with zipfile.ZipFile(R/'Frog-HD-complete.zip','w',zipfile.ZIP_DEFLATED)as z:

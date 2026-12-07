@@ -8,6 +8,7 @@ import argparse, hashlib, json, math, struct
 from pathlib import Path
 from PIL import Image, ImageDraw
 from psx_disc import DiscImage
+from workspace_paths import TOOLS_DATA
 
 PROJECT = Path(__file__).resolve().parents[1]
 EXPECTED_DUNGEON_SHA = '3b94aaa7b4f54f2fa9486b2b5ce419a8a399e6957b3452b113723460c71ce537'
@@ -108,7 +109,7 @@ def export_species(dungeon, species, name, output):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('rom',type=Path)
-    parser.add_argument('--output',type=Path,default=PROJECT.parent/'extracted_assets/rom_monster_sprites')
+    parser.add_argument('--output',type=Path,default=TOOLS_DATA/'extracted_assets/rom_monster_sprites')
     parser.add_argument('--install',action='store_true')
     args=parser.parse_args()
     dungeon,source=DiscImage(args.rom).read_file('DUNGEON/DUNGEON.BIN')

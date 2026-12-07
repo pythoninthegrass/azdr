@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,hashlib,shutil,os,re,collections
 from psx_disc import disc_container
+from workspace_paths import COMMUNITY, TOOLS_DATA
 ROOT=Path.cwd();P=Path(__file__).resolve().parents[1];A=P/'Assets';BASE=A/'AzureDreams';D=BASE/'Data/Community';D.mkdir(parents=True,exist_ok=True);records=[]
 def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 existing=collections.defaultdict(list)
@@ -14,7 +15,7 @@ def put(src,dst,transform=None,dedup=False):
  else:shutil.copy2(src,dst)
  records.append(dict(source=str(src.relative_to(ROOT)),asset=str(dst.relative_to(P)).replace('\\','/'),sha256=sha(dst),status='copied_with_mtl_paths' if transform else 'copied'))
  if dst.suffix=='.png':existing[h].append(dst)
-for f in (ROOT/'community').rglob('*.png'):
+for f in (COMMUNITY).rglob('*.png'):
  if 'monster_animations' in f.parts:
   m=re.match(r'monster_([0-9a-f]+)_animation_([0-9a-f]+)_frame_',f.stem);dest=BASE/'Sprites/Monsters/Community'/f'monster_{m[1]}'/f'animation_{m[2]}'/f.name
  elif f.name=='koh-walking-animation.png':dest=BASE/'Sprites/Characters/Koh/Community'/f.name
@@ -23,9 +24,9 @@ for f in (ROOT/'community').rglob('*.png'):
  put(f,dest,dedup=True)
 for f in (P/'docs/community').glob('*.json'):put(f,D/f.name)
 put(P/'docs/community/ItemsGuide.txt',BASE/'Data/Items/Community/ItemsGuide.txt')
-for f in (ROOT/'community').iterdir():
+for f in (COMMUNITY).iterdir():
  if f.suffix in ('.pdf','.ods','.mhtml'):put(f,P/'docs/community/sources'/f.name)
-state=ROOT/'extracted_assets/ad_state_display/resources/resources'
+state=TOOLS_DATA/'extracted_assets/ad_state_display/resources/resources'
 for f in state.rglob('*'):
  if not f.is_file():continue
  kind=f.parent.name
@@ -34,7 +35,7 @@ for f in state.rglob('*'):
  elif kind=='items':dest=BASE/'Sprites/Items/ADStateDisplay'/f.name
  else:dest=BASE/'Sprites/UI/ADStateDisplay'/kind/f.name
  put(f,dest,dedup=f.suffix=='.png')
-scenes=ROOT/'extracted_assets/azure_dreams_3d_models'
+scenes=TOOLS_DATA/'extracted_assets/azure_dreams_3d_models'
 for f in scenes.rglob('*'):
  if not f.is_file():continue
  rel=f.relative_to(scenes)
@@ -47,11 +48,11 @@ for f in scenes.rglob('*'):
   put(f,dest,lambda t,prefix=prefix:t.replace('textures/',prefix))
  else:put(f,dest)
 for name in ('items_and_spells.json','credits.json'):
- put(ROOT/'extracted_assets/azure_main'/name,BASE/('Data/Items/Retail' if name.startswith('items') else 'Data/Credits/Retail')/name)
+ put(TOOLS_DATA/'extracted_assets/azure_main'/name,BASE/('Data/Items/Retail' if name.startswith('items') else 'Data/Credits/Retail')/name)
 # Source record IDs and capture filename IDs are deliberately separate.
 scores=json.loads((D/'building_scores.json').read_text(encoding='utf8'));layout=json.loads((BASE/'Resources/Town/Retail/town_layout_metadata.json').read_text())
 rawrecords={r['record_id']:r for r in layout['referenced_building_records']} if 'referenced_building_records' in layout else {}
-town_blob=disc_container(P,'TOWN/TOWN.BIN',ROOT/'extracted_assets/files/TOWN/TOWN.BIN').read_bytes()
+town_blob=disc_container(P,'TOWN/TOWN.BIN',TOOLS_DATA/'extracted_assets/files/TOWN/TOWN.BIN').read_bytes()
 town_hash=hashlib.sha256(town_blob).hexdigest()
 assert town_hash=='907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18'
 def source_building_record(record_id):

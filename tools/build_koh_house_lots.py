@@ -25,10 +25,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_construction_lots import walkable_samples  # noqa: E402
 from tile_lot import RETAIL, WORKSPACE, TownGeometry, lot_triangles, make_camera, page_texture  # noqa: E402
+from workspace_paths import TOOLS_DATA
 
 CONSTRUCTION = RETAIL / "Construction"
 TEXTURES = CONSTRUCTION / "Textures"
-VRAM = WORKSPACE / "extracted_assets/azure_dreams_3d_models/ad_model_town_max/vram.bin"
+VRAM = TOOLS_DATA / "extracted_assets/azure_dreams_3d_models/ad_model_town_max/vram.bin"
 TEMPLATE_META = TEXTURES / "page_13_clut_30145.png.meta"
 
 LOT_ORIGIN = (50, 44)            # lot slot 11

@@ -10,7 +10,7 @@ namespace AzureDreamsReimagined.Editor
         public static void ImportSpritersResource()
         {
             string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-            string srcDir = Path.Combine(Directory.GetParent(projectRoot).FullName, "extracted_assets", "spriters_resource");
+            string srcDir = Path.Combine(projectRoot, ".tools", "extracted_assets", "spriters_resource");
             string destDir = "Assets/AzureDreams/SpritersResource";
             Directory.CreateDirectory(Path.Combine(projectRoot, destDir));
 

@@ -2,8 +2,9 @@
 import json
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/MetalHD/FullSheet-v1';(R/'raw').mkdir(parents=True,exist_ok=True)
-n=json.loads((P.parent/'extracted_assets/rom_monster_sprites/19_Metal.json').read_text())
+n=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/19_Metal.json').read_text())
 used=[p for d in range(5)for p in [d*3,*range(15+d*4,19+d*4)]]+[36+4*d+k for d in range(5)for k in range(3)]+list(range(200,210))+list(range(300,315))+list(range(400,410))
 def direction(p):return p//3 if p<15 else (p-15)//4 if p<35 else (p-36)//4 if p<55 else (p-200)//2 if p<300 else (p-300)//3 if p<400 else (p-400)//2
 def seq(i):
@@ -15,7 +16,7 @@ def seq(i):
 actions={name:[seq(start+d)for d in range(5)]for name,start in [('idle',0),('walk',5),('attack',15)]}
 for name,start,count,ticks in [('magic',200,2,10),('sleep',300,3,14),('hit',400,2,4)]:actions[name]=[[dict(frame=start+count*d+k,ticks=ticks)for k in range(count)]for d in range(5)]
 actions['defeated']=[[dict(frame=p,ticks=8)for p in [401+2*d,302+3*d]]for d in range(5)]
-im=Image.open(P.parent/'extracted_assets/rom_monster_sprites/19_Metal.png').convert('RGBA');batches=[]
+im=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/19_Metal.png').convert('RGBA');batches=[]
 for b,start in enumerate(range(0,len(used),25)):
  poses=used[start:start+25];out=Image.new('RGBA',(1500,1500))
  for i,p in enumerate(poses):

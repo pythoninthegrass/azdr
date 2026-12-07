@@ -2,12 +2,13 @@
 import json
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 
 P=Path(__file__).resolve().parents[1]
 R=P/'ArtExperiments/BaloonHD/FullSheet-v1'
 R.mkdir(parents=True,exist_ok=True)
 (R/'raw').mkdir(exist_ok=True)
-native=json.loads((P.parent/'extracted_assets/rom_monster_sprites/25_Baloon.json').read_text())
+native=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/25_Baloon.json').read_text())
 used=list(range(40))+[p for d in range(5) for p in [57+10*d,59+10*d,60+10*d,63+10*d]]+[106+2*d for d in range(5)]+[117+3*d for d in range(5)]+list(range(130,145))
 assert len(used)==85
 def seq(index):return [dict(frame=e['frame'],ticks=e['ticks'])for e in native['animations'][index]if e['frame']is not None]
@@ -21,7 +22,7 @@ actions['defeated']=[[dict(frame=117+3*d,ticks=10)]for d in range(5)]
 # Generated side-on sleep views drifted toward front-facing anatomy. Hold the
 # matching original-direction idle poses instead of displaying a wrong angle.
 for e,p in zip(actions['sleep'][2],[8,9,10]):e['frame']=p
-im=Image.open(P.parent/'extracted_assets/rom_monster_sprites/25_Baloon.png').convert('RGBA')
+im=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/25_Baloon.png').convert('RGBA')
 batches=[]
 for b,start in enumerate(range(0,len(used),25)):
  poses=used[start:start+25];ref=Image.new('RGBA',(1500,1500))

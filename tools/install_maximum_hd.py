@@ -4,12 +4,13 @@ import hashlib,json,runpy
 import numpy as np
 import build_monster_hd_variants as variants
 from PIL import Image,ImageOps
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/MaximumHD/FullSheet-v1';O=P/'Assets/AzureDreams/Resources/Reimagined/Monsters/HD'
 VIEWS=[4,3,2,1,0,1,2,3];FLIPS=[False,True,True,True,False,False,False,False]
 
 def main():
  original=P/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_2d.png';classic=Image.open(original).convert('RGBA')
- native=json.loads((P.parent/'extracted_assets/rom_monster_sprites/45_Maximum.json').read_text());split=runpy.run_path(str(P/'ArtExperiments/TrollHD/FullSheet-v1/pack.py'))['split']
+ native=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/45_Maximum.json').read_text());split=runpy.run_path(str(P/'ArtExperiments/TrollHD/FullSheet-v1/pack.py'))['split']
  grids=[split(R/'raw'/f'{n}.png')[0]for n in ['idle','walk','actions']]
  def head_metrics(im):
   a=np.asarray(im);c=a[:,:,:3].astype(float);mask=(a[:,:,3]>127)&(c[:,:,0]>c[:,:,1]*1.4)&(c[:,:,0]>c[:,:,2]*1.1)
@@ -48,7 +49,7 @@ def main():
  O.mkdir(exist_ok=True);atlas.save(O/'Maximum.png');(O/'Maximum.json').write_text(json.dumps(layout,indent=2));atlas.save(R/'Maximum-HD-complete.png');(R/'Maximum-HD-complete.json').write_text(json.dumps(layout,indent=2))
  (R/'source-map.json').write_text(json.dumps(dict(species=45,bank='0x1712000',used=list(range(75)),actions=actions,authoredSpecialActions=True,nativePaletteRamps=[list(range(1,7)),list(range(8,12)),list(range(12,16))]),indent=2))
  (R/'alignment.json').write_text(json.dumps(report,indent=2))
- hashes={str(f):hashlib.sha256(f.read_bytes()).hexdigest()for f in [original,P.parent/'extracted_assets/rom_monster_sprites/45_Maximum.png',P.parent/'extracted_assets/rom_monster_sprites/45_Maximum.json']};(R/'source-hashes.json').write_text(json.dumps(hashes,indent=2))
+ hashes={str(f):hashlib.sha256(f.read_bytes()).hexdigest()for f in [original,TOOLS_DATA/'extracted_assets/rom_monster_sprites/45_Maximum.png',TOOLS_DATA/'extracted_assets/rom_monster_sprites/45_Maximum.json']};(R/'source-hashes.json').write_text(json.dumps(hashes,indent=2))
  # Red/fire body and gold extremities are distinct native hue families.
  ramps=[list(range(1,7)),list(range(8,12)),list(range(12,16))];palette=variants.entry(45)
  rgba=np.asarray(atlas);rgb=rgba[:,:,:3].astype(float);ma=np.zeros_like(rgba);ma[:,:,3]=rgba[:,:,3]

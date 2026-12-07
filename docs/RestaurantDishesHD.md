@@ -2,7 +2,7 @@
 
 Patty's 15 menu IDs now create sprite artwork instead of the primitive plate/food fallback when the art exists. Classic uses imported original pixels and Redesigned uses a painted HD counterpart. Both use the same canvas, pivot, occupied scale and table position through `TownObjectSpriteView`; the food root remains fixed while only its artwork faces the camera.
 
-Original source: `../extracted_assets/spriters_resource/PlayStation - Azure Dreams - Miscellaneous - Restaurant Dishes.png`, 128×71, credited “Rip by Davias”, SHA256 `6763b1ecff473f83c2c2521f900077216a88a30587d5ec24332826c34b020698`. The similarly named 512×284 file already inside Assets is a painted interpretation and was **not** used as the source of Classic pixels.
+Original source: `.tools/extracted_assets/spriters_resource/PlayStation - Azure Dreams - Miscellaneous - Restaurant Dishes.png`, 128×71, credited “Rip by Davias”, SHA256 `6763b1ecff473f83c2c2521f900077216a88a30587d5ec24332826c34b020698`. The similarly named 512×284 file already inside Assets is a painted interpretation and was **not** used as the source of Classic pixels.
 
 `tools/install_restaurant_dishes_hd.py` records source crop rectangles and hashes in `ArtExperiments/RestaurantDishesHD/native-manifest.json`. There are 12 native pictures for 15 orders: the four sushi orders share the source platter. Matching pictures to food names is visual inference, not a decoded retail VM picture-ID table; separate original sushi colour palettes have not been confirmed. The 15 names/prices remain those from `Town/Retail/restaurant_meals.json` (TOWN.BIN text offsets 0x569960–0x56C61A).
 

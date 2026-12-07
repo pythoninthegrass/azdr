@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 import build_monster_hd_variants as variants
+from workspace_paths import TOOLS_DATA
 
 PROJECT=Path(__file__).resolve().parents[1]
 ROOT=PROJECT/'ArtExperiments/BattnelHD/FullSheet-v1'
@@ -24,7 +25,7 @@ def main():
     # Rear-threequarter first sleep pose had an open eye; use the closed-eye seated pose.
     cells[75]=cells[76].copy()
     classic=Image.open(PROJECT/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_0d.png').convert('RGBA')
-    native=Image.open(PROJECT.parent/'extracted_assets/rom_monster_sprites/13_Battnel.png').convert('RGBA')
+    native=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/13_Battnel.png').convert('RGBA')
     def box(p):return native.crop((p%16*96,p//16*96,(p%16+1)*96,(p//16+1)*96)).getchannel('A').getbbox()
     (ROOT/'frames').mkdir(exist_ok=True);frames={};atlas=Image.new('RGBA',(3840,3840));rects=[]
     for i,p in enumerate(poses):

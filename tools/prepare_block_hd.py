@@ -2,14 +2,15 @@
 import json
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/BlockHD/FullSheet-v1';R.mkdir(parents=True,exist_ok=True);(R/'raw').mkdir(exist_ok=True)
-n=json.loads((P.parent/'extracted_assets/rom_monster_sprites/20_Block.json').read_text())
+n=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/20_Block.json').read_text())
 used=list(range(35))+[36+4*d+k for d in range(5)for k in range(3)]+[55+3*d+k for d in range(5)for k in range(2)]+list(range(117,127))
 def seq(i):return [dict(frame=e['frame'],ticks=e['ticks'])for e in n['animations'][i]if e['frame']is not None]
 actions={name:[seq(start+d)for d in range(5)]for name,start in [('idle',0),('walk',5),('attack',15),('magic',20),('sleep',25),('hit',55)]}
 actions['defeated']=[[dict(frame=p,ticks=8)for p in [118+2*d,56+3*d]]for d in range(5)]
 assert len(used)==70
-im=Image.open(P.parent/'extracted_assets/rom_monster_sprites/20_Block.png').convert('RGBA');batches=[]
+im=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/20_Block.png').convert('RGBA');batches=[]
 for b,start in enumerate(range(0,len(used),25)):
  poses=used[start:start+25];out=Image.new('RGBA',(1500,1500))
  for i in range(25):

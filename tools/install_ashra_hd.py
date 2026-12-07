@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image,ImageOps
 import build_monster_hd_variants as variants
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1]
 R=P/'ArtExperiments/AshraHD/FullSheet-v1'
 O=P/'Assets/AzureDreams/Resources/Reimagined/Monsters/HD'
@@ -11,7 +12,7 @@ VIEWS=[4,3,2,1,0,1,2,3]
 FLIPS=[False,True,True,True,False,False,False,False]
 
 def main():
- native_path=P.parent/'extracted_assets/rom_monster_sprites/11_Ashra.png'
+ native_path=TOOLS_DATA/'extracted_assets/rom_monster_sprites/11_Ashra.png'
  native=Image.open(native_path).convert('RGBA')
  commands=json.loads(native_path.with_suffix('.json').read_text())
  classic_path=P/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_0b.png'

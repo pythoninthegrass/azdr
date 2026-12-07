@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,re,hashlib,collections
 from PIL import Image
+from workspace_paths import COMMUNITY
 ROOT=Path.cwd();doc=ROOT/'Azure Dreams Reimagined/docs/community';sheets=json.loads((doc/'GameObjectives.json').read_text(encoding='utf8'))
 buildings=[];events=[]
 for sheet in sheets:
@@ -19,7 +20,7 @@ for sheet in sheets:
 (doc/'building_scores.json').write_text(json.dumps(buildings,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 (doc/'town_event_reference.json').write_text(json.dumps(events,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 animations=collections.defaultdict(list);images=[]
-for f in (ROOT/'community').rglob('*.png'):
+for f in (COMMUNITY).rglob('*.png'):
  with Image.open(f) as im:
   size=im.size;im.verify()
  entry=dict(source=str(f.relative_to(ROOT)).replace('\\','/'),width=size[0],height=size[1],sha256=hashlib.sha256(f.read_bytes()).hexdigest());images.append(entry)

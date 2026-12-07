@@ -24,11 +24,11 @@ import numpy as np
 from PIL import Image
 from psx_disc import disc_container
 from verified_decode.verify_container_reports import decode_lz
+from workspace_paths import TOOLS_DATA
 
 UNITY = Path(__file__).resolve().parents[1]
-ROOT = UNITY.parent
 RETAIL = UNITY / 'Assets/AzureDreams/Resources/Town/Retail'
-GEOMETRY = ROOT / 'extracted_assets/reimagined_pipeline/TownGeometry'
+GEOMETRY = TOOLS_DATA / 'extracted_assets/reimagined_pipeline/TownGeometry'
 OUT = RETAIL / 'Bath'
 TOWN_BASE = 0x8007D760
 

@@ -147,26 +147,26 @@ NPC names, dialogue, shop stock, or world coordinates as retail data.
 
 ## Town art provenance audit
 
-A local audit in `../../../extracted_assets/verified_decode/art_validation_20261102/README.md`
+A local audit in `../.tools/extracted_assets/verified_decode/art_validation_20261102/README.md`
 changes how the available graphics should be used:
 
 - The Unity `TownGenerated` grass, path, plaster, roofs, wood, stone and water
   are authored placeholder textures, not recovered retail art.
-- `../../../extracted_assets/town_slots/` has the wrong provenance: its 35 files match
+- `../.tools/extracted_assets/town_slots/` has the wrong provenance: its 35 files match
   DUNGEON slices, not TOWN. Do not feed those files to Town prefabs.
 - The corrected 35 modules under
-  `../../../extracted_assets/verified_decode/art_validation_20261102/town_scene_modules_corrected/`
+  `../.tools/extracted_assets/verified_decode/art_validation_20261102/town_scene_modules_corrected/`
   match TOWN.BIN and are classified as scene code/data; visual subresources are
   still unresolved.
 - Twelve TOWN VRAM uploads are decoded and hash-verified under
-  `../../../extracted_assets/verified_decode/art_validation_20261102/town_vram_raw/`,
+  `../.tools/extracted_assets/verified_decode/art_validation_20261102/town_vram_raw/`,
   but their bpp, TPAGE, CLUT and semantic use are not bound. Existing RGB555
   previews are diagnostic only and must not be assigned as final NPC or terrain
   textures.
 
 ## Verified retail event data found locally
 
-The extracted US `TOWN.BIN` is at `../../../extracted_assets/files/TOWN/TOWN.BIN`.
+The extracted US `TOWN.BIN` is at `../.tools/extracted_assets/files/TOWN/TOWN.BIN`.
 The decompilation documents these event subfiles as loading into
 `0x8001DCD0`:
 

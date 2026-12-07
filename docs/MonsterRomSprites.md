@@ -3,10 +3,10 @@
 Run from the project root with Python and Pillow installed:
 
 ```powershell
-python tools/extract_monster_sprites.py '../Azure Dreams.bin' --install
+python tools/extract_monster_sprites.py '.tools/disc/Azure Dreams.bin' --install
 ```
 
-The extractor reads `DUNGEON/DUNGEON.BIN` directly from the raw disc image and verifies its SHA-256 before exporting. The default destination is `../extracted_assets/rom_monster_sprites`: 46 species, 7,602 unique pose chains, PNG sheets, per-species animation commands/ticks, a manifest and a contact sheet. Dynamic source canvases preserve the bounds of local sprite parts. Parts referencing shared VRAM are recorded as omitted; these sheets do not reconstruct shared spell effects.
+The extractor reads `DUNGEON/DUNGEON.BIN` directly from the raw disc image and verifies its SHA-256 before exporting. The default destination is `.tools/extracted_assets/rom_monster_sprites`: 46 species, 7,602 unique pose chains, PNG sheets, per-species animation commands/ticks, a manifest and a contact sheet. Dynamic source canvases preserve the bounds of local sprite parts. Parts referencing shared VRAM are recorded as omitted; these sheets do not reconstruct shared spell effects.
 
 `--install` also rebuilds 39 indexed runtime action atlases using the existing action profiles. These use five direction rows, twenty action columns (twenty-one for Viper and Zu), and 128px cells with 16px padding around the former 96px canvas. The runtime compensates the pivot so padding does not change monster scale or ground alignment. The existing profiles sample poses and supply fallbacks for unsupported actions; the complete source timing remains in the exported JSON.
 

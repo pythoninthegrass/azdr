@@ -5,8 +5,9 @@ The original poses are static. Scene holds/turn timing below is staging, not PS1
 from pathlib import Path
 import json
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 PROJECT=Path(__file__).resolve().parents[1]
-source=PROJECT.parent/'extracted_assets/reimagined_pipeline/TownSpriteBanks/town_koh'
+source=TOOLS_DATA/'extracted_assets/reimagined_pipeline/TownSpriteBanks/town_koh'
 groups=json.loads((source/'animations.json').read_text())['groups']
 frames={f['pointer']:f for f in json.loads((source/'frames.json').read_text())}
 sequences=[[240],[240,241],[241]]

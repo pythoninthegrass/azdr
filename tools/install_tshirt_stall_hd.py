@@ -7,11 +7,12 @@ from pathlib import Path
 import hashlib,json,shutil
 from PIL import Image
 import numpy as np
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];A=P/'ArtExperiments/TshirtStallHD';R=P/'Assets/AzureDreams/Resources'
 def main():
     native=R/'Town/Retail/TshirtStall';hd=R/'Reimagined/Town/Retail/TshirtStall'
     native.mkdir(parents=True,exist_ok=True);hd.mkdir(parents=True,exist_ok=True)
-    source=P.parent/'extracted_assets/town_objects/obj_f8f08.png';shutil.copy2(source,native/'Shirt.png')
+    source=TOOLS_DATA/'extracted_assets/town_objects/obj_f8f08.png';shutil.copy2(source,native/'Shirt.png')
     ref=Image.open(A/'original-reference.png').convert('RGB')
     ref.crop((74,244,350,330)).resize((96,32),Image.Resampling.NEAREST).save(native/'CounterFront.png')
     ref.crop((181,222,224,236)).resize((32,16),Image.Resampling.NEAREST).save(native/'CounterTimber.png')

@@ -22,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from workspace_paths import DISC_IMAGE
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parent
@@ -296,7 +297,7 @@ def export_meshes(capture, rank):
     # The canopy and the plain bed carry the wall behind them, so they follow the wallpaper too.
     variants = {0: capture.vram}
     if rank in HOUSE_TEXTURE_SETS:
-        with (ROOT / 'Azure Dreams.bin').open('rb') as disc:
+        with (DISC_IMAGE).open('rb') as disc:
             for wallpaper in (1, 2, 3):
                 variants[wallpaper] = capture.vram.copy()
                 apply_texture_set(variants[wallpaper], disc, HOUSE_TEXTURE_SETS[rank][wallpaper])
@@ -426,7 +427,7 @@ def apply_texture_set(vram, disc, sector):
 
 def export_wallpapers():
     result = []
-    with (ROOT / 'Azure Dreams.bin').open('rb') as disc:
+    with (DISC_IMAGE).open('rb') as disc:
         for rank, sectors in HOUSE_TEXTURE_SETS.items():
             capture = Capture(CAPTURES[rank])
             source = PROJECT / 'Assets/AzureDreams/Textures/Town/CapturedScenes' / f'ad_model_building_{CAPTURES[rank]}' / 'textures'

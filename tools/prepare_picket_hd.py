@@ -2,8 +2,9 @@
 import json
 from pathlib import Path
 from PIL import Image
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/PicketHD/FullSheet-v1';R.mkdir(parents=True,exist_ok=True);(R/'raw').mkdir(exist_ok=True)
-n=json.loads((P.parent/'extracted_assets/rom_monster_sprites/32_Picket.json').read_text())
+n=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/32_Picket.json').read_text())
 walk=[15+7*d+k for d in range(5)for k in (0,1,3,5,6)]
 theft=[75+4*d+k for d in range(5)for k in (0,3)]
 used=list(range(15))+walk+list(range(50,65))+theft+[66+2*d for d in range(5)]+[120+5*d for d in range(5)]
@@ -17,7 +18,7 @@ for name in ('walk','attack','magic','hit'):
 # Existing AnimateFade route plays this authored HD collapse before fading.
 actions['defeated']=[[dict(frame=p,ticks=t)for p,t in zip([120+5*d,50+3*d,52+3*d,66+2*d],[3,3,4,8])]for d in range(5)]
 assert len(used)==75
-im=Image.open(P.parent/'extracted_assets/rom_monster_sprites/32_Picket.png').convert('RGBA');batches=[]
+im=Image.open(TOOLS_DATA/'extracted_assets/rom_monster_sprites/32_Picket.png').convert('RGBA');batches=[]
 for b,start in enumerate(range(0,len(used),25)):
  poses=used[start:start+25];out=Image.new('RGBA',(1500,1500))
  for i,p in enumerate(poses):

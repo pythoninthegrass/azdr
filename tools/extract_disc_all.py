@@ -3,10 +3,10 @@ import hashlib
 import json
 from pathlib import Path
 from psx_disc import DiscImage
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
-ROOT = Path(__file__).resolve().parents[2]
-DISC = ROOT / 'Azure Dreams.bin'
-OUT = ROOT / 'extracted_assets/full_disc'
+DISC = DISC_IMAGE
+OUT = TOOLS_DATA / 'extracted_assets/full_disc'
 
 def digest(path):
     h = hashlib.sha256()

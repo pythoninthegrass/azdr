@@ -5,8 +5,9 @@ import yaml
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'Azure Dreams Reimagined/Tools'))
 from psx_disc import DiscImage
-repo=ROOT/'azure-main'; out=ROOT/'extracted_assets/azure_main'; out.mkdir(parents=True,exist_ok=True)
-disc=DiscImage(ROOT/'Azure Dreams.bin'); spec=yaml.safe_load((repo/'spec.yaml').read_text()); reports=[]; blobs={}
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
+repo=ROOT/'azure-main'; out=TOOLS_DATA/'extracted_assets/azure_main'; out.mkdir(parents=True,exist_ok=True)
+disc=DiscImage(DISC_IMAGE); spec=yaml.safe_load((repo/'spec.yaml').read_text()); reports=[]; blobs={}
 for record in spec['files']:
  data=disc.read_data(record['sector'],(record['size']+2047)//2048)[:record['size']]
  actual=hashlib.sha1(data).hexdigest()

@@ -25,6 +25,7 @@ sys.path[:0] = [str(HERE), str(WORKSPACE / "azure-dreams-decomp/tools/decoded")]
 
 from lz import decode as decode_lz
 from psx_disc import DiscImage
+from workspace_paths import DISC_IMAGE, TOOLS_DATA
 
 
 EXPECTED_TOWN_SHA = "907725012d8d9e1deab18c28b62f4d304057e86a6415df605b9ffb87cfb2fe18"
@@ -237,9 +238,9 @@ def parse_package(raw: bytes, output: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--disc", type=Path, default=WORKSPACE / "Azure Dreams.bin")
+    parser.add_argument("--disc", type=Path, default=DISC_IMAGE)
     parser.add_argument("--output", type=Path,
-                        default=WORKSPACE / "extracted_assets/reimagined_pipeline/TownCharacterPackages")
+                        default=TOOLS_DATA / "extracted_assets/reimagined_pipeline/TownCharacterPackages")
     args = parser.parse_args()
     disc = DiscImage(args.disc)
     exe, exe_record = disc.read_file("SLUS_006.14")

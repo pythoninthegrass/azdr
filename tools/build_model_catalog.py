@@ -10,12 +10,13 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from workspace_paths import TOOLS_DATA
 
 
 PROJECT = Path(__file__).resolve().parents[1]
 WORKSPACE = PROJECT.parent
-EXTRACTED = WORKSPACE / "extracted_assets" / "reimagined_pipeline" / "PSXPrev"
-CAPTURES = WORKSPACE / "extracted_assets" / "azure_dreams_3d_models"
+EXTRACTED = TOOLS_DATA / "extracted_assets" / "reimagined_pipeline" / "PSXPrev"
+CAPTURES = TOOLS_DATA / "extracted_assets" / "azure_dreams_3d_models"
 PSXPREV = WORKSPACE / "psxprev" / "bin" / "Release" / "PSXPrev.exe"
 SOURCES = (
     ("azure_dreams_all_formats", WORKSPACE / "azure_dreams_extracted.iso"),
@@ -109,7 +110,7 @@ def main() -> None:
         for source_name, iso in SOURCES:
             scan(source_name, iso)
     entries = catalog()
-    destination = WORKSPACE / "extracted_assets" / "reimagined_pipeline" / "ModelCatalog"
+    destination = TOOLS_DATA / "extracted_assets" / "reimagined_pipeline" / "ModelCatalog"
     destination.mkdir(parents=True, exist_ok=True)
     summary = {
         "captured_scenes": sum(item["kind"] == "captured_scene" for item in entries),

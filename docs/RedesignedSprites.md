@@ -6,7 +6,7 @@ Per-character notes for the HD (Redesigned/Reimagined) sprite sheets, one sectio
 
 Species12 now resolves through `MonsterTurnSpriteView.Reimagined.cs`; new assets are exclusively `Resources/Reimagined/Monsters/HD/Arachne*`. Classic art, original prefab/collider, lift behavior and spawn renderer are retained. Actual Classic retail atlas is128px cells/16px pivot/64PPU; original local extraction uses96px cells. HD uses288PPU/384px cells,3840x3456/90sprites,5source views plus3mirrors.
 
-Art is generated with imagegen based on `../extracted_assets/rom_monster_sprites/12_Arachne.png/.json`, native bank21284864. This is an HD interpretation, not original HD extraction. `ArtExperiments/ArachneHD/FullSheet-v1/` contains references, four raw generations,90individual512px poses, atlas/JSON/GIF/ZIP/prompts and validation. `source-map.json` records all native ticks and curated frame aliases.
+Art is generated with imagegen based on `.tools/extracted_assets/rom_monster_sprites/12_Arachne.png/.json`, native bank21284864. This is an HD interpretation, not original HD extraction. `ArtExperiments/ArachneHD/FullSheet-v1/` contains references, four raw generations,90individual512px poses, atlas/JSON/GIF/ZIP/prompts and validation. `source-map.json` records all native ticks and curated frame aliases.
 
 Idle0–4 and attack15–19 follow native commands. Walk5–9 is curated from8to5keyposes per view while retaining source ticks. Casting uses complete-body native35–39 as reference intent; detached/shared pieces are replaced by complete anatomy with technical rotated idle references(-60/0/60/180degrees) and newly generated volume. Sleep25–29 is represented by one complete curled pose per view. Hit50–54 has partial source captures, so complete original view references guide generated recoil. These reconstructions and curated clips are authored HD presentation, not claimed exact native animation recovery.
 
@@ -24,7 +24,7 @@ Implemented only in Reimagined/Redesigned via the existing `AssetMode` loader an
 
 ### Source and authored content
 
-Extracted `../extracted_assets/rom_monster_sprites/11_Ashra.json/.png` identifies species11, bank `0x1437000`, cells128, origin `(33,99)`. The extraction omits964 shared parts/callbacks. `tools/build_retail_monster_actions.py` specifies idle0, walk5, attack15, magic45/body30 and sleep35. HD is an artistic reconstruction from this source, not a new extraction.
+Extracted `.tools/extracted_assets/rom_monster_sprites/11_Ashra.json/.png` identifies species11, bank `0x1437000`, cells128, origin `(33,99)`. The extraction omits964 shared parts/callbacks. `tools/build_retail_monster_actions.py` specifies idle0, walk5, attack15, magic45/body30 and sleep35. HD is an artistic reconstruction from this source, not a new extraction.
 
 75 poses were generated with the built-in imagegen tool, three25cel sheets. Five authored views plus three mirrors cover eight directions. The idle and walk sequences preserve all eight native command weights; attack, magic, sleeping, recoil and collapse use authored poses. Existing gameplay continues to determine attack/cast durations. Stock species11 defeat remains its16tick fade; the manifest collapse poses are available to direct animation preview, without changing that gameplay route.
 
@@ -60,7 +60,7 @@ Na preparação, fixture nova assinou manualmente OnEnable duas vezes e deixou c
 
 ## Baloon HD — Redesigned
 
-Generated with imagegen from `../extracted_assets/rom_monster_sprites/25_Baloon.png/.json` (species25, source bank22429696). Native body/balloon silhouette and enemy colors retained as an HD interpretation, not newly extracted HD art.
+Generated with imagegen from `.tools/extracted_assets/rom_monster_sprites/25_Baloon.png/.json` (species25, source bank22429696). Native body/balloon silhouette and enemy colors retained as an HD interpretation, not newly extracted HD art.
 
 `ArtExperiments/BaloonHD/FullSheet-v1/` contains four raw generation grids, references, source-map,85 individual512px poses, complete3840x3456 atlas/JSON, animation preview and ZIP. Five trailing duplicate cells pad the compact10x9 atlas (90runtime sprites),384px cells,288PPU. Five source directions plus three mirrored views give eight gameplay directions.
 
@@ -74,7 +74,7 @@ Reproduce technical packing: `python tools/prepare_baloon_hd.py` (references), t
 
 ## Barong HD — Redesigned
 
-Species31 (0x1F). Native `../extracted_assets/rom_monster_sprites/31_Barong.png/.json`:96px cells,origin36/52,bank22958080,316 omitted shared parts. Classic `Monsters/RetailActions/monster_1f.png` preserved. Retaildefinition idle0/walk5/attack15/magic40/sleep20. Native idle4poses and walk4phases retained with full weighted sequences. Attack2/2/6/2 native timing retained in three regenerated complete bodies. Source-map records every pose/timing.
+Species31 (0x1F). Native `.tools/extracted_assets/rom_monster_sprites/31_Barong.png/.json`:96px cells,origin36/52,bank22958080,316 omitted shared parts. Classic `Monsters/RetailActions/monster_1f.png` preserved. Retaildefinition idle0/walk5/attack15/magic40/sleep20. Native idle4poses and walk4phases retained with full weighted sequences. Attack2/2/6/2 native timing retained in three regenerated complete bodies. Source-map records every pose/timing.
 
 100 atlas poses:25idle(includes5unusedneutrals),25walk(includes5unusedneutrals),15attack,10authoredcasting,15authoredsleep,10authoredrecoil.5nativeviews+3mirrors,8directions/7actions. Sleep/casting/recoil are artistic reconstructions based on original body, not newly extracted ROM animations. Generated sleep rows2/3 reopened eyes; replaced with the matching first closed-eye row. Strong recoil added extra forelimbs and uses matching first recoil pose. Those curated repeats are explicit;100atlasposes are not100unique drawings.
 
@@ -197,7 +197,7 @@ Species16 is selected through `MonsterTurnSpriteView.Reimagined.cs`. New assets 
 
 70imagegen poses,3840x2688 atlas,10x7cells384px,288PPU;5original direction views plus3mirrors. Art, references, generated raws, individual512px poses, PNG/JSON/GIF/ZIP/prompts are in `ArtExperiments/ClownHD/FullSheet-v1/`.
 
-Source authority is `../extracted_assets/rom_monster_sprites/16_Clown.png/.json` and the existing `tools/build_retail_monster_actions.py` species16 definition. Idle/walk use native0–4 as in the existing builder; attack30–34 and magic35–39 are curated onto3keyposes each per view, retaining native ticks in `source-map.json`; sleep20–24 uses5authored complete relaxed poses. Reactions reconstruct complete bodies where native135–144 contain detached parts. Front casting110/112/114 were regenerated in batch2 to replace incomplete torso-only generation in batch1. These are generated interpretations, not extracted original HD frames.
+Source authority is `.tools/extracted_assets/rom_monster_sprites/16_Clown.png/.json` and the existing `tools/build_retail_monster_actions.py` species16 definition. Idle/walk use native0–4 as in the existing builder; attack30–34 and magic35–39 are curated onto3keyposes each per view, retaining native ticks in `source-map.json`; sleep20–24 uses5authored complete relaxed poses. Reactions reconstruct complete bodies where native135–144 contain detached parts. Front casting110/112/114 were regenerated in batch2 to replace incomplete torso-only generation in batch1. These are generated interpretations, not extracted original HD frames.
 
 Raw attack banks have solid pink CLUT1 staging squares. Reference preparation uses the established marker-filtered retail composition for attack/magic/sleep, then full native direction references for incomplete hit captures. No pink marker squares are treated as anatomy. Original clean body reference IDs and curated aliases are recorded in source-map. Missing anatomy is reconstructed by imagegen; technical Python only crops/scales/packs and derives masks.
 
@@ -239,7 +239,7 @@ Validation completed:75alpha/bounds,80rectangles,144sequence entries,896weighted
 
 ## Dragon HD — Redesigned
 
-Species3 (0x03). Native `../extracted_assets/rom_monster_sprites/03_Dragon.png/.json`:96px cells,origin35/65,bank20492288,534 omitted/shared parts. Original `Monsters/RetailActions/monster_03.png` preserved. Retail action definition:idle0,walk5,attack50,magic40 (body50),sleep25.
+Species3 (0x03). Native `.tools/extracted_assets/rom_monster_sprites/03_Dragon.png/.json`:96px cells,origin35/65,bank20492288,534 omitted/shared parts. Original `Monsters/RetailActions/monster_03.png` preserved. Retail action definition:idle0,walk5,attack50,magic40 (body50),sleep25.
 
 100 complete HD poses:15 native idle,30 native walk,5 unused neutral poses,10 reconstructed attack,15 authored casting,15 authored sleep,10 authored recoil. Native idle8/10/16/10 and complete six-phase walking8/10/8/6/8/10/8/6 with neutral interleaves retained. Attack native100/101,105/106,etc2/6ticks reconstructed into complete bodies because source commands omit shared parts. Casting6/12/18 andsleep14tick breathing are artistic complete-body reconstructions; not newly extracted ROM animations. Five source views plus3 mirrors,8directions/7actions. Generated rear-left attack116 and charge211 faced sideways; curated back-view counterparts121/214 replace them rather than displaying a face toward camera.
 
@@ -309,7 +309,7 @@ Import passed; 384 weighted selections,4 mode switches,2 legacy guards, actual A
 
 ## Garuda HD — Redesigned
 
-Species41 (0x29). Original `../extracted_assets/rom_monster_sprites/41_Garuda.png/.json`,112pxsourcecells,bank23838720,389omittedsharedparts. Retail action definition `tools/build_retail_monster_actions.py`: Garuda0/5/(15)/55/35,magic_body45.75complete HDbodyposes:25idle/wingflap,15attack/guard,10authoredcast,15native sleep-body poses156..178withchain,10authoredrecoil. Idle/walk/sleep nativeweightedtimingretained; attackaddsinitialguard25etc before27/28. Cast/recoil are completebody artistic reconstructions,not newlyextractednativeframes.
+Species41 (0x29). Original `.tools/extracted_assets/rom_monster_sprites/41_Garuda.png/.json`,112pxsourcecells,bank23838720,389omittedsharedparts. Retail action definition `tools/build_retail_monster_actions.py`: Garuda0/5/(15)/55/35,magic_body45.75complete HDbodyposes:25idle/wingflap,15attack/guard,10authoredcast,15native sleep-body poses156..178withchain,10authoredrecoil. Idle/walk/sleep nativeweightedtimingretained; attackaddsinitialguard25etc before27/28. Cast/recoil are completebody artistic reconstructions,not newlyextractednativeframes.
 
 5sourceviews+3mirrors=>8directions,7states. Batch0directionrows,otherbatches transposedcolumns. Misfacingrear-leftattack uses correctlyoriented castingrearview cels; rear-leftsleepphase172usesfirstcomplete rearrestpose. This rearattackcuration retains pinktip; otherattackviews usegreentip. Sleepincludes chain/greenanchor fromoriginalcapture. Greenattack/anchor is fixedartaccent (native26..31 not separatelymapped), while three masks mapbody2..7,wings/beak12..14,pinktip8..11. Pinkmaskreserved forlower20% to avoid recoloringpurplebodyhighlights. Four nativeenemy/fire/water/windLUTs; this shared greenaccent limitation is explicit.
 
@@ -341,7 +341,7 @@ Sixteen GPU views were inspected. Bounds differ from Classic by up to14px horizo
 
 ## Glacier HD — Redesigned
 
-Species42 (0x2A). Original source `../extracted_assets/rom_monster_sprites/42_Glacier.png/.json`, bank23926784; retail action definition `tools/build_retail_monster_actions.py` ActionSet Glacier0/5/15/20/35.75 imagegen body poses, five source directions plus three mirrors. Native walk/idle/sleep commands and weighted ticks retained. The source omits61shared parts; attack and casting command captures contain missing/partial bodies, so these HD full-body claw poses are authored reconstructions guided by the native idle silhouette. Hit recoil is authored; defeat combines recoil/lowered sleep while the actual presenter retains default16tickfade.
+Species42 (0x2A). Original source `.tools/extracted_assets/rom_monster_sprites/42_Glacier.png/.json`, bank23926784; retail action definition `tools/build_retail_monster_actions.py` ActionSet Glacier0/5/15/20/35.75 imagegen body poses, five source directions plus three mirrors. Native walk/idle/sleep commands and weighted ticks retained. The source omits61shared parts; attack and casting command captures contain missing/partial bodies, so these HD full-body claw poses are authored reconstructions guided by the native idle silhouette. Hit recoil is authored; defeat combines recoil/lowered sleep while the actual presenter retains default16tickfade.
 
 Atlas3840x3072,384cells,80rectangles (75poses+5unusedpadding),288PPU. Generation batches1/2 grouped directions into columns; packer explicitly transposes phases to map native sequence IDs. GIF, individual512PNGs, raw images, references, prompts, JSON and ZIP in this folder. Tools `prepare_glacier_hd.py`, `install_glacier_hd.py`, `check_glacier_hd.py` reproduce technical packing/checks.
 
@@ -353,7 +353,7 @@ Validation completed:896weighted/56action-directions/8LateUpdate/4mode switches/
 
 ## Golem HD — Redesigned
 
-Species44, source `../extracted_assets/rom_monster_sprites/44_Golem.png/.json`, native bank0x16FC800,96px cells,origin33,68;229shared parts/callbacks omitted by extraction. `tools/build_retail_monster_actions.py` maps idle0,walk5,attack15,magic50/body30,sleep10. The original indexed `Monsters/RetailActions/monster_2c.png` and prefab are preserved.
+Species44, source `.tools/extracted_assets/rom_monster_sprites/44_Golem.png/.json`, native bank0x16FC800,96px cells,origin33,68;229shared parts/callbacks omitted by extraction. `tools/build_retail_monster_actions.py` maps idle0,walk5,attack15,magic50/body30,sleep10. The original indexed `Monsters/RetailActions/monster_2c.png` and prefab are preserved.
 
 75generated HD cels across five views plus three mirrors cover eight directions and seven states. Neutral scale/pivot is registered against Classic; head/shoulder width registers the remaining poses. Body construction, motion interpolation, complete magic/sleep/recoil poses are authored HD reconstructions rather than newly extracted original frames. The manifest retains native command weights for idle,walk,attack,magic,sleep. Gameplay owns movement,attack/cast durations and punch effects; none of those systems are replaced.
 
@@ -390,7 +390,7 @@ Na preparação, fixture nova assinou manualmente OnEnable duas vezes e deixou c
 
 Species8 now resolves through the existing HD lookup in `MonsterTurnSpriteView.Reimagined.cs`. Assets live exclusively in `Resources/Reimagined/Monsters/HD/Griffon*`. The existing spawn renderer, collider/prefab, Classic art and default16tick defeat fade are retained. No flight offset was added.
 
-Imagegen art is an HD interpretation of `../extracted_assets/rom_monster_sprites/08_Griffon.png/.json`.60poses in3840x2304 atlas,384px cells,288PPU,5native viewing angles+3mirrors. `ArtExperiments/GriffonHD/FullSheet-v1/` includes generated raw grids, cropped references, individual512px poses, PNG/JSON/GIF/ZIP and prompts. `source-map.json` records all weighted command frames/ticks.
+Imagegen art is an HD interpretation of `.tools/extracted_assets/rom_monster_sprites/08_Griffon.png/.json`.60poses in3840x2304 atlas,384px cells,288PPU,5native viewing angles+3mirrors. `ArtExperiments/GriffonHD/FullSheet-v1/` includes generated raw grids, cropped references, individual512px poses, PNG/JSON/GIF/ZIP and prompts. `source-map.json` records all weighted command frames/ticks.
 
 States: idle0–4/walk5–9/attack20–24 follow native commands. Magic uses full-body guard15–19: original magic50–54 includes detached/shared effects and the current retail builder overlays idle body. Those effects are not presented as new HD anatomical frames. Sleep30–34 has no local body pixels; five generated crouches follow the existing retail builder's compressed-idle fallback, not a newly extracted native sleep. Hit60–64 uses135–144; defeated is available in the shared loader, while actual defeat uses the unchanged fade presenter.
 
@@ -400,7 +400,7 @@ Classic uses the actual retail128px cells/16px pivot/64PPU (the raw pose extract
 
 ## Grineut HD — Redesigned
 
-Species7 (0x07). Native reference `../extracted_assets/rom_monster_sprites/07_Grineut.png/.json`,96pxsourcecells,bank20844544. Retail action definition `tools/build_retail_monster_actions.py`: Grineut0/5/(15)/50/30, magic_body0. The extracted bank omits511sharedparts. HD75complete poses follow25nativewalkposes and15attack/guardposes; firsttwo attack phases follow55/56 etc plus curated third57 etc. Idle/walk preserve native frames and ticks. Casting/sleep/recoil are authored complete-body poses guided by the original, not newly extracted frames. Attack uses a frontleg kick witharmscrossed. Five nativeviews plus3mirrors yield8directions. Batch1/2 explicitly transpose directioncolumns into poseIDs; no framefragment runtime.
+Species7 (0x07). Native reference `.tools/extracted_assets/rom_monster_sprites/07_Grineut.png/.json`,96pxsourcecells,bank20844544. Retail action definition `tools/build_retail_monster_actions.py`: Grineut0/5/(15)/50/30, magic_body0. The extracted bank omits511sharedparts. HD75complete poses follow25nativewalkposes and15attack/guardposes; firsttwo attack phases follow55/56 etc plus curated third57 etc. Idle/walk preserve native frames and ticks. Casting/sleep/recoil are authored complete-body poses guided by the original, not newly extracted frames. Attack uses a frontleg kick witharmscrossed. Five nativeviews plus3mirrors yield8directions. Batch1/2 explicitly transpose directioncolumns into poseIDs; no framefragment runtime.
 
 Installed atlas3840x3072/384cells/288PPU,80rectangles (75poses+5unusedpadding) at `Resources/Reimagined/Monsters/HD/Grineut`, selected by species7lookup in `MonsterTurnSpriteView.Reimagined.cs`. Three native CLUTregions: tan torso17..22, burgundymane10..14, greenhindquarters23..25. Mask excludes low-saturationclaws and protects torso from overlapping red/greenhighlightclassification. Four LUTs enemy/fire/water/wind follow extracted palette data. Classic/prefab/collider/AI/movement/default16tickfade preserved.
 
@@ -420,7 +420,7 @@ Import passed; 768weighted selections/4mode changes/2legacy guards/actualApplyBa
 
 ## Hikewne HD — Redesigned
 
-Species1, native bank0x1360000. Source `../extracted_assets/rom_monster_sprites/01_Hikewne.png/.json`:240local poses,67animation records,96px cells,origin43,60,754shared parts/callbacks omitted. The source ActionSet uses idle0,walk5,attack15,magic40/body15,sleep10. Idle weights4/2/6/8 and walk2/4/6/8 are complete; attack and magic contain only one drawable2tick pose per direction. HD action continuity is therefore authored, not claimed as a new original extraction.
+Species1, native bank0x1360000. Source `.tools/extracted_assets/rom_monster_sprites/01_Hikewne.png/.json`:240local poses,67animation records,96px cells,origin43,60,754shared parts/callbacks omitted. The source ActionSet uses idle0,walk5,attack15,magic40/body15,sleep10. Idle weights4/2/6/8 and walk2/4/6/8 are complete; attack and magic contain only one drawable2tick pose per direction. HD action continuity is therefore authored, not claimed as a new original extraction.
 
 75generated cels cover seven states and eight directions (five views plus three mirrors). Narrow violet-blue head/long ears,bright green torso/arms,dark lower body,tail and small dark olive wings follow the native reference. Idle cycles low/mid/raised/return wing poses without changing head registration. Scale/opaque baseline is calibrated against the original128px retail atlas. The packed atlas is3840x3072,80rectangles including5padding,384px cells,288PPU.
 
@@ -435,7 +435,7 @@ Import3840x3072/12mips/uncompressed/nonreadable passed. OutsidePlay896weighted s
 
 ## Ifrit HD � Redesigned
 
-Species5,bank0x13b6000,source../extracted_assets/rom_monster_sprites/05_Ifrit.png/.json,96pxcells/origin48,59. Nativebaker idle0/walk5/sleep10/attack15+20/magic45. HD75cels/7states8directions,3840x3072/80rects/288PPU. Nativeidle/walk/sleep/magicweights retained;partialattack/fullbodyreconstructionis authoredHD,notextractedoriginal. OriginalRetailActions/monster_05,Prefab/AI/combat/SFX/collider/16tickfade preserved. GenericHDlookup5onlyReimagined. RGBmask separatesredbody10..15andgold8,9,10,4 withfixedneutralarmor/cloth;overlapping10isartisticmaterialapproximation. LUTendpointsblack/whitepreservevolumeoutsideoriginalbrightnessrange. tools/install_ifrit_hd.py/check_ifrit_hd.py;ArtExperiments/IfritHD/FullSheet-v1;Validation/IfritHD.
+Species5,bank0x13b6000,source.tools/extracted_assets/rom_monster_sprites/05_Ifrit.png/.json,96pxcells/origin48,59. Nativebaker idle0/walk5/sleep10/attack15+20/magic45. HD75cels/7states8directions,3840x3072/80rects/288PPU. Nativeidle/walk/sleep/magicweights retained;partialattack/fullbodyreconstructionis authoredHD,notextractedoriginal. OriginalRetailActions/monster_05,Prefab/AI/combat/SFX/collider/16tickfade preserved. GenericHDlookup5onlyReimagined. RGBmask separatesredbody10..15andgold8,9,10,4 withfixedneutralarmor/cloth;overlapping10isartisticmaterialapproximation. LUTendpointsblack/whitepreservevolumeoutsideoriginalbrightnessrange. tools/install_ifrit_hd.py/check_ifrit_hd.py;ArtExperiments/IfritHD/FullSheet-v1;Validation/IfritHD.
 
 
 Validation2026-11-29:import3840x3072/12mips;896weighted/56actions/8LateUpdate/4modes/4palettes/status-species-frog guards/nativeanchor/6GPU/16tickfade passed outsidePlay. Classic-HD bounds within1px. Offline75alpha/80rects/259entries/nativeweights/sourceSHA/ZIPCRC passed;compile/currentConsole0errors0warnings. Alpha0background confirmed by compositing; RGBoftransparentpixelsmaycontainbrownbutisnotrendered. Finalgamevisualreviewbyowner.
@@ -517,7 +517,7 @@ GentleFlight-v3 replaces40locomotion slots with20new imagegen cels (five views, 
 
 ## Kid HD — Redesigned
 
-Species4 (0x04), source `../extracted_assets/rom_monster_sprites/04_Kid.png/.json`,96px cells, origin28/43, bank20580352,129 omitted shared parts. Original retail atlas `Monsters/RetailActions/monster_04.png` preserved. Native action definition: idle0,walk5,attack50,sleep10; no native casting action.
+Species4 (0x04), source `.tools/extracted_assets/rom_monster_sprites/04_Kid.png/.json`,96px cells, origin28/43, bank20580352,129 omitted shared parts. Original retail atlas `Monsters/RetailActions/monster_04.png` preserved. Native action definition: idle0,walk5,attack50,sleep10; no native casting action.
 
 75 complete imagegen poses:25idle/walk,15attack,10authoredcasting,15sleep,10authoredrecoil. Five source directions plus3 mirrors give8 facings and7 actions. Native idle/walk and attack/sleep ticks preserved; directional neutral walk poses4/10/16/22 alias the first idle pose, matching silhouette. Attack145..159 uses native2/4/6 timing. Sleep source28..51 is partial: complete crouched bodies are artistic reconstructions, not new complete ROM extractions. Cast and recoil are authored. Rear views curated through direction references. A compact darkpurple baby dragon, orange belly, ivory horns/claws and black winglets retained.
 
@@ -533,7 +533,7 @@ Pendência concluída: importação, testes isolados de runtime/modos/quadros e 
 
 ## Killer HD — Redesigned
 
-Species40 (0x28). Native `../extracted_assets/rom_monster_sprites/40_Killer.png/.json`:96px cells,origin47/74,bank23750656,339 omitted shared parts. Classic atlas `Monsters/RetailActions/monster_28.png` preserved. Retail definition idle0/walk5/attack15/magic40(body45)/sleep10.
+Species40 (0x28). Native `.tools/extracted_assets/rom_monster_sprites/40_Killer.png/.json`:96px cells,origin47/74,bank23750656,339 omitted shared parts. Classic atlas `Monsters/RetailActions/monster_28.png` preserved. Retail definition idle0/walk5/attack15/magic40(body45)/sleep10.
 
 75 complete HD poses:25idle/walk,15attack,10casting,15sleep,10recoil. Five source views plus3 mirrors give8directions and7actions. Idle1/30 etc alias directionneutral0/2/4/6/8 while preserving native weighted ticks; four native walkphases retained. Attacks31/32 etc retain2/8ticks and authored2tick recovery. Native profileextra2tick duplicate retained as an extra recovery entry. Casting two authored11tick stages, sleep14tick breathing and recoil4tick stages reconstruct complete bodies from partially extracted shared commands. These are artistic reconstructions, not new ROM extractions. Original silhouette: green broadcarapace/helmet,2thin green armsending silvercrescentblades,bluevioletpleatedskirt,brownwaistband/orangegoldbuckle,greenjointedlegs.
 
@@ -596,7 +596,7 @@ Completed2026-11-30: import3840x3072/12mips;896weighted frame checks,56action-di
 
 ## Mandara HD — Redesigned
 
-Requested as Madara; original species39 (0x27) is Mandara. Source `../extracted_assets/rom_monster_sprites/39_Mandara.png/.json`,96pxsourcecells,bank23662592; retail definition `tools/build_retail_monster_actions.py` Mandara0/5/(15)/35/25,magic_body30. Sourcecapture omits468sharedparts.75complete HDbodyposes:25idle/walk,15attack/guard,10cast,15sleep,10recoil. Nativewalk timingretained; nativeidle1/2aliascompleteidle0, neutralwalk15/20/25/30/35aliasdirectionidle. Attackaddsinitialguard pose40/43/etc before native41/42. Cast/sleep/recoil are fullbody artisticreconstructions guided byoriginal,not newnativeextractions.
+Requested as Madara; original species39 (0x27) is Mandara. Source `.tools/extracted_assets/rom_monster_sprites/39_Mandara.png/.json`,96pxsourcecells,bank23662592; retail definition `tools/build_retail_monster_actions.py` Mandara0/5/(15)/35/25,magic_body30. Sourcecapture omits468sharedparts.75complete HDbodyposes:25idle/walk,15attack/guard,10cast,15sleep,10recoil. Nativewalk timingretained; nativeidle1/2aliascompleteidle0, neutralwalk15/20/25/30/35aliasdirectionidle. Attackaddsinitialguard pose40/43/etc before native41/42. Cast/sleep/recoil are fullbody artisticreconstructions guided byoriginal,not newnativeextractions.
 
 5nativeviews+3mirrors,8directions,7states. Batch0directionrows; otherbatches transposecolumns. Rearcast/rest generation swapped equipmenthands: packer reuses correctlyoriented approvedrearbody cels instead, restscaledlower. Sphericalred/goldbody,hookstaff/right,blue/goldshield/left preserved. Runtimeatlas3840x3072/384cells/288PPU,80rectangles(75poses+5unusedpadding),installedonlyunder `Resources/Reimagined/Monsters/HD/Mandara`. Species39lookup `MonsterTurnSpriteView.Reimagined.cs`,AssetMode. Maskregions nativeCLUTred10..14,gold2..8,blue18..24. Shieldcenter sharesgoldramp asHDcolorfamily approximation; nativealternative tan26..30 not separatelymasked. Four nativevariantLUTs fromoneenemyart.
 
@@ -617,7 +617,7 @@ unchanged original atlas/prefab.
 
 ### Pose provenance
 
-Native reference: `../extracted_assets/rom_monster_sprites/30_Manoeva.png/.json`.
+Native reference: `.tools/extracted_assets/rom_monster_sprites/30_Manoeva.png/.json`.
 Idle groups0–4, walk5–9, sleep/puddle25–29 retain their source tick sequences.
 Attack combines the native body component groups10–24 (four unique poses per
 view), reproducing the elongated/compressed body and offsets. Magic uses those
@@ -684,7 +684,7 @@ Completed2026-11-30: Import3840x3072/12mips,896weighted frame checks/56action-di
 
 ## Metal HD — Redesigned
 
-Species19 (0x13). Original reference `../extracted_assets/rom_monster_sprites/19_Metal.png/.json`,112pxsourcecells,bank21901312; retail action definition `tools/build_retail_monster_actions.py` Metal0/5/(15)/40/10. Sourcecapture omits386sharedparts.75complete HDbodyposes use25idle/walkposes,15nativeattackposes plus10casting/15sleep/10recoil reconstructions. Native walk/attack weightedticks retained. Native idle frames1/2 (and equivalentotherdirections) alias the fullidlepose0 while preserving native timing. Casting/sleep/recoil are artistic complete-body reconstructions guided by original silhouette, not newROMextractions.
+Species19 (0x13). Original reference `.tools/extracted_assets/rom_monster_sprites/19_Metal.png/.json`,112pxsourcecells,bank21901312; retail action definition `tools/build_retail_monster_actions.py` Metal0/5/(15)/40/10. Sourcecapture omits386sharedparts.75complete HDbodyposes use25idle/walkposes,15nativeattackposes plus10casting/15sleep/10recoil reconstructions. Native walk/attack weightedticks retained. Native idle frames1/2 (and equivalentotherdirections) alias the fullidlepose0 while preserving native timing. Casting/sleep/recoil are artistic complete-body reconstructions guided by original silhouette, not newROMextractions.
 
 Five originalviews plus3mirrors give8directions,7states. Batch0followssource directionrows; batches1/2 are explicitlytransposed fromdirectioncolumns. Atlas3840x3072/384cells/288PPU with80rectangles(75poses+5unusedpadding). Heightcalibrated+1.2% to match opaqueClassicrender; defaultbottompivot registration retained. Paddingusespose0.
 
@@ -810,7 +810,7 @@ Species32 now resolves in `MonsterTurnSpriteView.Reimagined.cs`; assets live onl
 
 75imagegen body poses,8directions(5source views+3mirrors),7states. Atlas3840x3072/384cells/288PPU,80runtime sprites including5valid duplicate padding cells. Art/raws/references/individual512pxPNG/GIF/JSON/ZIP/prompts are in `ArtExperiments/PicketHD/FullSheet-v1/`.
 
-Reference authority: extracted `../extracted_assets/rom_monster_sprites/32_Picket.png/.json`, native bank23046144, plus current species32 action definition in `tools/build_retail_monster_actions.py`. This is generated HD interpretation, not original HD extraction. Source-map records native ticks and curated aliases.
+Reference authority: extracted `.tools/extracted_assets/rom_monster_sprites/32_Picket.png/.json`, native bank23046144, plus current species32 action definition in `tools/build_retail_monster_actions.py`. This is generated HD interpretation, not original HD extraction. Source-map records native ticks and curated aliases.
 
 Idle0–4 follows native commands; walk5–9 is curated5of7local poses/view. Attack combines native15–19 and40–44, as current retail builder does. Shared/partial theft callbacks40–44 are represented by2complete generated reach poses/view using original idle anatomy as reference; those poses also supply HD casting body in place of detached45–49 effects. Sleep30–34 is a complete curled/lying pose/view. Partial hit50–54 is reconstructed as complete recoil/view. These fallback/reconstructed poses are authored HD presentation, not exact native animation recovery.
 
@@ -1104,7 +1104,7 @@ Pendência concluída: importação, testes isolados de runtime/modos/quadros e 
 
 ## Tyrant HD — Redesigned
 
-Species43 (0x2B). Native `../extracted_assets/rom_monster_sprites/43_Tyrant.png/.json`:96px cells,origin33/51,bank24014848,814 omitted shared parts. Classic retail `Monsters/RetailActions/monster_2b.png` preserved. Retail actions idle0/walk5/attack15/magic45(body20)/sleep25.
+Species43 (0x2B). Native `.tools/extracted_assets/rom_monster_sprites/43_Tyrant.png/.json`:96px cells,origin33/51,bank24014848,814 omitted shared parts. Classic retail `Monsters/RetailActions/monster_2b.png` preserved. Retail actions idle0/walk5/attack15/magic45(body20)/sleep25.
 
 75 complete HD poses:25idle/walk,15attack,10casting,15sleep,10recoil. Five source views plus3mirrors give8directions/7actions. Native idle0/1/2 etc alias neutral0/3/6/9/12 with weighted ticks8/10/12/8 retained; allfour walkphases and8entrywalktiming retained. Attack36/37/38 etc native2/2/6/2 ticks retained. Casting two22tickstages, sleep14tickbreathing and recoil4tickstages are authored completebody reconstructions, not newly extracted ROM animations. Generated frontal recoil701 facedbackwards and uses correct frontalneutral0. Original squat redquadruped/hugegoldhorns/olivesegmentedscorpiontail retained.
 
@@ -1126,7 +1126,7 @@ Medição técnica da silhueta central por erosão21px remove nadadeiras/perisc�
 
 ## Unicorn HD — Redesigned
 
-Species18 (0x12), original `../extracted_assets/rom_monster_sprites/18_Unicorn.png/.json`,96px source cells, origin35/49, bank21813248,473 omitted/shared parts. Classic `Monsters/RetailActions/monster_12.png` retained. This species is the small green segmented imp with tall conical horn, blue brim/wing arms/boots and curved tail; no horse redesign.
+Species18 (0x12), original `.tools/extracted_assets/rom_monster_sprites/18_Unicorn.png/.json`,96px source cells, origin35/49, bank21813248,473 omitted/shared parts. Classic `Monsters/RetailActions/monster_12.png` retained. This species is the small green segmented imp with tall conical horn, blue brim/wing arms/boots and curved tail; no horse redesign.
 
 75 complete HD poses:25 idle/walk,15 attack,10 casting,15 sleep and10 recoil. Five source views plus three mirrored views give8 directions and7 action sequences. Native idle/walk and attack timing retained, repeated neutral poses alias direction idle. Cast/sleep/recoil are artistic complete-body reconstructions based on the native silhouette, not newly extracted ROM animations. Source-map records every pose and weighted sequence; batch0 uses direction rows, batches1/2 use direction columns. Sleep height80% of standing, anchored to the same baseline. Atlas3840x3072,384px cells,288PPU,80 rectangles including5 unused padding cells. Retail silhouette bounding boxes drive registration.
 
@@ -1140,7 +1140,7 @@ Editor evidence is in `Validation/UnicornHD/`:896 weighted selections,56 action-
 
 ## Univern HD — Redesigned
 
-Species17 (0x11). Native sources `../extracted_assets/rom_monster_sprites/17_Univern.png/.json`:96px cells, origin40/56, bank21725184,643 omitted/shared parts. Classic atlas `Monsters/RetailActions/monster_11.png` retained. Retail action definition in `tools/build_retail_monster_actions.py`: idle0,walk5,attack15,magic45,sleep10.
+Species17 (0x11). Native sources `.tools/extracted_assets/rom_monster_sprites/17_Univern.png/.json`:96px cells, origin40/56, bank21725184,643 omitted/shared parts. Classic atlas `Monsters/RetailActions/monster_11.png` retained. Retail action definition in `tools/build_retail_monster_actions.py`: idle0,walk5,attack15,magic45,sleep10.
 
 100 HD poses:25 idle,25 locomotion,15 attack,10 casting,15 sleep and10 recoil. Five source views plus three mirrored directions. Native idle and locomotion frame order/ticks retained. Attacks reconstruct complete bodies: native windup50/52/54/56/58 at4ticks and follow-through51/53/55/57/59 at2ticks plus authored4tick recovery500..504. Casting, sleep and recoil are artistic reconstructions informed by the native body; they are not newly extracted complete ROM animations. Generated rear-left lunge57 was side-on and replaced with the correctly oriented rear-left recovery503. No body parts are drawn with Python.
 
@@ -1158,7 +1158,7 @@ Species36 resolves through `MonsterTurnSpriteView.Reimagined.cs`; new assets liv
 
 75imagegen body poses,8directions(5source angles+3mirrors),7states. Atlas3840x3072/384cells/288PPU,80runtime sprites with5valid duplicate padding cels. Art/references/raws/individual512pxPNG/JSON/GIF/ZIP/prompts are in `ArtExperiments/ViperHD/FullSheet-v1/`.
 
-Reference authority is `../extracted_assets/rom_monster_sprites/36_Viper.png/.json`, source bank23398400, and the existing species36 retail action definition. This is generated HD interpretation, not original HD extraction. Idle0–4/walk5–9/attack15–19 retain native weighted commands. Shared/partial coil36–40 and hold41–45 are reconstructed as complete charge/sleep poses, guided by complete per-direction idle anatomy and native local coil pose50. The technical reference is compressed vertically to express crouch intent; imagegen reconstructs anatomy and volume. This differs from current retail casting25's attack body: HD casting visibly coils, while gameplay poison/spell effects remain unchanged. Hit71–75 is reconstructed as complete recoil/view, replacing partial raw pieces. Source-map records exact source ticks/aliases.
+Reference authority is `.tools/extracted_assets/rom_monster_sprites/36_Viper.png/.json`, source bank23398400, and the existing species36 retail action definition. This is generated HD interpretation, not original HD extraction. Idle0–4/walk5–9/attack15–19 retain native weighted commands. Shared/partial coil36–40 and hold41–45 are reconstructed as complete charge/sleep poses, guided by complete per-direction idle anatomy and native local coil pose50. The technical reference is compressed vertically to express crouch intent; imagegen reconstructs anatomy and volume. This differs from current retail casting25's attack body: HD casting visibly coils, while gameplay poison/spell effects remain unchanged. Hit71–75 is reconstructed as complete recoil/view, replacing partial raw pieces. Source-map records exact source ticks/aliases.
 
 HD defeated action stages recoil/attack stance/fold/coil over0.5s, then unchanged species36 AnimateFade performs16tick additive fade. The collapse is authored HD presentation, not an asserted exact original death clip. No premature renderer removal or inventory change was added.
 
@@ -1267,7 +1267,7 @@ Import/384weighted/4modechanges/2legacyguards/actualTownCharacterroute+prefabPPU
 
 ## Zu HD — Redesigned
 
-Species38 (0x26). Original `../extracted_assets/rom_monster_sprites/38_Zu.png/.json`,96pxsourcecells,origin26/40,bank23574528,121omittedsharedparts. Retaildefinition `tools/build_retail_monster_actions.py`: Zu0/5/(15)/30/10.75complete HDposes:25idle/hover,15attack,10authoredcasting,15authoredsleep/slump,10authoredrecoil. Idle/walk retainnative timing; nativeattack25/29/etc aliases directionidle, otherthreeattackposes preserveframes/ticks. Cast/sleep/recoil reconstructcompletebody because sourcecommands include missing/sharedparts. These are artistic reconstructions,not newcompleteROMextractions.
+Species38 (0x26). Original `.tools/extracted_assets/rom_monster_sprites/38_Zu.png/.json`,96pxsourcecells,origin26/40,bank23574528,121omittedsharedparts. Retaildefinition `tools/build_retail_monster_actions.py`: Zu0/5/(15)/30/10.75complete HDposes:25idle/hover,15attack,10authoredcasting,15authoredsleep/slump,10authoredrecoil. Idle/walk retainnative timing; nativeattack25/29/etc aliases directionidle, otherthreeattackposes preserveframes/ticks. Cast/sleep/recoil reconstructcompletebody because sourcecommands include missing/sharedparts. These are artistic reconstructions,not newcompleteROMextractions.
 
 5sourceviews+3mirrors,8directions,7actions. Batch0directionrows; otherbatches transposecolumns. Rear-leftattackface incorrectly generated side-on: curatedcorrectrearcastingposes replace38/39/40. Bluehead,goldmane,redtinyeyes,creamwingtips andthinblue/goldtufttail retained. Nativepaletteramps blue11..15,gold8..10,eyes6..7,neutralcream1..5. Mask+fourLUTs fromoneenemyart. Atlas3840x3072/384cells/288PPU,80rectangles(75poses+5unusedpadding),only `Resources/Reimagined/Monsters/HD/Zu`, selectedvia species38 in `MonsterTurnSpriteView.Reimagined.cs`/AssetMode.
 

@@ -4,6 +4,7 @@ Alternate bundle groups 50..54, seven 6-tick frames in each direction.
 from pathlib import Path
 import json,uuid
 import struct,zlib
+from workspace_paths import TOOLS_DATA
 
 def read_rgba(path):
  data=path.read_bytes();pos=8;packed=b''
@@ -31,7 +32,7 @@ def write_rgba(path,w,h,pixels):
  raw=b''.join(b'\0'+pixels[y*w*4:(y+1)*w*4] for y in range(h))
  path.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b''))
 
-P=Path(__file__).resolve().parents[1];s=P.parent/'extracted_assets/reimagined_pipeline/TownSpriteBanks/town_koh_alternate'
+P=Path(__file__).resolve().parents[1];s=TOOLS_DATA/'extracted_assets/reimagined_pipeline/TownSpriteBanks/town_koh_alternate'
 g=json.loads((s/'animations.json').read_text())['groups'];f={e['pointer']:e for e in json.loads((s/'frames.json').read_text())};atlas=bytearray(7*64*5*64*4);ticks=[]
 for row in range(5):
  entries=[e for e in g[50+row]['entries'] if 'frame_png' in e];assert len(entries)==7;ticks.append([e['ticks_raw'] for e in entries])

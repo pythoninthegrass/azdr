@@ -6,6 +6,7 @@ from PIL import Image, ImageOps
 
 from extract_koh_locomotion import BANK_OFFSET, CELL, color, decode, parse_metadata, workspace
 from psx_disc import DiscImage
+from workspace_paths import DISC_IMAGE
 
 
 def read_equipment(disc, executable, table, subtype):
@@ -34,7 +35,7 @@ def equipment_tile(page, part):
 
 
 def main():
-    disc = DiscImage(workspace / 'Azure Dreams.bin')
+    disc = DiscImage(DISC_IMAGE)
     executable, _ = disc.read_file('SLUS_006.14')
     dungeon, _ = disc.read_file('DUNGEON/DUNGEON.BIN')
     bank = dungeon[BANK_OFFSET:]

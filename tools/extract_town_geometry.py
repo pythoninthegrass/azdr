@@ -8,9 +8,9 @@ import struct
 from psx_disc import DiscImage
 from extract_town_selection_table import EXPECTED_SHA256
 from verified_decode.verify_container_reports import decode_lz
+from workspace_paths import DISC_IMAGE
 
 PROJECT = Path(__file__).resolve().parents[1]
-WORKSPACE = PROJECT.parent
 NATIVE_DELTA = 0x8007D760
 
 
@@ -97,7 +97,7 @@ def recover(disc_path, type_index, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--disc', type=Path, default=WORKSPACE / 'Azure Dreams.bin')
+    parser.add_argument('--disc', type=Path, default=DISC_IMAGE)
     parser.add_argument('--type-index', type=int, default=0)
     parser.add_argument('--output-dir', type=Path, default=PROJECT / 'Assets/AzureDreams/Resources/Town/Retail')
     args = parser.parse_args()

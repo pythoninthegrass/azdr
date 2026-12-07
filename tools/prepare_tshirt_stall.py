@@ -3,7 +3,8 @@ from pathlib import Path
 import json,re
 import numpy as np
 from PIL import Image,ImageDraw,ImageOps
-P=Path(__file__).resolve().parents[1];S=P.parent/'extracted_assets/virtual_monsbaia';A=P/'ArtExperiments/TshirtStallHD'
+from workspace_paths import TOOLS_DATA
+P=Path(__file__).resolve().parents[1];S=TOOLS_DATA/'extracted_assets/virtual_monsbaia';A=P/'ArtExperiments/TshirtStallHD'
 def parse():
     vertices=[];uv=[];groups={};group=None;material=None
     for line in (S/'type_00/catalog.obj').read_text().splitlines():
@@ -39,5 +40,5 @@ def main():
     for i,(name,tris)in enumerate(selected):
         x,y=i%16*128,i//16*144;out.paste(render(tris),(x,y));draw.text((x,y+122),name,fill='white')
     out.save(A/'catalog-candidates.png');(A/'catalog-candidates.json').write_text(json.dumps(dict(cells=[dict(cell=n,triangles=len(t))for n,t in selected]),indent=2));print(len(selected))
-    shirt=Image.open(P.parent/'extracted_assets/town_objects/obj_f8f08.png');shirt.resize((shirt.width*16,shirt.height*16),Image.Resampling.NEAREST).save(A/'shirt-reference.png')
+    shirt=Image.open(TOOLS_DATA/'extracted_assets/town_objects/obj_f8f08.png');shirt.resize((shirt.width*16,shirt.height*16),Image.Resampling.NEAREST).save(A/'shirt-reference.png')
 if __name__=='__main__':main()

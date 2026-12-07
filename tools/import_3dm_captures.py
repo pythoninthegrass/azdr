@@ -12,12 +12,13 @@ import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
+from workspace_paths import TOOLS_DATA
 
 
 ROOT = Path(__file__).resolve().parents[2]
 CAPTURES = ROOT / "AzureDreams_3D_models"
-CACHE = ROOT / "extracted_assets" / "azure_dreams_3d_models"
-OUTPUT = ROOT / "extracted_assets" / "reimagined_pipeline" / "CapturedGLB"
+CACHE = TOOLS_DATA / "extracted_assets" / "azure_dreams_3d_models"
+OUTPUT = TOOLS_DATA / "extracted_assets" / "reimagined_pipeline" / "CapturedGLB"
 DECODER = Path(__file__).with_name("extract_scene_captures.py")
 
 

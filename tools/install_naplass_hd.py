@@ -4,12 +4,13 @@ import hashlib,json,runpy
 import numpy as np
 import build_monster_hd_variants as variants
 from PIL import Image,ImageOps
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1];R=P/'ArtExperiments/NaplassHD/FullSheet-v1';O=P/'Assets/AzureDreams/Resources/Reimagined/Monsters/HD'
 VIEWS=[4,3,2,1,0,1,2,3];FLIPS=[False,True,True,True,False,False,False,False]
 
 def main():
  original=P/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_25.png';classic=Image.open(original).convert('RGBA')
- native=json.loads((P.parent/'extracted_assets/rom_monster_sprites/37_Naplass.json').read_text());split=runpy.run_path(str(P/'ArtExperiments/TrollHD/FullSheet-v1/pack.py'))['split']
+ native=json.loads((TOOLS_DATA/'extracted_assets/rom_monster_sprites/37_Naplass.json').read_text());split=runpy.run_path(str(P/'ArtExperiments/TrollHD/FullSheet-v1/pack.py'))['split']
  grids=[split(R/'raw'/f'{n}.png')[0]for n in ['idle','walk','actions']]
  def head_width(im):
   a=np.asarray(im);c=a[:,:,:3].astype(float);mask=(a[:,:,3]>127)&(c[:,:,0]>c[:,:,2]*1.4)&(c[:,:,1]>c[:,:,2]*1.25)
@@ -47,7 +48,7 @@ def main():
  O.mkdir(exist_ok=True);atlas.save(O/'Naplass.png');(O/'Naplass.json').write_text(json.dumps(layout,indent=2));atlas.save(R/'Naplass-HD-complete.png');(R/'Naplass-HD-complete.json').write_text(json.dumps(layout,indent=2))
  (R/'source-map.json').write_text(json.dumps(dict(species=37,bank='0x1666000',used=list(range(75)),actions=actions,authoredSpecialActions=True,nativePaletteRamps=[list(range(2,6)),[6,7,8,9,12],[10,11,13]]),indent=2))
  (R/'alignment.json').write_text(json.dumps(report,indent=2))
- hashes={str(f):hashlib.sha256(f.read_bytes()).hexdigest()for f in [original,P.parent/'extracted_assets/rom_monster_sprites/37_Naplass.png',P.parent/'extracted_assets/rom_monster_sprites/37_Naplass.json']};(R/'source-hashes.json').write_text(json.dumps(hashes,indent=2))
+ hashes={str(f):hashlib.sha256(f.read_bytes()).hexdigest()for f in [original,TOOLS_DATA/'extracted_assets/rom_monster_sprites/37_Naplass.png',TOOLS_DATA/'extracted_assets/rom_monster_sprites/37_Naplass.json']};(R/'source-hashes.json').write_text(json.dumps(hashes,indent=2))
  # Red/fire body and gold extremities are distinct native hue families.
  ramps=[list(range(2,6)),[6,7,8,9,12],[10,11,13]];palette=variants.entry(37)
  rgba=np.asarray(atlas);rgb=rgba[:,:,:3].astype(float);ma=np.zeros_like(rgba);ma[:,:,3]=rgba[:,:,3]

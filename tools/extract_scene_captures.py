@@ -3,9 +3,10 @@ from pathlib import Path
 import os,subprocess,json,hashlib,struct
 import numpy as np
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[2]; OUT=ROOT/'extracted_assets/azure_dreams_3d_models'; OUT.mkdir(parents=True,exist_ok=True)
+from workspace_paths import TOOLS_DATA
+ROOT=Path(__file__).resolve().parents[2]; OUT=TOOLS_DATA/'extracted_assets/azure_dreams_3d_models'; OUT.mkdir(parents=True,exist_ok=True)
 exe=ROOT/'virtual_monsbaia-main/virtual_monsbaia-main/batch/release/monsbaia_export.exe'
-env=os.environ.copy(); env['PATH']=str(ROOT/'.tools/Qt/5.15.2/msvc2019_64/bin')+os.pathsep+env['PATH']
+env=os.environ.copy(); env['PATH']=str(TOOLS_DATA/'Qt/5.15.2/msvc2019_64/bin')+os.pathsep+env['PATH']
 results=[]; yy,xx=np.indices((256,256))
 for source in sorted((ROOT/'AzureDreams_3D_models').glob('*.3dm')):
  folder=OUT/source.stem; folder.mkdir(exist_ok=True); raw=source.read_bytes()

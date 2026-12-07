@@ -8,10 +8,11 @@ import hashlib,json
 import numpy as np
 from PIL import Image
 from install_vivian_grounded_walk import clean_cell
+from workspace_paths import TOOLS_DATA
 
 P=Path(__file__).resolve().parents[1]
 ART=P/'ArtExperiments/RestaurantDishesHD'
-SOURCE=P.parent/'extracted_assets/spriters_resource/PlayStation - Azure Dreams - Miscellaneous - Restaurant Dishes.png'
+SOURCE=TOOLS_DATA/'extracted_assets/spriters_resource/PlayStation - Azure Dreams - Miscellaneous - Restaurant Dishes.png'
 MAP=[2,9,10,11,0,5,7,4,8,6,3,1,1,1,1]
 BOXES=[(2,3,29,18),(33,2,64,21),(66,3,94,20),(98,2,126,19),
        (2,19,29,36),(67,20,94,35),(100,19,124,36),(2,36,30,53),

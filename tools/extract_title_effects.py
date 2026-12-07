@@ -5,13 +5,14 @@ from PIL import Image
 import extract_vivian_town_sprites as v
 from extract_town_character_packages import parse_package
 from psx_disc import disc_container
+from workspace_paths import TOOLS_DATA
 P=Path(__file__).resolve().parents[1]
 def meta(path,kind):
  v.write_meta(path,kind)
  m=Path(str(path)+'.meta')
  m.write_text(re.sub(r'guid: [0-9a-f]+','guid: '+uuid.uuid5(uuid.NAMESPACE_URL,'azure/title/'+m.name).hex,m.read_text()))
 def main():
- b=disc_container(P,'MAIN/MAIN.BIN',P.parent/'extracted_assets/full_disc/files/MAIN/MAIN.BIN').read_bytes()
+ b=disc_container(P,'MAIN/MAIN.BIN',TOOLS_DATA/'extracted_assets/full_disc/files/MAIN/MAIN.BIN').read_bytes()
  v.BASE=0x80066f60;v.CELL=64;v.ORIGIN_X=32;v.ORIGIN_Y=32
  scratch=P.parent/'Validation/Title/Menu';scratch.mkdir(parents=True,exist_ok=True);parse_package(b[0x257000:0x258800],scratch)
  vr=(scratch/'vram_words_le.bin').read_bytes();written=(scratch/'vram_written_mask.bin').read_bytes();out=P/'Assets/AzureDreams/Resources/Title/RetailEffects';out.mkdir(parents=True,exist_ok=True)

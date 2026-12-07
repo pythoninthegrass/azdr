@@ -16,6 +16,7 @@ import wave
 
 from extract_retail_sfx import BANKS, PREDICTORS, RATE
 from psx_disc import disc_container
+from workspace_paths import TOOLS_DATA
 
 TRAP_COMMANDS = (0x50D, 0x520, 0x601, 0x608, 0x611, 0x612, 0x613, 0x614, 0x615, 0x701, 0x705, 0x70A, 0x817, 0x818)
 TICK = RATE // 30            # dungeon logic tick
@@ -258,7 +259,7 @@ def main():
         filename, header, body = BANKS[command >> 8]
         if filename not in banks:
             source = (args.files / filename if args.files is not None else
-                      disc_container(project, filename, project.parent / "extracted_assets/files" / filename))
+                      disc_container(project, filename, TOOLS_DATA / "extracted_assets/files" / filename))
             banks[filename] = source.read_bytes()
         data = banks[filename]
         left, right = render(command, data, header, body, starts)

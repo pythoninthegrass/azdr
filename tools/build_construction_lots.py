@@ -6,10 +6,11 @@ import math
 from pathlib import Path
 import shutil
 import struct
+from workspace_paths import TOOLS_DATA
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-CAPTURE = PROJECT.parent / "extracted_assets/azure_dreams_3d_models/ad_model_town_max"
+CAPTURE = TOOLS_DATA / "extracted_assets/azure_dreams_3d_models/ad_model_town_max"
 OUTPUT = PROJECT / "Assets/AzureDreams/Resources/Town/Retail/Construction"
 
 # World-space lot boundaries shared with TowerGameController.Construction.cs.
