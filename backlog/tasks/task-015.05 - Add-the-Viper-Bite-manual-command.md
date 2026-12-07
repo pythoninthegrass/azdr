@@ -1,10 +1,10 @@
 ---
 id: TASK-015.05
 title: Add the Viper Bite manual command
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-07 00:42'
-updated_date: '2026-12-07 02:03'
+updated_date: '2026-12-07 04:51'
 labels:
   - tower
   - monsters
@@ -48,9 +48,9 @@ Not done here, by design: no Unity Play mode and no WebGL export, so the task's 
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
