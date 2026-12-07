@@ -1,0 +1,82 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Update Python dependencies, development tools, GitHub Actions, and Unity during the Saturday 10-11 AM Central window",
+  "timezone": "America/Chicago",
+  "enabledManagers": ["asdf", "custom.regex", "github-actions", "pep621", "unity3d"],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 10 * * SAT"]
+  },
+  "customManagers": [
+    {
+      "description": "Track Ruff in the .tool-versions file read by mise",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.tool-versions$/"],
+      "matchStrings": ["(?:^|\\n)ruff[ \\t]+(?<currentValue>\\d+\\.\\d+\\.\\d+)(?:\\s|$)"],
+      "depNameTemplate": "ruff",
+      "packageNameTemplate": "astral-sh/ruff",
+      "datasourceTemplate": "github-tags"
+    },
+    {
+      "description": "Track Go Task in the .tool-versions file read by mise",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.tool-versions$/"],
+      "matchStrings": ["(?:^|\\n)task[ \\t]+(?<currentValue>\\d+\\.\\d+\\.\\d+)(?:\\s|$)"],
+      "depNameTemplate": "task",
+      "packageNameTemplate": "go-task/task",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "Track Unity registry dependencies identified in Packages/packages-lock.json; embedded and built-in packages are updated separately",
+      "customType": "regex",
+      "managerFilePatterns": ["/^Packages/manifest\\.json$/"],
+      "matchStrings": ["\"(?<depName>com\\.unity\\.ide\\.(?:rider|visualstudio))\"\\s*:\\s*\"(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "unity3d-packages"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["pep621"],
+      "groupName": "Python dependencies"
+    },
+    {
+      "description": "Keep the minimum supported Python version separate from the local interpreter pin",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["requires-python"],
+      "enabled": false
+    },
+    {
+      "matchFileNames": [".tool-versions"],
+      "groupName": "development tool versions"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "matchManagers": ["unity3d"],
+      "groupName": "Unity Editor",
+      "dependencyDashboardApproval": true,
+      "prBodyNotes": [
+        "Restore the assets, open the project in the proposed Editor with WebGL support, and review any changes Unity writes to the project and package lock. Run `task check` and `task build` before merging."
+      ]
+    },
+    {
+      "matchDatasources": ["unity3d-packages"],
+      "groupName": "Unity registry packages",
+      "dependencyDashboardApproval": true,
+      "prBodyNotes": [
+        "Open the project in the pinned Unity Editor to regenerate `Packages/packages-lock.json` and commit it before merging. Run `task check` against the documented EditMode baseline."
+      ]
+    }
+  ],
+  "schedule": [
+    "* 10 * * SAT"
+  ],
+  "prConcurrentLimit": 5,
+  "rangeStrategy": "update-lockfile"
+}
