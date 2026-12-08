@@ -18,7 +18,7 @@ namespace AzureDreams.Harness
             else if (text.Equals("down", StringComparison.OrdinalIgnoreCase)) text = "DownArrow";
             else if (text.Equals("left", StringComparison.OrdinalIgnoreCase)) text = "LeftArrow";
             else if (text.Equals("right", StringComparison.OrdinalIgnoreCase)) text = "RightArrow";
-            if (text.Length == 0 || !Enum.TryParse(text, true, out key) || !Enum.IsDefined(typeof(Key), key) || key == Key.None || key == Key.IMESelected)
+            if (text.Length == 0 || !Enum.TryParse(text, true, out key) || !Enum.IsDefined(typeof(Key), key) || key == Key.None || key.ToString() == "IMESelected")
             {
                 key = Key.None;
                 return $"unknown key \"{name}\"";
