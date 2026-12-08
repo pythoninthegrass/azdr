@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - Claude
 created_date: '2026-12-08T19:48:47Z'
-updated_date: '2026-12-08T22:33:12Z'
+updated_date: '2026-12-08T22:42:29Z'
 labels:
   - upstream-review
 dependencies: []
@@ -77,4 +77,10 @@ Baseline comparison for the Flame silhouette: export built from main without the
 EditMode: Logs/editmode-040.04.xml, 472 tests, 457 passed, 13 failed; the failing set is identical to Validation/TASK-040.02/editmode-full-final.xml (the 13-item main baseline). No warning CS lines in the test run or the two WebGL build logs. Copy in Validation/TASK-040.04/.
 
 Not verified in WebGL: elemental (fire, water, wind) variant colors, fusion glow or defeat fade, a Flame that renders correctly, and Flame in battle. AC2 therefore stays unchecked.
+
+Owner decision: Flame rendering goes to TASK-040.05.
+
+Genus colors verified on export dev-040.04-pal (shipped shader plus a temporary dbg_palette verb, reverted): enemy, fire, water and wind recolor a spawned Troll, Pulunpa and two other creatures with distinct colors in Classic and Reimagined; screenshots pal-classic-* and pal-reimagined-* in Validation/TASK-040.04/.
+
+Still not verified: fusion glow (the harness cannot set up red and blue collar allies; FusionGlow.shader is unchanged) and a healthy Flame (deferred to TASK-040.05). AC2 as written names both, so it stays unchecked pending an owner decision on narrowing it.
 <!-- SECTION:NOTES:END -->
