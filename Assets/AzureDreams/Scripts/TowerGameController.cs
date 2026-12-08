@@ -562,6 +562,9 @@ namespace AzureDreamsReimagined
         private void Update()
         {
             if (_waitingForWebPack) return;
+#if AZDR_HARNESS
+            if (_harnessFrozen) return;
+#endif
             ExpireIdleMessageLog();
             TickLevelUpMusic();
             UpdateOutdoorSelfiMusic();
@@ -1545,6 +1548,9 @@ namespace AzureDreamsReimagined
                 DrawDamageNumbers();
                 DrawGameGui(previousMatrix);
                 DrawDoorFade(previousMatrix);
+#if AZDR_HARNESS
+                DrawHarnessCoordinates();
+#endif
             }
             finally
             {

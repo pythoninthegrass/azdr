@@ -20,6 +20,7 @@ namespace AzureDreams.Harness
         {
             Register("ping", _ => new JObject { ["pong"] = true });
             Register("state", _ => StateSnapshot());
+            CoreCommands.Register();
         }
 
         public static void Register(string name, Func<HarnessCommand, JObject> handler)
@@ -59,6 +60,7 @@ namespace AzureDreams.Harness
         {
             ["harnessVersion"] = Version,
             ["scene"] = SceneManager.GetActiveScene().name,
+            ["game"] = CoreCommands.GameState(),
             ["build"] = new JObject
             {
                 ["appVersion"] = Application.version,

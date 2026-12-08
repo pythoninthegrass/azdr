@@ -2,7 +2,8 @@
     "name": "AzureDreams.Harness.Tests",
     "rootNamespace": "AzureDreams.Harness.Tests",
     "references": [
-        "AzureDreams.Harness"
+        "AzureDreams.Harness",
+        "AzureDreams.Runtime"
     ],
     "optionalUnityReferences": [
         "TestAssemblies"

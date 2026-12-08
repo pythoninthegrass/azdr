@@ -1,0 +1,165 @@
+## open_build is_error=False
+{
+  "url": "http://127.0.0.1:57745/index.html"
+}
+## state is_error=False
+{
+  "harnessVersion": 1,
+  "scene": "ReimaginedDemo",
+  "game": {
+    "area": "Town",
+    "floor": 0,
+    "hp": {
+      "current": 0,
+      "max": 20
+    },
+    "mp": {
+      "current": 0,
+      "max": 0
+    },
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "cell": [
+      0,
+      0
+    ],
+    "invulnerable": false,
+    "frozen": false,
+    "coordinates": false
+  },
+  "build": {
+    "appVersion": "1.0",
+    "unityVersion": "6000.6.7f1",
+    "platform": "WebGLPlayer",
+    "debug": false
+  }
+}
+## invulnerable is_error=False
+{
+  "invulnerable": true
+}
+## freeze is_error=False
+{
+  "frozen": true
+}
+## coordinates on is_error=False
+{
+  "coordinates": true
+}
+## state (flags set) is_error=False
+{
+  "harnessVersion": 1,
+  "scene": "ReimaginedDemo",
+  "game": {
+    "area": "Town",
+    "floor": 0,
+    "hp": {
+      "current": 0,
+      "max": 20
+    },
+    "mp": {
+      "current": 0,
+      "max": 0
+    },
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "cell": [
+      0,
+      0
+    ],
+    "invulnerable": true,
+    "frozen": true,
+    "coordinates": true
+  },
+  "build": {
+    "appVersion": "1.0",
+    "unityVersion": "6000.6.7f1",
+    "platform": "WebGLPlayer",
+    "debug": false
+  }
+}
+## screenshot frozen+coords is_error=False
+<image image/png>
+Saved screenshot to /Users/lance/git/azdr/Logs/harness/screenshots/20261207T181111-core-frozen-coords.png
+## resume is_error=False
+{
+  "frozen": false
+}
+## vulnerable is_error=False
+{
+  "invulnerable": false
+}
+## coordinates toggle off is_error=False
+{
+  "coordinates": false
+}
+Tool 'command' failed: 'Error executing tool command: teleport: teleport cell needs the tower; the area is Town'
+## teleport cell (area check) is_error=True
+Error executing tool command: teleport: teleport cell needs the tower; the area is Town
+Tool 'command' failed: 'Error executing tool command: teleport: no player in the scene'
+## teleport position town (bounds) is_error=True
+Error executing tool command: teleport: no player in the scene
+Tool 'command' failed: 'Error executing tool command: teleport: teleport needs exactly one of cell [x, y] (tower) or position [x, z] (town)'
+## teleport both (bad args) is_error=True
+Error executing tool command: teleport: teleport needs exactly one of cell [x, y] (tower) or position [x, z] (town)
+## console help is_error=False
+{
+  "lines": [
+    "help - list the console verbs",
+    "state - one-line summary of the game state"
+  ]
+}
+## console state is_error=False
+{
+  "lines": [
+    "area=Town floor=0 hp=0/20 mp=0/0 cell=(0,0) pos=(0.00,0.00,0.00) invulnerable=False frozen=False coordinates=False"
+  ]
+}
+Tool 'command' failed: 'Error executing tool command: console: unknown console verb: nope'
+## console unknown is_error=True
+Error executing tool command: console: unknown console verb: nope
+## state (flags cleared) is_error=False
+{
+  "harnessVersion": 1,
+  "scene": "ReimaginedDemo",
+  "game": {
+    "area": "Town",
+    "floor": 0,
+    "hp": {
+      "current": 0,
+      "max": 20
+    },
+    "mp": {
+      "current": 0,
+      "max": 0
+    },
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "cell": [
+      0,
+      0
+    ],
+    "invulnerable": false,
+    "frozen": false,
+    "coordinates": false
+  },
+  "build": {
+    "appVersion": "1.0",
+    "unityVersion": "6000.6.7f1",
+    "platform": "WebGLPlayer",
+    "debug": false
+  }
+}
+## close_build is_error=False
+{
+  "closed": true
+}
