@@ -1,0 +1,10 @@
+== Build/WebGL-dev-038-06
+WebGL-dev-038-06.data.br: DevHarness=1 azdrHarness=0 AzureDreams.Harness=5 HarnessConsole=1 HarnessBridge=2 IHarnessGame=27 AzureHarness=2
+WebGL-dev-038-06.framework.js.br: DevHarness=0 azdrHarness=2 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=10
+WebGL-dev-038-06.loader.js: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0
+WebGL-dev-038-06.wasm.br: DevHarness=0 azdrHarness=0 AzureDreams.Harness=1 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0
+== Build/WebGL-release-038
+WebGL-release-038.data.br: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0
+WebGL-release-038.framework.js.br: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0
+WebGL-release-038.loader.js: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0
+WebGL-release-038.wasm.br: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0

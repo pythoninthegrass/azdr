@@ -3825,6 +3825,7 @@ How to drive a running build of the game from an agent. The per-task sections ab
 - The harness only exists in the Web-Dev profile. `task build:dev` defines `AZDR_HARNESS`; the release `Web.asset` profile does not, so the `AzureDreams.Harness` assembly, the `IHarnessGame` seam and `AzureHarness.jslib` are not compiled into a release build (`HarnessBuildProfileTests` guards that). Never ship a `Build/WebGL-dev-*` export; `open_build` refuses an export that was not built with the Web-Dev profile.
 - Input goes through the driving tool's trusted CDP events only: no OS-level input, no synthetic `KeyboardEvent` on the canvas. A hold gesture (the prologue's hold-Q skip) cannot be expressed; ask the owner instead.
 - A booted page is never reloaded or re-navigated (a reload wedges Unity's cache), and only one build is open at a time. Close it, then open another.
+- Checked on 2026-12-08 against a `task build` (Web profile) export: none of the harness markers (`DevHarness`, `azdrHarness`, `AzureDreams.Harness`, `HarnessConsole`, `HarnessBridge`, `IHarnessGame`, `AzureHarness`) appear in its decompressed data, framework, loader or wasm files, while the Web-Dev export has them (the control); booted in a visible headed Chrome in an isolated session, it exposes no `window.azdrHarness` and shows a fresh profile (Continue greyed out). Evidence is in `Validation/TASK-038/`. A headed window is `CHROME_DEVTOOLS_AXI_HEADED=1` with the default launch mode; never `AUTO_CONNECT` or `USER_DATA_DIR`, which would attach to the owner's own Chrome.
 
 ### Workflow
 

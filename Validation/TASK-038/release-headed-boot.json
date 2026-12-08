@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:57905/index.html",
+  "typeof_azdrHarness": "undefined",
+  "azdrHarnessReady": "undefined",
+  "has_canvas": true,
+  "unity_instance_global": "undefined",
+  "title": "Unity Web Player | Azure Dreams",
+  "console_error_or_warning_count": 0,
+  "console_sample": [
+    "[log] Trying to get metadata of sound which is not loaded.",
+    "[log] Trying to get length of sound which is not loaded yet.",
+    "[log] Trying to get metadata of sound which is not loaded.",
+    "[log] Trying to get length of sound which is not loaded yet.",
+    "[log] Trying to get metadata of sound which is not loaded.",
+    "[log] Trying to get length of sound which is not loaded yet.",
+    "[log] Trying to get metadata of sound which is not loaded.",
+    "[log] Trying to get length of sound which is not loaded yet."
+  ]
+}
