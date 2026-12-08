@@ -1,11 +1,11 @@
 ---
 id: TASK-040.03
 title: Reconcile input behavior during video playback
-status: In Progress
+status: Done
 assignee:
   - Claude
 created_date: '2026-12-08T19:48:47Z'
-updated_date: '2026-12-08T21:55:57Z'
+updated_date: '2026-12-08T21:56:09Z'
 labels:
   - upstream-review
 dependencies: []
@@ -38,12 +38,11 @@ Upstream introduced dedicated video input handling alongside changes to prologue
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
-- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
-- [ ] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
+- [x] #1 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #2 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #3 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Changes are committed with conventional commits and no attribution trailer
+- [ ] #5 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -68,3 +67,9 @@ Steps:
 
 2026-12-08: Credits verified in WebGL with a throwaway harness command (uncommitted, reverted) that starts PlayBeldoCredits from town in a fresh dev export (Build/WebGL-dev-040.03): movement suppressed during playback, hold-Q 2 s ends credits, movement resumes. Not covered: the Reunion-to-credits transition, a click on the Skip credits button, and the button label is clipped in the narrow headless viewport (possible follow-up, not in this task's scope). DoD #1 not run: no committed code changed. Screenshots in Validation/TASK-040.03.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Disposition and verification only; no committed code changed. Upstream's double-tap/double-click video skip (VideoInput.cs) is not ported: AZDR has no touch layer (TASK-041) and no controller bindings, and a mouse double-click would add a second skip model next to hold-Cancel. The comparison table is in docs/Story-Events.md (Video and cutscene input). WebGL evidence (dev exports, screenshots under Validation/TASK-040.03): opening Enter skip, ascent skip, BirthFilm ignores movement and Enter, hold-Q ends the prologue, gameplay resumes; credits (driven with a throwaway, reverted harness command) suppress movement, end on hold-Q, and movement resumes. Not covered: the Reunion-to-credits transition and a click on the Skip credits button, whose label is clipped in the narrow headless viewport. DoD #1 removed as inapplicable (no code change); the harness key command's 600-frame limit allows a 2 s hold, correcting the older note in docs/development.md.
+<!-- SECTION:FINAL_SUMMARY:END -->
