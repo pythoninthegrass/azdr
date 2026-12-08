@@ -114,6 +114,8 @@ namespace AzureDreamsReimagined
                 BlueSurvives = blueSurvives, RedName = redName, BlueName = blueName };
         }
 
+        private const int SpeciesOnlyTraits = 0x00020000 | 0x00040000 | 0x00080000 | 0x00400000 | 0x00800000;
+
         private ActorRecord ComputeFusionResult(ActorRecord survivor, ActorRecord donor)
         {
             var result = survivor.Clone();
@@ -126,9 +128,8 @@ namespace AzureDreamsReimagined
             result.Flags1C = (result.Flags1C & ~7) | element;
             // Clay Halo, Traits & Abilities 4.1: only the donor's innate named
             // talent transfers. Hidden species traits and fusion-form markers do not.
-            const int speciesOnlyTraits = 0x00020000 | 0x00040000 | 0x00080000 | 0x00400000 | 0x00800000;
             int talents = (survivor.StatusFlags & (UnitProfile(survivor.Species)?.talentIds ?? 0)) |
-                (donor.StatusFlags & (UnitProfile(donor.Species)?.talentIds ?? 0) & ~speciesOnlyTraits);
+                (donor.StatusFlags & (UnitProfile(donor.Species)?.talentIds ?? 0) & ~SpeciesOnlyTraits);
             ApplyFusionTalents(result, talents);
             int mp = unchecked((ushort)(survivor.MpRaw + donor.MpRaw)) >> 9;
             result.MpRaw = (ushort)((Mathf.Min(result.MaxMp, mp) << 8) | 0xff);

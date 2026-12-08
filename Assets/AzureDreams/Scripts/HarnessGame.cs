@@ -44,6 +44,35 @@ namespace AzureDreamsReimagined
         string MonsterInfo(string species, int level, out HarnessMonsterInfo info);
 
         string FloorInfo(int floor, out string[] species);
+
+        string TrapList(out HarnessTrapInfo[] traps);
+
+        string TrapInfo(string name, out HarnessTrapInfo info);
+
+        string FusionTraitInfo(string species, out HarnessFusionTraitInfo info);
+
+        string BuildingList(out HarnessBuildingInfo[] buildings);
+
+        string BuildingInfo(string name, out HarnessBuildingInfo info);
+    }
+
+    public sealed class HarnessTrapInfo
+    {
+        public string Name, Effect;
+        public int Index;
+    }
+
+    public sealed class HarnessFusionTraitInfo
+    {
+        public string Species;
+        public int Mask;
+        public string[] Traits, Transferable;
+    }
+
+    public sealed class HarnessBuildingInfo
+    {
+        public string Id, Name;
+        public int Price;
     }
 
     public sealed class HarnessItemInfo

@@ -34,7 +34,77 @@ NATIVE_NOTE = (
 
 STAT_FIELDS = ("hp", "mp", "atk", "def")
 # The walkthrough's spelling where it differs from the game's species names.
-NAME_ALIASES = {"balloon": "baloon"}
+NAME_ALIASES = {"balloon": "baloon", "ashrua": "ashra", "pickett": "picket"}
+
+# Walkthrough trait text mapped to the native talent name in unit_progression.json; an unmapped trait is reported, never guessed.
+TRAIT_ALIASES = {
+    "Attack Doubled": "Strength Increased",
+    "Growth Promoted": "Growth Promoted",
+    "Hard": "Hard",
+    "Magic Increased": "Magic Attack increased",
+    "MP Consumption Reduced": "MP Consumption Decreased",
+    "Sleep-Proof": "Sleep-proof",
+    "Unbrainwashable": "Unbrainwashable",
+    "Atrocious": "Atrocious",
+    "Electric Shock Body": "Electric Shock",
+    "Hit Points Doubled": "HP Increased",
+    "Spell-Proof": "Spell-proof",
+    "Poison-Proof": "Poison-proof",
+    "Quick": "Quick",
+    "Rust-Proof": "Rustproof",
+    "Blind-Proof": "Blinder-proof",
+    "Attack Lowering Attack": "Lowering ATK may not work",
+    "Paralysis-Proof": "Paralysis-proof",
+}
+UNMAPPED_TRAIT = (
+    "no native trait name is mapped for this walkthrough trait; add it to TRAIT_ALIASES"
+)
+# Mirrors SpeciesOnlyTraits in TowerGameController.Fusion.cs: talent bits a donor never passes on.
+SPECIES_ONLY_TRAITS = 0x00020000 | 0x00040000 | 0x00080000 | 0x00400000 | 0x00800000
+
+# Statements in docs/Monsters-Familiars.md that qualify or contradict the chart, by species.
+NATIVE_TRAIT_NOTES = {
+    "viper": [
+        "docs/Monsters-Familiars.md: Lowering ATK (0x4000) is only the immunity to ATK loss, shared across the party; fusion does not inherit the attack effect, so the chart's 'chance of lowering attack power with each attack' does not describe the trait. The menu hint does not match the code; code wins."
+    ],
+    "noise": [
+        "docs/Monsters-Familiars.md: Spell-proof (0x40000000) maps to magic bind only, not every enemy spell."
+    ],
+    "kewne": [
+        "docs/Monsters-Familiars.md: a donor Kewne can pass Unbrainwashable but not Survives Fusion."
+    ],
+    "stealth": [
+        "docs/Monsters-Familiars.md: Rust-proof also protects Koh's equipment while an active red or blue collar familiar has it, and Troll's inherited bit counts; the chart says it is good for trolls only."
+    ],
+}
+TRAP_NATIVE_NOTE = (
+    "docs/Monsters-Familiars.md has no trap values, so there is no native disagreement to state. "
+    "The game side is the TowerTrapEffect list read live; the walkthrough's description text cannot be compared."
+)
+BUILDING_NATIVE_NOTE = (
+    "docs/Monsters-Familiars.md has no building costs, so there is no native disagreement to state. "
+    "The game side is the BuildingProjects price read live."
+)
+
+# Walkthrough building name (2.B heading without '(optional)') to the game's BuildingProject id.
+BUILDING_IDS = {
+    "Temple": "temple",
+    "House Expand": "home_1",
+    "House Expand 2": "home_2",
+    "Hut Expand": "hut_1",
+    "Hut Expand 2": "hut_2",
+    "Hut Expand 3": "hut_3",
+    "Hut Expand 4": "hut_4",
+    "Racing Circuit": "circuit",
+    "Fountain": "fountain",
+    "Library": "library",
+    "Bowling Alley": "alley",
+    "Hospital": "hospital",
+    "Theater": "theater",
+    "Casino": "casino",
+    "Amusement Center": "arcade",
+    "Gym": "gym",
+}
 
 HEADING = re.compile(r"^(#{1,6}) (.*\S)\s*$")
 MONSTER_HEADING = re.compile(r"^(\d+)\. (.+?)\s*$")
@@ -52,6 +122,9 @@ class Walkthrough:
     items: list = field(default_factory=list)
     monsters: list = field(default_factory=list)
     floors: list = field(default_factory=list)
+    traps: list = field(default_factory=list)
+    fusion_traits: list = field(default_factory=list)
+    buildings: list = field(default_factory=list)
     unparsed: list = field(default_factory=list)
 
     def to_dict(self) -> dict:
@@ -62,6 +135,9 @@ class Walkthrough:
             "items": self.items,
             "monsters": self.monsters,
             "floors": self.floors,
+            "traps": self.traps,
+            "fusion_traits": self.fusion_traits,
+            "buildings": self.buildings,
             "unparsed": self.unparsed,
         }
 
@@ -72,6 +148,8 @@ def parse_walkthrough(text: str) -> Walkthrough:
     _parse_item_tables(lines, wt)
     _parse_monster_book(lines, wt)
     _parse_floors(lines, wt)
+    _parse_traps_and_fusion(lines, wt)
+    _parse_buildings(lines, wt)
     return wt
 
 
@@ -86,42 +164,92 @@ def write_cache(wt: Walkthrough, path: Path | None = None) -> Path:
     return target
 
 
-# --- item tables -----------------------------------------------------------
+# --- tables ----------------------------------------------------------------
+
+TABLE_HEADER = re.compile(r"^(Monster Name|Name)\b")
 
 
-def _parse_item_tables(lines: list[str], wt: Walkthrough) -> None:
-    in_items = False
-    section = section_line = None
+@dataclass
+class Table:
+    # Lines are (1-based number, text); the first non-blank line is the header.
+    lines: list
+    headings: dict  # heading level -> (title, line) in force where the table starts
+
+
+def _scan_tables(lines: list[str]) -> list[Table]:
+    """Find every table: a fence whose first line is a header, plus the general case of rows that follow a fence holding only that header (they are read until the first blank line, heading or fence). A fence with no header of its own continues the previous table of the same section."""
+    tables: list[Table] = []
+    headings: dict = {}
     fence: list[tuple[int, str]] | None = None
+    last: Table | None = None
+    collecting: Table | None = None
+    gap = False
     for number, line in enumerate(lines, start=1):
         if line.startswith("```"):
+            collecting = None
             if fence is None:
                 fence = []
-            else:
-                if in_items and section:
-                    _parse_item_fence(fence, section, section_line, wt)
-                fence = None
+                continue
+            body = [(n, t) for n, t in fence if t.strip()]
+            fence_headings = dict(headings)
+            fence = _close_fence(fence, body, fence_headings, last)
+            if fence is not None:
+                last = Table(fence, fence_headings)
+                tables.append(last)
+                if len([1 for _, t in fence if t.strip()]) == 1:
+                    collecting, gap = last, True
+            fence = None
             continue
         if fence is not None:
             fence.append((number, line))
             continue
         heading = HEADING.match(line)
-        if not heading:
+        if heading:
+            level = len(heading[1])
+            headings = {k: v for k, v in headings.items() if k < level}
+            headings[level] = (heading[2], number)
+            collecting = None
             continue
-        level, title = len(heading[1]), heading[2]
-        if level == 2:
-            in_items = title.startswith("4.")
-            section = section_line = None
-        elif level == 3:
-            section, section_line = re.sub(r"^\d\.[A-Z] ", "", title), number
-        elif level == 4:
-            section, section_line = title, number
+        if collecting is not None:
+            if not line.strip():
+                if not gap:
+                    collecting = None
+                continue
+            collecting.lines.append((number, line))
+            gap = False
+    return tables
+
+
+def _close_fence(fence, body, headings, last):
+    """The table a closed fence contributes, or None when it holds nothing."""
+    if not body:
+        return None
+    if TABLE_HEADER.match(body[0][1]):
+        return fence
+    if last is not None and last.headings.get(2) == headings.get(2):
+        header = next((n, t) for n, t in last.lines if t.strip())
+        return [header, *fence]
+    return fence
+
+
+def _parse_item_tables(lines: list[str], wt: Walkthrough) -> None:
+    for table in _scan_tables(lines):
+        level2 = table.headings.get(2, ("", 0))[0]
+        if not level2.startswith("4."):
+            continue
+        for level in (4, 3):
+            if level in table.headings:
+                title, number = table.headings[level]
+                section = title if level == 4 else re.sub(r"^\d\.[A-Z] ", "", title)
+                _parse_item_fence(table.lines, section, number, wt)
+                break
 
 
 def _parse_item_fence(fence, section, section_line, wt: Walkthrough) -> None:
     header = next((text for _, text in fence if text.strip()), "")
     has_power = "Power" in header
     text_field = "attributes" if "Attributes" in header else "usage"
+    found_col = header.index("Found From") if "Found From" in header else None
     header_seen = False
     in_header = True
     previous = None
@@ -143,6 +271,25 @@ def _parse_item_fence(fence, section, section_line, wt: Walkthrough) -> None:
                     "continuation line without a parsed row",
                 )
                 continue
+            indent = len(text) - len(text.lstrip())
+            if found_col is not None and indent < found_col:
+                wt.items.remove(previous)
+                _report(
+                    wt,
+                    "item",
+                    previous["line"],
+                    previous["name"],
+                    "name wraps onto the next line, so the row cannot be read",
+                )
+                _report(
+                    wt,
+                    "item",
+                    number,
+                    text.strip(),
+                    "wrapped name column cannot be split reliably",
+                )
+                previous = None
+                continue
             previous[text_field] = " ".join(
                 filter(None, [previous[text_field], text.strip()])
             )
@@ -151,6 +298,11 @@ def _parse_item_fence(fence, section, section_line, wt: Walkthrough) -> None:
         record = _parse_item_row(
             number, text, has_power, text_field, section, section_line
         )
+        if not isinstance(record, str) and found_col is not None:
+            if len(text) - len(text.lstrip()) == 0 and len(record["name"]) > found_col:
+                record = (
+                    "name overruns the Name column (a single space before Found From)"
+                )
         if isinstance(record, str):
             _report(wt, "item", number, text.strip(), record)
             previous = None
@@ -290,6 +442,137 @@ def _parse_floors(lines: list[str], wt: Walkthrough) -> None:
                 current["monsters"].append(entry[1])
 
 
+# --- traps, fusion trait chart, building costs -------------------------------
+
+
+def _name_rows(table: Table) -> list[tuple[int, str, str | None, str | None]]:
+    """Rows of a two-column table as (line, text, second column, indented continuation); the header is skipped."""
+    rows: list[list] = []
+    header_seen = False
+    for number, text in table.lines:
+        if not text.strip():
+            continue
+        if not header_seen:
+            header_seen = True
+            continue
+        if text[0] in " \t" and rows:
+            rows[-1][3].append(text.strip())
+        elif text[0] not in " \t":
+            parts = re.split(r"\s{2,}", text.strip(), maxsplit=1)
+            rows.append(
+                [number, text.strip(), parts[1] if len(parts) > 1 else None, []]
+            )
+    return [
+        (n, t, second, _squash(" ".join(extra)) if extra else None)
+        for n, t, second, extra in rows
+    ]
+
+
+def _squash(text: str) -> str:
+    return " ".join(text.split())
+
+
+def _parse_traps_and_fusion(lines: list[str], wt: Walkthrough) -> None:
+    for table in _scan_tables(lines):
+        h3 = table.headings.get(3, ("", 0))[0]
+        h4, h4_line = table.headings.get(4, ("", 0))
+        if h3.startswith("3.C "):
+            for number, text, second, extra in _name_rows(table):
+                if second is None:
+                    _report(wt, "trap", number, text, "row has no description column")
+                    continue
+                name = re.split(r"\s{2,}", text)[0]
+                wt.traps.append(
+                    {
+                        "name": name,
+                        "description": _squash(" ".join([second, extra or ""])),
+                        "section": h3,
+                        "section_line": table.headings[3][1],
+                        "line": number,
+                    }
+                )
+        elif h4 == "Fusion Trait Chart":
+            for number, text, second, extra in _name_rows(table):
+                if second is None:
+                    _report(wt, "fusion_trait", number, text, "row has no trait column")
+                    continue
+                group = [n.strip() for n in re.split(r"\s{2,}", text)[0].split("/")]
+                for species in group:
+                    wt.fusion_traits.append(
+                        {
+                            "name": species,
+                            "group": group,
+                            "trait": second,
+                            "description": extra,
+                            "section": h4,
+                            "section_line": h4_line,
+                            "line": number,
+                        }
+                    )
+
+
+COST = re.compile(r"^Cost:\s+(\d[\d,]*)g\s*$")
+
+
+def _parse_buildings(lines: list[str], wt: Walkthrough) -> None:
+    in_section = False
+    section = None
+    blocks: list[tuple[int, str, str]] = []
+    for number, line in enumerate(lines, start=1):
+        heading = HEADING.match(line)
+        if not heading:
+            continue
+        level, title = len(heading[1]), heading[2]
+        if level == 3:
+            in_section = title.startswith("2.B ")
+            section = title
+        elif level == 4 and in_section:
+            blocks.append((number, title, section))
+    for number, title, section_title in blocks:
+        end = _next_heading(lines, number)
+        fence = _first_fence(lines, number, end)
+        record = _building_record(title, number, section_title, fence)
+        if isinstance(record, str):
+            _report(wt, "building", number, title, record)
+        else:
+            wt.buildings.append(record)
+
+
+def _first_fence(lines, after, end):
+    start = next((i for i in range(after, end) if lines[i].startswith("```")), None)
+    if start is None:
+        return None
+    stop = next((i for i in range(start + 1, end) if lines[i].startswith("```")), end)
+    return lines[start + 1 : stop]
+
+
+def _building_record(title, number, section, fence):
+    """A building dict, or the reason its block cannot be read."""
+    if fence is None:
+        return "no Cost block (the walkthrough gives no price fence here)"
+    fields: dict[str, list[str]] = {}
+    current = None
+    for text in fence:
+        label = re.match(r"^(Cost|Suggested by|Purpose):\s*(.*)$", text)
+        if label:
+            current = label[1]
+            fields[current] = [label[2].strip()]
+        elif text.strip() and current:
+            fields[current].append(text.strip())
+    cost_line = next((t for t in fence if t.startswith("Cost:")), None)
+    if cost_line is None or not COST.match(cost_line):
+        return "Cost line is missing or not a number followed by g"
+    return {
+        "name": re.sub(r" \(optional\)$", "", title),
+        "heading": title,
+        "cost": int(COST.match(cost_line)[1].replace(",", "")),
+        "suggested_by": _squash(" ".join(fields.get("Suggested by", []))) or None,
+        "purpose": _squash(" ".join(fields.get("Purpose", []))) or None,
+        "section": section,
+        "line": number,
+    }
+
+
 def _report(wt: Walkthrough, kind: str, line: int, text: str, reason: str) -> None:
     wt.unparsed.append({"kind": kind, "line": line, "text": text, "reason": reason})
 
@@ -374,6 +657,88 @@ def load_native_units(path: Path | None = None) -> dict[str, dict]:
         }
         for unit in data["units"]
     }
+
+
+def load_native_traits(path: Path | None = None) -> dict[str, dict]:
+    data = json.loads((path or UNIT_CATALOG_PATH).read_text(encoding="utf-8"))
+    talents = [(t["talentId"], t["name"]) for t in data["talents"]]
+
+    def names(mask: int) -> list[str]:
+        return [name for bit, name in talents if mask & bit]
+
+    return {
+        unit["name"]: {
+            "mask": unit["talentIds"],
+            "traits": names(unit["talentIds"]),
+            "transferable": names(unit["talentIds"] & ~SPECIES_ONLY_TRAITS),
+        }
+        for unit in data["units"]
+    }
+
+
+def oracle_trap(wt: Walkthrough, name: str) -> dict:
+    records, candidates = _match_records(wt.traps, name)
+    if not records:
+        return _labeled({"query": name, "found": False, "candidates": candidates})
+    return _labeled({"query": name, "found": True, "record": records[0]})
+
+
+def oracle_fusion_trait(wt: Walkthrough, name: str, native: dict | None = None) -> dict:
+    records, candidates = _match_records(wt.fusion_traits, name)
+    if not records:
+        return _labeled({"query": name, "found": False, "candidates": candidates})
+    record = records[0]
+    traits = load_native_traits() if native is None else native
+    key = _name_key(record["name"])
+    entry = next((v for k, v in traits.items() if _name_key(k) == key), None)
+    disagreements = None
+    if entry is not None:
+        mapped = TRAIT_ALIASES.get(record["trait"])
+        if mapped is None:
+            disagreements = [
+                {
+                    "walkthrough": record["trait"],
+                    "native": entry["traits"],
+                    "reason": UNMAPPED_TRAIT,
+                }
+            ]
+        elif mapped not in entry["traits"]:
+            disagreements = [
+                {
+                    "walkthrough": record["trait"],
+                    "native": entry["traits"],
+                    "reason": "the native catalog does not give this species that trait",
+                }
+            ]
+        else:
+            disagreements = []
+    return _labeled(
+        {
+            "query": name,
+            "found": True,
+            "record": record,
+            "native": entry,
+            "native_disagreements": disagreements,
+            "native_notes": NATIVE_TRAIT_NOTES.get(key, []),
+            "native_note": NATIVE_NOTE,
+        }
+    )
+
+
+def oracle_building(wt: Walkthrough, name: str) -> dict:
+    records, candidates = _match_records(wt.buildings, name)
+    if not records:
+        return _labeled({"query": name, "found": False, "candidates": candidates})
+    record = records[0]
+    return _labeled(
+        {
+            "query": name,
+            "found": True,
+            "record": record,
+            "game_id": BUILDING_IDS.get(record["name"]),
+            "native_note": BUILDING_NATIVE_NOTE,
+        }
+    )
 
 
 # --- diffs against live values --------------------------------------------
@@ -479,3 +844,153 @@ def check_floor(wt: Walkthrough, floor: int, live_species: list[str]) -> dict:
             "note": "the walkthrough lists only the most dangerous monsters, so live_extra is informational",
         },
     }
+
+
+def live_species_name(name: str) -> str:
+    """The game's spelling of a walkthrough species (Ashrua is Ashra); other names pass through."""
+    return NAME_ALIASES.get(_key(name), name)
+
+
+def _key(name: str) -> str:
+    return re.sub(r"[^a-z]", "", name.casefold())
+
+
+def check_trap(wt: Walkthrough, name: str | None, live_traps: list[dict]) -> dict:
+    """Compare a walkthrough trap with the game's effects (trap_list); with no name, compare the two name sets."""
+    live_by_key = {}
+    for trap in live_traps:
+        live_by_key[_key(trap["trap"])] = trap
+        live_by_key.setdefault(_key(trap["effect"]), trap)
+    base = {
+        "provisional": True,
+        "note": PROVISIONAL_NOTE,
+        "native_note": TRAP_NATIVE_NOTE,
+    }
+    if name is None:
+        walk_keys = {_key(t["name"]) for t in wt.traps}
+        live_keys = {_key(t["trap"]) for t in live_traps}
+        return {
+            **base,
+            "matched": [t["name"] for t in wt.traps if _key(t["name"]) in live_keys],
+            "walkthrough_only": [
+                t["name"] for t in wt.traps if _key(t["name"]) not in live_by_key
+            ],
+            "live_only": [
+                t["trap"] for t in live_traps if _key(t["trap"]) not in walk_keys
+            ],
+            "live_count": len(live_traps),
+            "walkthrough_count": len(wt.traps),
+        }
+    result = oracle_trap(wt, name)
+    if not result["found"]:
+        return {**result, "diff": None}
+    record = result["record"]
+    report = {
+        **base,
+        "query": name,
+        "found": True,
+        "name": record["name"],
+        "source": {"section": record["section"], "line": record["line"]},
+    }
+    live = live_by_key.get(_key(record["name"]))
+    if live is None:
+        return {
+            **report,
+            "diff": None,
+            "reason": f"the game has no trap effect named {record['name']}; its effects are {sorted(t['trap'] for t in live_traps)}",
+        }
+    live_name = (
+        live["trap"] if _key(live["trap"]) != _key(record["name"]) else record["name"]
+    )
+    report["diff"] = diff_fields(
+        {"name": record["name"], "description": record["description"]},
+        {"name": live_name, "effect": live["effect"], "index": live["index"]},
+    )
+    return report
+
+
+def check_fusion_trait(
+    wt: Walkthrough, name: str, live: dict, native: dict | None = None
+) -> dict:
+    """Compare a chart species' trait, mapped to the native talent name, with the game's transferable traits (fusion_trait_info)."""
+    result = oracle_fusion_trait(wt, name, native=native)
+    if not result["found"]:
+        return {**result, "diff": None}
+    record = result["record"]
+    report = {
+        "provisional": True,
+        "note": PROVISIONAL_NOTE,
+        "query": name,
+        "found": True,
+        "name": record["name"],
+        "trait": record["trait"],
+        "source": {"section": record["section"], "line": record["line"]},
+        "native_disagreements": result["native_disagreements"],
+        "native_notes": result["native_notes"],
+        "native_note": result["native_note"],
+    }
+    mapped = TRAIT_ALIASES.get(record["trait"])
+    if mapped is None:
+        return {**report, "diff": None, "reason": UNMAPPED_TRAIT}
+    report["diff"] = diff_fields(
+        {"transferable": [mapped]},
+        {
+            "transferable": sorted(live["transferable"]),
+            "traits": live["traits"],
+            "mask": live["mask"],
+            "species": live["species"],
+        },
+    )
+    return report
+
+
+def check_building(
+    wt: Walkthrough, name: str | None, live_buildings: list[dict]
+) -> dict:
+    """Compare a walkthrough building cost with the game's price (building_list); with no name, compare which buildings each side has."""
+    live_by_id = {b["id"]: b for b in live_buildings}
+    base = {
+        "provisional": True,
+        "note": PROVISIONAL_NOTE,
+        "native_note": BUILDING_NATIVE_NOTE,
+    }
+    if name is None:
+        mapped = {BUILDING_IDS.get(b["name"]) for b in wt.buildings}
+        return {
+            **base,
+            "matched": [
+                b["name"]
+                for b in wt.buildings
+                if BUILDING_IDS.get(b["name"]) in live_by_id
+            ],
+            "walkthrough_only": [
+                b["name"]
+                for b in wt.buildings
+                if BUILDING_IDS.get(b["name"]) not in live_by_id
+            ],
+            "live_only": [b["id"] for b in live_buildings if b["id"] not in mapped],
+        }
+    result = oracle_building(wt, name)
+    if not result["found"]:
+        return {**result, "diff": None}
+    record = result["record"]
+    report = {
+        **base,
+        "query": name,
+        "found": True,
+        "name": record["name"],
+        "game_id": result["game_id"],
+        "source": {"section": record["section"], "line": record["line"]},
+    }
+    live = live_by_id.get(result["game_id"])
+    if live is None:
+        return {
+            **report,
+            "diff": None,
+            "reason": f"the game has no building with id {result['game_id']}",
+        }
+    report["diff"] = diff_fields(
+        {"cost": record["cost"]},
+        {"cost": live["price"], "id": live["id"], "name": live["name"]},
+    )
+    return report

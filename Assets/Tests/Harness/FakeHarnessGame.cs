@@ -7,7 +7,7 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError, ItemInfoError, MonsterInfoError, FloorInfoError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
@@ -20,6 +20,18 @@ namespace AzureDreams.Harness.Tests
         public string LastItemInfo;
         public int? LastFloorInfo;
         public bool ItemHasPower = true;
+        public string LastTrapInfo, LastFusionTrait, LastBuildingInfo;
+        public bool TrapListCalled, BuildingListCalled;
+        public HarnessTrapInfo[] Traps =
+        {
+            new HarnessTrapInfo { Name = "Bomb", Effect = "Bomb", Index = 7 },
+            new HarnessTrapInfo { Name = "Go down", Effect = "GoDown", Index = 17 },
+        };
+        public HarnessBuildingInfo[] Buildings =
+        {
+            new HarnessBuildingInfo { Id = "temple", Name = "Renovate the temple", Price = 4000 },
+            new HarnessBuildingInfo { Id = "arcade", Name = "Build the amusement center", Price = 3000 },
+        };
 
         public HarnessGameState Snapshot() => new HarnessGameState
         {
@@ -123,6 +135,45 @@ namespace AzureDreams.Harness.Tests
             LastFloorInfo = floor;
             species = FloorSpecies;
             return FloorInfoError;
+        }
+
+        public string TrapList(out HarnessTrapInfo[] traps)
+        {
+            TrapListCalled = true;
+            traps = Traps;
+            return TrapListError;
+        }
+
+        public string TrapInfo(string name, out HarnessTrapInfo info)
+        {
+            LastTrapInfo = name;
+            info = new HarnessTrapInfo { Name = name.ToUpperInvariant(), Effect = "Poison", Index = 2 };
+            return TrapInfoError;
+        }
+
+        public string FusionTraitInfo(string species, out HarnessFusionTraitInfo info)
+        {
+            LastFusionTrait = species;
+            info = new HarnessFusionTraitInfo
+            {
+                Species = species.ToUpperInvariant(), Mask = 9437184,
+                Traits = new[] { "Unbrainwashable", "Survives fusion" }, Transferable = new[] { "Unbrainwashable" },
+            };
+            return FusionTraitError;
+        }
+
+        public string BuildingList(out HarnessBuildingInfo[] buildings)
+        {
+            BuildingListCalled = true;
+            buildings = Buildings;
+            return BuildingListError;
+        }
+
+        public string BuildingInfo(string name, out HarnessBuildingInfo info)
+        {
+            LastBuildingInfo = name;
+            info = new HarnessBuildingInfo { Id = "temple", Name = "Renovate the temple", Price = 4000 };
+            return BuildingInfoError;
         }
     }
 }

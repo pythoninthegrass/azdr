@@ -1,0 +1,54 @@
+== counts: traps 18 fusion rows 22 buildings 16 items 153
+== unparsed (14)
+item 1611 'Octopus' -- name wraps onto the next line, so the row cannot be read
+item 1612 'Dumplings     Town     Restores hp and Fur loves them' -- wrapped name column cannot be split reliably
+item 1616 "Healing Herb Level 28   Heals Cherrl's illness" -- name overruns the Name column (a single space before Found From)
+item 1617 'Ultimate Egg Level 40   Contains the most powerful monster' -- name overruns the Name column (a single space before Found From)
+item 1618 'Seraphim' -- row has no column separated by two or more spaces
+item 1619 "Sword       Level 40   Your father's keepsake sword" -- continuation line without a parsed row
+monster 2724 '31. Takopoo' -- no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+monster 2736 '32. Mushroom' -- no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+monster 3113 '47. Maliling' -- no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+monster 3125 '48. Soil Claw' -- no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+monster 3171 '50. Lazy Frog' -- no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+building 763 'Swimming Pool' -- no Cost block (the walkthrough gives no price fence here)
+building 773 'Octopus Ball Stand' -- no Cost block (the walkthrough gives no price fence here)
+building 782 'T-shirt Stand' -- no Cost block (the walkthrough gives no price fence here)
+== fusion chart vs native catalog
+Arachne | Attack Doubled -> Strength Increased | native ['Strength Increased'] | disagree [] | notes 0
+Ashrua | Attack Doubled -> Strength Increased | native ['Strength Increased'] | disagree [] | notes 0
+Barong | Growth Promoted -> Growth Promoted | native ['Growth Promoted'] | disagree [] | notes 0
+Block | Hard -> Hard | native ['Hard'] | disagree [] | notes 0
+Metal | Hard -> Hard | native ['Hard'] | disagree [] | notes 0
+Clown | Magic Increased -> Magic Attack increased | native ['Magic Attack increased'] | disagree [] | notes 0
+Death | Magic Increased -> Magic Attack increased | native ['Magic Attack increased'] | disagree [] | notes 0
+Cyclone | MP Consumption Reduced -> MP Consumption Decreased | native ['MP Consumption Decreased'] | disagree [] | notes 0
+Dreamin | Sleep-Proof -> Sleep-proof | native ['Sleep-proof'] | disagree [] | notes 0
+Kewne | Unbrainwashable -> Unbrainwashable | native ['Unbrainwashable', 'Survives fusion'] | disagree [] | notes 1
+Killer | Atrocious -> Atrocious | native ['Atrocious'] | disagree [] | notes 0
+Kraken | Electric Shock Body -> Electric Shock | native ['Electric Shock'] | disagree [] | notes 0
+Naplass | Hit Points Doubled -> HP Increased | native ['HP Increased'] | disagree [] | notes 0
+Noise | Spell-Proof -> Spell-proof | native ['Spell-proof'] | disagree [] | notes 1
+Nyuel | Poison-Proof -> Poison-proof | native ['Poison-proof'] | disagree [] | notes 0
+Battnel | Poison-Proof -> Poison-proof | native ['Poison-proof'] | disagree [] | notes 0
+Pickett | Quick -> Quick | native ['Quick'] | disagree [] | notes 0
+Stealth | Rust-Proof -> Rustproof | native ['Rustproof'] | disagree [] | notes 1
+Unicorn | Blind-Proof -> Blinder-proof | native ['Blinder-proof'] | disagree [] | notes 0
+Univern | Blind-Proof -> Blinder-proof | native ['Blinder-proof'] | disagree [] | notes 0
+Viper | Attack Lowering Attack -> Lowering ATK may not work | native ['Lowering ATK may not work'] | disagree [] | notes 1
+Zu | Paralysis-Proof -> Paralysis-proof | native ['Paralysis-proof'] | disagree [] | notes 0
+== native species with traits the chart does not list
+Hikewne ['Does not survive fusion'] transferable []
+Dragon ['Abduct-proof'] transferable []
+Kid ['Abduct-proof'] transferable []
+Ifrit ['Bark-proof'] transferable []
+Flame ['Bark-proof'] transferable []
+Grineut ['Stealing-proof'] transferable []
+Griffon ['Stealing-proof'] transferable []
+Salamander ['Quick'] transferable ['Quick']
+Wall of Fire ['Lowering ATK may not work', 'Rustproof', 'Abduct-proof', 'Bark-proof', 'Stealing-proof', 'Unbrainwashable', 'Survives fusion', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof'] transferable ['Lowering ATK may not work', 'Rustproof', 'Unbrainwashable', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof']
+Wall of Ice ['Lowering ATK may not work', 'Rustproof', 'Abduct-proof', 'Bark-proof', 'Stealing-proof', 'Unbrainwashable', 'Survives fusion', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof'] transferable ['Lowering ATK may not work', 'Rustproof', 'Unbrainwashable', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof']
+Wall of Storm ['Lowering ATK may not work', 'Rustproof', 'Abduct-proof', 'Bark-proof', 'Stealing-proof', 'Unbrainwashable', 'Survives fusion', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof'] transferable ['Lowering ATK may not work', 'Rustproof', 'Unbrainwashable', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof']
+Rock ['Lowering ATK may not work', 'Rustproof', 'Abduct-proof', 'Bark-proof', 'Stealing-proof', 'Unbrainwashable', 'Survives fusion', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof'] transferable ['Lowering ATK may not work', 'Rustproof', 'Unbrainwashable', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof']
+Beldo ['Lowering ATK may not work', 'Rustproof', 'Abduct-proof', 'Bark-proof', 'Stealing-proof', 'Unbrainwashable', 'Survives fusion', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof'] transferable ['Lowering ATK may not work', 'Rustproof', 'Unbrainwashable', 'Sleep-proof', 'Confusion-proof', 'Blinder-proof', 'Paralysis-proof', 'Poison-proof', 'Spell-proof']
+Kewne (tutorial) ['Unbrainwashable', 'Survives fusion'] transferable ['Unbrainwashable']

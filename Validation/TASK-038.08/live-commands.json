@@ -1,0 +1,51 @@
+{
+  "note": "Building names are transcribed with x for the multiplication sign the game prints.",
+  "build": "Build/WebGL-dev-038-08 served by open_build in the harness's isolated headless Chrome; town scene, no tower run",
+  "trap_list": ["Slam","Rust","Poison","Frog","Blinder","Chaos","Prison","Bomb","Bump","Crack","Go up","Reversal","Seal","Sleep","Slow","Upheaval","Warp","Go down"],
+  "trap_effects": ["Slam","Rust","Poison","Frog","Blind","Chaos","Prison","Bomb","Bump","Crack","GoUp","Reversal","Seal","Sleep","Slow","Upheaval","Warp","GoDown"],
+  "building_list": [
+    ["home_1","Expand Koh's house I",6000],["home_2","Expand Koh's house II",60000],
+    ["hut_1","Expand the monster hut to 3x3",4000],["hut_2","Expand the monster hut to 4x4",6000],
+    ["hut_3","Expand the monster hut to 6x6",20000],["hut_4","Expand the monster hut to 8x8",60000],
+    ["hospital","Renovate the hospital",4000],["temple","Renovate the temple",4000],
+    ["library","Build the library",8000],["fountain","Build the fountain",2000],
+    ["alley","Build the bowling alley",40000],["gym","Build the gym",30000],
+    ["circuit","Build the racetrack",30000],["theater","Build the theater",8000],
+    ["casino","Build the casino",100000],["arcade","Build the amusement center",3000]
+  ],
+  "fusion_trait_info": [
+    ["Kewne",9437184,["Unbrainwashable","Survives fusion"],["Unbrainwashable"]],
+    ["Arachne",8,["Strength Increased"],["Strength Increased"]],
+    ["Ashra",8,["Strength Increased"],["Strength Increased"]],
+    ["Barong",32,["Growth Promoted"],["Growth Promoted"]],
+    ["Block",16,["Hard"],["Hard"]],
+    ["Metal",16,["Hard"],["Hard"]],
+    ["Clown",128,["Magic Attack increased"],["Magic Attack increased"]],
+    ["Death",128,["Magic Attack increased"],["Magic Attack increased"]],
+    ["Cyclone",256,["MP Consumption Decreased"],["MP Consumption Decreased"]],
+    ["Dreamin",33554432,["Sleep-proof"],["Sleep-proof"]],
+    ["Killer",2097152,["Atrocious"],["Atrocious"]],
+    ["Kraken",32768,["Electric Shock"],["Electric Shock"]],
+    ["Naplass",2,["HP Increased"],["HP Increased"]],
+    ["Noise",1073741824,["Spell-proof"],["Spell-proof"]],
+    ["Nyuel",536870912,["Poison-proof"],["Poison-proof"]],
+    ["Battnel",536870912,["Poison-proof"],["Poison-proof"]],
+    ["Picket",1,["Quick"],["Quick"]],
+    ["Stealth",65536,["Rustproof"],["Rustproof"]],
+    ["Unicorn",134217728,["Blinder-proof"],["Blinder-proof"]],
+    ["Univern",134217728,["Blinder-proof"],["Blinder-proof"]],
+    ["Viper",16384,["Lowering ATK may not work"],["Lowering ATK may not work"]],
+    ["Zu",268435456,["Paralysis-proof"],["Paralysis-proof"]]
+  ],
+  "rejections_seen": [
+    "trap_info {trap: monster den} -> trap_info: trap: unknown name \"monster den\"",
+    "building_info {building: swimming pool} -> building_info: building: unknown name \"swimming pool\"",
+    "fusion_trait_info {species: nope} -> fusion_trait_info: species: unknown name \"nope\"",
+    "fusion_trait_info {} -> fusion_trait_info needs a non-empty string \"species\"",
+    "building_info {building: hut} -> building_info: building: ambiguous name \"hut\": hut_1, hut_2, hut_3, hut_4"
+  ],
+  "single_lookups_seen": [
+    "trap_info {trap: go up} -> {trap: Go up, effect: GoUp, index: 10}",
+    "building_info {building: arcade} -> {id: arcade, name: Build the amusement center, price: 3000}"
+  ]
+}

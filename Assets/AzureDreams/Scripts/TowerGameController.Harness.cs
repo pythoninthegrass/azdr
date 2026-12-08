@@ -246,6 +246,66 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.TrapList(out HarnessTrapInfo[] traps)
+        {
+            traps = ((TowerTrapEffect[])System.Enum.GetValues(typeof(TowerTrapEffect))).Select(HarnessTrap).ToArray();
+            return null;
+        }
+
+        string IHarnessGame.TrapInfo(string name, out HarnessTrapInfo info)
+        {
+            info = null;
+            var traps = ((TowerTrapEffect[])System.Enum.GetValues(typeof(TowerTrapEffect))).Select(HarnessTrap).ToList();
+            var names = traps.Select(trap => trap.Name).Concat(traps.Select(trap => trap.Effect)).ToList();
+            var error = HarnessRules.ResolveName(name, names, out var match);
+            if (error != null) return "trap: " + error;
+            info = traps.First(trap => string.Equals(trap.Name, match) || string.Equals(trap.Effect, match));
+            return null;
+        }
+
+        private static HarnessTrapInfo HarnessTrap(TowerTrapEffect effect) =>
+            new HarnessTrapInfo { Name = TrapNames(effect).en, Effect = effect.ToString(), Index = (int)effect };
+
+        string IHarnessGame.FusionTraitInfo(string species, out HarnessFusionTraitInfo info)
+        {
+            info = null;
+            var catalog = DebugMonsterCatalog();
+            var error = HarnessRules.ResolveName(species, catalog.Select(candidate => candidate.label).ToList(), out var label);
+            if (error != null) return "species: " + error;
+            var entry = catalog.First(candidate => candidate.label == label);
+            var unit = UnitProfile((int)entry.species);
+            if (unit == null) return $"no unit profile for {entry.label}";
+            var talents = GetProgression()?.talents ?? new TalentText[0];
+            string[] Names(int mask) => talents.Where(talent => (mask & talent.talentId) != 0).Select(talent => talent.name).ToArray();
+            info = new HarnessFusionTraitInfo
+            {
+                Species = entry.label,
+                Mask = unit.talentIds,
+                Traits = Names(unit.talentIds),
+                Transferable = Names(unit.talentIds & ~SpeciesOnlyTraits),
+            };
+            return null;
+        }
+
+        string IHarnessGame.BuildingList(out HarnessBuildingInfo[] buildings)
+        {
+            buildings = BuildingProjects.Select(HarnessBuilding).ToArray();
+            return null;
+        }
+
+        string IHarnessGame.BuildingInfo(string name, out HarnessBuildingInfo info)
+        {
+            info = null;
+            var names = BuildingProjects.Select(project => project.Id).Concat(BuildingProjects.Select(project => project.English)).ToList();
+            var error = HarnessRules.ResolveName(name, names, out var match);
+            if (error != null) return "building: " + error;
+            info = HarnessBuilding(BuildingProjects.First(project => project.Id == match || project.English == match));
+            return null;
+        }
+
+        private static HarnessBuildingInfo HarnessBuilding(BuildingProject project) =>
+            new HarnessBuildingInfo { Id = project.Id, Name = project.English, Price = project.Price };
+
         private bool HarnessTowerCellBlocked(Vector2Int cell) =>
             _walls.Contains(cell) || _npcCells.Contains(cell) || _creatures.Exists(creature => creature.Cell == cell) ||
             (UsesManagedTowerLayout && _towerFloorLayout != null && !_towerFloorLayout.IsWalkable(cell.x, cell.y));

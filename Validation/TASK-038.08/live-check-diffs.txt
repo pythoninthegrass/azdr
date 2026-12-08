@@ -1,0 +1,91 @@
+== check_trap (no name): set difference
+{
+ "matched": [
+  "Bomb",
+  "Slam",
+  "Poison",
+  "Blinder",
+  "Chaos",
+  "Prison",
+  "Sleep",
+  "Slow",
+  "Seal",
+  "Frog",
+  "Reversal",
+  "Rust",
+  "Bump",
+  "Crack",
+  "Upheaval",
+  "Warp",
+  "Go Up"
+ ],
+ "walkthrough_only": [
+  "Monster Den"
+ ],
+ "live_only": [
+  "Go down"
+ ],
+ "live_count": 18,
+ "walkthrough_count": 18
+}
+== check_trap per walkthrough trap
+Bomb -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Bomb', 'index': 7}}
+Slam -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Slam', 'index': 0}}
+Poison -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Poison', 'index': 2}}
+Blinder -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Blind', 'index': 4}}
+Chaos -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Chaos', 'index': 5}}
+Prison -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Prison', 'index': 6}}
+Sleep -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Sleep', 'index': 13}}
+Slow -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Slow', 'index': 14}}
+Seal -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Seal', 'index': 12}}
+Frog -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Frog', 'index': 3}}
+Reversal -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Reversal', 'index': 11}}
+Rust -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Rust', 'index': 1}}
+Bump -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Bump', 'index': 8}}
+Crack -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Crack', 'index': 9}}
+Upheaval -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Upheaval', 'index': 15}}
+Warp -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'Warp', 'index': 16}}
+Go Up -> {'match': ['name'], 'mismatch': [], 'not_comparable': [{'field': 'description', 'reason': 'no live value'}], 'live_only': {'effect': 'GoUp', 'index': 10}}
+Monster Den -> the game has no trap effect named Monster Den; its effects are ['Blinder', 'Bomb', 'Bump', 'Chaos', 'Crack', 'Frog', 'Go down', 'Go up', 'Poison', 'Prison', 'Reversal', 'Rust', 'Seal', 'Slam', 'Sleep', 'Slow', 'Upheaval', 'Warp']
+== check_building (no name)
+{"matched": ["Temple", "House Expand", "Hut Expand", "Hut Expand 2", "Racing Circuit", "Fountain", "Library", "Bowling Alley", "Hospital", "Theater", "Casino", "Hut Expand 3", "House Expand 2", "Hut Expand 4", "Amusement Center", "Gym"], "walkthrough_only": [], "live_only": []}
+== check_building per building (mismatches highlighted)
+ok       Temple temple ['cost'] line 533
+ok       House Expand home_1 ['cost'] line 546
+ok       Hut Expand hut_1 ['cost'] line 558
+ok       Hut Expand 2 hut_2 ['cost'] line 570
+ok       Racing Circuit circuit ['cost'] line 581
+ok       Fountain fountain ['cost'] line 604
+ok       Library library ['cost'] line 615
+ok       Bowling Alley alley ['cost'] line 628
+ok       Hospital hospital ['cost'] line 645
+ok       Theater theater ['cost'] line 656
+ok       Casino casino ['cost'] line 671
+ok       Hut Expand 3 hut_3 ['cost'] line 699
+ok       House Expand 2 home_2 ['cost'] line 710
+ok       Hut Expand 4 hut_4 ['cost'] line 724
+MISMATCH Amusement Center arcade [{'field': 'cost', 'expected': 30000, 'live': 3000}] line 736
+ok       Gym gym ['cost'] line 749
+== check_fusion_trait per chart species
+ok       Arachne / Arachne | Attack Doubled | ['transferable'] | notes 0 | native disagreements []
+ok       Ashrua / Ashra | Attack Doubled | ['transferable'] | notes 0 | native disagreements []
+ok       Barong / Barong | Growth Promoted | ['transferable'] | notes 0 | native disagreements []
+ok       Block / Block | Hard | ['transferable'] | notes 0 | native disagreements []
+ok       Metal / Metal | Hard | ['transferable'] | notes 0 | native disagreements []
+ok       Clown / Clown | Magic Increased | ['transferable'] | notes 0 | native disagreements []
+ok       Death / Death | Magic Increased | ['transferable'] | notes 0 | native disagreements []
+ok       Cyclone / Cyclone | MP Consumption Reduced | ['transferable'] | notes 0 | native disagreements []
+ok       Dreamin / Dreamin | Sleep-Proof | ['transferable'] | notes 0 | native disagreements []
+ok       Kewne / Kewne | Unbrainwashable | ['transferable'] | notes 1 | native disagreements []
+ok       Killer / Killer | Atrocious | ['transferable'] | notes 0 | native disagreements []
+ok       Kraken / Kraken | Electric Shock Body | ['transferable'] | notes 0 | native disagreements []
+ok       Naplass / Naplass | Hit Points Doubled | ['transferable'] | notes 0 | native disagreements []
+ok       Noise / Noise | Spell-Proof | ['transferable'] | notes 1 | native disagreements []
+ok       Nyuel / Nyuel | Poison-Proof | ['transferable'] | notes 0 | native disagreements []
+ok       Battnel / Battnel | Poison-Proof | ['transferable'] | notes 0 | native disagreements []
+ok       Pickett / Picket | Quick | ['transferable'] | notes 0 | native disagreements []
+ok       Stealth / Stealth | Rust-Proof | ['transferable'] | notes 1 | native disagreements []
+ok       Unicorn / Unicorn | Blind-Proof | ['transferable'] | notes 0 | native disagreements []
+ok       Univern / Univern | Blind-Proof | ['transferable'] | notes 0 | native disagreements []
+ok       Viper / Viper | Attack Lowering Attack | ['transferable'] | notes 1 | native disagreements []
+ok       Zu / Zu | Paralysis-Proof | ['transferable'] | notes 0 | native disagreements []

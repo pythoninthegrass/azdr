@@ -147,6 +147,136 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void TrapList_ReportsEveryEffectTheGameHas()
+        {
+            var result = Ok(Run("{\"command\":\"trap_list\"}"));
+
+            Assert.IsTrue(_game.TrapListCalled);
+            var traps = (JArray)result["traps"];
+            Assert.AreEqual(2, traps.Count);
+            Assert.AreEqual("Bomb", traps[0].Value<string>("trap"));
+            Assert.AreEqual("Bomb", traps[0].Value<string>("effect"));
+            Assert.AreEqual(7, traps[0].Value<int>("index"));
+            Assert.AreEqual("Go down", traps[1].Value<string>("trap"));
+            Assert.AreEqual("GoDown", traps[1].Value<string>("effect"));
+        }
+
+        [Test]
+        public void TrapList_GameRejection_BecomesAnError()
+        {
+            _game.TrapListError = "no trap table";
+
+            StringAssert.Contains("no trap table", Error(Run("{\"command\":\"trap_list\"}")));
+        }
+
+        [Test]
+        public void TrapInfo_ReportsTheResolvedEffect()
+        {
+            var result = Ok(Run("{\"command\":\"trap_info\",\"trap\":\"poison\"}"));
+
+            Assert.AreEqual("poison", _game.LastTrapInfo);
+            Assert.AreEqual("POISON", result.Value<string>("trap"));
+            Assert.AreEqual("Poison", result.Value<string>("effect"));
+            Assert.AreEqual(2, result.Value<int>("index"));
+        }
+
+        [Test]
+        public void TrapInfo_GameRejection_BecomesAnError()
+        {
+            _game.TrapInfoError = "trap: unknown name \"monster den\"";
+
+            StringAssert.Contains("unknown name", Error(Run("{\"command\":\"trap_info\",\"trap\":\"monster den\"}")));
+        }
+
+        [TestCase("{\"command\":\"trap_info\"}")]
+        [TestCase("{\"command\":\"trap_info\",\"trap\":\"\"}")]
+        [TestCase("{\"command\":\"trap_info\",\"trap\":3}")]
+        public void TrapInfo_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastTrapInfo);
+        }
+
+        [Test]
+        public void FusionTraitInfo_ReportsTheSpeciesTraits()
+        {
+            var result = Ok(Run("{\"command\":\"fusion_trait_info\",\"species\":\"kewne\"}"));
+
+            Assert.AreEqual("kewne", _game.LastFusionTrait);
+            Assert.AreEqual("KEWNE", result.Value<string>("species"));
+            Assert.AreEqual(9437184, result.Value<int>("mask"));
+            CollectionAssert.AreEqual(new[] { "Unbrainwashable", "Survives fusion" }, result["traits"].ToObject<string[]>());
+            CollectionAssert.AreEqual(new[] { "Unbrainwashable" }, result["transferable"].ToObject<string[]>());
+        }
+
+        [Test]
+        public void FusionTraitInfo_GameRejection_BecomesAnError()
+        {
+            _game.FusionTraitError = "species: unknown name \"nope\"";
+
+            StringAssert.Contains("unknown name", Error(Run("{\"command\":\"fusion_trait_info\",\"species\":\"nope\"}")));
+        }
+
+        [TestCase("{\"command\":\"fusion_trait_info\"}")]
+        [TestCase("{\"command\":\"fusion_trait_info\",\"species\":\"\"}")]
+        [TestCase("{\"command\":\"fusion_trait_info\",\"species\":7}")]
+        public void FusionTraitInfo_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastFusionTrait);
+        }
+
+        [Test]
+        public void BuildingList_ReportsEveryProjectWithItsPrice()
+        {
+            var result = Ok(Run("{\"command\":\"building_list\"}"));
+
+            Assert.IsTrue(_game.BuildingListCalled);
+            var buildings = (JArray)result["buildings"];
+            Assert.AreEqual(2, buildings.Count);
+            Assert.AreEqual("temple", buildings[0].Value<string>("id"));
+            Assert.AreEqual("Renovate the temple", buildings[0].Value<string>("name"));
+            Assert.AreEqual(4000, buildings[0].Value<int>("price"));
+            Assert.AreEqual(3000, buildings[1].Value<int>("price"));
+        }
+
+        [Test]
+        public void BuildingList_GameRejection_BecomesAnError()
+        {
+            _game.BuildingListError = "no town data";
+
+            StringAssert.Contains("no town data", Error(Run("{\"command\":\"building_list\"}")));
+        }
+
+        [Test]
+        public void BuildingInfo_ReportsTheResolvedProject()
+        {
+            var result = Ok(Run("{\"command\":\"building_info\",\"building\":\"temple\"}"));
+
+            Assert.AreEqual("temple", _game.LastBuildingInfo);
+            Assert.AreEqual("temple", result.Value<string>("id"));
+            Assert.AreEqual("Renovate the temple", result.Value<string>("name"));
+            Assert.AreEqual(4000, result.Value<int>("price"));
+        }
+
+        [Test]
+        public void BuildingInfo_GameRejection_BecomesAnError()
+        {
+            _game.BuildingInfoError = "building: unknown name \"pool\"";
+
+            StringAssert.Contains("unknown name", Error(Run("{\"command\":\"building_info\",\"building\":\"pool\"}")));
+        }
+
+        [TestCase("{\"command\":\"building_info\"}")]
+        [TestCase("{\"command\":\"building_info\",\"building\":\"\"}")]
+        [TestCase("{\"command\":\"building_info\",\"building\":4}")]
+        public void BuildingInfo_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastBuildingInfo);
+        }
+
+        [Test]
         public void Queries_WithoutAGame_AreRefused()
         {
             HarnessGameLocator.Provider = () => null;
@@ -154,7 +284,9 @@ namespace AzureDreams.Harness.Tests
             foreach (var json in new[]
             {
                 "{\"command\":\"item_info\",\"item\":\"gold\"}", "{\"command\":\"monster_info\",\"species\":\"kewne\"}",
-                "{\"command\":\"floor_info\",\"floor\":1}",
+                "{\"command\":\"floor_info\",\"floor\":1}", "{\"command\":\"trap_list\"}",
+                "{\"command\":\"trap_info\",\"trap\":\"bomb\"}", "{\"command\":\"fusion_trait_info\",\"species\":\"kewne\"}",
+                "{\"command\":\"building_list\"}", "{\"command\":\"building_info\",\"building\":\"temple\"}",
             })
                 StringAssert.Contains("no game controller", Error(Run(json)));
         }

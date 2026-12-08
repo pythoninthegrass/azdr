@@ -19,6 +19,12 @@ EXPECTED_TOOLS = {
     "oracle_item",
     "oracle_monster",
     "oracle_floor",
+    "oracle_trap",
+    "oracle_fusion_trait",
+    "oracle_building",
+    "check_trap",
+    "check_fusion_trait",
+    "check_building",
     "check_item",
     "check_monster",
     "check_floor",
@@ -54,7 +60,38 @@ Name      Power   Attributes                           Sell Price
 Gold        1     Don't rust                                1000g
 ```
 
+### 3.C Traps
+
+```text
+Name          Description
+```
+
+Bomb          4-way damage that destroys any items it hits
+Monster Den   Drops a huge amount of monsters into a room
+
+## 2. The Town
+
+### 2.B Building Buildings And Upgrading Your House
+
+#### Temple
+
+```text
+Cost:          4000g
+Suggested by:  Your Mom
+Purpose:       Gain respect.
+```
+
 ## 5. Familiars
+
+### 5.C Fusing Monsters
+
+#### Fusion Trait Chart
+
+```text
+Monster Name        Trait
+```
+
+Arachne/Ashrua      Attack Doubled
 
 ### 5.D (Fire) Page 1 of Monster Book
 
@@ -98,6 +135,23 @@ def driven(monkeypatch):
                 "resale": 900,
             },
             "floor_info": {"floor": 3, "species": ["BALOON", "TROLL"]},
+            "trap_list": {
+                "traps": [
+                    {"trap": "Bomb", "effect": "Bomb", "index": 7},
+                    {"trap": "Go down", "effect": "GoDown", "index": 17},
+                ]
+            },
+            "fusion_trait_info": {
+                "species": "Ashra",
+                "mask": 8,
+                "traits": ["Strength Increased"],
+                "transferable": ["Strength Increased"],
+            },
+            "building_list": {
+                "buildings": [
+                    {"id": "temple", "name": "Renovate the temple", "price": 4500}
+                ]
+            },
         }
     )
     monkeypatch.setattr(server, "_get_session", lambda: session)
@@ -160,3 +214,50 @@ def test_check_floor_reads_the_live_species_list(driven):
     assert driven.calls == [("floor_info", {"floor": 3})]
     assert report["diff"]["missing_live"] == []
     assert report["diff"]["live_extra"] == ["Troll"]
+
+
+def test_new_oracle_tools_answer_offline_with_the_provisional_label(driven):
+    import anyio
+
+    trap = anyio.run(server.oracle_trap, "Monster Den")
+    trait = anyio.run(server.oracle_fusion_trait, "Ashrua")
+    building = anyio.run(server.oracle_building, "Temple")
+
+    assert trap["record"]["name"] == "Monster Den"
+    assert trait["record"]["trait"] == "Attack Doubled"
+    assert building["record"]["cost"] == 4000 and building["game_id"] == "temple"
+    assert all(r["provisional"] for r in (trap, trait, building))
+    assert driven.calls == []
+
+
+def test_check_trap_reads_the_live_effect_list(driven):
+    import anyio
+
+    one = anyio.run(server.check_trap, "Bomb")
+    sets = anyio.run(server.check_trap)
+
+    assert driven.calls == [("trap_list", None), ("trap_list", None)]
+    assert one["diff"]["match"] == ["name"]
+    assert sets["walkthrough_only"] == ["Monster Den"]
+    assert sets["live_only"] == ["Go down"]
+
+
+def test_check_fusion_trait_asks_the_game_for_its_own_spelling(driven):
+    import anyio
+
+    report = anyio.run(server.check_fusion_trait, "Ashrua")
+
+    assert driven.calls == [("fusion_trait_info", {"species": "ashra"})]
+    assert report["diff"]["match"] == ["transferable"]
+    assert report["provisional"] is True
+
+
+def test_check_building_reads_the_live_price(driven):
+    import anyio
+
+    report = anyio.run(server.check_building, "Temple")
+
+    assert driven.calls == [("building_list", None)]
+    assert report["diff"]["mismatch"] == [
+        {"field": "cost", "expected": 4000, "live": 4500}
+    ]

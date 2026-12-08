@@ -375,27 +375,33 @@ namespace AzureDreamsReimagined
             }
         }
 
-        private string TrapDisplayName(TowerTrapEffect effect) => effect switch
+        private static (string en, string pt) TrapNames(TowerTrapEffect effect) => effect switch
         {
-            TowerTrapEffect.Blind => T("Blinder", "Cegueira"),
-            TowerTrapEffect.Bomb => T("Bomb", "Bomba"),
-            TowerTrapEffect.Bump => T("Bump", "Despertar"),
-            TowerTrapEffect.Chaos => T("Chaos", "Caos"),
-            TowerTrapEffect.Crack => T("Crack", "Fenda"),
-            TowerTrapEffect.Frog => T("Frog", "Sapo"),
-            TowerTrapEffect.GoUp => T("Go up", "Subida"),
-            TowerTrapEffect.GoDown => T("Go down", "Descida"),
-            TowerTrapEffect.Poison => T("Poison", "Veneno"),
-            TowerTrapEffect.Prison => T("Prison", "Prisão"),
-            TowerTrapEffect.Reversal => T("Reversal", "Inversão"),
-            TowerTrapEffect.Seal => T("Seal", "Selo"),
-            TowerTrapEffect.Slam => T("Slam", "Impacto"),
-            TowerTrapEffect.Sleep => T("Sleep", "Sono"),
-            TowerTrapEffect.Slow => T("Slow", "Lentidão"),
-            TowerTrapEffect.Upheaval => T("Upheaval", "Elevação"),
-            TowerTrapEffect.Warp => T("Warp", "Teleporte"),
-            _ => T("Rust", "Ferrugem")
+            TowerTrapEffect.Blind => ("Blinder", "Cegueira"),
+            TowerTrapEffect.Bomb => ("Bomb", "Bomba"),
+            TowerTrapEffect.Bump => ("Bump", "Despertar"),
+            TowerTrapEffect.Chaos => ("Chaos", "Caos"),
+            TowerTrapEffect.Crack => ("Crack", "Fenda"),
+            TowerTrapEffect.Frog => ("Frog", "Sapo"),
+            TowerTrapEffect.GoUp => ("Go up", "Subida"),
+            TowerTrapEffect.GoDown => ("Go down", "Descida"),
+            TowerTrapEffect.Poison => ("Poison", "Veneno"),
+            TowerTrapEffect.Prison => ("Prison", "Prisão"),
+            TowerTrapEffect.Reversal => ("Reversal", "Inversão"),
+            TowerTrapEffect.Seal => ("Seal", "Selo"),
+            TowerTrapEffect.Slam => ("Slam", "Impacto"),
+            TowerTrapEffect.Sleep => ("Sleep", "Sono"),
+            TowerTrapEffect.Slow => ("Slow", "Lentidão"),
+            TowerTrapEffect.Upheaval => ("Upheaval", "Elevação"),
+            TowerTrapEffect.Warp => ("Warp", "Teleporte"),
+            _ => ("Rust", "Ferrugem")
         };
+
+        private string TrapDisplayName(TowerTrapEffect effect)
+        {
+            var names = TrapNames(effect);
+            return T(names.en, names.pt);
+        }
 
         // 0x50D as the weight appears, 0x701 while it falls, the 0x601 damage hit when it lands.
         private System.Collections.IEnumerator PresentSlamTrap(Vector2Int cell, bool hurts)

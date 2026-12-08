@@ -126,6 +126,49 @@ async def oracle_floor(floor: int) -> dict:
 
 
 @mcp.tool()
+async def oracle_trap(name: str) -> dict:
+    """Look up a trap in the walkthrough's 3.C list (case-insensitive exact match, else a unique prefix) with its description, source heading and line. The walkthrough lists Monster Den, which the game does not have; the game has Go Down, which the walkthrough lacks (see check_trap). Provisional community data."""
+    return oracle.oracle_trap(_get_walkthrough(), name)
+
+
+@mcp.tool()
+async def oracle_fusion_trait(species: str) -> dict:
+    """Look up a species in the walkthrough's Fusion Trait Chart (5.C) with its trait, source line, the native unit catalog's traits for it and any disagreement, plus the notes in docs/Monsters-Familiars.md that qualify the chart. The walkthrough says Ashrua and Pickett where the game says Ashra and Picket (aliased). Provisional community data."""
+    return oracle.oracle_fusion_trait(_get_walkthrough(), species)
+
+
+@mcp.tool()
+async def oracle_building(name: str) -> dict:
+    """Look up a town building in the walkthrough's 2.B blocks (cost, suggested by, purpose, source heading and line) and the game's building id it maps to. Swimming Pool, Octopus Ball Stand and T-shirt Stand have no cost block and appear under the oracle's unparsed list instead. Provisional community data."""
+    return oracle.oracle_building(_get_walkthrough(), name)
+
+
+@mcp.tool()
+async def check_trap(name: str | None = None) -> dict:
+    """Diff a walkthrough trap against the game's TowerTrapEffect list from the harness trap_list (needs an open build): the name is compared, the description cannot be. With no name, compare the two name sets (walkthrough_only, live_only). Provisional: a mismatch means check the decomp (TASK-036)."""
+    live = await _run(_get_session().call, "trap_list")
+    return oracle.check_trap(_get_walkthrough(), name, live["traps"])
+
+
+@mcp.tool()
+async def check_fusion_trait(species: str, live_name: str | None = None) -> dict:
+    """Diff a Fusion Trait Chart species against the traits the game lets that species pass on, from the harness fusion_trait_info (needs an open build). The walkthrough's trait text is mapped to the native talent name by an explicit table; an unmapped trait is reported rather than guessed. live_name is the game's name when it differs. Provisional: a mismatch means check the decomp (TASK-036)."""
+    live = await _run(
+        _get_session().call,
+        "fusion_trait_info",
+        {"species": live_name or oracle.live_species_name(species)},
+    )
+    return oracle.check_fusion_trait(_get_walkthrough(), species, live)
+
+
+@mcp.tool()
+async def check_building(name: str | None = None) -> dict:
+    """Diff a walkthrough building cost against the game's price from the harness building_list (needs an open build); the walkthrough name is mapped to the game's building id by an explicit table. With no name, compare which buildings each side has. Provisional: a mismatch means check the decomp (TASK-036)."""
+    live = await _run(_get_session().call, "building_list")
+    return oracle.check_building(_get_walkthrough(), name, live["buildings"])
+
+
+@mcp.tool()
 async def check_item(
     name: str, category: str | None = None, live_name: str | None = None
 ) -> dict:
