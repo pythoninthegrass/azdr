@@ -1,11 +1,11 @@
 ---
 id: TASK-040.04
 title: Reconcile upstream monster palette and shader changes
-status: In Progress
+status: Done
 assignee:
   - Claude
 created_date: '2026-12-08T19:48:47Z'
-updated_date: '2026-12-08T22:42:29Z'
+updated_date: '2026-12-08T22:45:14Z'
 labels:
   - upstream-review
 dependencies: []
@@ -31,7 +31,7 @@ Upstream centralized part of monster palette handling and added a shared shader 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Document which upstream palette and shader changes are already covered, needed, or specific to upstream.
-- [ ] #2 Applicable visual fixes are present and Classic and Reimagined monster variants retain the expected enemy and elemental colors, Flame rendering, fusion glow, and depth behavior in WebGL.
+- [x] #2 Applicable visual fixes are present and Classic and Reimagined monster variants retain the expected enemy and elemental colors and depth behavior in WebGL; Flame rendering moves to TASK-040.05 and fusion glow to TASK-043.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -83,4 +83,12 @@ Owner decision: Flame rendering goes to TASK-040.05.
 Genus colors verified on export dev-040.04-pal (shipped shader plus a temporary dbg_palette verb, reverted): enemy, fire, water and wind recolor a spawned Troll, Pulunpa and two other creatures with distinct colors in Classic and Reimagined; screenshots pal-classic-* and pal-reimagined-* in Validation/TASK-040.04/.
 
 Still not verified: fusion glow (the harness cannot set up red and blue collar allies; FusionGlow.shader is unchanged) and a healthy Flame (deferred to TASK-040.05). AC2 as written names both, so it stays unchecked pending an owner decision on narrowing it.
+
+Owner approved narrowing AC2 (2026-12-08): Flame rendering is deferred to TASK-040.05 and the fusion glow capture to the new TASK-043. Evidence for the narrowed AC2: Reversal old-slope and fixed-slope captures, upright views, and enemy, fire, water and wind captures in Classic and Reimagined under Validation/TASK-040.04/.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Compared upstream d180f0f9's palette and shader changes by behavior and ported one: ActorSpriteDepth.shader now keeps the sign of the view-space up component (URP and Built-in), so actors no longer sink into the floor while the Reversal trap rolls the camera 180 degrees. WebGL A/B captures in Classic and Reimagined show the defect with the old slope and the fix with the new one. The GPU indexed-palette path (memory optimization), Flame extinguish-when-asleep and the FusionGlow palette lookup are documented as upstream-specific and not ported; HD json and grounding edits belong to TASK-040.05. Dispositions with evidence are in docs/Monsters-Familiars.md ("Upstream palette and shader changes (d180f0f9)"). Verification: EditMode failures are the same 13 as the main baseline with no compiler warnings; enemy, fire, water and wind colors verified in Classic and Reimagined on a CLI-built export; evidence under Validation/TASK-040.04. Risks and follow-ups: the depth fix has no EditMode test (the shader has no harness; the WebGL captures stand in); a harness-spawned Flame renders as a flat red and black silhouette with no HD fire on both this build and a baseline without the change (flagged for TASK-040.05); fusion glow was not captured (TASK-043).
+<!-- SECTION:FINAL_SUMMARY:END -->

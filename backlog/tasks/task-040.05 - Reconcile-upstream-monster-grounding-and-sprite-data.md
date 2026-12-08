@@ -4,6 +4,7 @@ title: Reconcile upstream monster grounding and sprite data
 status: To Do
 assignee: []
 created_date: '2026-12-08T19:48:47Z'
+updated_date: '2026-12-08T22:45:16Z'
 labels:
   - upstream-review
 dependencies: []
@@ -44,3 +45,16 @@ The upstream batch changed monster prefabs and their atlas bindings, corrected W
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 - [ ] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: Claude
+created: 2026-12-08T22:45:16Z
+
+---
+
+From TASK-040.04: a Flame spawned with the harness (floor 1) renders as a flat red and black silhouette with a hard rectangular edge and no HD fire, in Classic and Reimagined, on a build from main without the 040.04 depth change as well. Cause not investigated. Screenshots: Validation/TASK-040.04/*base-classic-flame.png, *base-reimagined-flame.png, *final-reimagined-flame-locate.png. Upstream's Flame prefab _atlas change (d180f0f9) is sprite data in your scope.
+
+---
+<!-- COMMENTS:END -->
