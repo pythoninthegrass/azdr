@@ -9,4 +9,7 @@
 
 ## Hosted verification
 
-After the tracking issue and repository variable are configured and the workflows land on `main`, manually run **Watch upstream** for a range with changes. Confirm the review issue and checkpoint update, and whether GitHub authorizes the built-in token for Copilot. No live Copilot request or GitHub issue write was performed during local validation.
+- [Manual run 48131357362](https://github.com/pythoninthegrass/azdr/actions/runs/48131357362) succeeded on `main`. Detection, Copilot CLI authentication with `GITHUB_TOKEN`, and publishing each passed.
+- [Review issue #9](https://github.com/pythoninthegrass/azdr/issues/9) contains the Copilot checklist and the expected batch marker. The same REST query used for retry recovery returned the bot-created issue.
+- [Tracking issue #8](https://github.com/pythoninthegrass/azdr/issues/8) advanced to upstream `d180f0f92e86dc3b3cfabb4bed3837766960a02b`.
+- GitHub reported Node.js 20 deprecation annotations for the v4 artifact actions and ran them on Node.js 24. Both artifact transfers succeeded.
