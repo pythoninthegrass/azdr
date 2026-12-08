@@ -1,11 +1,11 @@
 ---
 id: TASK-040.01
 title: Add and verify the upstream mobile control icons
-status: In Progress
+status: Done
 assignee:
   - claude
 created_date: '2026-12-08T19:48:47Z'
-updated_date: '2026-12-08T19:58:10Z'
+updated_date: '2026-12-08T19:58:13Z'
 labels:
   - upstream-review
 dependencies: []
@@ -38,7 +38,7 @@ Touch players need recognizable control icons without losing access to existing 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [x] #1 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #2 Changes are committed with conventional commits and no attribution trailer
+- [x] #2 Changes are committed with conventional commits and no attribution trailer
 - [x] #3 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
 
