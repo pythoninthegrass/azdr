@@ -24,7 +24,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("key", Key);
             DevHarness.Register("art", Art);
             DevHarness.Register("new_game", _ => Start(game => game.StartGame(), "area becomes Town"));
-            DevHarness.Register("enter_tower", _ => Start(game => game.EnterTowerRun(), "area becomes Tower"));
+            DevHarness.Register("enter_tower", command => Start(game => game.EnterTowerRun(HarnessArgs.OptionalBool(command, "generated")), "area becomes Tower"));
         }
 
         private delegate string ItemCall(IHarnessGame game, string name, int amount, out string item);

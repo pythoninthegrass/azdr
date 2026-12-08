@@ -320,6 +320,14 @@ namespace AzureDreams.Harness.Tests
         {
             Ok(Run("{\"command\":\"enter_tower\"}"));
             Assert.AreEqual(1, _game.EnterCalls);
+            Assert.AreEqual(false, _game.LastEnterGenerated);
+        }
+
+        [Test]
+        public void EnterTowerPassesTheGeneratedFlag()
+        {
+            Ok(Run("{\"command\":\"enter_tower\",\"generated\":true}"));
+            Assert.AreEqual(true, _game.LastEnterGenerated);
         }
 
         [Test]

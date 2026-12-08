@@ -88,13 +88,14 @@ namespace AzureDreamsReimagined
             return null;
         }
 
-        string IHarnessGame.EnterTowerRun()
+        string IHarnessGame.EnterTowerRun(bool generated)
         {
             if (_area != Area.Town || !_player) return $"this command needs the town; the area is {_area}";
             if (_titlePage != TitlePage.Closed || _prologue != Prologue.Off) return "the title screen or the prologue is still up";
             if (_enteringViaTrigger || _turnBusy) return "a tower entry is already in progress";
-            // Answering the gate meeting as "no tutorial" puts Kewne in the party, as a normal first entry does.
-            _kewneTutorialChoice = false;
+            // Generated floors are what answering the Kewne gate meeting selects; otherwise the starter Kewne joins on the retail layouts.
+            _useGeneratedTowerFloors = generated;
+            if (generated) _kewneTutorialChoice = false;
             WithWebPack(WebDeferredResources.Tower, () =>
             {
                 _enteringViaTrigger = true;

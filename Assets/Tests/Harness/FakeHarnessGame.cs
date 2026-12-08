@@ -12,6 +12,7 @@ namespace AzureDreams.Harness.Tests
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
         public int StartCalls, EnterCalls;
+        public bool? LastEnterGenerated;
         public (string name, int amount)? LastGive, LastTake;
         public (string species, int level, (int x, int y)? near)? LastSpawn;
         public bool? LastKillAll;
@@ -117,10 +118,11 @@ namespace AzureDreams.Harness.Tests
             return null;
         }
 
-        public string EnterTowerRun()
+        public string EnterTowerRun(bool generated)
         {
             if (EnterError != null) return EnterError;
             EnterCalls++;
+            LastEnterGenerated = generated;
             return null;
         }
 

@@ -39,10 +39,11 @@ namespace AzureDreamsReimagined
         string SetSeed(int seed);
 
         // Both start work that finishes on later frames (web packs load asynchronously); poll state for the new area.
-        // StartGame leaves the title screen without the prologue; EnterTowerRun starts a run from the town with Kewne in tow.
+        // StartGame leaves the title screen without the prologue; EnterTowerRun starts a run from the town with the starter Kewne in the party.
         string StartGame();
 
-        string EnterTowerRun();
+        // generated: false keeps the retail floor layouts (floor 40 then has the seal, egg and planted sword); true is the Kewne-meeting layout.
+        string EnterTowerRun(bool generated);
 
         // Read-only lookups of the game's own data; they work in town as well as the tower.
         string ItemInfo(string name, out HarnessItemInfo info);
