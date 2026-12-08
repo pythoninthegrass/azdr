@@ -1,9 +1,11 @@
 ---
 id: TASK-038
 title: Build an in-game dev harness and MCP server for the WebGL build
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - claude
 created_date: '2026-12-07T22:35:00Z'
+updated_date: '2026-12-08T17:44:00Z'
 labels:
   - tooling
   - harness
@@ -34,16 +36,22 @@ Subtasks carry the slices. Build order: command layer, bridge and Web-Dev profil
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All subtasks are Done
-- [ ] #2 An agent can start a Web-Dev build, run harness commands and read results through the MCP server without touching the owner's PlayerPrefs
-- [ ] #3 The release build contains no harness code
+- [x] #1 All subtasks are Done
+- [x] #2 An agent can start a Web-Dev build, run harness commands and read results through the MCP server without touching the owner's PlayerPrefs
+- [x] #3 The release build contains no harness code
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All seven subtasks are Done: the C# command layer, the page bridge and Web-Dev profile, the Python MCP server, the core and tower commands, the walkthrough oracle with live item, monster and floor queries, and the operator guide in docs/development.md. An agent can build the Web-Dev profile, open it through the azdr-harness MCP server in an isolated headless Chrome, run commands and read results without Editor Play mode or the owner's browser profile. Release verification (2026-12-08, task build TAG=release-038, Web.asset, no compiler warnings): none of seven harness markers appear in the release export's decompressed data, framework, loader or wasm files, while the Web-Dev export has them as a control; booted headed in an isolated session it exposes no window.azdrHarness, reaches the title screen with Continue greyed out (fresh profile), and the session was torn down cleanly. Evidence: Validation/TASK-038/. The default EditMode run keeps exactly the 13-item baseline failures. Open limits: tower-only commands (floor, hp, mp, give, take, spawn, kill, seed, teleport cell) are covered by EditMode tests and refusal checks only, because a headless run cannot start a tower run; the oracle does not yet parse traps, fusion results or town building costs.
+<!-- SECTION:FINAL_SUMMARY:END -->
