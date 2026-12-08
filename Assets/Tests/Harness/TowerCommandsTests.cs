@@ -329,6 +329,24 @@ namespace AzureDreams.Harness.Tests
             StringAssert.Contains("needs the town", Error(Run("{\"command\":\"enter_tower\"}")));
             Assert.AreEqual(0, _game.EnterCalls);
         }
+
+        [TestCase("classic", ArtStyle.Classic)]
+        [TestCase("Reimagined", ArtStyle.Reimagined)]
+        [TestCase("redesigned", ArtStyle.Reimagined)]
+        public void ArtSwitchesTheStyleWithoutSaving(string name, ArtStyle expected)
+        {
+            var saved = AssetMode.Current;
+            try
+            {
+                Ok(Run("{\"command\":\"art\",\"style\":\"" + name + "\"}"));
+                Assert.AreEqual(expected, AssetMode.Current);
+            }
+            finally { AssetMode.Select(saved, save: false); }
+        }
+
+        [Test]
+        public void ArtRefusesAnUnknownStyle() =>
+            StringAssert.Contains("unknown art style", Error(Run("{\"command\":\"art\",\"style\":\"neon\"}")));
     }
 
     public class HarnessRulesTests

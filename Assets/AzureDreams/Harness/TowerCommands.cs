@@ -22,6 +22,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("kill", Kill);
             DevHarness.Register("seed", Seed);
             DevHarness.Register("key", Key);
+            DevHarness.Register("art", Art);
             DevHarness.Register("new_game", _ => Start(game => game.StartGame(), "area becomes Town"));
             DevHarness.Register("enter_tower", _ => Start(game => game.EnterTowerRun(), "area becomes Tower"));
         }
@@ -78,6 +79,18 @@ namespace AzureDreams.Harness
             var all = HarnessArgs.OptionalBool(command, "all");
             HarnessArgs.Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
             return new JObject { ["killed"] = killed };
+        }
+
+        // Switches between Classic and Redesigned art for this session only; nothing is written to the saved preference.
+        private static JObject Art(HarnessCommand command)
+        {
+            var name = HarnessArgs.RequiredString(command, "style");
+            ArtStyle style;
+            if (name.Equals("classic", StringComparison.OrdinalIgnoreCase)) style = ArtStyle.Classic;
+            else if (name.Equals("reimagined", StringComparison.OrdinalIgnoreCase) || name.Equals("redesigned", StringComparison.OrdinalIgnoreCase)) style = ArtStyle.Reimagined;
+            else throw new ArgumentException($"unknown art style \"{name}\" (classic or reimagined)");
+            AssetMode.Select(style, save: false);
+            return new JObject { ["style"] = AssetMode.Current.ToString() };
         }
 
         // Holds a keyboard key for `frames` frames (default 3, 1..600); a long hold expresses gestures such as hold-Q to skip.

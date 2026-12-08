@@ -80,6 +80,10 @@ namespace AzureDreamsReimagined
         {
             if (_titlePage == TitlePage.Closed) return "the game is not on the title screen";
             if (_titlePage == TitlePage.Opening) EndOpening();
+            // A new game, as BeginNewGameReady does, minus the prologue: an earlier run's saves must not carry over.
+            _unsavedPlaySeconds = 0f;
+            SaveSystem.Clear();
+            TownSaveVariables.Clear();
             BeginTitleGame(null);
             return null;
         }
