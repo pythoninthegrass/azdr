@@ -1,9 +1,11 @@
 ---
 id: TASK-040.03
 title: Reconcile input behavior during video playback
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - Claude
 created_date: '2026-12-08T19:48:47Z'
+updated_date: '2026-12-08T21:37:55Z'
 labels:
   - upstream-review
 dependencies: []
@@ -30,16 +32,37 @@ Upstream introduced dedicated video input handling alongside changes to prologue
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Record the intended keyboard, controller, and touch behavior in the upstream video and cutscene paths and which differences apply to AZDR.
+- [x] #1 Record the intended keyboard, controller, and touch behavior in the upstream video and cutscene paths and which differences apply to AZDR.
 - [ ] #2 In WebGL, confirm that skip, advance, and input suppression behave as intended where supported, and that gameplay input resumes when playback ends.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 - [ ] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Research findings (2026-12-08):
+- Upstream d180f0f9 adds TowerGameController.VideoInput.cs: HandleVideoDoubleTap() treats a double tap (touch) or double click (mouse) within 0.35 s as skip for three paths: title opening clips (AdvanceOpening), prologue films (new _prologueFilmSkipRequested, ends only the current film and continues to the next phase), credits (SkipBeldoCredits), plus fast-forward of the title ascent. It ignores taps on mobile control overlay and while settings are open. Prologue.cs gains the skip flag in PlayPrologueFilm.
+- AZDR today: opening skips on Interact (E) / Enter / Cancel (Q) (HandleTitleInput); prologue films and all prologue phases skip the whole prologue via hold Cancel 2 s (HandlePrologueInput -> SkipPrologue, which releases the film); Interact/Enter advance non-film phases; credits skip via hold Cancel 2 s or the on-screen Skip credits button, with a held-on-entry release guard. Gameplay input is blocked by HandleTitleInput/HandlePrologueInput/HandleBeldoHomecoming at TowerGameController.cs:578.
+- AZDR has no controller bindings (Interact and Cancel are keyboard-only) and no touch layer (TASK-040.01 deferred it to TASK-041), so upstream's touch and MobileControls-dependent parts are not applicable. The mouse double-click path is the only portable gap, and it changes UX (per-film skip vs AZDR's whole-prologue hold skip).
+
+Steps:
+1. Record the keyboard/controller/touch comparison table in docs/Story-Events.md (AC1).
+2. Owner decision pending: port mouse double-click skip or leave as not applicable. If ported, TDD in EditMode for the double-click detector, then wire it into opening, prologue film and credits.
+3. WebGL (AC2): CLI-built export on a throwaway port per docs/development.md; verify opening skip, prologue film skip and advance, credits skip, that gameplay input is suppressed during playback and resumes after. Save logs and screenshots under Validation/TASK-040.03.
+4. EditMode run must equal the 13-item baseline.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-08: AC1 done: comparison table and dispositions in docs/Story-Events.md (Video and cutscene input). Owner chose disposition only: no code change, so DoD #1 (EditMode run) was not run. AC2 partly verified in WebGL with the dev export Build/WebGL-dev-040.02e (prologue/credits code unchanged since): opening skip, ascent skip, menu, prologue angel dialogue, BirthFilm suppression (W and Enter ignored), hold-Q skip, wake-up skip and gameplay resume (z 57.0 to 61.3). Not exercised: credits playback (needs the Beldo ending). Harness note: the key command accepts frames up to 600, so a 2 s hold-Q is drivable, contrary to the older docs/development.md remark. Screenshots in Validation/TASK-040.03.
+<!-- SECTION:NOTES:END -->
