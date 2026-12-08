@@ -1,9 +1,11 @@
 ---
 id: TASK-040.02
 title: Reconcile upstream Beldo encounter corrections
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - Claude
 created_date: '2026-12-08T19:48:47Z'
+updated_date: '2026-12-08T20:01:28Z'
 labels:
   - upstream-review
 dependencies: []
@@ -43,3 +45,33 @@ Upstream changed the Beldo encounter and homecoming, added a Kewne approach scen
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 - [ ] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Research (2026-12-08): upstream d180f0f9 touched Beldo in TowerGameController.Beldo.cs, .BeldoArena.cs, .BeldoHomecoming.cs, .BeldoScript.cs, new .BeldoKewneApproach.cs, .FamiliarInventory.cs (absorbed-Kewne lock), and new Reimagined/Tower/Retail/Beldo/SwordPlanted.png. A symbol search of AZDR finds none of them (PlantedSeraphimSprite, BeldoKewneApproach, IsAbsorbedKewne, _beldoSkipping, SwordPlanted all absent). The Copilot draft in issue #9 marks these covered by filename only; disregarded.
+
+Dispositions (AC1):
+1. Kewne approach (new BeldoKewneApproach.cs + BeldoScript hook + BeldoFusion now waits on BeldoKewneAbsorbed): MISSING. AZDR waits 9 frames then fuses; no scripted Kewne flies in.
+2. Absorbed-Kewne lock (AbsorbPartyKewne, IsAbsorbedKewne, FamiliarInventory guard, reset in ResetBeldoEncounter/StartBeldoEnding): MISSING, depends on 1.
+3. Planted sword HD sprite (PlantedSeraphimSprite + SwordPlanted.png, Redesigned art mode only): MISSING. PNG must be added under Resources/Reimagined/Tower/Retail/Beldo/ and routed through the release asset bundle (docs/development.md release-workflow); the generator script upstream cites (build_planted_seraphim_hd.py) is not in the commit.
+4. Floor-40 egg uses Redesigned ground icon (BindGroundItemIcon in CreateBeldoSeal): MISSING; helper exists in AZDR.
+5. Koh portrait via ComedyKohPortrait(0) in Beldo dialogue and homecoming: MISSING; helper exists in Theater.cs.
+6. Hold-Cancel fast-forward through floor-40 scenes (_beldoSkipping, BeldoWait non-static, DrawDialogueSkipPrompt): MISSING; helper and KewneSkipHoldSeconds exist. This is a new feature, not a correction.
+7. KewneSpriteView MonsterPalettes.Retain/Release, DodgeAfterImage CopyPalette: palette work, belongs to TASK-040.04, not this task.
+
+Steps (TDD, EditMode only, no Editor Play):
+a. Check which pieces are unit-testable (BeldoHomecomingTests.cs exists); write failing tests for the pure logic (absorbed-Kewne predicate, skip state, planted-sprite pivot/ppu math) first.
+b. Port 5, 4, 3 (small), then 1+2, then 6 if approved; adapt to AZDR conventions rather than copy verbatim.
+c. Run EditMode: failures must equal the 13-item baseline, no new warnings.
+d. CLI WebGL build on a throwaway port; capture floor 31/40 scenes (Kewne approach, fusion, planted sword, egg, homecoming Koh portrait) in Classic and Redesigned; save under Validation/TASK-040.02.
+e. Add SwordPlanted.png to the asset bundle manifest, record dispositions in task notes, update docs/Story-Events.md.
+
+Open decisions for owner: scope of item 6 and whether to retain upstream's retail-script comments.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Owner decisions 2026-12-08: hold-Cancel fast-forward (item 6) is NOT ported here; owner will track it as a separate follow-up. Planted-sword PNG is fetched directly from upstream commit d180f0f9.
+<!-- SECTION:NOTES:END -->
