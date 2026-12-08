@@ -86,6 +86,27 @@ namespace AzureDreams.Reimagined.EditorTests
         }
 
         [Test]
+        public void Generate_FromReseededRunRng_ReproducesTheFloor()
+        {
+            // The managed floor build seeds Generate from the run RNG's next draw, which is what the harness seed command sets.
+            var first = new TowerRunManager();
+            first.BeginRun(1, 1, null, 20, 0, 1, string.Empty, 0);
+            var second = new TowerRunManager();
+            second.BeginRun(2, 1, null, 20, 0, 1, string.Empty, 0);
+            first.Rng.Seed = 777u;
+            second.Rng.Seed = 777u;
+
+            _m.Generate(5, first.Rng.Next());
+            var m2 = new TowerFloorManager();
+            m2.Generate(5, second.Rng.Next());
+
+            Assert.AreEqual(_m.Seed, m2.Seed);
+            Assert.AreEqual(_m.RoomCount, m2.RoomCount);
+            Assert.AreEqual(_m.StairsDownCell, m2.StairsDownCell);
+            Assert.AreEqual(_m.StairsUpCell, m2.StairsUpCell);
+        }
+
+        [Test]
         public void Generate_DifferentSeeds_Differ()
         {
             _m.Generate(1, 1);

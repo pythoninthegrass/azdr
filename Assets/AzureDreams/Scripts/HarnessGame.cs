@@ -1,5 +1,7 @@
 #if AZDR_HARNESS
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace AzureDreamsReimagined
 {
@@ -18,6 +20,23 @@ namespace AzureDreamsReimagined
         string TeleportCell(int x, int y);
 
         string TeleportPosition(float x, float z);
+
+        // The tower-only calls below also return null on success or a readable refusal, and change nothing on a refusal.
+        string SetFloor(int floor);
+
+        string SetHp(int value);
+
+        string SetMp(int value);
+
+        string GiveItem(string name, int amount, out string item);
+
+        string TakeItem(string name, int amount, out string item);
+
+        string SpawnMonster(string species, int level, (int x, int y)? near, out string spawned, out int cellX, out int cellY);
+
+        string KillEnemies(bool all, out int killed);
+
+        string SetSeed(int seed);
     }
 
     public sealed class HarnessGameState
@@ -28,6 +47,35 @@ namespace AzureDreamsReimagined
         public float X, Y, Z;
         public int CellX, CellY;
         public bool Invulnerable, Frozen, Coordinates;
+    }
+
+    public static class HarnessRules
+    {
+        public static string CheckRange(string name, int value, int min, int max) =>
+            value < min || value > max ? $"{name} must be {min}..{max} (got {value})" : null;
+
+        // Exact match ignoring case wins; otherwise a prefix that matches exactly one name; anything else is refused.
+        public static string ResolveName(string input, IReadOnlyList<string> names, out string match)
+        {
+            match = null;
+            foreach (var name in names)
+                if (string.Equals(name, input, StringComparison.OrdinalIgnoreCase))
+                {
+                    match = name;
+                    return null;
+                }
+
+            var prefixed = names.Where(name => name.StartsWith(input, StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
+            if (prefixed.Count == 1)
+            {
+                match = prefixed[0];
+                return null;
+            }
+
+            return prefixed.Count == 0
+                ? $"unknown name \"{input}\""
+                : $"ambiguous name \"{input}\": {string.Join(", ", prefixed.Take(8))}{(prefixed.Count > 8 ? ", ..." : string.Empty)}";
+        }
     }
 
     public static class HarnessTeleportRules

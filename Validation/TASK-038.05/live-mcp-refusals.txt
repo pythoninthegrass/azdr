@@ -1,0 +1,12 @@
+Build: Build/WebGL-dev-038-05 (Web-Dev profile), booted through the azdr-harness MCP server, scene ReimaginedDemo, area Town.
+No tower run is reachable headless, so every tower command is expected to refuse; success paths are covered by EditMode tests only.
+
+floor {"floor":3}                 -> error: floor: this command needs the tower; the area is Town
+hp {"value":5}                    -> error: hp: this command needs the tower; the area is Town
+give {"item":"potion"}            -> error: give: this command needs the tower; the area is Town
+spawn {"species":"kewne"}         -> error: spawn: this command needs the tower; the area is Town
+kill {"all":true}                 -> error: kill: this command needs the tower; the area is Town
+seed {"seed":173}                 -> error: seed: this command needs the tower; the area is Town
+floor {"floor":0}                 -> error: floor: floor must be 1 or higher
+give {"item":"potion","amount":99}-> error: give: amount must be 1..20 (got 99)
+state                             -> game unchanged (Town, floor 0, invulnerable/frozen/coordinates false)

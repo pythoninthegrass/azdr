@@ -1,0 +1,359 @@
+#if AZDR_HARNESS
+using System;
+using AzureDreams.Harness;
+using AzureDreamsReimagined;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
+
+namespace AzureDreams.Harness.Tests
+{
+    public class TowerCommandsTests
+    {
+        private FakeHarnessGame _game;
+        private Func<IHarnessGame> _originalProvider;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _game = new FakeHarnessGame();
+            _originalProvider = HarnessGameLocator.Provider;
+            HarnessGameLocator.Provider = () => _game;
+        }
+
+        [TearDown]
+        public void TearDown() => HarnessGameLocator.Provider = _originalProvider;
+
+        private static JObject Run(string json) => JObject.Parse(DevHarness.Run(json));
+
+        private static JObject Ok(JObject reply)
+        {
+            Assert.IsTrue(reply.Value<bool>("ok"), reply.ToString());
+            return (JObject)reply["result"];
+        }
+
+        private static string Error(JObject reply)
+        {
+            Assert.IsFalse(reply.Value<bool>("ok"), reply.ToString());
+            return reply.Value<string>("error");
+        }
+
+        [Test]
+        public void Floor_SetsTheFloorAndReportsBeforeAndAfter()
+        {
+            var result = Ok(Run("{\"command\":\"floor\",\"floor\":12}"));
+
+            Assert.AreEqual(12, _game.LastFloor);
+            Assert.AreEqual(7, result.Value<int>("before"));
+            Assert.AreEqual(12, result.Value<int>("after"));
+        }
+
+        [Test]
+        public void Floor_GameRejection_BecomesAnErrorAndChangesNothing()
+        {
+            _game.FloorError = "floor 99 is above the top floor 80";
+
+            StringAssert.Contains("top floor", Error(Run("{\"command\":\"floor\",\"floor\":99}")));
+            Assert.IsNull(_game.LastFloor);
+        }
+
+        [TestCase("{\"command\":\"floor\"}")]
+        [TestCase("{\"command\":\"floor\",\"floor\":0}")]
+        [TestCase("{\"command\":\"floor\",\"floor\":-3}")]
+        [TestCase("{\"command\":\"floor\",\"floor\":2.5}")]
+        [TestCase("{\"command\":\"floor\",\"floor\":\"7\"}")]
+        public void Floor_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastFloor);
+        }
+
+        [Test]
+        public void Hp_SetsTheValueAndReportsBeforeAndAfter()
+        {
+            var result = Ok(Run("{\"command\":\"hp\",\"value\":30}"));
+
+            Assert.AreEqual(30, _game.LastHp);
+            Assert.AreEqual(21, result.Value<int>("before"));
+            Assert.AreEqual(30, result.Value<int>("after"));
+            Assert.AreEqual(30, result.Value<int>("max"));
+        }
+
+        [TestCase("{\"command\":\"hp\",\"value\":0}")]
+        [TestCase("{\"command\":\"hp\",\"value\":31}")]
+        [TestCase("{\"command\":\"hp\",\"value\":-1}")]
+        [TestCase("{\"command\":\"hp\"}")]
+        [TestCase("{\"command\":\"hp\",\"value\":1.5}")]
+        public void Hp_OutsideOneToMax_IsRejectedAndChangesNothing(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastHp);
+        }
+
+        [Test]
+        public void Hp_GameRejection_BecomesAnError()
+        {
+            _game.HpError = "hp can only be set inside the tower";
+
+            StringAssert.Contains("tower", Error(Run("{\"command\":\"hp\",\"value\":5}")));
+        }
+
+        [Test]
+        public void Mp_AcceptsZeroThroughMax()
+        {
+            var result = Ok(Run("{\"command\":\"mp\",\"value\":0}"));
+
+            Assert.AreEqual(0, _game.LastMp);
+            Assert.AreEqual(4, result.Value<int>("before"));
+            Assert.AreEqual(0, result.Value<int>("after"));
+            Assert.AreEqual(9, result.Value<int>("max"));
+        }
+
+        [TestCase("{\"command\":\"mp\",\"value\":10}")]
+        [TestCase("{\"command\":\"mp\",\"value\":-1}")]
+        [TestCase("{\"command\":\"mp\"}")]
+        public void Mp_OutsideZeroToMax_IsRejectedAndChangesNothing(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastMp);
+        }
+
+        [Test]
+        public void Give_DefaultsToOneAndReportsTheResolvedItem()
+        {
+            var result = Ok(Run("{\"command\":\"give\",\"item\":\"potion\"}"));
+
+            Assert.AreEqual(("potion", 1), _game.LastGive);
+            Assert.AreEqual("POTION", result.Value<string>("item"));
+            Assert.AreEqual(1, result.Value<int>("amount"));
+        }
+
+        [Test]
+        public void Give_PassesTheAmount()
+        {
+            Ok(Run("{\"command\":\"give\",\"item\":\"potion\",\"amount\":3}"));
+
+            Assert.AreEqual(("potion", 3), _game.LastGive);
+        }
+
+        [Test]
+        public void Give_GameRejection_BecomesAnError()
+        {
+            _game.GiveError = "unknown item \"nope\"";
+
+            StringAssert.Contains("unknown item", Error(Run("{\"command\":\"give\",\"item\":\"nope\"}")));
+        }
+
+        [TestCase("{\"command\":\"give\"}")]
+        [TestCase("{\"command\":\"give\",\"item\":\"\"}")]
+        [TestCase("{\"command\":\"give\",\"item\":5}")]
+        [TestCase("{\"command\":\"give\",\"item\":\"potion\",\"amount\":0}")]
+        [TestCase("{\"command\":\"give\",\"item\":\"potion\",\"amount\":21}")]
+        [TestCase("{\"command\":\"give\",\"item\":\"potion\",\"amount\":1.5}")]
+        public void Give_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastGive);
+        }
+
+        [Test]
+        public void Take_RemovesByNameAndReportsTheResolvedItem()
+        {
+            var result = Ok(Run("{\"command\":\"take\",\"item\":\"potion\",\"amount\":2}"));
+
+            Assert.AreEqual(("potion", 2), _game.LastTake);
+            Assert.AreEqual("POTION", result.Value<string>("item"));
+            Assert.AreEqual(2, result.Value<int>("amount"));
+        }
+
+        [Test]
+        public void Take_GameRejection_BecomesAnError()
+        {
+            _game.TakeError = "the bag holds 0 of potion";
+
+            StringAssert.Contains("holds 0", Error(Run("{\"command\":\"take\",\"item\":\"potion\"}")));
+        }
+
+        [TestCase("{\"command\":\"take\"}")]
+        [TestCase("{\"command\":\"take\",\"item\":\"potion\",\"amount\":0}")]
+        [TestCase("{\"command\":\"take\",\"item\":\"potion\",\"amount\":21}")]
+        public void Take_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastTake);
+        }
+
+        [Test]
+        public void Spawn_DefaultsToLevelOneNearThePlayer()
+        {
+            var result = Ok(Run("{\"command\":\"spawn\",\"species\":\"kewne\"}"));
+
+            Assert.AreEqual(("kewne", 1, ((int, int)?)null), _game.LastSpawn);
+            Assert.AreEqual("KEWNE", result.Value<string>("species"));
+            Assert.AreEqual(6, result["cell"][0].Value<int>());
+        }
+
+        [Test]
+        public void Spawn_PassesLevelAndCell()
+        {
+            var result = Ok(Run("{\"command\":\"spawn\",\"species\":\"kewne\",\"level\":9,\"cell\":[4,8]}"));
+
+            Assert.AreEqual(("kewne", 9, ((int, int)?)(4, 8)), _game.LastSpawn);
+            Assert.AreEqual(4, result["cell"][0].Value<int>());
+            Assert.AreEqual(8, result["cell"][1].Value<int>());
+        }
+
+        [Test]
+        public void Spawn_GameRejection_BecomesAnError()
+        {
+            _game.SpawnError = "unknown species \"nope\"";
+
+            StringAssert.Contains("unknown species", Error(Run("{\"command\":\"spawn\",\"species\":\"nope\"}")));
+        }
+
+        [TestCase("{\"command\":\"spawn\"}")]
+        [TestCase("{\"command\":\"spawn\",\"species\":\"\"}")]
+        [TestCase("{\"command\":\"spawn\",\"species\":\"kewne\",\"level\":0}")]
+        [TestCase("{\"command\":\"spawn\",\"species\":\"kewne\",\"level\":100}")]
+        [TestCase("{\"command\":\"spawn\",\"species\":\"kewne\",\"cell\":[1]}")]
+        [TestCase("{\"command\":\"spawn\",\"species\":\"kewne\",\"cell\":[1,\"a\"]}")]
+        public void Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastSpawn);
+        }
+
+        [Test]
+        public void Kill_DefaultsToTheNearestEnemy()
+        {
+            var result = Ok(Run("{\"command\":\"kill\"}"));
+
+            Assert.AreEqual(false, _game.LastKillAll);
+            Assert.AreEqual(1, result.Value<int>("killed"));
+        }
+
+        [Test]
+        public void Kill_AllKillsEveryEnemy()
+        {
+            _game.KilledCount = 4;
+
+            var result = Ok(Run("{\"command\":\"kill\",\"all\":true}"));
+
+            Assert.AreEqual(true, _game.LastKillAll);
+            Assert.AreEqual(4, result.Value<int>("killed"));
+        }
+
+        [Test]
+        public void Kill_GameRejection_BecomesAnError()
+        {
+            _game.KillError = "no enemies on this floor";
+
+            StringAssert.Contains("no enemies", Error(Run("{\"command\":\"kill\"}")));
+        }
+
+        [Test]
+        public void Kill_NonBooleanAll_IsRejectedWithoutTouchingTheGame()
+        {
+            Assert.IsNotEmpty(Error(Run("{\"command\":\"kill\",\"all\":\"yes\"}")));
+            Assert.IsNull(_game.LastKillAll);
+        }
+
+        [Test]
+        public void Seed_SetsTheSeedAndEchoesIt()
+        {
+            var result = Ok(Run("{\"command\":\"seed\",\"seed\":173}"));
+
+            Assert.AreEqual(173, _game.LastSeed);
+            Assert.AreEqual(173, result.Value<int>("seed"));
+        }
+
+        [Test]
+        public void Seed_GameRejection_BecomesAnError()
+        {
+            _game.SeedError = "no tower run is active";
+
+            StringAssert.Contains("no tower run", Error(Run("{\"command\":\"seed\",\"seed\":5}")));
+            Assert.IsNull(_game.LastSeed);
+        }
+
+        [TestCase("{\"command\":\"seed\"}")]
+        [TestCase("{\"command\":\"seed\",\"seed\":0}")]
+        [TestCase("{\"command\":\"seed\",\"seed\":-4}")]
+        [TestCase("{\"command\":\"seed\",\"seed\":1.5}")]
+        [TestCase("{\"command\":\"seed\",\"seed\":\"x\"}")]
+        public void Seed_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastSeed);
+        }
+
+        [Test]
+        public void Commands_WithoutAGame_AreRefused()
+        {
+            HarnessGameLocator.Provider = () => null;
+
+            foreach (var json in new[]
+            {
+                "{\"command\":\"floor\",\"floor\":2}", "{\"command\":\"hp\",\"value\":5}", "{\"command\":\"mp\",\"value\":1}",
+                "{\"command\":\"give\",\"item\":\"potion\"}", "{\"command\":\"take\",\"item\":\"potion\"}",
+                "{\"command\":\"spawn\",\"species\":\"kewne\"}", "{\"command\":\"kill\"}", "{\"command\":\"seed\",\"seed\":5}",
+            })
+                StringAssert.Contains("no game controller", Error(Run(json)));
+        }
+    }
+
+    public class HarnessRulesTests
+    {
+        private static readonly string[] Names = { "Potion", "Poison Herb", "Pita Fruit", "Wooden Sword" };
+
+        [Test]
+        public void ResolveName_ExactMatchIgnoresCase()
+        {
+            Assert.IsNull(HarnessRules.ResolveName("potion", Names, out var match));
+            Assert.AreEqual("Potion", match);
+        }
+
+        [Test]
+        public void ResolveName_UniquePrefixResolves()
+        {
+            Assert.IsNull(HarnessRules.ResolveName("wood", Names, out var match));
+            Assert.AreEqual("Wooden Sword", match);
+        }
+
+        [Test]
+        public void ResolveName_ExactBeatsALongerPrefixMatch()
+        {
+            Assert.IsNull(HarnessRules.ResolveName("potion", new[] { "Potion", "Potion Plus" }, out var match));
+            Assert.AreEqual("Potion", match);
+        }
+
+        [Test]
+        public void ResolveName_AmbiguousPrefixListsTheCandidates()
+        {
+            var error = HarnessRules.ResolveName("po", Names, out var match);
+
+            StringAssert.Contains("ambiguous", error);
+            StringAssert.Contains("Potion", error);
+            StringAssert.Contains("Poison Herb", error);
+            Assert.IsNull(match);
+        }
+
+        [Test]
+        public void ResolveName_UnknownIsRefused()
+        {
+            var error = HarnessRules.ResolveName("zzz", Names, out var match);
+
+            StringAssert.Contains("unknown", error);
+            Assert.IsNull(match);
+        }
+
+        [Test]
+        public void CheckRange_AcceptsTheBoundsAndRefusesOutside()
+        {
+            Assert.IsNull(HarnessRules.CheckRange("hp", 1, 1, 30));
+            Assert.IsNull(HarnessRules.CheckRange("hp", 30, 1, 30));
+            StringAssert.Contains("hp must be 1..30", HarnessRules.CheckRange("hp", 0, 1, 30));
+            StringAssert.Contains("hp must be 1..30", HarnessRules.CheckRange("hp", 31, 1, 30));
+        }
+    }
+}
+#endif

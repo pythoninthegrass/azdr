@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 03:22:09Z" end-time="2026-12-08 03:22:09Z" duration="0.0827408">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="404" result="Passed" start-time="2026-12-08 03:22:09Z" end-time="2026-12-08 03:22:09Z" duration="0.082741" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1486" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="287" result="Passed" start-time="2026-12-08 03:22:09Z" end-time="2026-12-08 03:22:09Z" duration="0.077980" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34922" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1489" name="AzureDreams" fullname="AzureDreams" runstate="Runnable" testcasecount="190" result="Passed" start-time="2026-12-08 03:22:09Z" end-time="2026-12-08 03:22:09Z" duration="0.076068" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1490" name="Reimagined" fullname="AzureDreams.Reimagined" runstate="Runnable" testcasecount="190" result="Passed" start-time="2026-12-08 03:22:09Z" end-time="2026-12-08 03:22:09Z" duration="0.075093" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1491" name="EditorTests" fullname="AzureDreams.Reimagined.EditorTests" runstate="Runnable" testcasecount="190" result="Passed" start-time="2026-12-08 03:22:09Z" end-time="2026-12-08 03:22:09Z" duration="0.073732" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1406" name="TowerFloorManagerTests" fullname="AzureDreams.Reimagined.EditorTests.TowerFloorManagerTests" classname="AzureDreams.Reimagined.EditorTests.TowerFloorManagerTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-08 03:22:09Z" end-time="2026-12-08 03:22:09Z" duration="0.071912" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1413" name="Generate_FromReseededRunRng_ReproducesTheFloor" fullname="AzureDreams.Reimagined.EditorTests.TowerFloorManagerTests.Generate_FromReseededRunRng_ReproducesTheFloor" methodname="Generate_FromReseededRunRng_ReproducesTheFloor" classname="AzureDreams.Reimagined.EditorTests.TowerFloorManagerTests" runstate="Runnable" seed="1502613390" result="Passed" start-time="2026-12-08 03:22:09Z" end-time="2026-12-08 03:22:09Z" duration="0.062266" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

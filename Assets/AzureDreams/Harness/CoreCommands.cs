@@ -18,6 +18,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("resume", _ => SetFrozen(false));
             DevHarness.Register("coordinates", Coordinates);
             DevHarness.Register("console", Console);
+            TowerCommands.Register();
         }
 
         public static JToken GameState()
@@ -47,13 +48,13 @@ namespace AzureDreams.Harness
             var game = HarnessGameLocator.Require();
             if (hasCell)
             {
-                var cell = Numbers(command.Args["cell"], "cell", integersOnly: true);
+                var cell = HarnessArgs.Numbers(command.Args["cell"], command.Name, "cell", integersOnly: true);
                 var error = game.TeleportCell((int)cell[0], (int)cell[1]);
                 if (error != null) throw new InvalidOperationException(error);
                 return new JObject { ["teleported"] = true, ["cell"] = new JArray((int)cell[0], (int)cell[1]) };
             }
 
-            var position = Numbers(command.Args["position"], "position", integersOnly: false);
+            var position = HarnessArgs.Numbers(command.Args["position"], command.Name, "position", integersOnly: false);
             var failure = game.TeleportPosition((float)position[0], (float)position[1]);
             if (failure != null) throw new InvalidOperationException(failure);
             return new JObject { ["teleported"] = true, ["position"] = new JArray((float)position[0], (float)position[1]) };
@@ -88,14 +89,6 @@ namespace AzureDreams.Harness
             var line = command.Args["line"];
             if (line == null || line.Type != JTokenType.String) throw new ArgumentException("console needs a string \"line\"");
             return new JObject { ["lines"] = new JArray(HarnessConsole.Run(line.Value<string>()).Cast<object>().ToArray()) };
-        }
-
-        private static double[] Numbers(JToken token, string name, bool integersOnly)
-        {
-            var allowed = integersOnly ? new[] { JTokenType.Integer } : new[] { JTokenType.Integer, JTokenType.Float };
-            if (!(token is JArray array) || array.Count != 2 || array.Any(item => !allowed.Contains(item.Type)))
-                throw new ArgumentException($"teleport: \"{name}\" must be an array of two {(integersOnly ? "integers" : "numbers")}");
-            return array.Select(item => item.Value<double>()).ToArray();
         }
     }
 }

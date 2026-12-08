@@ -1,0 +1,94 @@
+#if AZDR_HARNESS
+using System;
+using AzureDreamsReimagined;
+using Newtonsoft.Json.Linq;
+
+namespace AzureDreams.Harness
+{
+    // The tower commands: floor, hp, mp, give, take, spawn, kill and seed; the game refuses them outside a tower run.
+    public static class TowerCommands
+    {
+        private const int MaxAmount = 20;
+        private const int MaxLevel = 99;
+
+        public static void Register()
+        {
+            DevHarness.Register("floor", Floor);
+            DevHarness.Register("hp", command => SetVital(command, "hp", 1, s => s.Hp, s => s.MaxHp, (game, value) => game.SetHp(value)));
+            DevHarness.Register("mp", command => SetVital(command, "mp", 0, s => s.Mp, s => s.MaxMp, (game, value) => game.SetMp(value)));
+            DevHarness.Register("give", command => Item(command, (IHarnessGame game, string name, int amount, out string item) => game.GiveItem(name, amount, out item)));
+            DevHarness.Register("take", command => Item(command, (IHarnessGame game, string name, int amount, out string item) => game.TakeItem(name, amount, out item)));
+            DevHarness.Register("spawn", Spawn);
+            DevHarness.Register("kill", Kill);
+            DevHarness.Register("seed", Seed);
+        }
+
+        private delegate string ItemCall(IHarnessGame game, string name, int amount, out string item);
+
+        private static JObject Floor(HarnessCommand command)
+        {
+            var floor = HarnessArgs.RequiredInt(command, "floor");
+            if (floor < 1) throw new ArgumentException("floor must be 1 or higher");
+            var game = HarnessGameLocator.Require();
+            var before = game.Snapshot().Floor;
+            Refuse(game.SetFloor(floor));
+            return new JObject { ["before"] = before, ["after"] = game.Snapshot().Floor };
+        }
+
+        private static JObject SetVital(HarnessCommand command, string name, int min, Func<HarnessGameState, int> current, Func<HarnessGameState, int> max, Func<IHarnessGame, int, string> apply)
+        {
+            var value = HarnessArgs.RequiredInt(command, "value");
+            var game = HarnessGameLocator.Require();
+            var before = game.Snapshot();
+            Refuse(HarnessRules.CheckRange(name, value, min, max(before)));
+            Refuse(apply(game, value));
+            return new JObject { ["before"] = current(before), ["after"] = current(game.Snapshot()), ["max"] = max(before) };
+        }
+
+        private static JObject Item(HarnessCommand command, ItemCall call)
+        {
+            var name = HarnessArgs.RequiredString(command, "item");
+            var amount = HarnessArgs.OptionalInt(command, "amount") ?? 1;
+            Refuse(HarnessRules.CheckRange("amount", amount, 1, MaxAmount));
+            Refuse(call(HarnessGameLocator.Require(), name, amount, out var item));
+            return new JObject { ["item"] = item, ["amount"] = amount };
+        }
+
+        private static JObject Spawn(HarnessCommand command)
+        {
+            var species = HarnessArgs.RequiredString(command, "species");
+            var level = HarnessArgs.OptionalInt(command, "level") ?? 1;
+            Refuse(HarnessRules.CheckRange("level", level, 1, MaxLevel));
+            (int x, int y)? near = null;
+            if (command.Args["cell"] != null)
+            {
+                var cell = HarnessArgs.Numbers(command.Args["cell"], command.Name, "cell", integersOnly: true);
+                near = ((int)cell[0], (int)cell[1]);
+            }
+
+            Refuse(HarnessGameLocator.Require().SpawnMonster(species, level, near, out var spawned, out var cellX, out var cellY));
+            return new JObject { ["species"] = spawned, ["level"] = level, ["cell"] = new JArray(cellX, cellY) };
+        }
+
+        private static JObject Kill(HarnessCommand command)
+        {
+            var all = HarnessArgs.OptionalBool(command, "all");
+            Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
+            return new JObject { ["killed"] = killed };
+        }
+
+        private static JObject Seed(HarnessCommand command)
+        {
+            var seed = HarnessArgs.RequiredInt(command, "seed");
+            if (seed < 1) throw new ArgumentException("seed must be 1 or higher");
+            Refuse(HarnessGameLocator.Require().SetSeed(seed));
+            return new JObject { ["seed"] = seed, ["appliesTo"] = "the next floor built" };
+        }
+
+        private static void Refuse(string error)
+        {
+            if (error != null) throw new InvalidOperationException(error);
+        }
+    }
+}
+#endif

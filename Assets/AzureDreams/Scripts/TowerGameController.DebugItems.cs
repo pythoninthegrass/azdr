@@ -30,12 +30,7 @@ namespace AzureDreamsReimagined
                 !_player || _turnBusy || _inventoryOpen || _inventoryMenu != InventoryMenu.Closed ||
                 _towerRun?.CurrentState != TowerRunManager.State.InTower) return false;
             _debugMonsters.Clear();
-            var species = GetEggCatalog()?.species;
-            if (species != null)
-                foreach (var entry in species)
-                    _debugMonsters.Add(((MonsterSpecies)entry.id, entry.name));
-            if (!_debugMonsters.Exists(entry => entry.species == BeldoBossSpecies))
-                _debugMonsters.Add((BeldoBossSpecies, "Beldo"));
+            _debugMonsters.AddRange(DebugMonsterCatalog());
             _debugMonsters.Sort((a, b) => string.Compare(a.label, b.label, System.StringComparison.OrdinalIgnoreCase));
             _debugMonsterSelection = 0;
             _debugMonsterScroll = Vector2.zero;
@@ -43,6 +38,30 @@ namespace AzureDreamsReimagined
             _debugMonsterFeedback = null;
             _debugMonsterPickerOpen = true;
             return true;
+        }
+
+        private List<(MonsterSpecies species, string label)> DebugMonsterCatalog()
+        {
+            var monsters = new List<(MonsterSpecies species, string label)>();
+            var species = GetEggCatalog()?.species;
+            if (species != null)
+                foreach (var entry in species)
+                    monsters.Add(((MonsterSpecies)entry.id, entry.name));
+            if (!monsters.Exists(entry => entry.species == BeldoBossSpecies))
+                monsters.Add((BeldoBossSpecies, "Beldo"));
+            return monsters;
+        }
+
+        private List<(byte kind, byte id, string label)> DebugItemCatalog(bool english)
+        {
+            var items = new List<(byte kind, byte id, string label)>();
+            foreach (var entry in InventoryText.Entries)
+                items.Add(((byte)entry.kind, (byte)entry.id, english ? entry.en : T(entry.en, entry.ptBr)));
+            var species = GetEggCatalog()?.species;
+            if (species != null)
+                foreach (var entry in species)
+                    items.Add((MonsterEgg.Kind, (byte)entry.id, english ? $"{entry.name} Egg" : T($"{entry.name} Egg", $"Ovo de {entry.name}")));
+            return items;
         }
 
         private void HandleDebugMonsterPickerInput()
@@ -105,11 +124,17 @@ namespace AzureDreamsReimagined
             !_npcCells.Contains(cell) && (_towerFloorLayout == null || _towerFloorLayout.IsWalkable(cell.x, cell.y)) &&
             !BellCellOccupied(cell) && (!_beldoVision || cell != _beldoVisionCell);
 
-        private bool TryFindDebugMonsterCell(out Vector2Int destination)
+        private bool DebugMonsterCellFree(Vector2Int cell) => cell != _stairCell &&
+            (_towerFloorLayout == null || cell != _towerFloorLayout.StairsDownCell) &&
+            !_itemMarkers.ContainsKey(cell) && _towerItemTraps?.GetItemAt(cell) == null &&
+            TrapAt(cell) == null && !IsSacredTile(cell);
+
+        private bool TryFindDebugMonsterCell(out Vector2Int destination, Vector2Int? from = null)
         {
-            var visited = new HashSet<Vector2Int> { _playerCell };
+            var start = from ?? _playerCell;
+            var visited = new HashSet<Vector2Int> { start };
             var queue = new Queue<Vector2Int>();
-            queue.Enqueue(_playerCell);
+            queue.Enqueue(start);
             while (queue.Count > 0)
             {
                 var origin = queue.Dequeue();
@@ -122,9 +147,7 @@ namespace AzureDreamsReimagined
                     if (x != 0 && y != 0 && (!DebugMonsterCellOpen(origin + new Vector2Int(x, 0)) ||
                         !DebugMonsterCellOpen(origin + new Vector2Int(0, y)))) continue;
                     visited.Add(cell);
-                    if (cell != _stairCell && (_towerFloorLayout == null || cell != _towerFloorLayout.StairsDownCell) &&
-                        !_itemMarkers.ContainsKey(cell) && _towerItemTraps?.GetItemAt(cell) == null &&
-                        TrapAt(cell) == null && !IsSacredTile(cell))
+                    if (DebugMonsterCellFree(cell))
                     {
                         destination = cell;
                         return true;
@@ -248,12 +271,7 @@ namespace AzureDreamsReimagined
                 (_townFlow && _townFlow.State.Current != TownGameState.State.TownIdle))) return false;
 
             _debugItems.Clear();
-            foreach (var entry in InventoryText.Entries)
-                _debugItems.Add(((byte)entry.kind, (byte)entry.id, T(entry.en, entry.ptBr)));
-            var species = GetEggCatalog()?.species;
-            if (species != null)
-                foreach (var entry in species)
-                    _debugItems.Add((MonsterEgg.Kind, (byte)entry.id, T($"{entry.name} Egg", $"Ovo de {entry.name}")));
+            _debugItems.AddRange(DebugItemCatalog(english: false));
 
             if (_debugItems.Count == 0)
             {
@@ -340,9 +358,8 @@ namespace AzureDreamsReimagined
             if (clicked >= 0) SpawnDebugItem(clicked);
         }
 
-        private void SpawnDebugItem(int index)
+        private AzureDreams.Core.DungeonItemEntry BuildDebugItem(byte kind, byte id)
         {
-            var (kind, id, _) = _debugItems[index];
             var item = kind == MonsterEgg.Kind
                 ? MonsterEgg.Create(id, identified: true)
                 : ItemSystem.CreateFloorItem(id, kind, kind == ItemSystem.Kind.Ball ? (sbyte)5 : (sbyte)0);
@@ -350,6 +367,13 @@ namespace AzureDreamsReimagined
                 item = TowerItemTrapManager.CreateTowerEquipment(kind, id, Random.Range(0, 1024));
             else if (kind == ItemSystem.Kind.Sword && id == DarkSword)
                 item.Flags |= Inventory.CursedEquipmentFlag;
+            return item;
+        }
+
+        private void SpawnDebugItem(int index)
+        {
+            var (kind, id, _) = _debugItems[index];
+            var item = BuildDebugItem(kind, id);
 
             // Reuse normal discard placement: a debug item must still be
             // creatable when Koh is standing on another dropped item.

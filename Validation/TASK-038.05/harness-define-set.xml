@@ -1,0 +1,783 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="117" result="Passed" total="117" passed="117" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:59Z" duration="0.0968602">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="403" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:59Z" duration="0.096860" total="117" passed="117" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1137" name="AzureDreams.Harness.Tests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Harness.Tests.dll" runstate="Runnable" testcasecount="117" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:59Z" duration="0.085060" total="117" passed="117" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5573" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1138" name="AzureDreams" fullname="AzureDreams" runstate="Runnable" testcasecount="117" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:59Z" duration="0.084769" total="117" passed="117" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1139" name="Harness" fullname="AzureDreams.Harness" runstate="Runnable" testcasecount="117" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:59Z" duration="0.084424" total="117" passed="117" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1140" name="Tests" fullname="AzureDreams.Harness.Tests" runstate="Runnable" testcasecount="117" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:59Z" duration="0.081900" total="117" passed="117" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1002" name="CoreCommandsTests" fullname="AzureDreams.Harness.Tests.CoreCommandsTests" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:59Z" duration="0.049043" total="31" passed="31" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1028" name="Console_DuplicateVerb_Throws" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Console_DuplicateVerb_Throws" methodname="Console_DuplicateVerb_Throws" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1832884594" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.006021" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="Console_Help_ListsTheBuiltInVerbs" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Console_Help_ListsTheBuiltInVerbs" methodname="Console_Help_ListsTheBuiltInVerbs" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="814848073" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.009272" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="Console_RunsARegisteredVerbWithItsArguments" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Console_RunsARegisteredVerbWithItsArguments" methodname="Console_RunsARegisteredVerbWithItsArguments" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="902757983" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.000868" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="Console_UnknownEmptyAndThrowingVerbs_AreErrors" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Console_UnknownEmptyAndThrowingVerbs_AreErrors" methodname="Console_UnknownEmptyAndThrowingVerbs_AreErrors" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="312406457" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.001576" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="Coordinates_NonBooleanOn_IsRejected" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Coordinates_NonBooleanOn_IsRejected" methodname="Coordinates_NonBooleanOn_IsRejected" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1386171956" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.000172" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="Coordinates_OnOffAndToggle" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Coordinates_OnOffAndToggle" methodname="Coordinates_OnOffAndToggle" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1475711468" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.000377" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="FreezeAndResume_ToggleTheFlagAndReportIt" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.FreezeAndResume_ToggleTheFlagAndReportIt" methodname="FreezeAndResume_ToggleTheFlagAndReportIt" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="499188268" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.000280" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1022" name="GameCommands_WithoutAGame_FailReadably" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.GameCommands_WithoutAGame_FailReadably" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.011345" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1018" name="GameCommands_WithoutAGame_FailReadably(&quot;teleport&quot;,&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1,1]}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.GameCommands_WithoutAGame_FailReadably(&quot;teleport&quot;,&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1,1]}&quot;)" methodname="GameCommands_WithoutAGame_FailReadably" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="172912809" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.001336" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1019" name="GameCommands_WithoutAGame_FailReadably(&quot;invulnerable&quot;,&quot;{\&quot;command\&quot;:\&quot;invulnerable\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.GameCommands_WithoutAGame_FailReadably(&quot;invulnerable&quot;,&quot;{\&quot;command\&quot;:\&quot;invulnerable\&quot;}&quot;)" methodname="GameCommands_WithoutAGame_FailReadably" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="978029289" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.000225" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="GameCommands_WithoutAGame_FailReadably(&quot;freeze&quot;,&quot;{\&quot;command\&quot;:\&quot;freeze\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.GameCommands_WithoutAGame_FailReadably(&quot;freeze&quot;,&quot;{\&quot;command\&quot;:\&quot;freeze\&quot;}&quot;)" methodname="GameCommands_WithoutAGame_FailReadably" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1589995230" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.000075" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1021" name="GameCommands_WithoutAGame_FailReadably(&quot;coordinates&quot;,&quot;{\&quot;command\&quot;:\&quot;coordinates\&quot;,\&quot;on\&quot;:true}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.GameCommands_WithoutAGame_FailReadably(&quot;coordinates&quot;,&quot;{\&quot;command\&quot;:\&quot;coordinates\&quot;,\&quot;on\&quot;:true}&quot;)" methodname="GameCommands_WithoutAGame_FailReadably" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="348367726" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:58Z" duration="0.000071" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1014" name="InvulnerableAndVulnerable_ToggleTheFlagAndReportIt" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.InvulnerableAndVulnerable_ToggleTheFlagAndReportIt" methodname="InvulnerableAndVulnerable_ToggleTheFlagAndReportIt" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="600197842" result="Passed" start-time="2026-12-08 03:15:58Z" end-time="2026-12-08 03:15:59Z" duration="0.000946" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1023" name="State_ReportsGameVitalsPositionAndMode" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.State_ReportsGameVitalsPositionAndMode" methodname="State_ReportsGameVitalsPositionAndMode" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1280367011" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001367" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="State_WithoutAGame_StillAnswersWithNullGame" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.State_WithoutAGame_StillAnswersWithNullGame" methodname="State_WithoutAGame_StillAnswersWithNullGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1135127805" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000772" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1013" name="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.002354" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1006" name="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;}&quot;)" methodname="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="852277571" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000408" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1,2],\&quot;position\&quot;:[1,2]}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1,2],\&quot;position\&quot;:[1,2]}&quot;)" methodname="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1384991017" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000121" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1]}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1]}&quot;)" methodname="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1841822678" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000326" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1,\&quot;a\&quot;]}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1,\&quot;a\&quot;]}&quot;)" methodname="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="894567478" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000304" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1.5,2]}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;cell\&quot;:[1.5,2]}&quot;)" methodname="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="618294306" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000113" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;position\&quot;:[1]}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;position\&quot;:[1]}&quot;)" methodname="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1985354918" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000084" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;position\&quot;:\&quot;x\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;teleport\&quot;,\&quot;position\&quot;:\&quot;x\&quot;}&quot;)" methodname="Teleport_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="242908999" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000076" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1003" name="Teleport_Cell_CallsTheGameAndEchoesTheTarget" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_Cell_CallsTheGameAndEchoesTheTarget" methodname="Teleport_Cell_CallsTheGameAndEchoesTheTarget" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="684884633" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001015" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="Teleport_GameRejection_BecomesAnError" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_GameRejection_BecomesAnError" methodname="Teleport_GameRejection_BecomesAnError" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="181287391" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000099" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="Teleport_Position_CallsTheGameWithWorldXz" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.Teleport_Position_CallsTheGameWithWorldXz" methodname="Teleport_Position_CallsTheGameWithWorldXz" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1473929404" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000802" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="TeleportRules_RejectABlockedCell" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.TeleportRules_RejectABlockedCell" methodname="TeleportRules_RejectABlockedCell" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1954955234" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000144" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1035" name="TeleportRules_RejectCellsOutsideTheInnerGrid" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.TeleportRules_RejectCellsOutsideTheInnerGrid" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.004300" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1029" name="TeleportRules_RejectCellsOutsideTheInnerGrid(5,5,12,null)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.TeleportRules_RejectCellsOutsideTheInnerGrid(5,5,12,null)" methodname="TeleportRules_RejectCellsOutsideTheInnerGrid" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1321738817" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.003063" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1030" name="TeleportRules_RejectCellsOutsideTheInnerGrid(0,5,12,&quot;out of bounds&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.TeleportRules_RejectCellsOutsideTheInnerGrid(0,5,12,&quot;out of bounds&quot;)" methodname="TeleportRules_RejectCellsOutsideTheInnerGrid" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="2063336419" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000062" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1031" name="TeleportRules_RejectCellsOutsideTheInnerGrid(5,11,12,&quot;out of bounds&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.TeleportRules_RejectCellsOutsideTheInnerGrid(5,11,12,&quot;out of bounds&quot;)" methodname="TeleportRules_RejectCellsOutsideTheInnerGrid" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="1439343003" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000049" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1032" name="TeleportRules_RejectCellsOutsideTheInnerGrid(11,5,12,&quot;out of bounds&quot;)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.TeleportRules_RejectCellsOutsideTheInnerGrid(11,5,12,&quot;out of bounds&quot;)" methodname="TeleportRules_RejectCellsOutsideTheInnerGrid" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="143913399" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000046" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1033" name="TeleportRules_RejectCellsOutsideTheInnerGrid(1,1,12,null)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.TeleportRules_RejectCellsOutsideTheInnerGrid(1,1,12,null)" methodname="TeleportRules_RejectCellsOutsideTheInnerGrid" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="851177171" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000042" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1034" name="TeleportRules_RejectCellsOutsideTheInnerGrid(10,10,12,null)" fullname="AzureDreams.Harness.Tests.CoreCommandsTests.TeleportRules_RejectCellsOutsideTheInnerGrid(10,10,12,null)" methodname="TeleportRules_RejectCellsOutsideTheInnerGrid" classname="AzureDreams.Harness.Tests.CoreCommandsTests" runstate="Runnable" seed="133766568" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000042" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1037" name="DevHarnessTests" fullname="AzureDreams.Harness.Tests.DevHarnessTests" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.009980" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1058" name="HarnessResult_ToJson_HasStableShape" fullname="AzureDreams.Harness.Tests.DevHarnessTests.HarnessResult_ToJson_HasStableShape" methodname="HarnessResult_ToJson_HasStableShape" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="2118581047" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.002970" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1061" name="HarnessTypes_ExistOnlyBecauseTheDefineIsSet" fullname="AzureDreams.Harness.Tests.DevHarnessTests.HarnessTypes_ExistOnlyBecauseTheDefineIsSet" methodname="HarnessTypes_ExistOnlyBecauseTheDefineIsSet" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="370093760" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000256" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1059" name="Ping_IsRegisteredAndReplies" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Ping_IsRegisteredAndReplies" methodname="Ping_IsRegisteredAndReplies" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="221772008" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000167" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="Register_DuplicateName_Throws" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Register_DuplicateName_Throws" methodname="Register_DuplicateName_Throws" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="191850102" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="Run_HandlerReturningNull_IsSuccessWithNullResult" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_HandlerReturningNull_IsSuccessWithNullResult" methodname="Run_HandlerReturningNull_IsSuccessWithNullResult" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1689453389" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000112" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1052" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.002183" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1047" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;{not json&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;{not json&quot;)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="641604263" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001017" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1048" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;&quot;)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1744408539" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000109" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1049" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(null)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(null)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="2037972379" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000056" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1050" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;[1,2]&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;[1,2]&quot;)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1420101898" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000232" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1051" name="Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;{}&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_MalformedJson_ReturnsFailureAndDoesNotThrow(&quot;{}&quot;)" methodname="Run_MalformedJson_ReturnsFailureAndDoesNotThrow" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="241878702" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000108" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1055" name="Run_RegisteredHandler_ReceivesArgsAndItsResultIsReturned" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_RegisteredHandler_ReceivesArgsAndItsResultIsReturned" methodname="Run_RegisteredHandler_ReceivesArgsAndItsResultIsReturned" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="2091727504" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000331" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="Run_ThrowingHandler_IsCaughtAndReported" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_ThrowingHandler_IsCaughtAndReported" methodname="Run_ThrowingHandler_IsCaughtAndReported" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="444840733" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000349" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1053" name="Run_UnknownCommand_ReturnsFailureNamingTheCommand" fullname="AzureDreams.Harness.Tests.DevHarnessTests.Run_UnknownCommand_ReturnsFailureNamingTheCommand" methodname="Run_UnknownCommand_ReturnsFailureNamingTheCommand" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="733657787" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000100" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1060" name="State_ReportsSceneBuildInfoAndHarnessVersion" fullname="AzureDreams.Harness.Tests.DevHarnessTests.State_ReportsSceneBuildInfoAndHarnessVersion" methodname="State_ReportsSceneBuildInfoAndHarnessVersion" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="209850639" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000312" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1038" name="TryParse_ReadsNameAndArgs" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_ReadsNameAndArgs" methodname="TryParse_ReadsNameAndArgs" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1836121968" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000097" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1046" name="TryParse_RejectsBadInputWithReadableError" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001425" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1039" name="TryParse_RejectsBadInputWithReadableError(&quot;{not json&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;{not json&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1213189389" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000596" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1040" name="TryParse_RejectsBadInputWithReadableError(&quot;&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1829703291" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000048" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1041" name="TryParse_RejectsBadInputWithReadableError(&quot;[1,2]&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;[1,2]&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1769811439" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000042" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1042" name="TryParse_RejectsBadInputWithReadableError(&quot;42&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;42&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="72975294" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000041" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1043" name="TryParse_RejectsBadInputWithReadableError(&quot;{}&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;{}&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="544808948" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000034" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1044" name="TryParse_RejectsBadInputWithReadableError(&quot;{\&quot;command\&quot;:\&quot;\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;{\&quot;command\&quot;:\&quot;\&quot;}&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="357789776" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000033" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1045" name="TryParse_RejectsBadInputWithReadableError(&quot;{\&quot;command\&quot;:7}&quot;)" fullname="AzureDreams.Harness.Tests.DevHarnessTests.TryParse_RejectsBadInputWithReadableError(&quot;{\&quot;command\&quot;:7}&quot;)" methodname="TryParse_RejectsBadInputWithReadableError" classname="AzureDreams.Harness.Tests.DevHarnessTests" runstate="Runnable" seed="1605484679" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1062" name="HarnessBridgeTests" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001906" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1068" name="ReadyFlagName_IsTheDocumentedGlobal" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.ReadyFlagName_IsTheDocumentedGlobal" methodname="ReadyFlagName_IsTheDocumentedGlobal" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1539377436" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000154" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1067" name="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000839" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1064" name="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(&quot;{bad&quot;)" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(&quot;{bad&quot;)" methodname="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1851864623" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000199" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1065" name="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(&quot;&quot;)" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(&quot;&quot;)" methodname="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1044776175" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000050" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1066" name="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(null)" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow(null)" methodname="Receive_BadInput_ReturnsFailureJsonAndDoesNotThrow" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1297571333" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000049" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1063" name="Receive_Ping_ReturnsOkJson" fullname="AzureDreams.Harness.Tests.HarnessBridgeTests.Receive_Ping_ReturnsOkJson" methodname="Receive_Ping_ReturnsOkJson" classname="AzureDreams.Harness.Tests.HarnessBridgeTests" runstate="Runnable" seed="1813401412" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000084" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1130" name="HarnessRulesTests" fullname="AzureDreams.Harness.Tests.HarnessRulesTests" classname="AzureDreams.Harness.Tests.HarnessRulesTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.002028" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1136" name="CheckRange_AcceptsTheBoundsAndRefusesOutside" fullname="AzureDreams.Harness.Tests.HarnessRulesTests.CheckRange_AcceptsTheBoundsAndRefusesOutside" methodname="CheckRange_AcceptsTheBoundsAndRefusesOutside" classname="AzureDreams.Harness.Tests.HarnessRulesTests" runstate="Runnable" seed="1393161873" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000102" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1134" name="ResolveName_AmbiguousPrefixListsTheCandidates" fullname="AzureDreams.Harness.Tests.HarnessRulesTests.ResolveName_AmbiguousPrefixListsTheCandidates" methodname="ResolveName_AmbiguousPrefixListsTheCandidates" classname="AzureDreams.Harness.Tests.HarnessRulesTests" runstate="Runnable" seed="1159080980" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000671" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1133" name="ResolveName_ExactBeatsALongerPrefixMatch" fullname="AzureDreams.Harness.Tests.HarnessRulesTests.ResolveName_ExactBeatsALongerPrefixMatch" methodname="ResolveName_ExactBeatsALongerPrefixMatch" classname="AzureDreams.Harness.Tests.HarnessRulesTests" runstate="Runnable" seed="475166162" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000063" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1131" name="ResolveName_ExactMatchIgnoresCase" fullname="AzureDreams.Harness.Tests.HarnessRulesTests.ResolveName_ExactMatchIgnoresCase" methodname="ResolveName_ExactMatchIgnoresCase" classname="AzureDreams.Harness.Tests.HarnessRulesTests" runstate="Runnable" seed="678953096" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000042" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1132" name="ResolveName_UniquePrefixResolves" fullname="AzureDreams.Harness.Tests.HarnessRulesTests.ResolveName_UniquePrefixResolves" methodname="ResolveName_UniquePrefixResolves" classname="AzureDreams.Harness.Tests.HarnessRulesTests" runstate="Runnable" seed="1380179065" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000111" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1135" name="ResolveName_UnknownIsRefused" fullname="AzureDreams.Harness.Tests.HarnessRulesTests.ResolveName_UnknownIsRefused" methodname="ResolveName_UnknownIsRefused" classname="AzureDreams.Harness.Tests.HarnessRulesTests" runstate="Runnable" seed="308994275" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000040" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1069" name="TowerCommandsTests" fullname="AzureDreams.Harness.Tests.TowerCommandsTests" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="53" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.017966" total="53" passed="53" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1129" name="Commands_WithoutAGame_AreRefused" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Commands_WithoutAGame_AreRefused" methodname="Commands_WithoutAGame_AreRefused" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="932810443" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001058" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1077" name="Floor_BadArguments_AreRejectedWithoutTouchingTheGame" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Floor_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001367" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1072" name="Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;}&quot;)" methodname="Floor_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="516651357" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000237" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1073" name="Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;,\&quot;floor\&quot;:0}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;,\&quot;floor\&quot;:0}&quot;)" methodname="Floor_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="631737406" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000080" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1074" name="Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;,\&quot;floor\&quot;:-3}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;,\&quot;floor\&quot;:-3}&quot;)" methodname="Floor_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="895043613" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000220" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1075" name="Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;,\&quot;floor\&quot;:2.5}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;,\&quot;floor\&quot;:2.5}&quot;)" methodname="Floor_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1573419858" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000101" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1076" name="Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;,\&quot;floor\&quot;:\&quot;7\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Floor_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;floor\&quot;,\&quot;floor\&quot;:\&quot;7\&quot;}&quot;)" methodname="Floor_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="340396327" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000079" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1071" name="Floor_GameRejection_BecomesAnErrorAndChangesNothing" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Floor_GameRejection_BecomesAnErrorAndChangesNothing" methodname="Floor_GameRejection_BecomesAnErrorAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="592489544" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000169" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="Floor_SetsTheFloorAndReportsBeforeAndAfter" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Floor_SetsTheFloorAndReportsBeforeAndAfter" methodname="Floor_SetsTheFloorAndReportsBeforeAndAfter" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="532161177" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000168" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1100" name="Give_BadArguments_AreRejectedWithoutTouchingTheGame" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001130" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1094" name="Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;}&quot;)" methodname="Give_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1674101701" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1095" name="Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:\&quot;\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:\&quot;\&quot;}&quot;)" methodname="Give_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1312427882" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000069" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1096" name="Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:5}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:5}&quot;)" methodname="Give_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1414879259" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000069" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1097" name="Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:0}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:0}&quot;)" methodname="Give_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1719444248" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000069" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1098" name="Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:21}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:21}&quot;)" methodname="Give_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1100110979" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000069" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1099" name="Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:1.5}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;give\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:1.5}&quot;)" methodname="Give_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="675613438" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000069" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1091" name="Give_DefaultsToOneAndReportsTheResolvedItem" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_DefaultsToOneAndReportsTheResolvedItem" methodname="Give_DefaultsToOneAndReportsTheResolvedItem" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="554025616" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000310" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="Give_GameRejection_BecomesAnError" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_GameRejection_BecomesAnError" methodname="Give_GameRejection_BecomesAnError" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="208082078" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000096" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1092" name="Give_PassesTheAmount" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Give_PassesTheAmount" methodname="Give_PassesTheAmount" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="730816408" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000123" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1085" name="Hp_GameRejection_BecomesAnError" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Hp_GameRejection_BecomesAnError" methodname="Hp_GameRejection_BecomesAnError" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1136993518" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000126" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1084" name="Hp_OutsideOneToMax_IsRejectedAndChangesNothing" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Hp_OutsideOneToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000878" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1079" name="Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;,\&quot;value\&quot;:0}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;,\&quot;value\&quot;:0}&quot;)" methodname="Hp_OutsideOneToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="802953600" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000094" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1080" name="Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;,\&quot;value\&quot;:31}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;,\&quot;value\&quot;:31}&quot;)" methodname="Hp_OutsideOneToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1111914041" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000076" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1081" name="Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;,\&quot;value\&quot;:-1}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;,\&quot;value\&quot;:-1}&quot;)" methodname="Hp_OutsideOneToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="522830436" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000067" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1082" name="Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;}&quot;)" methodname="Hp_OutsideOneToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="2110775112" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000065" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1083" name="Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;,\&quot;value\&quot;:1.5}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Hp_OutsideOneToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;hp\&quot;,\&quot;value\&quot;:1.5}&quot;)" methodname="Hp_OutsideOneToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="169401053" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000065" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1078" name="Hp_SetsTheValueAndReportsBeforeAndAfter" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Hp_SetsTheValueAndReportsBeforeAndAfter" methodname="Hp_SetsTheValueAndReportsBeforeAndAfter" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="930270020" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000261" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="Kill_AllKillsEveryEnemy" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Kill_AllKillsEveryEnemy" methodname="Kill_AllKillsEveryEnemy" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="530345105" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000300" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="Kill_DefaultsToTheNearestEnemy" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Kill_DefaultsToTheNearestEnemy" methodname="Kill_DefaultsToTheNearestEnemy" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1897383088" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1119" name="Kill_GameRejection_BecomesAnError" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Kill_GameRejection_BecomesAnError" methodname="Kill_GameRejection_BecomesAnError" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="387077802" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000086" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="Kill_NonBooleanAll_IsRejectedWithoutTouchingTheGame" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Kill_NonBooleanAll_IsRejectedWithoutTouchingTheGame" methodname="Kill_NonBooleanAll_IsRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1535735260" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000089" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="Mp_AcceptsZeroThroughMax" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Mp_AcceptsZeroThroughMax" methodname="Mp_AcceptsZeroThroughMax" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1166221953" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000171" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1090" name="Mp_OutsideZeroToMax_IsRejectedAndChangesNothing" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Mp_OutsideZeroToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000761" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1087" name="Mp_OutsideZeroToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;mp\&quot;,\&quot;value\&quot;:10}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Mp_OutsideZeroToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;mp\&quot;,\&quot;value\&quot;:10}&quot;)" methodname="Mp_OutsideZeroToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1762680034" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000112" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1088" name="Mp_OutsideZeroToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;mp\&quot;,\&quot;value\&quot;:-1}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Mp_OutsideZeroToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;mp\&quot;,\&quot;value\&quot;:-1}&quot;)" methodname="Mp_OutsideZeroToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="913674473" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000085" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1089" name="Mp_OutsideZeroToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;mp\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Mp_OutsideZeroToMax_IsRejectedAndChangesNothing(&quot;{\&quot;command\&quot;:\&quot;mp\&quot;}&quot;)" methodname="Mp_OutsideZeroToMax_IsRejectedAndChangesNothing" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="459873168" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000074" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1128" name="Seed_BadArguments_AreRejectedWithoutTouchingTheGame" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Seed_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001152" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1123" name="Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;}&quot;)" methodname="Seed_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1432415010" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000110" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1124" name="Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;,\&quot;seed\&quot;:0}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;,\&quot;seed\&quot;:0}&quot;)" methodname="Seed_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1445078588" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000081" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1125" name="Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;,\&quot;seed\&quot;:-4}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;,\&quot;seed\&quot;:-4}&quot;)" methodname="Seed_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="464000601" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000072" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1126" name="Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;,\&quot;seed\&quot;:1.5}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;,\&quot;seed\&quot;:1.5}&quot;)" methodname="Seed_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1144470504" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000079" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1127" name="Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;,\&quot;seed\&quot;:\&quot;x\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Seed_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;seed\&quot;,\&quot;seed\&quot;:\&quot;x\&quot;}&quot;)" methodname="Seed_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="588378616" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000072" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1122" name="Seed_GameRejection_BecomesAnError" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Seed_GameRejection_BecomesAnError" methodname="Seed_GameRejection_BecomesAnError" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1580281732" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000179" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="Seed_SetsTheSeedAndEchoesIt" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Seed_SetsTheSeedAndEchoesIt" methodname="Seed_SetsTheSeedAndEchoesIt" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="501729626" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000132" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1116" name="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.001499" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1110" name="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;}&quot;)" methodname="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1199746896" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000172" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1111" name="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;\&quot;}&quot;)" methodname="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="164237758" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1112" name="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;kewne\&quot;,\&quot;level\&quot;:0}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;kewne\&quot;,\&quot;level\&quot;:0}&quot;)" methodname="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1398612002" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000079" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1113" name="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;kewne\&quot;,\&quot;level\&quot;:100}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;kewne\&quot;,\&quot;level\&quot;:100}&quot;)" methodname="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="371410616" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000094" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1114" name="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;kewne\&quot;,\&quot;cell\&quot;:[1]}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;kewne\&quot;,\&quot;cell\&quot;:[1]}&quot;)" methodname="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1413389617" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1115" name="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;kewne\&quot;,\&quot;cell\&quot;:[1,\&quot;a\&quot;]}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;spawn\&quot;,\&quot;species\&quot;:\&quot;kewne\&quot;,\&quot;cell\&quot;:[1,\&quot;a\&quot;]}&quot;)" methodname="Spawn_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1141237581" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000082" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1107" name="Spawn_DefaultsToLevelOneNearThePlayer" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_DefaultsToLevelOneNearThePlayer" methodname="Spawn_DefaultsToLevelOneNearThePlayer" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="986317400" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.003412" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1109" name="Spawn_GameRejection_BecomesAnError" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_GameRejection_BecomesAnError" methodname="Spawn_GameRejection_BecomesAnError" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1779295098" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000101" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1108" name="Spawn_PassesLevelAndCell" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Spawn_PassesLevelAndCell" methodname="Spawn_PassesLevelAndCell" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="172195081" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000182" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1106" name="Take_BadArguments_AreRejectedWithoutTouchingTheGame" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Take_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000685" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1103" name="Take_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;take\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Take_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;take\&quot;}&quot;)" methodname="Take_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1079725609" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000113" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="Take_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;take\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:0}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Take_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;take\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:0}&quot;)" methodname="Take_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="617636191" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000097" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1105" name="Take_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;take\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:21}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Take_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;take\&quot;,\&quot;item\&quot;:\&quot;potion\&quot;,\&quot;amount\&quot;:21}&quot;)" methodname="Take_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1016740638" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000083" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1102" name="Take_GameRejection_BecomesAnError" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Take_GameRejection_BecomesAnError" methodname="Take_GameRejection_BecomesAnError" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1340504475" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000226" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="Take_RemovesByNameAndReportsTheResolvedItem" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.Take_RemovesByNameAndReportsTheResolvedItem" methodname="Take_RemovesByNameAndReportsTheResolvedItem" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="2128465258" result="Passed" start-time="2026-12-08 03:15:59Z" end-time="2026-12-08 03:15:59Z" duration="0.000167" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

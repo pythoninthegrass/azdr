@@ -1,9 +1,11 @@
 #if AZDR_HARNESS
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace AzureDreamsReimagined
 {
-    // Dev-harness access to the controller (TASK-038.04); compiled only with AZDR_HARNESS.
+    // Dev-harness access to the controller (TASK-038.04, TASK-038.05); compiled only with AZDR_HARNESS.
     public sealed partial class TowerGameController : IHarnessGame
     {
         private bool _harnessFrozen;
@@ -62,6 +64,146 @@ namespace AzureDreamsReimagined
             _player.transform.position = target;
             _playerCell = new Vector2Int(Mathf.RoundToInt(x), Mathf.RoundToInt(z));
             UpdateCameraFollow(snap: true);
+            return null;
+        }
+
+        // Null when a tower run is live and idle, otherwise why the tower commands refuse.
+        private string HarnessTowerGuard()
+        {
+            if (_area != Area.Tower) return $"this command needs the tower; the area is {_area}";
+            if (!_player || _towerRun?.CurrentState != TowerRunManager.State.InTower) return "no tower run is active";
+            if (_turnBusy || _elevatorAscending) return "a turn is resolving; try again";
+            return null;
+        }
+
+        string IHarnessGame.SetFloor(int floor)
+        {
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            if (floor < 1 || floor > SecondTowerTopFloor) return $"floor {floor} is outside 1..{SecondTowerTopFloor}";
+            _towerRun.JumpToFloor(floor);
+            _floor = _towerRun.Floor;
+            BuildTowerFloor();
+            _towerRun.CompleteFloorTransition();
+            _message = T($"Harness: {TowerFloorLabel(_floor)}.", $"Harness: {TowerFloorLabel(_floor)}.");
+            return null;
+        }
+
+        string IHarnessGame.SetHp(int value)
+        {
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            if (value < 1 || value > KohMaxHealth) return $"hp {value} is outside 1..{KohMaxHealth}";
+            _health = value;
+            _playerActor.Hp = StatByte(_health);
+            _towerRun.SetHealth(_health);
+            return null;
+        }
+
+        string IHarnessGame.SetMp(int value)
+        {
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            if (value < 0 || value > _playerActor.MaxMp) return $"mp {value} is outside 0..{_playerActor.MaxMp}";
+            _playerActor.CurrentMp = value;
+            return null;
+        }
+
+        string IHarnessGame.GiveItem(string name, int amount, out string item)
+        {
+            item = null;
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            var error = HarnessResolveItem(name, out var entry);
+            if (error != null) return error;
+            var bag = CarriedInventory;
+            int room = Inventory.SlotCapacity - bag.TotalItems;
+            if (room < amount) return $"the bag has room for {Mathf.Max(room, 0)} more item(s), not {amount}";
+            for (int i = 0; i < amount; i++) bag.AddDungeonItem(BuildDebugItem(entry.kind, entry.id));
+            item = entry.label;
+            return null;
+        }
+
+        string IHarnessGame.TakeItem(string name, int amount, out string item)
+        {
+            item = null;
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            var error = HarnessResolveItem(name, out var entry);
+            if (error != null) return error;
+            var bag = CarriedInventory;
+            // Worn gear stays: taking it would silently unequip the player.
+            var indices = new List<int>();
+            var held = bag.DungeonItems;
+            for (int i = held.Count - 1; i >= 0; i--)
+                if (held[i].Kind == entry.kind && held[i].Subtype == entry.id && (held[i].Flags & Inventory.WornMask) == 0)
+                    indices.Add(i);
+            if (indices.Count < amount) return $"the bag holds {indices.Count} unworn {entry.label}, not {amount}";
+            foreach (var index in indices.Take(amount)) bag.ConsumeDungeonItem(index, entry.kind);
+            item = entry.label;
+            return null;
+        }
+
+        private string HarnessResolveItem(string name, out (byte kind, byte id, string label) entry)
+        {
+            entry = default;
+            var catalog = DebugItemCatalog(english: true).Where(candidate => !string.IsNullOrWhiteSpace(candidate.label)).ToList();
+            var error = HarnessRules.ResolveName(name, catalog.Select(candidate => candidate.label).ToList(), out var label);
+            if (error != null) return "item: " + error;
+            var matches = catalog.Where(candidate => candidate.label == label).ToList();
+            if (matches.Count != 1) return $"item: \"{label}\" names {matches.Count} different items";
+            entry = matches[0];
+            return null;
+        }
+
+        string IHarnessGame.SpawnMonster(string species, int level, (int x, int y)? near, out string spawned, out int cellX, out int cellY)
+        {
+            spawned = null;
+            cellX = cellY = 0;
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            var catalog = DebugMonsterCatalog();
+            var error = HarnessRules.ResolveName(species, catalog.Select(candidate => candidate.label).ToList(), out var label);
+            if (error != null) return "species: " + error;
+            var entry = catalog.First(candidate => candidate.label == label);
+            if (level < 1 || level > MaximumActorLevel) return $"level {level} is outside 1..{MaximumActorLevel}";
+            Vector2Int cell;
+            if (near is { } target)
+            {
+                var wanted = new Vector2Int(target.x, target.y);
+                if (!InsideMap(wanted)) return $"cell ({target.x}, {target.y}) is outside the floor";
+                if (DebugMonsterCellOpen(wanted) && DebugMonsterCellFree(wanted)) cell = wanted;
+                else if (!TryFindDebugMonsterCell(out cell, wanted)) return "no reachable empty tile near that cell";
+            }
+            else if (!TryFindDebugMonsterCell(out cell)) return "no reachable empty tile is available";
+            SpawnManagedCreature(cell, entry.species, levelOverride: level, allowSpawnSleep: false);
+            UpdateMinimap();
+            spawned = entry.label;
+            cellX = cell.x;
+            cellY = cell.y;
+            return null;
+        }
+
+        string IHarnessGame.KillEnemies(bool all, out int killed)
+        {
+            killed = 0;
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            var targets = Enumerable.Range(0, _creatures.Count).Where(i => _creatures[i].Health > 0).ToList();
+            if (targets.Count == 0) return "no enemies on this floor";
+            if (!all) targets = new List<int> { targets.OrderBy(i => TileDistance(_playerCell, _creatures[i].Cell)).First() };
+            // A wait turn, then lethal hits on the damage ledger: the turn's own resolution removes them and fires the defeat handling.
+            if (!TryTowerAction(Vector2Int.zero)) return "the player cannot act right now";
+            foreach (var index in targets) QueueCreatureDamage(_playerActor, index, _creatures[index].Health);
+            killed = targets.Count;
+            return null;
+        }
+
+        string IHarnessGame.SetSeed(int seed)
+        {
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            _towerRun.Rng.Seed = unchecked((uint)seed);
             return null;
         }
 

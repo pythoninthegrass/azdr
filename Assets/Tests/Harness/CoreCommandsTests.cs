@@ -9,46 +9,13 @@ namespace AzureDreams.Harness.Tests
 {
     public class CoreCommandsTests
     {
-        private sealed class FakeGame : IHarnessGame
-        {
-            public bool Invulnerable, Frozen, Coordinates;
-            public string CellError, PositionError;
-            public (int x, int y)? LastCell;
-            public (float x, float z)? LastPosition;
-
-            public HarnessGameState Snapshot() => new HarnessGameState
-            {
-                Area = "Tower", Floor = 7, Hp = 21, MaxHp = 30, Mp = 4, MaxMp = 9,
-                X = 3f, Y = 0.5f, Z = 5f, CellX = 3, CellY = 5,
-                Invulnerable = Invulnerable, Frozen = Frozen, Coordinates = Coordinates,
-            };
-
-            public void SetInvulnerable(bool on) => Invulnerable = on;
-
-            public void SetFrozen(bool on) => Frozen = on;
-
-            public void SetCoordinates(bool on) => Coordinates = on;
-
-            public string TeleportCell(int x, int y)
-            {
-                LastCell = (x, y);
-                return CellError;
-            }
-
-            public string TeleportPosition(float x, float z)
-            {
-                LastPosition = (x, z);
-                return PositionError;
-            }
-        }
-
-        private FakeGame _game;
+        private FakeHarnessGame _game;
         private Func<IHarnessGame> _originalProvider;
 
         [SetUp]
         public void SetUp()
         {
-            _game = new FakeGame();
+            _game = new FakeHarnessGame();
             _originalProvider = HarnessGameLocator.Provider;
             HarnessGameLocator.Provider = () => _game;
         }
