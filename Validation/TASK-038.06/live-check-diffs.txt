@@ -1,0 +1,119 @@
+# Live values were read from Build/WebGL-dev-038-06 through the azdr-harness MCP server (item_info, monster_info, floor_info),
+# then diffed by the same oracle.check_* functions the check_* MCP tools call. The MCP server in that session predated the tools.
+
+## check_monster Kewne
+{
+ "provisional": true,
+ "query": "Kewne",
+ "found": true,
+ "name": "Kewne",
+ "source": {
+  "section": "5.D (Fire) Page 1 of Monster Book",
+  "line": 1946
+ },
+ "native_disagreements": [],
+ "diff": {
+  "match": [
+   "hp",
+   "mp",
+   "atk",
+   "def"
+  ],
+  "mismatch": [],
+  "not_comparable": [],
+  "live_only": {
+   "luck": 60
+  }
+ }
+}
+
+## check_monster Golem
+{
+ "provisional": true,
+ "query": "Golem",
+ "found": true,
+ "name": "Golem",
+ "source": {
+  "section": "5.F (Wind) Page 3 of Monster Book",
+  "line": 3086
+ },
+ "native_disagreements": [
+  {
+   "field": "hp",
+   "walkthrough": 15,
+   "native": 14
+  },
+  {
+   "field": "def",
+   "walkthrough": 20,
+   "native": 10
+  }
+ ],
+ "diff": {
+  "match": [
+   "mp",
+   "atk"
+  ],
+  "mismatch": [
+   {
+    "field": "hp",
+    "expected": 15,
+    "live": 14
+   },
+   {
+    "field": "def",
+    "expected": 20,
+    "live": 10
+   }
+  ],
+  "not_comparable": [],
+  "live_only": {
+   "luck": 70
+  }
+ }
+}
+
+## check_item Gold (Swords), live_name 'Gold Sword'
+{
+ "provisional": true,
+ "query": "Gold",
+ "found": true,
+ "name": "Gold",
+ "source": {
+  "section": "Swords",
+  "line": 1298
+ },
+ "diff": {
+  "match": [
+   "power",
+   "sell_price"
+  ],
+  "mismatch": [],
+  "not_comparable": [],
+  "live_only": {}
+ }
+}
+
+## check_floor 3
+{
+ "provisional": true,
+ "query": 3,
+ "found": true,
+ "source": {
+  "section": "Floor(s) 3",
+  "line": 1069
+ },
+ "diff": {
+  "missing_live": [
+   "Balloon"
+  ],
+  "live_extra": [
+   "Cyclone",
+   "Flame",
+   "Pulunpa",
+   "Troll"
+  ],
+  "note": "the walkthrough lists only the most dangerous monsters, so live_extra is informational"
+ }
+}
+

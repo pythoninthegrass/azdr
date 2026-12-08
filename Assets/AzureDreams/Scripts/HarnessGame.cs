@@ -37,6 +37,27 @@ namespace AzureDreamsReimagined
         string KillEnemies(bool all, out int killed);
 
         string SetSeed(int seed);
+
+        // Read-only lookups of the game's own data; they work in town as well as the tower.
+        string ItemInfo(string name, out HarnessItemInfo info);
+
+        string MonsterInfo(string species, int level, out HarnessMonsterInfo info);
+
+        string FloorInfo(int floor, out string[] species);
+    }
+
+    public sealed class HarnessItemInfo
+    {
+        public string Name;
+        public int Kind, Id;
+        public int? Power;
+        public int Resale;
+    }
+
+    public sealed class HarnessMonsterInfo
+    {
+        public string Species;
+        public int Level, Hp, Mp, Atk, Def, Luck;
     }
 
     public sealed class HarnessGameState

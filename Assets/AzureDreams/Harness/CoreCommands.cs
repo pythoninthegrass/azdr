@@ -19,6 +19,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("coordinates", Coordinates);
             DevHarness.Register("console", Console);
             TowerCommands.Register();
+            QueryCommands.Register();
         }
 
         public static JToken GameState()

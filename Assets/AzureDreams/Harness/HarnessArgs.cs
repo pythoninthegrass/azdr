@@ -8,6 +8,12 @@ namespace AzureDreams.Harness
     // Argument parsing shared by the command handlers; every failure is an ArgumentException that becomes ok:false.
     internal static class HarnessArgs
     {
+        // Turns a game's refusal string (null means success) into the exception that becomes ok:false.
+        public static void Refuse(string error)
+        {
+            if (error != null) throw new InvalidOperationException(error);
+        }
+
         public static int RequiredInt(HarnessCommand command, string name) =>
             OptionalInt(command, name) ?? throw new ArgumentException($"{command.Name} needs an integer \"{name}\"");
 

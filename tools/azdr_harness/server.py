@@ -7,6 +7,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver import Image
 from mcp.server.mcpserver.exceptions import ToolError
 
+from . import oracle
 from .axi import Axi
 from .session import HarnessError, Session
 
@@ -15,6 +16,7 @@ EVIDENCE_DIR = ROOT / "Logs" / "harness" / "screenshots"
 
 mcp = MCPServer("azdr-harness")
 _session: Session | None = None
+_walkthrough: oracle.Walkthrough | None = None
 
 
 def _get_session() -> Session:
@@ -22,6 +24,15 @@ def _get_session() -> Session:
     if _session is None:
         _session = Session(Axi(), evidence_dir=EVIDENCE_DIR)
     return _session
+
+
+def _get_walkthrough() -> oracle.Walkthrough:
+    """Parse docs/walkthrough.md once per server process and refresh the gitignored cache."""
+    global _walkthrough
+    if _walkthrough is None:
+        _walkthrough = oracle.load_walkthrough()
+        oracle.write_cache(_walkthrough)
+    return _walkthrough
 
 
 async def _run(function, *args):
@@ -94,6 +105,52 @@ async def log_wait(
 ) -> str:
     """Block until a console line matches the regex, then return that line; a tool error on timeout. Use it instead of sleeping, for example after a scene change."""
     return await _run(_get_session().log_wait, pattern, timeout, since_launch)
+
+
+@mcp.tool()
+async def oracle_item(name: str, category: str | None = None) -> dict:
+    """Look up an item in the walkthrough's item tables (case-insensitive exact match, else a unique prefix). Returns every match with its table, source heading and line; pass a category such as Swords or Balls when a name appears in several tables. Provisional community data: a mismatch with the game means check the decomp (TASK-036), not a bug."""
+    return oracle.oracle_item(_get_walkthrough(), name, category)
+
+
+@mcp.tool()
+async def oracle_monster(name: str) -> dict:
+    """Look up a Monster Book entry in the walkthrough: starting stats, spell, habitat, fusion traits and ability, with the source page and line, plus any disagreement with the native unit catalog docs/Monsters-Familiars.md cites. Provisional community data."""
+    return oracle.oracle_monster(_get_walkthrough(), name)
+
+
+@mcp.tool()
+async def oracle_floor(floor: int) -> dict:
+    """Look up the walkthrough's most dangerous monsters for a tower floor, with the source heading and line. Provisional community data."""
+    return oracle.oracle_floor(_get_walkthrough(), floor)
+
+
+@mcp.tool()
+async def check_item(
+    name: str, category: str | None = None, live_name: str | None = None
+) -> dict:
+    """Diff a walkthrough item against the running game: power and sell price against the harness item_info values (needs an open build). live_name is the game's name when it differs from the walkthrough's. Provisional: a mismatch means check the decomp (TASK-036)."""
+    live = await _run(_get_session().call, "item_info", {"item": live_name or name})
+    return oracle.check_item(_get_walkthrough(), name, live, category)
+
+
+@mcp.tool()
+async def check_monster(name: str, live_name: str | None = None) -> dict:
+    """Diff a walkthrough Monster Book entry's starting stats against the running game's level 1 stats from the harness monster_info (needs an open build). live_name is the game's name when it differs from the walkthrough's. Provisional: a mismatch means check the decomp (TASK-036)."""
+    live = await _run(
+        _get_session().call, "monster_info", {"species": live_name or name}
+    )
+    stats = {
+        key: live[key] for key in ("hp", "mp", "atk", "def", "luck") if key in live
+    }
+    return oracle.check_monster(_get_walkthrough(), name, stats)
+
+
+@mcp.tool()
+async def check_floor(floor: int) -> dict:
+    """Diff the walkthrough's dangerous monsters for a floor against the species the game rolls there, from the harness floor_info (needs an open build). Provisional: a mismatch means check the decomp (TASK-036)."""
+    live = await _run(_get_session().call, "floor_info", {"floor": floor})
+    return oracle.check_floor(_get_walkthrough(), floor, live["species"])
 
 
 def main() -> None:

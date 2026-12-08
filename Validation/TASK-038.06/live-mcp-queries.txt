@@ -1,0 +1,9 @@
+Build: Build/WebGL-dev-038-06 (Web-Dev profile), booted through the azdr-harness MCP server, town scene.
+
+monster_info {"species":"kewne"}  -> Kewne L1 hp 12 mp 100 atk 6 def 6 luck 60
+monster_info {"species":"golem"}  -> Golem L1 hp 14 mp 70 atk 7 def 10 luck 70
+item_info {"item":"gold sword"}   -> Gold Sword kind 15 id 1 power 1 resale 1000
+item_info {"item":"potion"}       -> error: item: unknown name "potion"
+floor_info {"floor":3}            -> CYCLONE, FLAME, PULUNPA, TROLL
+floor_info {"floor":41}           -> error: floor 41 has no encounter table (1..40)
+monster_info {"species":"nope"}   -> error: monster_info: species: unknown name "nope"

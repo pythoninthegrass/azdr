@@ -57,6 +57,11 @@ namespace AzureDreamsReimagined
 
         internal static int FirstFloorCount => Floors[0].Length;
 
+#if AZDR_HARNESS
+        // Species rolled on a floor (empty on the floors with no random encounters); null above the table.
+        internal static Species[] SpeciesOnFloor(int floor) => floor >= 1 && floor <= Floors.Length ? (Species[])Floors[floor - 1].Clone() : null;
+#endif
+
         internal static byte RollTrollWeapon(int floor, RetailRng rng)
         {
             return floor switch

@@ -1,0 +1,60 @@
+parsed: 152 items, 45 monsters, 16 floor entries, 7 unparsed
+items per table: {'Fruits': 10, 'Seeds': 10, 'Herbs': 13, 'Swords': 11, 'Wands': 9, 'Shields': 11, 'Troll Weapons': 3, 'Bells': 3, 'Scrolls': 7, 'Sands': 3, 'Crystals': 3, 'Glasses': 2, 'Loupes': 4, 'Balls': 14, 'Eggs': 44, 'Special/Quest Items': 5}
+
+unparsed (reported, not guessed):
+  item line 1618: 'Seraphim' - row has no column separated by two or more spaces
+  item line 1619: "Sword       Level 40   Your father's kee" - continuation line without a parsed row
+  monster line 2724: '31. Takopoo' - no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+  monster line 2736: '32. Mushroom' - no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+  monster line 3113: '47. Maliling' - no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+  monster line 3125: '48. Soil Claw' - no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+  monster line 3171: '50. Lazy Frog' - no Starting Stats it can read (HP/MP/ATK/DEF or a (see X) reference)
+
+monsters whose walkthrough starting stats disagree with the native unit catalog:
+  Naplass (line 2240): [{'field': 'hp', 'walkthrough': 22, 'native': 11}]
+  Arachne (line 2418): [{'field': 'atk', 'walkthrough': 12, 'native': 6}]
+  Block (line 2868): [{'field': 'def', 'walkthrough': 16, 'native': 8}]
+  Golem (line 3086): [{'field': 'hp', 'walkthrough': 15, 'native': 14}, {'field': 'def', 'walkthrough': 20, 'native': 10}]
+
+oracle_item Gold/Swords:
+{
+ "provisional": true,
+ "note": "Provisional: these are community walkthrough (BSauls v3.0) values. They rank below the native values in docs/Monsters-Familiars.md and the decomp, and the walkthrough has known errors. A mismatch means check the decomp (TASK-036), not that the game has a bug.",
+ "query": "Gold",
+ "found": true,
+ "records": [
+  {
+   "name": "Gold",
+   "marks": "",
+   "rare": false,
+   "category": "Swords",
+   "section": "Swords",
+   "section_line": 1288,
+   "line": 1298,
+   "power": 1,
+   "attributes": "Don't rust",
+   "usage": null,
+   "sell_price": 1000
+  }
+ ]
+}
+
+oracle_floor 8:
+{
+ "provisional": true,
+ "note": "Provisional: these are community walkthrough (BSauls v3.0) values. They rank below the native values in docs/Monsters-Familiars.md and the decomp, and the walkthrough has known errors. A mismatch means check the decomp (TASK-036), not that the game has a bug.",
+ "query": 8,
+ "found": true,
+ "record": {
+  "floors": [
+   8,
+   9
+  ],
+  "heading": "Floor(s) 8 - 9",
+  "line": 1080,
+  "monsters": [
+   "U-Boat",
+   "Clown"
+  ]
+ }
+}

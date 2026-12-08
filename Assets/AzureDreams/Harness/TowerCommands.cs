@@ -31,7 +31,7 @@ namespace AzureDreams.Harness
             if (floor < 1) throw new ArgumentException("floor must be 1 or higher");
             var game = HarnessGameLocator.Require();
             var before = game.Snapshot().Floor;
-            Refuse(game.SetFloor(floor));
+            HarnessArgs.Refuse(game.SetFloor(floor));
             return new JObject { ["before"] = before, ["after"] = game.Snapshot().Floor };
         }
 
@@ -40,8 +40,8 @@ namespace AzureDreams.Harness
             var value = HarnessArgs.RequiredInt(command, "value");
             var game = HarnessGameLocator.Require();
             var before = game.Snapshot();
-            Refuse(HarnessRules.CheckRange(name, value, min, max(before)));
-            Refuse(apply(game, value));
+            HarnessArgs.Refuse(HarnessRules.CheckRange(name, value, min, max(before)));
+            HarnessArgs.Refuse(apply(game, value));
             return new JObject { ["before"] = current(before), ["after"] = current(game.Snapshot()), ["max"] = max(before) };
         }
 
@@ -49,8 +49,8 @@ namespace AzureDreams.Harness
         {
             var name = HarnessArgs.RequiredString(command, "item");
             var amount = HarnessArgs.OptionalInt(command, "amount") ?? 1;
-            Refuse(HarnessRules.CheckRange("amount", amount, 1, MaxAmount));
-            Refuse(call(HarnessGameLocator.Require(), name, amount, out var item));
+            HarnessArgs.Refuse(HarnessRules.CheckRange("amount", amount, 1, MaxAmount));
+            HarnessArgs.Refuse(call(HarnessGameLocator.Require(), name, amount, out var item));
             return new JObject { ["item"] = item, ["amount"] = amount };
         }
 
@@ -58,7 +58,7 @@ namespace AzureDreams.Harness
         {
             var species = HarnessArgs.RequiredString(command, "species");
             var level = HarnessArgs.OptionalInt(command, "level") ?? 1;
-            Refuse(HarnessRules.CheckRange("level", level, 1, MaxLevel));
+            HarnessArgs.Refuse(HarnessRules.CheckRange("level", level, 1, MaxLevel));
             (int x, int y)? near = null;
             if (command.Args["cell"] != null)
             {
@@ -66,14 +66,14 @@ namespace AzureDreams.Harness
                 near = ((int)cell[0], (int)cell[1]);
             }
 
-            Refuse(HarnessGameLocator.Require().SpawnMonster(species, level, near, out var spawned, out var cellX, out var cellY));
+            HarnessArgs.Refuse(HarnessGameLocator.Require().SpawnMonster(species, level, near, out var spawned, out var cellX, out var cellY));
             return new JObject { ["species"] = spawned, ["level"] = level, ["cell"] = new JArray(cellX, cellY) };
         }
 
         private static JObject Kill(HarnessCommand command)
         {
             var all = HarnessArgs.OptionalBool(command, "all");
-            Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
+            HarnessArgs.Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
             return new JObject { ["killed"] = killed };
         }
 
@@ -81,13 +81,8 @@ namespace AzureDreams.Harness
         {
             var seed = HarnessArgs.RequiredInt(command, "seed");
             if (seed < 1) throw new ArgumentException("seed must be 1 or higher");
-            Refuse(HarnessGameLocator.Require().SetSeed(seed));
+            HarnessArgs.Refuse(HarnessGameLocator.Require().SetSeed(seed));
             return new JObject { ["seed"] = seed, ["appliesTo"] = "the next floor built" };
-        }
-
-        private static void Refuse(string error)
-        {
-            if (error != null) throw new InvalidOperationException(error);
         }
     }
 }

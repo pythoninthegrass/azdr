@@ -7,7 +7,7 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError, ItemInfoError, MonsterInfoError, FloorInfoError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
@@ -15,6 +15,11 @@ namespace AzureDreams.Harness.Tests
         public (string species, int level, (int x, int y)? near)? LastSpawn;
         public bool? LastKillAll;
         public int KilledCount = 1;
+        public string[] FloorSpecies = { "NOISE", "TROLL" };
+        public (string species, int level)? LastMonsterInfo;
+        public string LastItemInfo;
+        public int? LastFloorInfo;
+        public bool ItemHasPower = true;
 
         public HarnessGameState Snapshot() => new HarnessGameState
         {
@@ -97,6 +102,27 @@ namespace AzureDreams.Harness.Tests
             if (SeedError != null) return SeedError;
             LastSeed = seed;
             return null;
+        }
+
+        public string ItemInfo(string name, out HarnessItemInfo info)
+        {
+            LastItemInfo = name;
+            info = new HarnessItemInfo { Name = name.ToUpperInvariant(), Kind = 15, Id = 2, Power = ItemHasPower ? 3 : (int?)null, Resale = 150 };
+            return ItemInfoError;
+        }
+
+        public string MonsterInfo(string species, int level, out HarnessMonsterInfo info)
+        {
+            LastMonsterInfo = (species, level);
+            info = new HarnessMonsterInfo { Species = species.ToUpperInvariant(), Level = level, Hp = 12, Mp = 100, Atk = 6, Def = 6, Luck = 32 };
+            return MonsterInfoError;
+        }
+
+        public string FloorInfo(int floor, out string[] species)
+        {
+            LastFloorInfo = floor;
+            species = FloorSpecies;
+            return FloorInfoError;
         }
     }
 }

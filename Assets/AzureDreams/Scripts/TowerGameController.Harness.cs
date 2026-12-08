@@ -207,6 +207,45 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.ItemInfo(string name, out HarnessItemInfo info)
+        {
+            info = null;
+            var error = HarnessResolveItem(name, out var entry);
+            if (error != null) return error;
+            var item = new AzureDreams.Core.DungeonItemEntry(entry.id, entry.kind, 0, 0);
+            info = new HarnessItemInfo
+            {
+                Name = entry.label,
+                Kind = entry.kind,
+                Id = entry.id,
+                Power = Inventory.IsGear(item) ? InventoryText.Entries.First(text => text.kind == entry.kind && text.id == entry.id).gear : (int?)null,
+                Resale = GiftSellPrice(item),
+            };
+            return null;
+        }
+
+        string IHarnessGame.MonsterInfo(string species, int level, out HarnessMonsterInfo info)
+        {
+            info = null;
+            var catalog = DebugMonsterCatalog();
+            var error = HarnessRules.ResolveName(species, catalog.Select(candidate => candidate.label).ToList(), out var label);
+            if (error != null) return "species: " + error;
+            var entry = catalog.First(candidate => candidate.label == label);
+            if (level < 1 || level > MaximumActorLevel) return $"level {level} is outside 1..{MaximumActorLevel}";
+            if (!TryGetLevelStats((int)entry.species, level, out var stats)) return $"no stats for {entry.label} at level {level}";
+            info = new HarnessMonsterInfo { Species = entry.label, Level = level, Hp = stats.hp, Mp = stats.mp, Atk = stats.atk, Def = stats.def, Luck = stats.luck };
+            return null;
+        }
+
+        string IHarnessGame.FloorInfo(int floor, out string[] species)
+        {
+            species = null;
+            var onFloor = TowerEncounterTable.SpeciesOnFloor(floor);
+            if (onFloor == null) return $"floor {floor} has no encounter table (1..40)";
+            species = onFloor.Select(candidate => candidate.ToString()).ToArray();
+            return null;
+        }
+
         private bool HarnessTowerCellBlocked(Vector2Int cell) =>
             _walls.Contains(cell) || _npcCells.Contains(cell) || _creatures.Exists(creature => creature.Cell == cell) ||
             (UsesManagedTowerLayout && _towerFloorLayout != null && !_towerFloorLayout.IsWalkable(cell.x, cell.y));
