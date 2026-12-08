@@ -133,7 +133,9 @@ Shader "AzureDreams/ActorSpriteDepth"
     float4 view=mul(UNITY_MATRIX_V,float4(TransformObjectToWorld(position),1));
     // Keep the camera-facing silhouette; only depth follows the upright body.
     float3 anchorView=mul(UNITY_MATRIX_V,float4(_ActorDepthAnchor.xyz,1)).xyz;
-    float slope=UNITY_MATRIX_V[2].y/max(.25,abs(UNITY_MATRIX_V[1].y));
+    // World up in view space is (V[0].y,V[1].y,V[2].y). Keep the sign of V[1].y: the Reversal trap
+    // rolls the camera 180 degrees, so camera up points down and the plane must tilt the other way.
+    float slope=UNITY_MATRIX_V[2].y/(UNITY_MATRIX_V[1].y<0 ? -max(.25,-UNITY_MATRIX_V[1].y) : max(.25,UNITY_MATRIX_V[1].y));
     if(dot(_ActorDepthNormal.xyz,_ActorDepthNormal.xyz)>.5)
     {
      float3 normalView=mul((float3x3)UNITY_MATRIX_V,_ActorDepthNormal.xyz);
@@ -219,7 +221,9 @@ Shader "AzureDreams/ActorSpriteDepth"
     // Keep the fully camera-facing silhouette. Only depth follows the
     // upright body represented by that silhouette, instead of a flat card.
     float3 anchorView=mul(UNITY_MATRIX_V,float4(_ActorDepthAnchor.xyz,1)).xyz;
-    float slope=UNITY_MATRIX_V[2].y/max(.25,abs(UNITY_MATRIX_V[1].y));
+    // World up in view space is (V[0].y,V[1].y,V[2].y). Keep the sign of V[1].y: the Reversal trap
+    // rolls the camera 180 degrees, so camera up points down and the plane must tilt the other way.
+    float slope=UNITY_MATRIX_V[2].y/(UNITY_MATRIX_V[1].y<0 ? -max(.25,-UNITY_MATRIX_V[1].y) : max(.25,UNITY_MATRIX_V[1].y));
     if(dot(_ActorDepthNormal.xyz,_ActorDepthNormal.xyz)>.5)
     {
         float3 normalView=mul((float3x3)UNITY_MATRIX_V,_ActorDepthNormal.xyz);
