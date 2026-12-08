@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.089419">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="448" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.089419" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1538" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="292" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.082841" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="92832" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1539" name="AzureDreamsReimagined" fullname="AzureDreamsReimagined" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.080401" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1540" name="Tests" fullname="AzureDreamsReimagined.Tests" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.080101" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1279" name="BeldoKewneApproachTests" fullname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests" classname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.078589" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1283" name="ClassicKeepsTheRetailPlantedSword" fullname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests.ClassicKeepsTheRetailPlantedSword" methodname="ClassicKeepsTheRetailPlantedSword" classname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests" runstate="Runnable" seed="2024861128" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.037072" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1280" name="KewneIsNotAbsorbedBeforeTheFusion" fullname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests.KewneIsNotAbsorbedBeforeTheFusion" methodname="KewneIsNotAbsorbedBeforeTheFusion" classname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests" runstate="Runnable" seed="66607470" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.002870" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1281" name="OnlyKewneIsAbsorbedAfterTheFusion" fullname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests.OnlyKewneIsAbsorbedAfterTheFusion" methodname="OnlyKewneIsAbsorbedAfterTheFusion" classname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests" runstate="Runnable" seed="1044156321" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.000490" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1284" name="RedesignedPlantedSwordKeepsRetailHeightAndBuriedPivot" fullname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests.RedesignedPlantedSwordKeepsRetailHeightAndBuriedPivot" methodname="RedesignedPlantedSwordKeepsRetailHeightAndBuriedPivot" classname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests" runstate="Runnable" seed="64030771" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.030750" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1282" name="ResettingTheEncounterReleasesKewne" fullname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests.ResettingTheEncounterReleasesKewne" methodname="ResettingTheEncounterReleasesKewne" classname="AzureDreamsReimagined.Tests.BeldoKewneApproachTests" runstate="Runnable" seed="73983129" result="Passed" start-time="2026-12-08 20:03:50Z" end-time="2026-12-08 20:03:50Z" duration="0.000831" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

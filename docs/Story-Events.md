@@ -145,6 +145,14 @@ The recovered `STAFROLL.STR` contains XA audio only. `tools/build_credits_video.
 
 Open: three credits tests were added to the homecoming suite but have not run (connected Editor unavailable; a batch launch exited with `No valid Unity Editor license found`). The six-test result above predates them.
 
+### Confrontation staging (floor 40)
+
+Kewne's approach (`TowerGameController.BeldoKewneApproach.cs`) follows the retail confrontation script at DUNGEON.BIN file 0x135CDC0. Before the first page the script calls `create_scripted_encounter_object` (0x80173140), which spawns a scripted Kewne one tile left of and seven tiles behind Koh, then waits until its action reaches 4 (`is_beldo_large_mode`). After "...a part of me!" it calls `advance_beldo_large_mode` (0x8016F3C4) and starts Beldo's fusion pose. Kewne's motion is `advance_linked_actor_motion_script` (callback 0x80171D74), phases 0 to 7: wait 31 frames, fly 7 tiles forward in 56, pause 31, look at Koh and back (30), fly 2 more tiles in 16 (during the first page), then on the fusion change pose, dart a quarter tile for 8 frames, spawn the absorption effects on Beldo at frame 3 and vanish at frame 8. Kewne has no text page here. Approximations: his phase 6 pose (frame table 0x80173DAC) uses the attack pose, and the retail rotating and pulsing sprites on Beldo use the magic effect.
+
+Once absorbed, Kewne cannot be summoned, stored or sent home until the fight ends; a summoned Kewne goes into the bag. The planted sword uses `Resources/Reimagined/Tower/Retail/Beldo/SwordPlanted.png` in Redesigned mode (retail pose 647 in Classic), at the retail world height and buried pivot. Koh's lines after the duel and in the homecoming show the Redesigned `Koh_variant0` portrait; Classic has none. The floor egg binds the same ground icon as every floor egg.
+
+Origin: ported from upstream d180f0f9 (GitHub issue #9, TASK-040.02). The hold-Cancel fast-forward in that commit is not ported.
+
 ### Beldo portraits
 
 `tools/extract_beldo_portraits.py` writes `Assets/StreamingAssets/Media/Portraits/Dialogue/Beldo_variant0_frame0.png`, `Beldo_variant1_frame0.png`, `Beldo_variant2_frame0.png`. NTSC-U provenance:

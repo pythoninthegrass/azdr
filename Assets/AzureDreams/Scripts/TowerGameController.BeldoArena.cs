@@ -51,16 +51,22 @@ namespace AzureDreamsReimagined
             root.transform.SetParent(transform, true);
             _generated.Add(root);
             // Retail floor item: a Hikewne egg, warmth 50. It is scenery here; the reward comes with the victory.
-            var egg = CreateEggView(BeldoSealCell, MonsterEgg.CreateTowerSpawn(
-                (byte)AzureDreams.Core.MonsterSpecies.HIKEWNE, identified: true, color: 0, heat: 50),
-                WorldItemHeight + TowerGroundY(BeldoSealCell));
-            if (egg) egg.transform.localScale *= 1.5f; // The size of eggs lying on the floor.
+            var eggItem = MonsterEgg.CreateTowerSpawn(
+                (byte)AzureDreams.Core.MonsterSpecies.HIKEWNE, identified: true, color: 0, heat: 50);
+            var egg = CreateEggView(BeldoSealCell, eggItem, WorldItemHeight + TowerGroundY(BeldoSealCell));
+            if (egg)
+            {
+                egg.transform.localScale *= 1.5f; // The size of eggs lying on the floor.
+                // Same ground icon binding as every floor egg, so the Redesigned egg art replaces the retail one.
+                BindGroundItemIcon(egg, ItemIconName(eggItem.Kind, eggItem.Subtype, GroundIconSlot(eggItem.Kind, eggItem.Subtype)));
+            }
 
             GameObject sword = null;
             SpriteRenderer glow = null;
             var beldo = BeldoSprite();
             if (beldo && beldo.TryGetBeldoSword(out var swordSprite))
             {
+                swordSprite = PlantedSeraphimSprite(swordSprite);
                 sword = new GameObject("Guy's sword - 40F");
                 sword.transform.SetParent(root.transform, true);
                 sword.transform.position = CellPosition(BeldoSwordCell);
@@ -76,6 +82,22 @@ namespace AzureDreamsReimagined
             _beldoSeal.Configure(AssetMode.Load<Texture2D>("Tower/Retail/Beldo/Symbol"),
                 Resources.Load<Shader>("Shaders/FusionGlow"), centre, egg ? egg.transform : null, sword, glow,
                 PlayBeldoSealBlink);
+        }
+
+        private static Sprite s_plantedSeraphimHd;
+
+        // Redesigned: the HD Seraphim replaces the retail planted sword (Beldo bank pose 647, 11x21 px) at the same world height and buried pivot.
+        private static Sprite PlantedSeraphimSprite(Sprite retail)
+        {
+            if (!AssetMode.IsReimagined) return retail;
+            if (s_plantedSeraphimHd) return s_plantedSeraphimHd;
+            var texture = AssetMode.Load<Texture2D>("Tower/Retail/Beldo/SwordPlanted");
+            if (!texture) return retail;
+            texture.filterMode = FilterMode.Bilinear;
+            float ppu = retail.pixelsPerUnit * texture.height / retail.rect.height;
+            var pivot = new Vector2(0.5f, retail.pivot.y / retail.rect.height);
+            return s_plantedSeraphimHd = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), pivot, ppu,
+                0, SpriteMeshType.FullRect);
         }
 
         private static SpriteRenderer CreateBeldoSwordSprite(Transform parent, string name, Sprite sprite, Vector3 scale)
@@ -123,7 +145,7 @@ namespace AzureDreamsReimagined
         /// <summary>Script command 0xF8: Kewne leaves Koh and fuses with Beldo's arm.</summary>
         private IEnumerator BeldoFusion(int generation)
         {
-            yield return BeldoWait(9);
+            yield return BeldoKewneAbsorbed(generation);
             if (generation != _beldoGeneration) yield break;
             var view = BeldoSprite();
             if (view) view.BeldoFuse();
@@ -213,6 +235,7 @@ namespace AzureDreamsReimagined
 
         private void BeldoEndStaging()
         {
+            EndBeldoKewneStaging();
             _beldoCameraFocus = null;
             var view = BeldoSprite();
             if (!view) return;

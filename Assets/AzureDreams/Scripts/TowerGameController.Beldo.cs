@@ -86,6 +86,7 @@ namespace AzureDreamsReimagined
 
         private void ResetBeldoEncounter()
         {
+            _beldoKewneAbsorbed = false;
             _beldoGeneration++;
             if (_beldoRoutine != null) StopCoroutine(_beldoRoutine);
             _beldoRoutine = null;
@@ -97,6 +98,7 @@ namespace AzureDreamsReimagined
             _beldoKohDown = _beldoSwordGiven = _beldoKewneLeaves = _beldoIntroduced = false;
             _beldoPicture = _beldoLeavingPicture = null;
             _beldoVoiceEnds = 0f;
+            EndBeldoKewneStaging();
         }
 
         private bool HandleBeldoEncounter()
@@ -125,6 +127,7 @@ namespace AzureDreamsReimagined
 
         private void StartBeldoEnding(bool rescued)
         {
+            _beldoKewneAbsorbed = false; // the fight is over: Kewne answers again
             if (rescued) PlayAreaMusic("HeroFinale.mp3");
             else if (_playingMusicCue == BeldoDuelMusicCue) PlayAreaMusic(TowerMusicCue(_floor));
             if (rescued)
@@ -413,6 +416,8 @@ namespace AzureDreamsReimagined
                 portrait = _beldoSpeaker == "Kewne"
                     ? KewneDialoguePortrait(_beldoPortrait, _beldoPageStarted)
                     : StreamPortrait(_beldoPortrait);
+            else if (_beldoSpeaker == "{name}" && _beldoScene != BeldoScene.Introduction)
+                portrait = ComedyKohPortrait(0); // Koh's lines at the end of the game (Redesigned only)
             string speaker = ResolveHeroName(_beldoSpeaker);
             float panelHeight = height * 0.21f;
             if (_beldoChoosing)
