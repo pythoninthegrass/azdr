@@ -2,7 +2,8 @@
     "name": "AzureDreams.Harness",
     "rootNamespace": "AzureDreams.Harness",
     "references": [
-        "AzureDreams.Runtime"
+        "AzureDreams.Runtime",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

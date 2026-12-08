@@ -21,6 +21,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("spawn", Spawn);
             DevHarness.Register("kill", Kill);
             DevHarness.Register("seed", Seed);
+            DevHarness.Register("key", Key);
             DevHarness.Register("new_game", _ => Start(game => game.StartGame(), "area becomes Town"));
             DevHarness.Register("enter_tower", _ => Start(game => game.EnterTowerRun(), "area becomes Tower"));
         }
@@ -77,6 +78,17 @@ namespace AzureDreams.Harness
             var all = HarnessArgs.OptionalBool(command, "all");
             HarnessArgs.Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
             return new JObject { ["killed"] = killed };
+        }
+
+        // Holds a keyboard key for `frames` frames (default 3, 1..600); a long hold expresses gestures such as hold-Q to skip.
+        private static JObject Key(HarnessCommand command)
+        {
+            var name = HarnessArgs.RequiredString(command, "key");
+            var frames = HarnessArgs.OptionalInt(command, "frames") ?? 3;
+            HarnessArgs.Refuse(HarnessRules.CheckRange("frames", frames, 1, 600));
+            HarnessArgs.Refuse(HarnessKeys.Resolve(name, out var key));
+            HarnessArgs.Refuse(HarnessKeyDriver.Press(key, frames));
+            return new JObject { ["key"] = key.ToString(), ["frames"] = frames };
         }
 
         // These begin asynchronous work, so the reply says what to poll for instead of waiting for it.
