@@ -299,6 +299,36 @@ namespace AzureDreams.Harness.Tests
             })
                 StringAssert.Contains("no game controller", Error(Run(json)));
         }
+
+        [Test]
+        public void NewGameStartsTheGameFromTheTitle()
+        {
+            Ok(Run("{\"command\":\"new_game\"}"));
+            Assert.AreEqual(1, _game.StartCalls);
+        }
+
+        [Test]
+        public void NewGameRelaysTheGamesRefusal()
+        {
+            _game.StartError = "the game is not on the title screen";
+            StringAssert.Contains("title screen", Error(Run("{\"command\":\"new_game\"}")));
+            Assert.AreEqual(0, _game.StartCalls);
+        }
+
+        [Test]
+        public void EnterTowerStartsARunFromTheTown()
+        {
+            Ok(Run("{\"command\":\"enter_tower\"}"));
+            Assert.AreEqual(1, _game.EnterCalls);
+        }
+
+        [Test]
+        public void EnterTowerRelaysTheGamesRefusal()
+        {
+            _game.EnterError = "this command needs the town";
+            StringAssert.Contains("needs the town", Error(Run("{\"command\":\"enter_tower\"}")));
+            Assert.AreEqual(0, _game.EnterCalls);
+        }
     }
 
     public class HarnessRulesTests

@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 
 namespace AzureDreams.Harness
 {
-    // The tower commands: floor, hp, mp, give, take, spawn, kill and seed; the game refuses them outside a tower run.
+    // The tower commands: floor, hp, mp, give, take, spawn, kill, seed, new_game and enter_tower; the game refuses them outside a tower run.
     public static class TowerCommands
     {
         private const int MaxAmount = 20;
@@ -21,6 +21,8 @@ namespace AzureDreams.Harness
             DevHarness.Register("spawn", Spawn);
             DevHarness.Register("kill", Kill);
             DevHarness.Register("seed", Seed);
+            DevHarness.Register("new_game", _ => Start(game => game.StartGame(), "area becomes Town"));
+            DevHarness.Register("enter_tower", _ => Start(game => game.EnterTowerRun(), "area becomes Tower"));
         }
 
         private delegate string ItemCall(IHarnessGame game, string name, int amount, out string item);
@@ -75,6 +77,13 @@ namespace AzureDreams.Harness
             var all = HarnessArgs.OptionalBool(command, "all");
             HarnessArgs.Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
             return new JObject { ["killed"] = killed };
+        }
+
+        // These begin asynchronous work, so the reply says what to poll for instead of waiting for it.
+        private static JObject Start(Func<IHarnessGame, string> call, string poll)
+        {
+            HarnessArgs.Refuse(call(HarnessGameLocator.Require()));
+            return new JObject { ["requested"] = true, ["pollState"] = poll };
         }
 
         private static JObject Seed(HarnessCommand command)

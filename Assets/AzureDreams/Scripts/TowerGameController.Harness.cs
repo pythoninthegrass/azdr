@@ -76,6 +76,30 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.StartGame()
+        {
+            if (_titlePage == TitlePage.Closed) return "the game is not on the title screen";
+            if (_titlePage == TitlePage.Opening) EndOpening();
+            BeginTitleGame(null);
+            return null;
+        }
+
+        string IHarnessGame.EnterTowerRun()
+        {
+            if (_area != Area.Town || !_player) return $"this command needs the town; the area is {_area}";
+            if (_titlePage != TitlePage.Closed || _prologue != Prologue.Off) return "the title screen or the prologue is still up";
+            if (_enteringViaTrigger || _turnBusy) return "a tower entry is already in progress";
+            // Answering the gate meeting as "no tutorial" puts Kewne in the party, as a normal first entry does.
+            _kewneTutorialChoice = false;
+            WithWebPack(WebDeferredResources.Tower, () =>
+            {
+                _enteringViaTrigger = true;
+                try { EnterTower(); }
+                finally { _enteringViaTrigger = false; }
+            });
+            return null;
+        }
+
         string IHarnessGame.SetFloor(int floor)
         {
             var guard = HarnessTowerGuard();

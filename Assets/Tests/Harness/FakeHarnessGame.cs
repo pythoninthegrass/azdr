@@ -7,10 +7,11 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError, StartError, EnterError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
+        public int StartCalls, EnterCalls;
         public (string name, int amount)? LastGive, LastTake;
         public (string species, int level, (int x, int y)? near)? LastSpawn;
         public bool? LastKillAll;
@@ -107,6 +108,20 @@ namespace AzureDreams.Harness.Tests
             LastKillAll = all;
             killed = KilledCount;
             return KillError;
+        }
+
+        public string StartGame()
+        {
+            if (StartError != null) return StartError;
+            StartCalls++;
+            return null;
+        }
+
+        public string EnterTowerRun()
+        {
+            if (EnterError != null) return EnterError;
+            EnterCalls++;
+            return null;
         }
 
         public string SetSeed(int seed)
