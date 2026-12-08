@@ -1,0 +1,86 @@
+name: Watch upstream
+
+on:
+  schedule:
+    - cron: '23 4,16 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: watch-upstream
+
+jobs:
+  detect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      kind: ${{ steps.scan.outputs.kind }}
+      base: ${{ steps.scan.outputs.base }}
+      head: ${{ steps.scan.outputs.head }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Detect upstream changes
+        id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_TRACKING_ISSUE: ${{ vars.UPSTREAM_TRACKING_ISSUE }}
+        run: python3 tools/watch_upstream.py detect "$RUNNER_TEMP/upstream-batch.json"
+      - name: Save upstream evidence
+        if: steps.scan.outputs.kind != 'unchanged'
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-batch
+          path: ${{ runner.temp }}/upstream-batch.json
+          if-no-files-found: error
+          overwrite: true
+
+  analyze:
+    needs: detect
+    if: needs.detect.outputs.kind == 'review'
+    uses: ./.github/workflows/copilot.yml
+    permissions:
+      contents: read
+      copilot-requests: write
+    with:
+      base: ${{ needs.detect.outputs.base }}
+      head: ${{ needs.detect.outputs.head }}
+
+  publish:
+    needs: [detect, analyze]
+    if: ${{ !cancelled() && needs.detect.result == 'success' && needs.detect.outputs.kind != 'unchanged' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Download upstream evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: upstream-batch
+          path: ${{ runner.temp }}/upstream-batch
+      - name: Download Copilot draft
+        if: needs.analyze.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: upstream-copilot-${{ needs.detect.outputs.base }}-${{ needs.detect.outputs.head }}
+          path: ${{ runner.temp }}/upstream-copilot
+      - name: Publish reconciliation issue and checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_TRACKING_ISSUE: ${{ vars.UPSTREAM_TRACKING_ISSUE }}
+        run: |
+          python3 tools/watch_upstream.py publish \
+            "$RUNNER_TEMP/upstream-batch/upstream-batch.json" \
+            "$RUNNER_TEMP/upstream-copilot/report.md"
