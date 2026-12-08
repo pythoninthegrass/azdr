@@ -1,11 +1,11 @@
 ---
 id: TASK-038
 title: Build an in-game dev harness and MCP server for the WebGL build
-status: Done
+status: In Progress
 assignee:
   - claude
 created_date: '2026-12-07T22:35:00Z'
-updated_date: '2026-12-08T17:44:00Z'
+updated_date: '2026-12-08T17:47:20Z'
 labels:
   - tooling
   - harness
@@ -36,7 +36,7 @@ Subtasks carry the slices. Build order: command layer, bridge and Web-Dev profil
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 All subtasks are Done
+- [ ] #1 All subtasks are Done
 - [x] #2 An agent can start a Web-Dev build, run harness commands and read results through the MCP server without touching the owner's PlayerPrefs
 - [x] #3 The release build contains no harness code
 <!-- AC:END -->
@@ -49,6 +49,12 @@ Subtasks carry the slices. Build order: command layer, bridge and Web-Dev profil
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Reopened 2026-12-08 for TASK-038.08 (oracle coverage of traps, fusion traits and town building costs). Everything else in the Final Summary still stands; AC #1 is unchecked until 038.08 is Done.
+<!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
