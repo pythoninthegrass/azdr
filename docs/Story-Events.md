@@ -145,6 +145,20 @@ The recovered `STAFROLL.STR` contains XA audio only. `tools/build_credits_video.
 
 Open: three credits tests were added to the homecoming suite but have not run (connected Editor unavailable; a batch launch exited with `No valid Unity Editor license found`). The six-test result above predates them.
 
+### Video and cutscene input
+
+Upstream commit d180f0f9 added `TowerGameController.VideoInput.cs`: a double tap (touch) or double click (mouse) within 0.35 s skips the title opening clip, the current prologue film (a new `_prologueFilmSkipRequested` flag ends only that film and continues to the next phase), the credits, and the title ascent. AZDR differs by design:
+
+| Path | Keyboard (AZDR) | Controller | Touch / mouse |
+| --- | --- | --- | --- |
+| Title opening clip | Enter, Interact (E) or Cancel (Q) skips the clip; a second Enter or Interact skips the ascent | none: Interact and Cancel are keyboard-only bindings | not applicable |
+| Prologue films | hold Cancel (Q) 2 s skips the whole prologue (`SkipPrologue`, which releases the film); other keys are ignored | none | not applicable |
+| Credits | hold Cancel (Q) 2 s or click **Skip credits**; a Cancel held on entry must be released first | none | the button takes a mouse click or a tap |
+
+Dispositions: touch double-tap and the mobile-overlay hit test are not applicable because AZDR has no touch layer (TASK-040.01, TASK-041). Mouse double-click skip and per-film skip are not ported: they would add a second skip model next to the hold-Cancel one. Controller input does not exist in AZDR, so there is nothing to reconcile.
+
+WebGL evidence (dev export built from 4edb236b, TASK-040.03 screenshots under `Validation/TASK-040.03`): Enter during the opening clip jumps to the title ascent; a second Enter shows the menu; New Game starts the prologue; movement and Enter during BirthFilm leave the film playing; holding Q for about 2 s ends the film and prologue, and a second hold finishes the wake-up scene, after which S moves Koh through town (z 57.0 to 61.3). The credits path was not exercised in WebGL.
+
 ### Confrontation staging (floor 40)
 
 Kewne's approach (`TowerGameController.BeldoKewneApproach.cs`) follows the retail confrontation script at DUNGEON.BIN file 0x135CDC0. Before the first page the script calls `create_scripted_encounter_object` (0x80173140), which spawns a scripted Kewne one tile left of and seven tiles behind Koh, then waits until its action reaches 4 (`is_beldo_large_mode`). After "...a part of me!" it calls `advance_beldo_large_mode` (0x8016F3C4) and starts Beldo's fusion pose. Kewne's motion is `advance_linked_actor_motion_script` (callback 0x80171D74), phases 0 to 7: wait 31 frames, fly 7 tiles forward in 56, pause 31, look at Koh and back (30), fly 2 more tiles in 16 (during the first page), then on the fusion change pose, dart a quarter tile for 8 frames, spawn the absorption effects on Beldo at frame 3 and vanish at frame 8. Kewne has no text page here. Approximations: his phase 6 pose (frame table 0x80173DAC) uses the attack pose, and the retail rotating and pulsing sprites on Beldo use the magic effect.
