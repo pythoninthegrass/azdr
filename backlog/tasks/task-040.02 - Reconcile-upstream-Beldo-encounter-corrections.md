@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - Claude
 created_date: '2026-12-08T19:48:47Z'
-updated_date: '2026-12-08T20:01:28Z'
+updated_date: '2026-12-08T20:24:37Z'
 labels:
   - upstream-review
 dependencies: []
@@ -74,4 +74,10 @@ Open decisions for owner: scope of item 6 and whether to retain upstream's retai
 
 <!-- SECTION:NOTES:BEGIN -->
 Owner decisions 2026-12-08: hold-Cancel fast-forward (item 6) is NOT ported here; owner will track it as a separate follow-up. Planted-sword PNG is fetched directly from upstream commit d180f0f9.
+
+2026-12-08 WebGL pass 1 (Build/WebGL-dev-040.02b, harness, Redesigned art, headless Chrome on a throwaway port, no Editor Play): new_game -> enter_tower -> floor 40 -> teleport (32,44) starts the Beldo introduction. Observed: scripted Kewne approach before page 1, Beldo pages 1-3, scripted Kewne gone and Beldo fusion pose after 'part of me', sepia flashback pictures with Guy lines. Screenshots in Validation/TASK-040.02/webgl-redesigned/. Console: no errors beyond two 404 resource loads that predate this task.
+
+Harness addition approved by owner (option 2): new_game and enter_tower commands (IHarnessGame.StartGame/EnterTowerRun, TowerCommands, 4 tests, docs/development.md table). Keys go through chrome-devtools-axi press against the isolated azdr-harness session (port 9335).
+
+Not yet verified: choice and Forgive/Never branches; Rescue/Victory scenes and homecoming Koh portrait; planted sword and egg icon close-up; absorbed-Kewne bag lock in the UI; everything in Classic art. SwordPlanted.png not yet in unity-assets.lock.json (task bundle:pack pending).
 <!-- SECTION:NOTES:END -->
