@@ -3813,3 +3813,65 @@ No media change was needed or independently safe. Audit based on the scripts, sc
 - Every result is labeled `provisional` with a standing note: these are community values, they rank below the native values in this file and the decomp, and a mismatch means check the decomp (TASK-036). `oracle_monster` also compares the walkthrough's stats with the native unit catalog this file cites and lists disagreements. That catalog's level-1 stats were themselves taken from community sources, so agreement is not independent proof. Four monsters currently disagree: Naplass (HP 22 vs 11), Arachne (ATK 12 vs 6), Block (DEF 16 vs 8) and Golem (HP 15 vs 14, DEF 20 vs 10); the details are in `Validation/TASK-038.06/oracle-offline.txt`.
 - `check_floor` compares only the walkthrough's "most dangerous" monsters, so `live_extra` is informational. Ghosh, a story duel opponent, will always be `missing_live` on floors 1 and 2.
 - Tests: `uv run --with 'mcp>=2.3,<3' --with pytest pytest tools/tests/test_azdr_harness_*.py` (offline).
+
+## Dev harness operator guide
+
+How to drive a running build of the game from an agent. The per-task sections above ("Dev harness ...", "Core harness commands", "Tower harness commands", "Walkthrough oracle") record why each piece is the way it is; this section is the one to follow.
+
+### Safety rules
+
+- Never drive gameplay in the Unity Editor's Play mode on the owner's machine: it writes his `PlayerPrefs` saves. Everything here runs against a CLI-built WebGL export instead.
+- The page runs in headless Chrome that `chrome-devtools-axi` spawns with its own throwaway profile (`--user-data-dir=/tmp/puppeteer_dev_chrome_profile-*`). A WebGL build keeps its `PlayerPrefs` in that browser profile, so saves written during a harness session never touch the owner's. Do not point the harness at a browser profile that holds real saves.
+- The harness only exists in the Web-Dev profile. `task build:dev` defines `AZDR_HARNESS`; the release `Web.asset` profile does not, so the `AzureDreams.Harness` assembly, the `IHarnessGame` seam and `AzureHarness.jslib` are not compiled into a release build (`HarnessBuildProfileTests` guards that). Never ship a `Build/WebGL-dev-*` export; `open_build` refuses an export that was not built with the Web-Dev profile.
+- Input goes through the driving tool's trusted CDP events only: no OS-level input, no synthetic `KeyboardEvent` on the canvas. A hold gesture (the prologue's hold-Q skip) cannot be expressed; ask the owner instead.
+- A booted page is never reloaded or re-navigated (a reload wedges Unity's cache), and only one build is open at a time. Close it, then open another.
+
+### Workflow
+
+1. Build: `task build:dev TAG=<tag>` writes `Build/WebGL-dev-<tag>/` (log in `Logs/webgl-dev-<tag>.log`). It takes several minutes and cannot overlap another Unity run, so start it in the background. Check the log for `warning CS` lines.
+2. Server: `.mcp.json` registers `azdr-harness` (`uv run --script tools/azdr_harness_mcp.py`), started by the MCP client. Restart it after changing anything under `tools/azdr_harness/`: a running server keeps its old tool list.
+3. Open: `open_build("dev-<tag>")` (a bare name means `Build/WebGL-<name>`, so a dev build needs the `dev-` prefix) or pass the directory path. It serves the export on a free loopback port, boots it once and waits for `window.azdrHarnessReady`. Boot takes about a minute.
+4. Drive: `ping`, `state`, and `command(name, args)` for everything in the catalog below. Calls are synchronous; the reply is the handler's `result`, and a refusal or bad argument is a tool error carrying the message.
+5. Observe: `screenshot(label)` returns the PNG inline and saves it under `Logs/harness/screenshots/` (gitignored); `log_tail(pattern, since_launch, max_lines)` and `log_wait(pattern, timeout)` read the page console. Copy anything worth keeping into `Validation/<TASK-ID>/`.
+6. Tear down: `close_build()`. If a session is left behind, stop it with `CHROME_DEVTOOLS_AXI_SESSION=azdr-harness CHROME_DEVTOOLS_AXI_PORT=9335 npx -y chrome-devtools-axi stop` (see the axi bridge notes above for the manual cleanup).
+
+A headless run starts in town. The harness cannot start a tower run, so the tower commands below are verified by EditMode tests and refuse with a clear error while the area is Town. Run the harness tests with the normal `task test`: the CLI's active profile defines `AZDR_HARNESS`, so they are included, and the failures must stay at the 13-item baseline.
+
+### Command catalog
+
+Every command takes one JSON object; through MCP that is `command("<name>", {...})`. Success returns the `result` shown; failure is an error and changes nothing.
+
+| Command | Arguments | Result | Example |
+| --- | --- | --- | --- |
+| `ping` | none | `{pong}` | `ping()` |
+| `state` | none | `{harnessVersion, scene, game, build}`; `game` is `{area, floor, hp, mp, position, cell, invulnerable, frozen, coordinates}` or null with no controller | `state()` |
+| `teleport` | `cell [x, y]` (tower) or `position [x, z]` (town), exactly one | `{teleported, cell or position}` | `command("teleport", {"cell": [5, 5]})` |
+| `invulnerable` / `vulnerable` | none | `{invulnerable}` | `command("invulnerable")` |
+| `freeze` / `resume` | none | `{frozen}` | `command("freeze")` |
+| `coordinates` | `on` (bool, optional; omitted toggles) | `{coordinates}` | `command("coordinates", {"on": true})` |
+| `console` | `line` (a registered verb and its words; `help` and `state` are built in) | `{lines}` | `command("console", {"line": "help"})` |
+| `floor` | `floor` (1 to the top floor; the current floor rebuilds it) | `{before, after}` | `command("floor", {"floor": 12})` |
+| `hp` | `value` (1 to max) | `{before, after, max}` | `command("hp", {"value": 5})` |
+| `mp` | `value` (0 to max) | `{before, after, max}` | `command("mp", {"value": 0})` |
+| `give` / `take` | `item` (name), `amount` (1 to 20, default 1) | `{item, amount}` | `command("give", {"item": "gold sword"})` |
+| `spawn` | `species`, `level` (1 to 99, default 1), `cell [x, y]` (optional; else nearest free tile) | `{species, level, cell}` | `command("spawn", {"species": "kewne", "level": 5})` |
+| `kill` | `all` (bool, optional; default the nearest enemy) | `{killed}` | `command("kill", {"all": true})` |
+| `seed` | `seed` (1 or higher) | `{seed, appliesTo}` | `command("seed", {"seed": 173})` |
+| `item_info` | `item` | `{item, kind, id, power, resale}` (`power` is null for non-gear) | `command("item_info", {"item": "gold sword"})` |
+| `monster_info` | `species`, `level` (1 to 99, default 1) | `{species, level, hp, mp, atk, def, luck}` | `command("monster_info", {"species": "kewne"})` |
+| `floor_info` | `floor` (1 to 40) | `{floor, species}` | `command("floor_info", {"floor": 3})` |
+
+Notes:
+
+- `floor`, `hp`, `mp`, `give`, `take`, `spawn`, `kill` and `seed` need a live tower run and no turn resolving; `teleport` needs the matching area. `give` needs room for the whole amount and `take` leaves worn gear alone. `kill` plays out on the turn it commits, so the enemies vanish a moment after the call returns. `seed` takes effect on the next floor built: send `seed`, then `floor`, for a reproducible layout.
+- Names match case-insensitively, exact first, then a unique prefix; an ambiguous prefix lists the candidates and an unknown name is refused. Items use the debug item picker's English names (and `<species> Egg`); species use the egg catalog plus Beldo.
+- `item_info`, `monster_info` and `floor_info` are read-only and work in town. Their values come from the same data the game uses (`item_resale`, `unit_progression.json`, the encounter table).
+- A new verb goes through `HarnessConsole.Register(verb, help, args => lines)` for the `console` command, or `DevHarness.Register(name, handler)` for a command of its own; add a method to `IHarnessGame` when it needs controller state.
+
+### Walkthrough oracle
+
+`docs/walkthrough.md` (BSauls v3.0) is a provisional text oracle until save states exist. `tools/azdr_harness/oracle.py` parses its item tables, Monster Book blocks and per-floor lists into records with their source heading and line (cached as the gitignored `Logs/oracle/walkthrough.json`) and lists what it could not read under `unparsed`.
+
+- Offline lookups: `oracle_item(name, category?)`, `oracle_monster(name)`, `oracle_floor(floor)`. Pass a category (`Swords`, `Balls`, ...) when a name appears in several tables. `oracle_monster` also lists where the walkthrough's starting stats disagree with the native unit catalog.
+- Live diffs (need an open build): `check_item(name, category?, live_name?)`, `check_monster(name, live_name?)`, `check_floor(floor)` read `item_info`, `monster_info` and `floor_info` and return `match`, `mismatch`, `not_comparable` and `live_only` fields (floors return `missing_live` and `live_extra`). Use `live_name` when the game's name differs from the walkthrough's: the walkthrough says "Gold" for the Gold Sword and "Balloon" for Baloon.
+- Why every result is labeled provisional: community values rank below the native values in `docs/Monsters-Familiars.md` and the decomp, and the walkthrough has known errors (its section 7 lists game bugs). A mismatch means check the decomp (TASK-036), not that the game has a bug. The native unit catalog's level-1 stats were themselves seeded from community sources, so agreement is not independent proof either. `check_floor` compares only the walkthrough's "most dangerous" monsters, so `live_extra` is informational.

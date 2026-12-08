@@ -1,0 +1,17 @@
+Guide examples run live against Build/WebGL-dev-038-06 (Web-Dev profile) through the azdr-harness MCP server, town scene.
+The operator guide's claims checked here: the dev-<tag> form of open_build, the catalog examples that work in town, the screenshot save location.
+
+open_build("dev-038-06")                      -> served at a loopback port (tag resolves to Build/WebGL-dev-038-06)
+ping()                                        -> {pong: true}
+command("coordinates", {"on": true})          -> {coordinates: true}
+command("invulnerable")                       -> {invulnerable: true}
+command("freeze")                             -> {frozen: true}
+command("console", {"line": "help"})          -> {lines: [help - list the console verbs, state - one-line summary of the game state]}
+command("item_info", {"item": "gold sword"})  -> Gold Sword kind 15 id 1 power 1 resale 1000
+command("monster_info", {"species": "kewne"}) -> Kewne L1 hp 12 mp 100 atk 6 def 6 luck 60
+command("floor_info", {"floor": 3})           -> CYCLONE, FLAME, PULUNPA, TROLL
+command("teleport", {"cell": [5, 5]})         -> error: teleport cell needs the tower; the area is Town
+command("floor", {"floor": 12})               -> error: this command needs the tower; the area is Town
+screenshot("038-07-guide-check")              -> saved under Logs/harness/screenshots/ (copy: coordinates-overlay.png, overlay reads "Town floor 0  no player")
+resume / vulnerable / coordinates off         -> flags restored; close_build() -> closed
+Not exercised: tower-only commands (a headless run cannot start a tower run); see the TASK-038.05 evidence for their refusals and unit tests.

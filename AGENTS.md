@@ -15,6 +15,7 @@ Read this `AGENTS.md` before investigating or changing the project, including af
 | Publishing a release and restoring its Unity asset bundle | [Release workflow](docs/development.md#release-workflow) |
 | Unity won't compile or `task test` exits 1 with `CS0246` (missing `AzureDreams.Core.dll`), or `.meta` files got deleted | `docs/development.md` ([Missing AzureDreams.Core.dll](docs/development.md#missing-azuredreamscoredll)); run `task bundle:restore` before opening Unity |
 | Driving a WebGL build in a real browser (chrome-devtools-axi: boot checks, session cleanup) | `docs/development.md` (search "Driving the WebGL build in a browser") |
+| Driving the running game from an agent (Web-Dev build, `azdr-harness` MCP server, command catalog, walkthrough oracle) | [Dev harness operator guide](docs/development.md#dev-harness-operator-guide) |
 | Adding or changing a familiar manual command (which methods, the Viper Bite pattern, native costs and targets) | `docs/Monsters-Familiars.md` ("Species actions and native manual commands" and "Where the familiar manual commands live in the remake") |
 | HD monster art and its color variants (enemy/fire/water/wind from ONE sheet) | `docs/Monsters-Familiars.md` |
 
@@ -31,6 +32,7 @@ Read this `AGENTS.md` before investigating or changing the project, including af
   for a new feature instead of growing an existing one.
 - Never move or rename an asset in `Assets/` without its `.meta`. Back up a file before a risky edit in `~/edits/orig/`.
 - Do not drive gameplay in Play mode on the owner's machine: it writes the owner's saves (PlayerPrefs).
+- Harness sessions run only against a `task build:dev` export in the harness's own headless Chrome profile (never Play mode, never the owner's browser profile); never ship a `WebGL-dev-*` export, since only the Web-Dev profile defines `AZDR_HARNESS`.
 - Compile check: `unity recompile --project-path <project> --format json` (Unity CLI), or open the Editor. It needs a
   running Editor, and Unity Hub must be open for the license check and for builds (`open -a "Unity Hub"` on macOS):
   see "Compile check and builds with the Unity CLI" in `docs/development.md`.
