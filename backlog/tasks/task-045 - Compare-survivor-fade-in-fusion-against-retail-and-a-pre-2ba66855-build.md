@@ -5,7 +5,7 @@ status: Done
 assignee:
   - Claude
 created_date: '2026-12-09T05:49:50Z'
-updated_date: '2026-12-09T06:20:15Z'
+updated_date: '2026-12-09T06:40:01Z'
 labels:
   - upstream-review
 dependencies: []
@@ -47,6 +47,8 @@ TASK-043 captured the fusion presentation in Classic and Reimagined, upright and
 5. Remove harness verbs, confirm git status clean, finalize per the finalization guide.
 
 2026-12-09: Owner narrowed AC1 to the code read. Steps 2 and the build-related parts of 5 were dropped: no harness verbs, builds or captures. Evidence is in Validation/TASK-045/notes.md.
+
+2026-12-09 follow-up, owner approved the fix: add KewneSpriteView.HoldRendererColor (internal bool). While true, LateUpdate skips the _renderer.color write. PresentFamiliarFusion sets it on the red and blue views before state 1 and clears it in the finally block. TDD: add a failing EditMode test first (view keeps an externally set color across LateUpdate when held; resets to white when not held), confirm it fails against a no-op property stub, then implement. Run task test and compare failing names to the 13-item baseline in Validation/TASK-040.02/editmode-full-final.xml. The pure-code fix needs no shader or asset change, so no before/after capture is planned; a WebGL confirmation would need the harness verbs and is not part of this plan unless the owner asks. Known gap: the PresentFamiliarFusion call site is a coroutine and gets no unit test.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -55,10 +57,12 @@ TASK-043 captured the fusion presentation in Classic and Reimagined, upright and
 Verdict: not a regression from 2ba66855 (shader depth slope only). Defect in the port, present since the a13e40ee baseline import: KewneSpriteView.LateUpdate writes _renderer.color every frame and overwrites the state 9 tint. No retail evidence exists. Not confirmed in a running build. No fix made; the proposed fix (skip the color write while a fusion plays, failing test first) awaits owner agreement.
 
 DoD #1 and #3 left unchecked: no code changed and no build or visual check was run, because AC1 was narrowed to a code read.
+
+Fix applied (owner approved 2026-12-09): KewneSpriteView.HoldRendererColor skips the per-frame color write; PresentFamiliarFusion holds it on both views for the whole fusion (HoldFusionColor). Red: Validation/TASK-045/editmode-045-red-before-fix.xml, only LateUpdate_KeepsRendererColorWhileHeld failed against the no-op stub. Green: editmode-045.xml, 475 tests, 13 failures with the same names as Validation/TASK-040.02/editmode-full-final.xml, no new failures. Not verified: compiler warnings (Editor.log from the CLI run held no compile output) and the fade in a running build; the coroutine call site has no unit test.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Traced the Kewne survivor staying lit in the state 9 fade to KewneSpriteView.LateUpdate, which resets the renderer color to white every frame and overwrites TintFusionSprites. Commit 2ba66855 changed only the depth slope in ActorSpriteDepth.shader, and the color line dates from the a13e40ee baseline import, so it is not a regression from that commit. No retail evidence exists in the repo, so no retail claim is made. Evidence and notes are in Validation/TASK-045; docs/Monsters-Familiars.md is updated. Verification limit: AC1 was narrowed by the owner to a code read, so there was no pre-2ba66855 export and no captured frames, and the cause is not confirmed in a running build. No code changed, so no EditMode run was needed or made. Follow-up pending owner decision: skip the color write in KewneSpriteView.LateUpdate while a fusion plays, with a failing test first.
+Traced the Kewne survivor staying lit in the state 9 fade to KewneSpriteView.LateUpdate, which reset the renderer color to white every frame and overwrote TintFusionSprites. Commit 2ba66855 changed only the depth slope, and the color line dates from the a13e40ee baseline import, so it is not a regression from that commit. No retail evidence exists in the repo, so no retail claim is made. AC1 was narrowed by the owner to a code read. With owner approval, fixed it: KewneSpriteView.HoldRendererColor skips the per-frame color write and PresentFamiliarFusion holds it on both views for the whole fusion. TDD: three EditMode tests in KewneRendererColorTests; the held test failed against a no-op property before the fix. Full EditMode run: 475 tests, 13 failures with the same names as the TASK-040.02 baseline, no new failures. Evidence in Validation/TASK-045. Not verified: compiler warnings (no compile output was available), the fade in a running WebGL build (no capture was taken), and the PresentFamiliarFusion call site, which is a coroutine without a unit test. DoD #1 and #3 stay unchecked for those reasons.
 <!-- SECTION:FINAL_SUMMARY:END -->
