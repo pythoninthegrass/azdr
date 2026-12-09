@@ -1,0 +1,17 @@
+== original
+monster_06_attack.png filled cells 35 cells with solid opaque rect >=150px 35 max rect area 544
+monster_06_defeated.png filled cells 35 cells with solid opaque rect >=150px 35 max rect area 544
+monster_06_hit.png filled cells 35 cells with solid opaque rect >=150px 35 max rect area 544
+monster_06_idle.png filled cells 40 cells with solid opaque rect >=150px 39 max rect area 396
+monster_06_magic.png filled cells 40 cells with solid opaque rect >=150px 36 max rect area 540
+monster_06_sleep.png filled cells 40 cells with solid opaque rect >=150px 39 max rect area 396
+monster_06_walk.png filled cells 5 cells with solid opaque rect >=150px 5 max rect area 544
+== upstream
+monster_06_attack.png filled cells 35 cells with solid opaque rect >=150px 35 max rect area 544
+monster_06_defeated.png filled cells 35 cells with solid opaque rect >=150px 35 max rect area 544
+monster_06_hit.png filled cells 35 cells with solid opaque rect >=150px 35 max rect area 544
+monster_06_idle.png filled cells 40 cells with solid opaque rect >=150px 39 max rect area 396
+monster_06_magic.png filled cells 40 cells with solid opaque rect >=150px 36 max rect area 540
+monster_06_sleep.png filled cells 40 cells with solid opaque rect >=150px 39 max rect area 396
+monster_06_walk.png filled cells 5 cells with solid opaque rect >=150px 5 max rect area 544
+FlameActions.png max solid rect area 187
