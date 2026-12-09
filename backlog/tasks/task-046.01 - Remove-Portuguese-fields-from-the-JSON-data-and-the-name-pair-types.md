@@ -4,7 +4,7 @@ title: Remove Portuguese fields from the JSON data and the name-pair types
 status: In Progress
 assignee: []
 created_date: '2026-12-09T18:40:55Z'
-updated_date: '2026-12-09T19:10:23Z'
+updated_date: '2026-12-09T19:10:31Z'
 labels:
   - i18n
   - cleanup
@@ -34,7 +34,7 @@ Drop the Portuguese values from the data the game loads, and the code that reads
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,4 +73,6 @@ Verification:
 - Full EditMode run Logs/editmode-t04601-green.xml (512 tests): failing names equal the 13-item baseline Validation/TASK-040.02/editmode-full-final.xml (script compare: no new failures, none fixed).
 - Compiler warnings: task build:dev TAG=t04601 log Logs/webgl-dev-t04601.log has zero 'warning CS' lines and zero 'error CS' (the 35 other 'warning' lines are runtime Evict-before-extend messages). The CLI test run does not log compile output, so the build log is the check.
 - WebGL visual check: partial. In dev-t04601 the F2 interior list (Interiors catalog labels) shows English (interior-menu-after.png). Monster shop, general store, inventory text, Weedy book, home goods, restaurant and gift dialogue were NOT reached: no harness command opens an interior or a menu, and a throwaway command costs a 7-minute build each.
+
+Committed as ef35e0e1 (no attribution trailer, nothing pushed). Task left In Progress: AC1 (not provable in git, see findings) and DoD3 (visual check partial) are open pending owner answers.
 <!-- SECTION:NOTES:END -->
