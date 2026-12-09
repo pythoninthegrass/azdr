@@ -1,0 +1,41 @@
+commit 2ba6685544a23f931d6ce613a0c92cc2da9eeffb
+Author: pythoninthegrass <4097471+pythoninthegrass@users.noreply.github.com>
+Date:   Tue Dec 8 16:33:10 2026 -0600
+
+    fix(rendering): keep depth slope sign under the Reversal trap
+    
+    ActorSpriteDepth divided by abs(V[1].y), so the upright depth plane tilted
+    the wrong way once Reversal rolled the camera 180 degrees and actors sank
+    into the floor. Keep the sign of V[1].y in the URP and Built-in blocks.
+    
+    Document the d180f0f9 palette and shader dispositions in
+    docs/Monsters-Familiars.md and save the WebGL captures and EditMode results
+    under Validation/TASK-040.04. TASK-040.04 stays In Progress: AC2 is not fully
+    verified.
+
+diff --git a/Assets/AzureDreams/Resources/Shaders/ActorSpriteDepth.shader b/Assets/AzureDreams/Resources/Shaders/ActorSpriteDepth.shader
+index 620218d2..026dced0 100644
+--- a/Assets/AzureDreams/Resources/Shaders/ActorSpriteDepth.shader
++++ b/Assets/AzureDreams/Resources/Shaders/ActorSpriteDepth.shader
+@@ -133,7 +133,9 @@ Shader "AzureDreams/ActorSpriteDepth"
+     float4 view=mul(UNITY_MATRIX_V,float4(TransformObjectToWorld(position),1));
+     // Keep the camera-facing silhouette; only depth follows the upright body.
+     float3 anchorView=mul(UNITY_MATRIX_V,float4(_ActorDepthAnchor.xyz,1)).xyz;
+-    float slope=UNITY_MATRIX_V[2].y/max(.25,abs(UNITY_MATRIX_V[1].y));
++    // World up in view space is (V[0].y,V[1].y,V[2].y). Keep the sign of V[1].y: the Reversal trap
++    // rolls the camera 180 degrees, so camera up points down and the plane must tilt the other way.
++    float slope=UNITY_MATRIX_V[2].y/(UNITY_MATRIX_V[1].y<0 ? -max(.25,-UNITY_MATRIX_V[1].y) : max(.25,UNITY_MATRIX_V[1].y));
+     if(dot(_ActorDepthNormal.xyz,_ActorDepthNormal.xyz)>.5)
+     {
+      float3 normalView=mul((float3x3)UNITY_MATRIX_V,_ActorDepthNormal.xyz);
+@@ -219,7 +221,9 @@ Shader "AzureDreams/ActorSpriteDepth"
+     // Keep the fully camera-facing silhouette. Only depth follows the
+     // upright body represented by that silhouette, instead of a flat card.
+     float3 anchorView=mul(UNITY_MATRIX_V,float4(_ActorDepthAnchor.xyz,1)).xyz;
+-    float slope=UNITY_MATRIX_V[2].y/max(.25,abs(UNITY_MATRIX_V[1].y));
++    // World up in view space is (V[0].y,V[1].y,V[2].y). Keep the sign of V[1].y: the Reversal trap
++    // rolls the camera 180 degrees, so camera up points down and the plane must tilt the other way.
++    float slope=UNITY_MATRIX_V[2].y/(UNITY_MATRIX_V[1].y<0 ? -max(.25,-UNITY_MATRIX_V[1].y) : max(.25,UNITY_MATRIX_V[1].y));
+     if(dot(_ActorDepthNormal.xyz,_ActorDepthNormal.xyz)>.5)
+     {
+         float3 normalView=mul((float3x3)UNITY_MATRIX_V,_ActorDepthNormal.xyz);

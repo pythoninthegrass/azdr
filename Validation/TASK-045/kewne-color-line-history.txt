@@ -1,0 +1,12 @@
+a13e40ee 2026-12-04 chore: import Azure Dreams Reimagined baseline
+
+diff --git a/Assets/AzureDreams/Scripts/KewneSpriteView.cs b/Assets/AzureDreams/Scripts/KewneSpriteView.cs
+new file mode 100644
+index 00000000..dd6ddb55
+--- /dev/null
++++ b/Assets/AzureDreams/Scripts/KewneSpriteView.cs
+@@ -0,0 +168,4 @@
++            _renderer.color = !_townFlight && _paralyzed ? TowerStatusColors.Paralysis :
++                !_townFlight && !_carried && _exhausted
++                ? Color.Lerp(Color.white, new Color(0.28f, 0.55f, 1f), 0.48f + 0.45f * Mathf.Sin(AnimationTime * 12f))
++                : Color.white;
