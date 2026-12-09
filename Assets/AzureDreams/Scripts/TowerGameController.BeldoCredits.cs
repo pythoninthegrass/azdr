@@ -99,8 +99,18 @@ namespace AzureDreamsReimagined
             if (_beldoCreditsTexture && Event.current.type == EventType.Repaint)
                 DrawPrologueFilm(screen, _beldoCreditsTexture);
             DrawDialogueSkipPrompt(width, _beldoCreditsSkipHold / KewneSkipHoldSeconds);
-            if (CrispButton(new Rect(width - 144f, height - 40f, 128f, 28f), T("Skip credits", "Pular créditos")))
+            string label = T("Skip credits", "Pular créditos");
+            var labelSize = GUI.skin.button.CalcSize(new GUIContent(label));
+            if (CrispButton(BeldoCreditsSkipRect(width, height, labelSize), label))
                 SkipBeldoCredits();
+        }
+
+        // Bottom-right Skip button; labelSize is the measured label (button style CalcSize), so the rect grows with the text.
+        internal static Rect BeldoCreditsSkipRect(float width, float height, Vector2 labelSize)
+        {
+            const float margin = 16f, minWidth = 128f, padding = 16f;
+            float buttonWidth = Mathf.Min(Mathf.Max(minWidth, labelSize.x + padding), width - margin * 2f);
+            return new Rect(width - margin - buttonWidth, height - 40f, buttonWidth, 28f);
         }
 
         private void ReleaseBeldoCredits()
