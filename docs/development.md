@@ -3862,6 +3862,10 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 | `art` | `style` (`classic` or `reimagined`) | `{style}` | `command("art", {"style": "classic"})` |
 | `new_game` | none; refused unless the title screen is up | `{requested, pollState}` | `command("new_game")` |
 | `enter_tower` | `generated` (bool, default false); refused unless the town is loaded and idle | `{requested, pollState}` | `command("enter_tower")` |
+| `enter_interior` | `id` (an interior scene id, a unique prefix, or a unique part such as `monster_shop`); town only | `{requested, interior, pollState}` | `command("enter_interior", {"id": "monster_shop"})` |
+| `hold` | `item` (name); town only, refused while Koh already holds something | `{item}` | `command("hold", {"item": "gold sword"})` |
+| `town_progress` | `day` (0..99) and/or `highest_floor` (0..40); town only | the values set | `command("town_progress", {"day": 1, "highest_floor": 12})` |
+| `own_goods` | `goods` (a general store item id such as `bed`, `table`, `plant`); town only | `{goods}` | `command("own_goods", {"goods": "bed"})` |
 
 `new_game` clears the saves and leaves the title without the prologue, so a repeat run starts from a clean slate (in the isolated browser profile only). `art` switches Classic or Redesigned art for the session without saving the preference. `enter_tower` starts floor 1 with the starter Kewne in the party on the retail floor layouts; `generated: true` answers the Kewne gate meeting as "no tutorial" and uses the generated layouts (floor 40 then has no seal, egg or planted sword). Both finish over later frames, so poll `state` until the area is Town, then Tower, before sending tower commands. `key` holds one keyboard key on the Input System keyboard for that many frames, then releases it, so a hold gesture such as hold-Q to skip is a long `frames`; a second key is refused while one is held. Added for TASK-040.02 to reach floor 40.
 | `item_info` | `item` | `{item, kind, id, power, resale}` (`power` is null for non-gear) | `command("item_info", {"item": "gold sword"})` |
@@ -3875,10 +3879,26 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 
 Notes:
 
-- `floor`, `hp`, `mp`, `give`, `take`, `spawn`, `kill` and `seed` need a live tower run and no turn resolving; `teleport` needs the matching area. `give` needs room for the whole amount and `take` leaves worn gear alone. `kill` plays out on the turn it commits, so the enemies vanish a moment after the call returns. `seed` takes effect on the next floor built: send `seed`, then `floor`, for a reproducible layout.
+- `floor`, `hp`, `mp`, `spawn`, `kill` and `seed` need a live tower run and no turn resolving; `give` and `take` work in the tower and in the town (the town bag); `teleport` needs the matching area. `give` needs room for the whole amount and `take` leaves worn gear alone. `kill` plays out on the turn it commits, so the enemies vanish a moment after the call returns. `seed` takes effect on the next floor built: send `seed`, then `floor`, for a reproducible layout.
 - Names match case-insensitively, exact first, then a unique prefix; an ambiguous prefix lists the candidates and an unknown name is refused. Items use the debug item picker's English names (and `<species> Egg`); species use the egg catalog plus Beldo.
 - `item_info`, `monster_info`, `floor_info`, `trap_list`, `trap_info`, `fusion_trait_info`, `building_list` and `building_info` are read-only and work in town. Their values come from the same data the game uses (`item_resale`, `unit_progression.json`, the encounter table, the `TowerTrapEffect` enum, the `BuildingProjects` table).
 - A new verb goes through `HarnessConsole.Register(verb, help, args => lines)` for the `console` command, or `DevHarness.Register(name, handler)` for a command of its own; add a method to `IHarnessGame` when it needs controller state.
+
+### Reaching shop and menu screens
+
+The shop, book and dialogue screens read the game's keyboard actions, so the `key` command drives them: `E` is Interact and confirm, `Q` is cancel, and the arrow keys move a cursor. Enter does nothing. Take a screenshot after each step, because the headless page runs at a low frame rate and text types out slowly.
+
+Start with `new_game`, then `enter_interior` to load a room (it refuses while Koh holds an item or a room is loading, and an unknown id is an error). A fresh game is on story day 0, when the monster shop master only apologizes, so run `town_progress {"day": 1, "highest_floor": 12}` first and enter the room afterward. These values and `own_goods` are written to the in-memory town variables only; no save is written by the command itself, and the WebGL `PlayerPrefs` stay in the throwaway browser profile.
+
+Walking uses `key` with a direction and a frame count (about 40 frames per 2 units); `teleport {"position": [x, z]}` jumps to open ground and refuses blocked ground.
+
+- Monster shop: `enter_interior monster_shop`, `teleport {"position": [16, 13]}`, `key E` (Master speaks), `key E` twice more for the greeting and the services list; `key Down` then `key E` opens Buy, `key Q` goes back, `key E` on the first row opens Sell.
+- General store: `enter_interior general_store`, `key Up` for 40 frames, `key E` twice (Fur's greeting, then Buy, Purchases and Leave); `key E` opens the Buy list.
+- Weedy's Monster Book: `enter_interior koh_house_1`, `teleport {"position": [15.5, 11.5]}`, `key Left` for 30 frames, `key Right` for 2 frames, `key E` (Weedy offers the book), `key E` (accept) for the index, `key E` for the first entry. Weedy moves about, so check the screenshot before pressing `E`.
+- Koh home goods: bought furnishings only appear after a purchase, and there is no gold command, so `own_goods {"goods": "table"}` first, then enter any other room and `enter_interior koh_house_1` so the home reloads; `teleport {"position": [15.5, 11.5]}`, `key Up` for 12 frames to stand at the table, then `key E`. Weedy stays next to Koh and answers `E` with the book offer when close: pick "I'm too busy" (`key Down`, `key E`), face the table again with `key Up`, and press `E` again until the examine text ("A low dining table.") shows. Only goods with an examine box respond; the bed, canopy and carpets have none.
+- Inventory item text: `give {"item": "gold sword"}`, then `key I`; the description is at the bottom of the screen.
+- Heroine gift: `enter_interior general_store`, `key Up` for 40 frames, `hold {"item": "gold sword"}`, `key E` (the offer), `key E` on "This is for you" (her response).
+- Restaurant dish: `enter_interior restaurant`, `key Up` for 45 frames, then `key E` six times with a screenshot between them: Patty's greeting, the eat choice, the seat line, the menu, the order, the served plate; the next `E` shows Koh's description of the dish.
 
 ### Walkthrough oracle
 
