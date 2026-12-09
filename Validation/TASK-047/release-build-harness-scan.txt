@@ -1,0 +1,11 @@
+Scan of decompressed Build/ payload files for harness strings (node script, brotli-decompressed). Terms: enter_interior, own_goods, town_progress, hold_item, HarnessBridge, IHarnessGame, azdrHarness, DevHarness, HarnessKeyDriver, TowerCommands, azdrHarnessReady.
+== Build/WebGL-task047rel
+WebGL-task047rel.data.br 166243913 (none)
+WebGL-task047rel.framework.js.br 344083 (none)
+WebGL-task047rel.loader.js 27914 (none)
+WebGL-task047rel.wasm.br 24678017 (none)
+== Build/WebGL-dev-task047c
+WebGL-dev-task047c.data.br 168711798 enter_interior,own_goods,town_progress,HarnessBridge,IHarnessGame,DevHarness,HarnessKeyDriver,TowerCommands
+WebGL-dev-task047c.framework.js.br 355519 azdrHarness,azdrHarnessReady
+WebGL-dev-task047c.loader.js 27914 (none)
+WebGL-dev-task047c.wasm.br 28978887 (none)
