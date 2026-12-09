@@ -29,6 +29,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("enter_interior", EnterInterior);
             DevHarness.Register("hold", Hold);
             DevHarness.Register("town_progress", TownProgress);
+            DevHarness.Register("own_goods", OwnGoods);
             DevHarness.Register("enter_tower", command => Start(game => game.EnterTowerRun(HarnessArgs.OptionalBool(command, "generated")), "area becomes Tower"));
         }
 
@@ -137,6 +138,14 @@ namespace AzureDreams.Harness
             if (day.HasValue) result["day"] = day.Value;
             if (floor.HasValue) result["highest_floor"] = floor.Value;
             return result;
+        }
+
+        // Marks a general store item as bought (bed, table, plant ...) so Koh's home shows it for the examine text; re-enter the home to see it.
+        private static JObject OwnGoods(HarnessCommand command)
+        {
+            var name = HarnessArgs.RequiredString(command, "goods");
+            HarnessArgs.Refuse(HarnessGameLocator.Require().OwnGoods(name, out var owned));
+            return new JObject { ["goods"] = owned };
         }
 
         // Puts a new item in Koh's hands in town, so talking to a heroine offers it as a gift.

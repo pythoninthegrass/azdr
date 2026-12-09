@@ -53,6 +53,9 @@ namespace AzureDreamsReimagined
         // Town only. Sets the saved story day and/or the highest tower floor reached (the shop master's reputation); null leaves a value as it is. Re-enter the room for characters to react.
         string SetTownProgress(int? day, int? highestFloor);
 
+        // Town only. Marks a general store item (such as bed or plant) as bought so Koh's home shows it; re-enter the home to see it. owned is the item's resolved id.
+        string OwnGoods(string name, out string owned);
+
         // Read-only lookups of the game's own data; they work in town as well as the tower.
         string ItemInfo(string name, out HarnessItemInfo info);
 

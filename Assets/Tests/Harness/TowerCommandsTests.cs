@@ -426,6 +426,30 @@ namespace AzureDreams.Harness.Tests
             Assert.IsNull(_game.LastProgress);
         }
 
+        [Test]
+        public void OwnGoodsMarksTheItemBought()
+        {
+            var result = Ok(Run("{\"command\":\"own_goods\",\"goods\":\"Bed\"}"));
+            Assert.AreEqual("Bed", _game.LastGoods);
+            Assert.AreEqual("bed", result.Value<string>("goods"));
+        }
+
+        [Test]
+        public void OwnGoodsRelaysTheGamesRefusal()
+        {
+            _game.GoodsError = "unknown goods \"nope\"";
+            StringAssert.Contains("unknown goods", Error(Run("{\"command\":\"own_goods\",\"goods\":\"nope\"}")));
+            Assert.IsNull(_game.LastGoods);
+        }
+
+        [TestCase("{\"command\":\"own_goods\"}")]
+        [TestCase("{\"command\":\"own_goods\",\"goods\":\"\"}")]
+        public void OwnGoodsNeedsAName(string json)
+        {
+            Error(Run(json));
+            Assert.IsNull(_game.LastGoods);
+        }
+
         [TestCase("classic", ArtStyle.Classic)]
         [TestCase("Reimagined", ArtStyle.Reimagined)]
         [TestCase("redesigned", ArtStyle.Reimagined)]

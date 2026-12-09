@@ -7,13 +7,13 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
         public int StartCalls, EnterCalls;
         public bool? LastEnterGenerated;
-        public string LastInterior, LastHold;
+        public string LastInterior, LastHold, LastGoods;
         public (int? day, int? highestFloor)? LastProgress;
         public (string name, int amount)? LastGive, LastTake;
         public (string species, int level, (int x, int y)? near)? LastSpawn;
@@ -140,6 +140,14 @@ namespace AzureDreams.Harness.Tests
         {
             if (ProgressError != null) return ProgressError;
             LastProgress = (day, highestFloor);
+            return null;
+        }
+
+        public string OwnGoods(string name, out string owned)
+        {
+            owned = name.ToLowerInvariant();
+            if (GoodsError != null) return GoodsError;
+            LastGoods = name;
             return null;
         }
 

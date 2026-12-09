@@ -149,6 +149,19 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        // Written to the in-memory town variables only; the home adds the item the next time it loads.
+        string IHarnessGame.OwnGoods(string name, out string owned)
+        {
+            owned = null;
+            var guard = HarnessTownGuard();
+            if (guard != null) return guard;
+            var error = HarnessRules.ResolveName(name, HomeGoodsCatalogIds, out var id);
+            if (error != null) return error;
+            TownSaveVariables.SetInt(GeneralStorePurchases + "." + id, 1);
+            owned = id;
+            return null;
+        }
+
         string IHarnessGame.HoldItem(string name, out string item)
         {
             item = null;
