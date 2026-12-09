@@ -1,10 +1,11 @@
 ---
 id: TASK-040.05
 title: Reconcile upstream monster grounding and sprite data
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - Claude
 created_date: '2026-12-08T19:48:47Z'
-updated_date: '2026-12-08T22:45:16Z'
+updated_date: '2026-12-09T00:23:07Z'
 labels:
   - upstream-review
 dependencies: []
@@ -33,7 +34,7 @@ The upstream batch changed monster prefabs and their atlas bindings, corrected W
 <!-- AC:BEGIN -->
 - [ ] #1 Determine whether the changed atlas references are required and verify that affected monsters still load the correct sprites in both art modes.
 - [ ] #2 Verify Weedy's proportions and monster ground contact during idle, movement, and attacks; fix observed gaps attributable to this upstream batch.
-- [ ] #3 Record the disposition of the changed HD definitions and RetailActions and Community sprite imports, and verify any new asset payloads restore through the release bundle.
+- [x] #3 Record the disposition of the changed HD definitions and RetailActions and Community sprite imports, and verify any new asset payloads restore through the release bundle.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -45,6 +46,36 @@ The upstream batch changed monster prefabs and their atlas bindings, corrected W
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 - [ ] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Research so far (upstream d180f0f9, compared by behavior, not filename):
+- The 19 prefab edits only clear `_atlas` (Weadog keeps `_indexedSpecies: 34`). Upstream pairs this with the GPU palette path: `isReadable 0` on 45 RetailActions/Community sheets plus `CommunityAssetImporter` isReadable=false, `MonsterPalettes.ReadPixels` readback, `texture.Apply(false, true)` on streamed Community sheets. AZDR (not ported, TASK-040.04) still has `Start()` -> `BuildFrames(_atlas)`, `SetPalette` guarded by `if (_atlas)`, `Recolor` returning the source when `!isReadable`, and `GroundedIdlePivot` using `_atlas.isReadable`/`GetPixel`.
+- Upstream grounding edits in MonsterTurnSpriteView.cs: `_frameGrounded` forces a rebuild when GroundedIdle changes on an unchanged texture (only reachable with the shared GPU-palette sheet; AZDR's CPU Recolor yields a distinct cached texture per palette and `SpawnActor` sets GroundedIdle before the deferred `Start`), plus a cached GPU readback of alpha. Reimagined.cs: Noise (species 23) sleep holds the last pose, `MonsterPalettes.IndexedId` reset for HD frames (GPU path only).
+- HD JSON edits: Dragon/Maximum/Tyrant change only a pivotY (about 0.001); Noise rewrites 56/72 lines (sleep structure). AZDR git and the release bundle carry no `Resources/Reimagined/Monsters/HD/<Name>.json` except UBoat (`.gitignore` ignores Resources/**/*.json); the `.dxt5z` sheets and masks for Dragon/Maximum/Noise/Tyrant are in the bundle. How the layout is resolved at runtime still needs confirming.
+- Upstream commit also changes StreamingAssets/Monsters/Community/monster_XX_*.png and a town resident sheet `wedy.dxt5z` (Wedy, not the Weadog monster); the task text does not list these.
+
+Plan:
+1. AC1: Prove by code reading plus a Classic/Reimagined harness load check that clearing `_atlas` and `isReadable 0` break the CPU Recolor and GroundedIdle paths in AZDR (no code or asset change). Per the task brief this is a design question: present the evidence and ask before copying either. Verify the 19 species load correct sprites in Classic and Reimagined with the harness (spawn per species, screenshots) against the unmodified prefabs.
+2. Flame: spawn on Build/WebGL-dev-040.04-base, then inspect the Flame prefab, `_atlas` guid 22f56d1d..., its sprite import, FlameFireHD material and sheet to find the silhouette cause. Decide attributable or not; ask before fixing anything not attributable.
+3. AC2: Weadog/Weedy proportions and ground contact: spawn Weadog and the clipping species (Golem, Troll, Tyrant, Kraken, Zu etc.) in both styles; use a small uncommitted temporary harness verb for idle/walk/attack frames and ground contact; compare against the upstream sheets where pixels differ (alpha bottom-row scan). Any code fix follows TDD (failing EditMode test first); a shader/asset-only fix uses before/after WebGL captures and the deviation is flagged.
+4. AC3: Diff each upstream PNG against AZDR (hash and alpha/bottom-row/pixel diff) to classify the 45 RetailActions/Community sheets, the 4 HD JSONs, and the StreamingAssets Community sheets as identical, pixel-changed, or import-only; check whether changed payloads are in `unity-assets.zip` and restore through `task bundle:restore` into a scratch checkout.
+5. Record dispositions with evidence as a table in docs/Monsters-Familiars.md (style of the TASK-040.04 table); save evidence under Validation/TASK-040.05/.
+6. Gate: EditMode failures equal the 13-item baseline (Validation/TASK-040.02/editmode-full-final.xml), no new warnings. Conventional commits, no attribution trailer, no `Closes #9`.
+
+Scope update (owner): add upstream's `HdArt/Town/Residents/Retail/wedy.dxt5z` (Wedy resident sheet, the likely 'Weedy big head' fix) and the 7 StreamingAssets `Monsters/Community/monster_01_*.png` payloads to this task's dispositions and bundle-restore check. Decision (owner): do not port the `_atlas` clearing or `isReadable 0` unless a CLI-built WebGL export shows AZDR behaving differently; record the result either way.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC3 pixel diff (scratch, 2026-12-08): decoded all 53 upstream payloads at d180f0f9 and at its parent, compared with the restored local files. Local RetailActions/Community/StreamingAssets monster_XX PNGs equal the upstream PARENT pixel for pixel (except Community/monster_15 and RetailActions/monster_18: 2532 and 1286 alpha-coverage pixels differ). d180f0f9 re-exported all of them as RGBA with real indexed red values: local files are 2-7 entry palette PNGs where every visible pixel has one index (monster_02: all 45,187 visible pixels idx 1, R=11, vs 15 distinct R values upstream), so Recolor/palette lookup sees a flat silhouette. This is a sprite-data change, not only an isReadable change. FlameActions.png (Flame's prefab atlas) is NOT in the batch and has real index data (11 distinct R), so the Flame silhouette is a different cause. Next: confirm runtime effect on a flattened species in the harness.
+
+Experiment 2026-12-08 (uncommitted, local gitignored payloads overwritten, originals backed up in the Claude scratchpad localbak): upstream's re-export is not limited to the 53 files first listed. d180f0f9 re-exported 327 StreamingAssets/Monsters/Community/monster_XX_*.png across 44 species (monster_01..2d), plus 45 Resources/Monsters/{RetailActions,Community} sheets, plus wedy.dxt5z. AZDR carries the parent (flattened 2-7 entry palette) versions. Evidence: base-classic-nyuel.png and base-reimagined-nyuel.png (collapsed gray/blue shape) vs final-classic-nyuel.png (build dev-040.05, upstream Resources sheets: full shading). Flame (species 6, streamed monster_06_*): flat red/black silhouette in dev-040.04-base and dev-040.05; with the upstream streamed sheets (dev-040.05b) it renders in full color but a hard-edged mottled rectangle remains in Classic and Reimagined (final2-classic-flame.png, final2-reimagined-flame.png). So the flat color is attributable to this batch; the rectangle is not fixed by it and its cause is still open. Weadog captured in Reimagined (final2-reimagined-weadog.png) but proportions and ground contact are not yet verified against the base build.
+
+Progress 2026-12-08: dispositions table committed in f07e0088 (docs/Monsters-Familiars.md, evidence in Validation/TASK-040.05). Wedy: upstream wedy.dxt5z has a smaller head (45 of 48 cells differ), the 'Weedy big head' fix; needed, via bundle. Bundle: scratch pack/restore of all 373 changed paths with tools/release_assets.py passes (bundle-roundtrip.log); restore over old local files fails with 'local file differs', so existing checkouts must delete the old payloads first. EditMode: 472 tests, 13 failures, identical set to Validation/TASK-040.02/editmode-full-final.xml; no code changed. Flame rectangle filed as TASK-044. Owner decisions: replace the payloads through the bundle (recommend; owner runs pack/upload), keep upstream payloads in the local working tree, Flame rectangle as a follow-up. Open: AC1 not fully proven (clearing _atlas was never built, only 5 species spawned, not the 19 prefab species); AC2 not proven (Weadog only captured, no idle/movement/attack ground-contact drive, Wedy not captured in town).
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
