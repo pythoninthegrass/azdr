@@ -1,10 +1,10 @@
 ---
 id: TASK-047
 title: Add harness commands to open an interior and drive shop and menu screens
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-09T20:21:46Z'
-updated_date: '2026-12-09T22:29:47Z'
+updated_date: '2026-12-09T22:51:20Z'
 labels:
   - harness
 dependencies: []
@@ -33,7 +33,7 @@ Context: TASK-038 built the harness (AZDR_HARNESS define, Web-Dev profile, MCP s
 - [x] #1 enter_interior {id} loads the named interior scene in a Web-Dev export and refuses an unknown id with a clear error.
 - [x] #2 Through the MCP, a documented sequence of commands opens the monster shop, general store, Weedy book and Koh home goods screens and a screenshot is saved for each.
 - [x] #3 The inventory item text, the restaurant dish description and a heroine gift response can be reached through the MCP, or the task records which one cannot and why.
-- [ ] #4 EditMode tests cover the new command, the FakeHarnessGame stub is updated, and the release Web profile contains no harness code.
+- [x] #4 EditMode tests cover the new command, the FakeHarnessGame stub is updated, and the release Web profile contains no harness code.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -81,4 +81,12 @@ Plan update (final shape): the work grew beyond enter_interior and hold. town_pr
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-09 verification. Commits: 82b2f331 (enter_interior, hold, give/take in town), 2413db18 (town_progress), 34a18cd9 (own_goods), 16a00ef7 and 336b29f0 (docs and evidence). TDD: each command's tests were written first and failed on behavior (unknown command or no-op stub) before implementation. EditMode: 539 tests, 13 failures, identical by name to Validation/TASK-040.02/editmode-full-final.xml, compared by script. Warnings: no `warning CS` or `error CS` in the three build logs (the CLI test run does not log compile output). Save data: the commands write TownSaveVariables in memory only (town_progress, own_goods) and enter_interior calls LoadInterior, in which I found no PlayerPrefs write in LoadInterior, AdoptInterior to line 330 or RevealAfterDoor; browser PlayerPrefs live in the throwaway profile. The gift flow (CompleteHeldGift) and the shop flows do call PersistTownProgress in the page profile, which is isolated. Findings: day 0 hides the monster shop menu (town_progress needed); home goods need purchases (own_goods needed) and only goods with an examine box respond; Weedy follows Koh and takes E when adjacent. Release profile: ReleaseWebProfile_DoesNotDefineHarness and BridgePlugin_IsExcludedWithoutTheDefine pass, and every changed game and harness file is wrapped in #if AZDR_HARNESS; no release build was made or inspected, so AC4's last clause rests on the define, the guards and that test only.
+
+Release proof (2026-12-09): `task build TAG=task047rel` with the Web profile succeeded with no warning CS or error CS lines. A node script brotli-decompressed the four payload files and searched for enter_interior, own_goods, town_progress, HarnessBridge, IHarnessGame, azdrHarness, DevHarness, HarnessKeyDriver, TowerCommands and azdrHarnessReady. The dev export dev-task047c (positive control) matched in its data and framework files; the release export matched nothing in any file. Output in Validation/TASK-047/release-build-harness-scan.txt. This replaces the earlier note that AC4's last clause rested on the define and guards only. Follow-up created with owner approval: TASK-048 (state reports the current interior).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added four harness commands and extended two, so the shop and menu screens can be reached through the MCP in a Web-Dev export. enter_interior {id} loads a town interior (exact id, unique prefix or unique part such as monster_shop; unknown or ambiguous ids are refused with a clear error) by wrapping the private LoadInterior coroutine from the harness partial class. hold {item} puts an item in Koh's hands for the heroine gift flow. town_progress {day?, highest_floor?} moves past story day 0 so the monster shop menu opens. own_goods {goods} marks a general store item as bought so Koh's home shows it. give and take now work in town. All of it is inside #if AZDR_HARNESS. Verified: every command was test-first (failures were on behavior), the EditMode run has 539 tests and 13 failures identical by name to the main baseline, and the dev build logs have no compiler warnings. In-game screenshots under Validation/TASK-047/ show the monster shop (greeting, services, buy, sell), general store (services, buy), Weedy book (index, entry), home goods (table examine), inventory item text, a heroine gift response and the restaurant menu and dish description; docs/development.md has the command catalog rows and a per-screen command sequence. A release Web build contains none of the harness strings that the dev build contains. Risks: the Weedy and home goods sequences depend on Weedy's wandering and need a screenshot check before pressing E; own_goods, town_progress and the gift flow change in-memory or page-profile town state only, never the owner's saves. state does not report the current interior (TASK-048).
+<!-- SECTION:FINAL_SUMMARY:END -->
