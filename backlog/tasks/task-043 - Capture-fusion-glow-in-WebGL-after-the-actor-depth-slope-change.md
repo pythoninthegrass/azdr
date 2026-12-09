@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - claude
 created_date: '2026-12-08T22:45:03Z'
-updated_date: '2026-12-09T03:40:16Z'
+updated_date: '2026-12-09T03:40:21Z'
 labels:
   - upstream-review
 dependencies: []
@@ -41,7 +41,7 @@ TASK-040.04 changed the actor depth slope in ActorSpriteDepth.shader (commit 2ba
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Plan
