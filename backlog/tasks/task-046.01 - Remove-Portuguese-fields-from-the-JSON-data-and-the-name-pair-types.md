@@ -1,9 +1,10 @@
 ---
 id: TASK-046.01
 title: Remove Portuguese fields from the JSON data and the name-pair types
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-09T18:40:55Z'
+updated_date: '2026-12-09T19:10:23Z'
 labels:
   - i18n
   - cleanup
@@ -23,15 +24,53 @@ Drop the Portuguese values from the data the game loads, and the code that reads
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The listed JSON files and any other data file found by rg contain no Portuguese value or pt/ptBr key.
-- [ ] #2 No loader or reader references a pt/ptBr member, and the English strings the game shows from this data are unchanged (compared before and after by test or script).
-- [ ] #3 EditMode tests cover loading each changed data file.
+- [x] #2 No loader or reader references a pt/ptBr member, and the English strings the game shows from this data are unchanged (compared before and after by test or script).
+- [x] #3 EditMode tests cover loading each changed data file.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Research (2026-12-09, no code touched yet)
+- rg of Assets finds pt data in 9 JSON files, not 7: the 7 listed (unit_progression talents.ptBr; monster_shop buyPtBr/greetingPtBr/customerPtBr/sellPromptPtBr/thanksPtBr/hunters.ptBr; inventory_text ptBr/descriptionPtBr; WeedyBook/pages namePtBr/descriptionPtBr; GeneralStore/catalog descriptionPtBr; Interiors/catalog labelPtBr; Home/Goods/koh_goods items.pt) plus Retail/restaurant_meals.json and Retail/heroine-gifts.json ("portuguese" arrays). Also sourceLanguage/translationLanguage ("pt-BR") metadata in inventory_text, monster_shop, pages; no C# reads those two keys. restaurant_meals "source" prose mentions Portuguese.
+- AzureDreams.Core.dll (Assets/Plugins): strings show no ptBr/pt-BR/Portuguese and no reference to these JSON files, so it does not read them.
+- Readers of pt members: InventoryText.cs:14, TowerGameController.Inventory.cs:925,960, DebugItems.cs:59, Experience.cs:19,156, MonsterShop.cs:28,33,103,108,151,159,176,400-407, HomeResidents.cs:12,565,653, Interiors.cs:21,54, GeneralStore.cs:231,269, HomeGoods.cs:32,298, SecondTowerItems.cs (Names tuple table (en, pt)[] plus line 145). OUTSIDE the listed readers: Restaurant.cs:178 (text.portuguese) and HeroineGifts.cs:86 (response.portuguese[index]) and TownHeroineGiftTests.cs:21 (asserts portuguese length). MonsterShop.cs:108 also has a hard-coded Portuguese string.
+
+Plan
+1. Baseline: script in scratchpad dumps every English field of each changed JSON (and the English-string results of each reader) to Validation/TASK-046.01/baseline-*.json before any edit.
+2. Tests first (EditMode, Resources.Load, readers via reflection): one test per changed data file loading it and asserting English fields are present and equal to the baseline, and that the file has no pt/ptBr/portuguese key. Run to confirm they fail for the right reason (the no-pt-key assertions fail, loading assertions pass).
+3. Readers: drop the pt members from the Serializable classes and the call sites that read them; where a call site passes the pt into T()/StoryTalk/StoryAsk (which stay until .02-.05) pass the English value or null so it compiles, and list each touched site in the notes.
+4. JSON: jq deterministic key deletion, formatting and key order preserved, diff checked as only the removed keys.
+5. Run task test and compare failing names to the 13-item baseline; read warning lines from the webgl-dev log; build task build:dev and check the screens fed by the data through the harness; save evidence under Validation/TASK-046.01/.
+
+Open scope questions for the owner before step 3 (see task comments): restaurant_meals.json and heroine-gifts.json readers; SecondTowerItems Names tuple table shape; the hard-coded Portuguese at MonsterShop.cs:108; metadata keys.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-09 owner approved the four scope answers (extra files, SecondTowerItems tuple table to string[], MonsterShop.cs hard-coded Portuguese, metadata keys).
+
+Findings during the work:
+- All Assets/AzureDreams/Resources/**/*.json is gitignored (.gitignore:353), so the 9 edited JSON files are local-only and cannot be committed; a fresh checkout gets whatever data it carries. The English baseline copies were kept outside the repo (scratchpad) for that reason; Validation/ holds only hashes, scripts, XML and logs.
+- tools/extract_heroine_gifts.py and tools/extract_koh_home_goods.py still write the portuguese/pt keys, so regenerating those two files would bring the keys back. Not touched (outside the approved scope).
+
+Code touched (pt member removal, English value kept):
+- InventoryText.cs (Entry), Experience.cs (TalentText, DescribeTalents), MonsterShop.cs (HunterDialogue, MonsterShopData, greeting, customer intro incl. the hard-coded Portuguese literal, hunter lines, buy/sell/thanks), HomeResidents.cs (MonsterBookPage, entry name, description), Interiors.cs (InteriorEntry label), GeneralStore.cs (description), HomeGoods.cs (KohGoods), Restaurant.cs (RestaurantDishText), TownHeroineGifts.cs (Response), SecondTowerItems.cs (Names is now Dictionary<byte,string[]>; 69 slots incl. nulls verified identical in order).
+- Call sites outside the readers touched only to compile: Inventory.cs:925,960 and DebugItems.cs:59 (T(a, a.pt) became a), HeroineGifts.cs:86 and Restaurant.cs StoryTalk and MonsterShop.cs StoryAsk/StoryTalk (second string passed as null; StoryTalk/StoryAsk still own the pair signature for TASK-046.02). TownHeroineGiftTests.cs: dropped the portuguese.Length assertion.
+
+Verification:
+- New Assets/Tests/Editor/EnglishOnlyDataTests.cs (28 tests: per file no pt keys or Portuguese text, English-content SHA-256 pinned from the pre-change files via Validation/TASK-046.01/english_hash.py, load through the real reader type and collection counts, reader types have no pt members). Red run before the change: 9 hash tests passed, 19 failed on the pt assertions (editmode-red.xml). Green after: all 28 pass.
+- Full EditMode run Logs/editmode-t04601-green.xml (512 tests): failing names equal the 13-item baseline Validation/TASK-040.02/editmode-full-final.xml (script compare: no new failures, none fixed).
+- Compiler warnings: task build:dev TAG=t04601 log Logs/webgl-dev-t04601.log has zero 'warning CS' lines and zero 'error CS' (the 35 other 'warning' lines are runtime Evict-before-extend messages). The CLI test run does not log compile output, so the build log is the check.
+- WebGL visual check: partial. In dev-t04601 the F2 interior list (Interiors catalog labels) shows English (interior-menu-after.png). Monster shop, general store, inventory text, Weedy book, home goods, restaurant and gift dialogue were NOT reached: no harness command opens an interior or a menu, and a throwaway command costs a 7-minute build each.
+<!-- SECTION:NOTES:END -->

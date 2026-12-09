@@ -9,7 +9,6 @@ namespace AzureDreamsReimagined
         [Serializable] private sealed class RestaurantDishText
         {
             public string[] english;
-            public string[] portuguese;
         }
         [Serializable] private sealed class RestaurantDishCatalog
         {
@@ -175,7 +174,7 @@ namespace AzureDreamsReimagined
                 return;
             }
             var text = entries[dish];
-            var pages = GameLanguage.Portuguese ? text.portuguese : text.english;
+            var pages = text.english;
             void ShowPage(int page)
             {
                 if (pages == null || page >= pages.Length)
@@ -185,7 +184,7 @@ namespace AzureDreamsReimagined
                     return;
                 }
                 // These descriptions are Koh's thoughts in the original script.
-                StoryTalk(patty, pages[page], pages[page], () => ShowPage(page + 1));
+                StoryTalk(patty, pages[page], null, () => ShowPage(page + 1));
                 _dialogueSpeaker = HeroName;
                 _dialoguePortrait = null;
                 _storyPortraitPath = null;

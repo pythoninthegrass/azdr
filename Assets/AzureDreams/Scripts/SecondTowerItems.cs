@@ -27,57 +27,57 @@ namespace AzureDreamsReimagined
         private static readonly HashSet<int> Known = new();
 
         // Record +0x0C strings of the retail records (Japanese in SLUS), indexed by item id - 1.
-        private static readonly Dictionary<byte, (string en, string pt)[]> Names = new()
+        private static readonly Dictionary<byte, string[]> Names = new()
         {
             [ItemSystem.Kind.Herb] = new[]
             {
-                ("Red herb", "Erva vermelha"), ("Blue herb", "Erva azul"), ("Yellow herb", "Erva amarela"),
-                ("Black herb", "Erva preta"), ("Green herb", "Erva verde"), ("Pink herb", "Erva rosa"),
-                ("White herb", "Erva branca"), ("Gray herb", "Erva cinza"), ("Purple herb", "Erva roxa"),
-                ("Light blue herb", "Erva azul-clara"), ("Gold herb", "Erva dourada"), ("Silver herb", "Erva prateada"),
-                ("Orange herb", "Erva laranja"), ("Vermilion herb", "Erva escarlate"), ("Navy herb", "Erva azul-marinho"),
+                "Red herb", "Blue herb", "Yellow herb",
+                "Black herb", "Green herb", "Pink herb",
+                "White herb", "Gray herb", "Purple herb",
+                "Light blue herb", "Gold herb", "Silver herb",
+                "Orange herb", "Vermilion herb", "Navy herb",
             },
             [ItemSystem.Kind.Fruit] = new[]
             {
-                ("Red fruit", "Fruta vermelha"), ("Blue fruit", "Fruta azul"), ("Black fruit", "Fruta preta"),
-                ("Green fruit", "Fruta verde"), ("Yellow fruit", "Fruta amarela"), ("Pink fruit", "Fruta rosa"),
-                ("White fruit", "Fruta branca"), ("Brown fruit", "Fruta marrom"), (null, null),
-                ("Light blue fruit", "Fruta azul-clara"),
+                "Red fruit", "Blue fruit", "Black fruit",
+                "Green fruit", "Yellow fruit", "Pink fruit",
+                "White fruit", "Brown fruit", null,
+                "Light blue fruit",
             },
             [ItemSystem.Kind.Seed] = new[]
             {
-                ("Red seed", "Semente vermelha"), ("Blue seed", "Semente azul"), ("Black seed", "Semente preta"),
-                ("White seed", "Semente branca"), ("Yellow seed", "Semente amarela"), ("Purple seed", "Semente roxa"),
-                ("Green seed", "Semente verde"), ("Light blue seed", "Semente azul-clara"),
-                ("Gold seed", "Semente dourada"), ("Silver seed", "Semente prateada"),
+                "Red seed", "Blue seed", "Black seed",
+                "White seed", "Yellow seed", "Purple seed",
+                "Green seed", "Light blue seed",
+                "Gold seed", "Silver seed",
             },
             [ItemSystem.Kind.Ball] = new[]
             {
-                ("Warped ball", "Bola deformada"), ("Bright ball", "Bola brilhante"), ("Heavy ball", "Bola pesada"),
-                ("Light ball", "Bola leve"), ("Pretty ball", "Bola bonita"), ("Small ball", "Bola pequena"),
-                ("Large ball", "Bola grande"), ("Dirty ball", "Bola suja"), ("Slimy ball", "Bola viscosa"),
-                (null, null), ("Shining ball", "Bola reluzente"), ("Rough ball", "Bola áspera"),
-                ("Clear ball", "Bola transparente"), ("Bumpy ball", "Bola irregular"), (null, null), (null, null),
-                ("Smooth ball", "Bola lisa"),
+                "Warped ball", "Bright ball", "Heavy ball",
+                "Light ball", "Pretty ball", "Small ball",
+                "Large ball", "Dirty ball", "Slimy ball",
+                null, "Shining ball", "Rough ball",
+                "Clear ball", "Bumpy ball", null, null,
+                "Smooth ball",
             },
             [ItemSystem.Kind.Scroll] = new[]
             {
-                ("Luxurious scroll", "Pergaminho luxuoso"), ("Tattered scroll", "Pergaminho esfarrapado"),
-                ("Old scroll", "Pergaminho velho"), ("Miraculous scroll", "Pergaminho milagroso"),
-                ("New scroll", "Pergaminho novo"), ("Thin scroll", "Pergaminho fino"), ("Thick scroll", "Pergaminho grosso"),
+                "Luxurious scroll", "Tattered scroll",
+                "Old scroll", "Miraculous scroll",
+                "New scroll", "Thin scroll", "Thick scroll",
             },
             [ItemSystem.Kind.Bell] = new[]
             {
-                ("Large bell", "Sino grande"), ("Small bell", "Sino pequeno"), ("Old bell", "Sino velho"),
+                "Large bell", "Small bell", "Old bell",
             },
             [ItemSystem.Kind.Glasses] = new[]
             {
-                ("Round glasses", "Óculos redondos"), ("Square glasses", "Óculos quadrados"),
+                "Round glasses", "Square glasses",
             },
             [ItemSystem.Kind.Loupe] = new[]
             {
-                ("Light blue loupe", "Lupa azul-clara"), ("Purple loupe", "Lupa roxa"), ("Brown loupe", "Lupa marrom"),
-                ("White loupe", "Lupa branca"), ("Black loupe", "Lupa preta"),
+                "Light blue loupe", "Purple loupe", "Brown loupe",
+                "White loupe", "Black loupe",
             },
         };
 
@@ -89,7 +89,7 @@ namespace AzureDreamsReimagined
         private static int Key(byte kind, byte subtype) => kind * 256 + subtype;
 
         private static bool HasAppearance(byte kind, byte subtype) =>
-            Names.TryGetValue(kind, out var names) && subtype >= 1 && subtype <= names.Length && names[subtype - 1].en != null;
+            Names.TryGetValue(kind, out var names) && subtype >= 1 && subtype <= names.Length && names[subtype - 1] != null;
 
         /// <summary>Enter the second tower: a fresh entry reshuffles, a resumed save restores the stored run.</summary>
         internal static void Begin(bool freshEntry, int newSeed)
@@ -122,7 +122,7 @@ namespace AzureDreamsReimagined
             {
                 var ids = new List<byte>();
                 for (int i = 0; i < pair.Value.Length; i++)
-                    if (pair.Value[i].en != null) ids.Add((byte)(i + 1));
+                    if (pair.Value[i] != null) ids.Add((byte)(i + 1));
                 var faces = new List<byte>(ids);
                 var random = new Random(seed ^ (pair.Key * 0x9E37));
                 for (int i = faces.Count - 1; i > 0; i--)
@@ -141,8 +141,7 @@ namespace AzureDreamsReimagined
         {
             var names = Names[item.Kind];
             int face = Appearance.TryGetValue(Key(item.Kind, item.Subtype), out int f) ? f : item.Subtype;
-            var name = names[face - 1];
-            return GameLanguage.Portuguese ? name.pt : name.en;
+            return names[face - 1];
         }
 
         /// <summary>Identifies the item's whole type (use, Truth Glasses).</summary>

@@ -17,8 +17,6 @@ namespace AzureDreams.Reimagined.EditorTests
                 foreach (uint address in hero.matrix)
                     Assert.That(TownHeroineGifts.Data.responses.Any(r => r.address == address && r.pages.Length > 0), Is.True);
             }
-            foreach (var response in TownHeroineGifts.Data.responses)
-                Assert.That(response.portuguese.Length, Is.EqualTo(response.pages.Length));
         }
 
         [Test]

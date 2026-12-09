@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="28" result="Failed(Child)" total="28" passed="9" failed="19" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.0895645">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="512" result="Failed" site="Child" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.089565" total="28" passed="9" failed="19" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1616" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="332" result="Failed" site="Child" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.085007" total="28" passed="9" failed="19" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="18269" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1619" name="AzureDreams" fullname="AzureDreams" runstate="Runnable" testcasecount="218" result="Failed" site="Child" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.083989" total="28" passed="9" failed="19" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1620" name="Reimagined" fullname="AzureDreams.Reimagined" runstate="Runnable" testcasecount="218" result="Failed" site="Child" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.083681" total="28" passed="9" failed="19" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1621" name="EditorTests" fullname="AzureDreams.Reimagined.EditorTests" runstate="Runnable" testcasecount="218" result="Failed" site="Child" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.083338" total="28" passed="9" failed="19" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1387" name="EnglishOnlyDataTests" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" testcasecount="28" result="Failed" site="Child" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.081756" total="28" passed="9" failed="19" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1407" name="DataFileEnglishStringsMatchTheBaseline" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.057192" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1398" name="Town/Retail/unit_progression" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/unit_progression" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1201727941" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.037680" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1399" name="Town/Retail/monster_shop" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/monster_shop" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1767494302" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.001298" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1400" name="Town/Retail/inventory_text" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/inventory_text" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="81448927" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.001082" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1401" name="Town/WeedyBook/pages" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/WeedyBook/pages" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1795984080" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000921" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1402" name="Town/GeneralStore/catalog" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/GeneralStore/catalog" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="42326913" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.001076" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1403" name="Town/Interiors/catalog" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Interiors/catalog" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1560410527" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000533" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1404" name="Town/Home/Goods/koh_goods" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Home/Goods/koh_goods" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="103950432" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.009848" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1405" name="Town/Retail/restaurant_meals" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/restaurant_meals" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1811750573" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000402" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1406" name="Town/Retail/heroine-gifts" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/heroine-gifts" methodname="DataFileEnglishStringsMatchTheBaseline" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="481120476" result="Passed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000795" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1397" name="DataFileHasNoPortugueseKeyOrText" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.015185" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1388" name="Town/Retail/unit_progression" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/unit_progression" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="553731942" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.004159" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/Retail/unit_progression has Portuguese keys
+  Expected: <empty>
+  But was:  < "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1389" name="Town/Retail/monster_shop" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/monster_shop" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="758759796" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000292" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/Retail/monster_shop has Portuguese keys
+  Expected: <empty>
+  But was:  < "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr", "ptBr"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1390" name="Town/Retail/inventory_text" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/inventory_text" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1246660063" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000692" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/Retail/inventory_text has Portuguese keys
+  Expected: <empty>
+  But was:  < "ptBr", "descriptionPtBr", "ptBr", "descriptionPtBr", "ptBr", "descriptionPtBr", "ptBr", "descriptionPtBr", "ptBr", "descriptionPtBr"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1391" name="Town/WeedyBook/pages" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/WeedyBook/pages" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1250862017" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.003500" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/WeedyBook/pages has Portuguese keys
+  Expected: <empty>
+  But was:  < "descriptionPtBr", "namePtBr", "descriptionPtBr", "namePtBr", "descriptionPtBr", "namePtBr", "descriptionPtBr", "namePtBr", "descriptionPtBr", "namePtBr"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1392" name="Town/GeneralStore/catalog" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/GeneralStore/catalog" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="728469943" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.002807" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/GeneralStore/catalog has Portuguese keys
+  Expected: <empty>
+  But was:  < "descriptionPtBr", "descriptionPtBr", "descriptionPtBr", "descriptionPtBr", "descriptionPtBr", "descriptionPtBr", "descriptionPtBr", "descriptionPtBr", "descriptionPtBr", "descriptionPtBr"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1393" name="Town/Interiors/catalog" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Interiors/catalog" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="870544415" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000183" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/Interiors/catalog has Portuguese keys
+  Expected: <empty>
+  But was:  < "labelPtBr", "labelPtBr", "labelPtBr", "labelPtBr", "labelPtBr", "labelPtBr", "labelPtBr", "labelPtBr", "labelPtBr", "labelPtBr"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1394" name="Town/Home/Goods/koh_goods" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Home/Goods/koh_goods" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1635515379" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.002029" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/Home/Goods/koh_goods has Portuguese keys
+  Expected: <empty>
+  But was:  < "pt", "pt", "pt", "pt", "pt", "pt", "pt", "pt", "pt", "pt"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1395" name="Town/Retail/restaurant_meals" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/restaurant_meals" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1832893341" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000197" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/Retail/restaurant_meals has Portuguese keys
+  Expected: <empty>
+  But was:  < "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1396" name="Town/Retail/heroine-gifts" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/heroine-gifts" methodname="DataFileHasNoPortugueseKeyOrText" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1029192758" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000275" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Town/Retail/heroine-gifts has Portuguese keys
+  Expected: <empty>
+  But was:  < "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese", "portuguese"... >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.DataFileHasNoPortugueseKeyOrText (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0001d] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:83
+]]></stack-trace>
+                  </failure>
+                </test-case>
+              </test-suite>
+              <test-case id="1418" name="InventoryTextEntryHasNoPortugueseMembers" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.InventoryTextEntryHasNoPortugueseMembers" methodname="InventoryTextEntryHasNoPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1948757649" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000632" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: <empty>
+  But was:  < "ptBr", "descriptionPtBr" >
+]]></message>
+                  <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.InventoryTextEntryHasNoPortugueseMembers () [0x0006a] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:125
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1417" name="ReaderTypeLoadsTheFileWithoutPortugueseMembers" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.004651" total="9" passed="0" failed="9" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1408" name="Town/Retail/unit_progression" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/unit_progression" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1665445607" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.001382" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  ProgressionCatalog still has Portuguese members
+  Expected: <empty>
+  But was:  < "ptBr" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1409" name="Town/Retail/monster_shop" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/monster_shop" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1497870031" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000254" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  MonsterShopData still has Portuguese members
+  Expected: <empty>
+  But was:  < "buyPtBr", "greetingPtBr", "customerPtBr", "sellPromptPtBr", "thanksPtBr", "ptBr" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1410" name="Town/Retail/inventory_text" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/inventory_text" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="82069470" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000342" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Catalog still has Portuguese members
+  Expected: <empty>
+  But was:  < "ptBr", "descriptionPtBr" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1411" name="Town/WeedyBook/pages" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/WeedyBook/pages" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="279649833" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000291" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  MonsterBook still has Portuguese members
+  Expected: <empty>
+  But was:  < "namePtBr", "descriptionPtBr" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1412" name="Town/GeneralStore/catalog" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/GeneralStore/catalog" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="55911939" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000185" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  GeneralStoreCatalog still has Portuguese members
+  Expected: <empty>
+  But was:  < "descriptionPtBr" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1413" name="Town/Interiors/catalog" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Interiors/catalog" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="133137781" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000153" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  InteriorCatalog still has Portuguese members
+  Expected: <empty>
+  But was:  < "labelPtBr" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1414" name="Town/Home/Goods/koh_goods" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Home/Goods/koh_goods" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="503086068" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000757" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  KohGoodsData still has Portuguese members
+  Expected: <empty>
+  But was:  < "pt" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1415" name="Town/Retail/restaurant_meals" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/restaurant_meals" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="1038763425" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000303" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  RestaurantDishCatalog still has Portuguese members
+  Expected: <empty>
+  But was:  < "portuguese" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1416" name="Town/Retail/heroine-gifts" fullname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.Town/Retail/heroine-gifts" methodname="ReaderTypeLoadsTheFileWithoutPortugueseMembers" classname="AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests" runstate="Runnable" seed="995783346" result="Failed" start-time="2026-12-09 18:50:29Z" end-time="2026-12-09 18:50:29Z" duration="0.000265" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Catalog still has Portuguese members
+  Expected: <empty>
+  But was:  < "portuguese" >
+]]></message>
+                    <stack-trace><![CDATA[at AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests.ReaderTypeLoadsTheFileWithoutPortugueseMembers (AzureDreams.Reimagined.EditorTests.EnglishOnlyDataTests+DataFile file) [0x0010f] in /Users/lance/git/azdr/Assets/Tests/Editor/EnglishOnlyDataTests.cs:114
+]]></stack-trace>
+                  </failure>
+                  <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

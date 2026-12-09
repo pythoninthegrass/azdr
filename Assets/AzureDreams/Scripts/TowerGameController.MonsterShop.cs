@@ -25,12 +25,11 @@ namespace AzureDreamsReimagined
         {
             public int actor, minimumFloor;
             public bool kewneChoice;
-            public string[] lines, ptBr;
+            public string[] lines;
         }
         [Serializable] private sealed class MonsterShopData
         {
             public string buy, greeting, customer, sellPrompt, thanks;
-            public string buyPtBr, greetingPtBr, customerPtBr, sellPromptPtBr, thanksPtBr;
             public HunterDialogue[] hunters;
             public EggPrice[] eggs;
         }
@@ -100,12 +99,11 @@ namespace AzureDreamsReimagined
 
         private string MasterShopGreeting()
         {
-            return T(_monsterShopData.greeting, _monsterShopData.greetingPtBr).Replace("{name}", HeroName);
+            return _monsterShopData.greeting.Replace("{name}", HeroName);
         }
 
-        private string MasterCustomerIntro() => T(
-            _monsterShopData.customer + "\nI doubt you’re here to buy anything... and you’ve run out of the familiars your father left you, right?",
-            _monsterShopData.customerPtBr + "\nDuvido que tenha vindo comprar algo... e você já ficou sem os familiares que seu pai deixou, não é?");
+        private string MasterCustomerIntro() =>
+            _monsterShopData.customer + "\nI doubt you’re here to buy anything... and you’ve run out of the familiars your father left you, right?";
 
         private string MasterServicesPrompt()
         {
@@ -148,7 +146,7 @@ namespace AzureDreamsReimagined
             if (available.Length == 0) return false;
             var dialogue = available[Mathf.Max(0, StoryDay) % available.Length];
             if (dialogue.kewneChoice)
-                return StoryAsk(speaker, dialogue.lines[0], dialogue.ptBr[0],
+                return StoryAsk(speaker, dialogue.lines[0], null,
                     (T("I just heard about it now", "Acabei de ouvir falar"), () =>
                         StoryTalk(speaker, "What should we do if this monster is a scary creature?",
                             "O que vamos fazer se esse monstro for assustador?")),
@@ -156,7 +154,7 @@ namespace AzureDreamsReimagined
                         StoryTalk(speaker, "Oh, right.  You’d better be careful yourself.",
                             "Ah, certo. É melhor você tomar cuidado também.")));
             speaker.dialogue = null;
-            speaker.dialogueLines = GameLanguage.Portuguese && dialogue.ptBr != null ? dialogue.ptBr : dialogue.lines;
+            speaker.dialogueLines = dialogue.lines;
             return false;
         }
 
@@ -173,7 +171,7 @@ namespace AzureDreamsReimagined
         {
             if (!InMonsterShop || _monsterShopData == null) return false;
             if (StoryDay <= 0)
-                return StoryTalk(master, _monsterShopData.buy, _monsterShopData.buyPtBr);
+                return StoryTalk(master, _monsterShopData.buy, null);
 
             const string introduced = "dialogue.master.introduced";
             int tier = MasterReputationTier(TownReputation.Read());
@@ -397,14 +395,14 @@ namespace AzureDreamsReimagined
                 MonsterShopPage.Greeting => MasterShopGreeting(),
                 MonsterShopPage.CustomerIntro => MasterCustomerIntro(),
                 MonsterShopPage.Services => MasterServicesPrompt(),
-                MonsterShopPage.Farewell => T(_monsterShopData.thanks, _monsterShopData.thanksPtBr),
+                MonsterShopPage.Farewell => _monsterShopData.thanks,
                 MonsterShopPage.Buy => _shopPurchaseMessage ?? (_eggsForSale.Count == 0
-                    ? T(_monsterShopData.buy, _monsterShopData.buyPtBr)
+                    ? _monsterShopData.buy
                     : T("Select an egg to buy.", "Escolha um ovo para comprar.")),
                 MonsterShopPage.ConfirmBuy => _shopPurchaseMessage ??
                     $"Buy {_eggsForSale[_monsterShopSelection].name} Egg for {PurchasePrice(_eggsForSale[_monsterShopSelection])}G?",
                 MonsterShopPage.Sell => _shopPurchaseMessage ?? (_eggOffers.Count > 0
-                    ? T(_monsterShopData.sellPrompt, _monsterShopData.sellPromptPtBr)
+                    ? _monsterShopData.sellPrompt
                     : T("No eggs to sell.", "Nenhum ovo para vender.")),
                 MonsterShopPage.InfusionFamiliar or MonsterShopPage.InfusionSpell => MagicInfusionDialogue(),
                 MonsterShopPage.Confirm => T("How about for ", "Que tal por ") + _eggOffers[_monsterShopSelection].Price.sell + "G.",

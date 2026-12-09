@@ -83,7 +83,7 @@ namespace AzureDreamsReimagined
                         return;
                     }
                     string line = response.pages[index];
-                    StoryTalk(npc, line, response.portuguese[index], portrait, () => Page(index + 1));
+                    StoryTalk(npc, line, null, portrait, () => Page(index + 1));
                 }
                 Page(0);
             }

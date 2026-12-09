@@ -11,7 +11,7 @@ namespace AzureDreamsReimagined
         [Serializable] internal sealed class Entry
         {
             public int kind, id, gear;
-            public string en, ptBr, descriptionEn, descriptionPtBr, icon;
+            public string en, descriptionEn, icon;
         }
         private static Dictionary<int, Entry> _entries;
         internal static IEnumerable<Entry> Entries => GetEntries().Values;

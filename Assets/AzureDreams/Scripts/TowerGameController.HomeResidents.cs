@@ -9,7 +9,7 @@ namespace AzureDreamsReimagined
     {
         internal const string CherrlHealingQuestCompleted = "quest.cherrl.healing_herb_delivered";
         internal const string WreathFruitAvailable = "home.wreath_pita_available";
-        [Serializable] private sealed class MonsterBookPage { public int number; public string name, description, portrait, namePtBr, descriptionPtBr; }
+        [Serializable] private sealed class MonsterBookPage { public int number; public string name, description, portrait; }
         [Serializable] private sealed class MonsterBook { public MonsterBookPage[] pages; }
         private const string WeedyPortrait = "Dialogue/Weedy_variant0_frame0";
         private const string WeedyBookOfferPortrait = "Dialogue/Weedy_variant1_frame0";
@@ -562,7 +562,7 @@ namespace AzureDreamsReimagined
             9 => "Balloon",
             49 => "HiKewne",
             50 => "LazyFrog",
-            _ => T(page.name, page.namePtBr)
+            _ => page.name
         };
 
         private string WeedyIndexEntryLabel(MonsterBookPage page)
@@ -650,7 +650,7 @@ namespace AzureDreamsReimagined
             _weedyDescriptionStyle ??= new GUIStyle(GUI.skin.label)
                 { wordWrap = false, alignment = TextAnchor.UpperLeft, padding = new RectOffset(0, 0, 0, 0), clipping = TextClipping.Clip };
             var viewport = new Rect(detail.x + 209f, detail.y + 98f, 273f, 148f);
-            _weedyDescriptionScroll.y = DrawScrollingParagraph("weedy", viewport, T(page.description, page.descriptionPtBr),
+            _weedyDescriptionScroll.y = DrawScrollingParagraph("weedy", viewport, page.description,
                 _weedyDescriptionStyle, _weedyDescriptionScroll.y);
             float buttonsY = detail.y + 261f;
             if (DrawInventoryButton(new Rect(detail.x + 34f, buttonsY, 125f, 32f), T("Previous", "Anterior")))

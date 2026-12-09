@@ -7,7 +7,7 @@ namespace AzureDreamsReimagined
     public static class TownHeroineGifts
     {
         [Serializable] public sealed class Hero { public string id; public int group, loveFlag; public uint[] matrix; }
-        [Serializable] public sealed class Response { public uint address; public string[] pages, portuguese; public bool accepted, increment; }
+        [Serializable] public sealed class Response { public uint address; public string[] pages; public bool accepted, increment; }
         [Serializable] public sealed class Catalog { public Hero[] heroes; public Response[] responses; }
         private static Catalog _catalog;
         public static Catalog Data => _catalog ??= JsonUtility.FromJson<Catalog>(

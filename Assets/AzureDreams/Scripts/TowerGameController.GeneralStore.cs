@@ -228,7 +228,6 @@ namespace AzureDreamsReimagined
             public string id;
             public string iconAsset;
             public string description;
-            public string descriptionPtBr;
         }
 
         private readonly System.Collections.Generic.Dictionary<string, Texture2D> _generalStoreIcons = new();
@@ -265,8 +264,7 @@ namespace AzureDreamsReimagined
         {
             var entry = FindGeneralStoreEntry(id);
             if (entry == null) return string.Empty;
-            string english = entry.description ?? string.Empty;
-            return T(english, string.IsNullOrEmpty(entry.descriptionPtBr) ? english : entry.descriptionPtBr);
+            return entry.description ?? string.Empty;
         }
 
         private void DrawGeneralStore()

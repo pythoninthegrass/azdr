@@ -29,7 +29,7 @@ namespace AzureDreamsReimagined
         [Serializable] private sealed class HomeGoodsCell { public int category, rank, order, x, y, direction; }
 
         [Serializable] private sealed class KohGoodsData { public KohGoods[] items; public KohGoodsMesh[] meshes; public KohGoodsCells[] cells; }
-        [Serializable] private sealed class KohGoods { public int type; public string name, en, pt; public float[] box; public KohGoodsSprite sprite; }
+        [Serializable] private sealed class KohGoods { public int type; public string name, en; public float[] box; public KohGoodsSprite sprite; }
         [Serializable] private sealed class KohGoodsSprite
         {
             public string texture;
@@ -295,7 +295,7 @@ namespace AzureDreamsReimagined
             if (nearest == null) return false;
             nearest.view.Examine(nearest.goods.type);
             _townObjectDialogueOpen = true;
-            ShowTownDialogue("Koh", T(nearest.goods.en, nearest.goods.pt).Replace('\n', ' '), null);
+            ShowTownDialogue("Koh", nearest.goods.en.Replace('\n', ' '), null);
             _rowanOfferPending = false;
             if (_townFlow) _townFlow.State.TrySet(TownGameState.State.TownDialogue);
             return true;

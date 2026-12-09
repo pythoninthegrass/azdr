@@ -922,7 +922,7 @@ namespace AzureDreamsReimagined
                     "Um item não identificado. Use-o ou examine-o com os Óculos da Verdade para descobrir o que é.");
             var text = InventoryText.Find(item);
             if (text == null) return InventoryItemName(item);
-            string description = T(text.descriptionEn, text.descriptionPtBr);
+            string description = text.descriptionEn;
             if (!Equipment(item)) return description;
 
             int effectiveStat = Inventory.EquipmentStat(item, text);
@@ -957,7 +957,7 @@ namespace AzureDreamsReimagined
                     _ => T("Unidentified sword", "Espada não identificada")
                 };
             var text = InventoryText.Find(item);
-            string name = text != null ? T(text.en, text.ptBr)
+            string name = text != null ? text.en
                 : T($"Unknown item ({item.Kind:X2}:{item.Subtype:X2})", $"Item desconhecido ({item.Kind:X2}:{item.Subtype:X2})");
             int modifier = Equipment(item) ? ItemSystem.GetEquipmentModifier(item) : 0;
             return modifier == 0 ? name : $"{name} {modifier:+0;-0}";

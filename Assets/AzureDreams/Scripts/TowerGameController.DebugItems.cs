@@ -56,7 +56,7 @@ namespace AzureDreamsReimagined
         {
             var items = new List<(byte kind, byte id, string label)>();
             foreach (var entry in InventoryText.Entries)
-                items.Add(((byte)entry.kind, (byte)entry.id, english ? entry.en : T(entry.en, entry.ptBr)));
+                items.Add(((byte)entry.kind, (byte)entry.id, entry.en));
             var species = GetEggCatalog()?.species;
             if (species != null)
                 foreach (var entry in species)

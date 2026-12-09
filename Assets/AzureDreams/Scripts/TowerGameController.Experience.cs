@@ -16,7 +16,7 @@ namespace AzureDreamsReimagined
             public EnemyFloor[] floors;
             public TalentText[] talents;
         }
-        [Serializable] private sealed class TalentText { public int talentId; public string name, ptBr; }
+        [Serializable] private sealed class TalentText { public int talentId; public string name; }
         [Serializable] private sealed class UnitGrowth
         {
             public int unitId, baseHp, baseMp, baseAtk, baseDef, baseAgility, baseLuck, baseExp;
@@ -153,7 +153,7 @@ namespace AzureDreamsReimagined
             if (talents == null || actor.StatusFlags == 0) return T("None", "Nenhum");
             var names = new System.Collections.Generic.List<string>();
             foreach (var talent in talents)
-                if (HasTalent(actor, talent.talentId)) names.Add(T(talent.name, talent.ptBr));
+                if (HasTalent(actor, talent.talentId)) names.Add(talent.name);
             return names.Count == 0 ? T("None", "Nenhum") : string.Join(", ", names);
         }
 

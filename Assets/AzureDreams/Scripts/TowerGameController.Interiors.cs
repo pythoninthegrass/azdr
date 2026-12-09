@@ -18,7 +18,7 @@ namespace AzureDreamsReimagined
         private Vector3 _outsidePosition;
         private Vector2 _outsideFacing;
         private bool _spawnAboveInteriorExitMarker;
-        [Serializable] private sealed class InteriorEntry { public string id, label, labelPtBr; }
+        [Serializable] private sealed class InteriorEntry { public string id, label; }
         [Serializable] private sealed class InteriorCatalog { public InteriorEntry[] entries; }
         private InteriorCatalog _interiorCatalog;
         private bool HandleInteriorInput()
@@ -51,7 +51,7 @@ namespace AzureDreamsReimagined
                 string id = System.IO.Path.GetFileNameWithoutExtension(path);
                 var entries = _interiorCatalog?.entries;
                 var entry = entries == null ? null : Array.Find(entries, candidate => candidate.id == id);
-                string label = entry == null ? id : T(entry.label, entry.labelPtBr);
+                string label = entry == null ? id : entry.label;
                 if (HudMenuButton(label, height: 28f)) { selectedPath = path; break; }
             }
             EndHudPanelMenu();
