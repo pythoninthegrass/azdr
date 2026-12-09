@@ -50,6 +50,9 @@ namespace AzureDreamsReimagined
 
         string HoldItem(string name, out string item);
 
+        // Town only. Sets the saved story day and/or the highest tower floor reached (the shop master's reputation); null leaves a value as it is. Re-enter the room for characters to react.
+        string SetTownProgress(int? day, int? highestFloor);
+
         // Read-only lookups of the game's own data; they work in town as well as the tower.
         string ItemInfo(string name, out HarnessItemInfo info);
 

@@ -388,6 +388,44 @@ namespace AzureDreams.Harness.Tests
             Assert.IsNull(_game.LastHold);
         }
 
+        [Test]
+        public void TownProgressSetsTheDayAndTheHighestFloor()
+        {
+            var result = Ok(Run("{\"command\":\"town_progress\",\"day\":3,\"highest_floor\":12}"));
+            Assert.AreEqual(3, _game.LastProgress.Value.day);
+            Assert.AreEqual(12, _game.LastProgress.Value.highestFloor);
+            Assert.AreEqual(3, result.Value<int>("day"));
+            Assert.AreEqual(12, result.Value<int>("highest_floor"));
+        }
+
+        [Test]
+        public void TownProgressLeavesAnOmittedValueAlone()
+        {
+            Ok(Run("{\"command\":\"town_progress\",\"day\":1}"));
+            Assert.AreEqual(1, _game.LastProgress.Value.day);
+            Assert.IsNull(_game.LastProgress.Value.highestFloor);
+        }
+
+        [TestCase("{\"command\":\"town_progress\"}")]
+        [TestCase("{\"command\":\"town_progress\",\"day\":-1}")]
+        [TestCase("{\"command\":\"town_progress\",\"day\":100}")]
+        [TestCase("{\"command\":\"town_progress\",\"highest_floor\":-1}")]
+        [TestCase("{\"command\":\"town_progress\",\"highest_floor\":41}")]
+        [TestCase("{\"command\":\"town_progress\",\"day\":1.5}")]
+        public void TownProgressRefusesNothingOrOutOfRange(string json)
+        {
+            Error(Run(json));
+            Assert.IsNull(_game.LastProgress);
+        }
+
+        [Test]
+        public void TownProgressRelaysTheGamesRefusal()
+        {
+            _game.ProgressError = "this command needs the town";
+            StringAssert.Contains("needs the town", Error(Run("{\"command\":\"town_progress\",\"day\":1}")));
+            Assert.IsNull(_game.LastProgress);
+        }
+
         [TestCase("classic", ArtStyle.Classic)]
         [TestCase("Reimagined", ArtStyle.Reimagined)]
         [TestCase("redesigned", ArtStyle.Reimagined)]

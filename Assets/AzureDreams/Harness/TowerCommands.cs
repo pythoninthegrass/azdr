@@ -10,6 +10,8 @@ namespace AzureDreams.Harness
     {
         private const int MaxAmount = 20;
         private const int MaxLevel = 99;
+        private const int MaxStoryDay = 99;
+        private const int MaxTowerFloor = 40;
 
         public static void Register()
         {
@@ -26,6 +28,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("new_game", _ => Start(game => game.StartGame(), "area becomes Town"));
             DevHarness.Register("enter_interior", EnterInterior);
             DevHarness.Register("hold", Hold);
+            DevHarness.Register("town_progress", TownProgress);
             DevHarness.Register("enter_tower", command => Start(game => game.EnterTowerRun(HarnessArgs.OptionalBool(command, "generated")), "area becomes Tower"));
         }
 
@@ -118,7 +121,22 @@ namespace AzureDreams.Harness
         {
             var id = HarnessArgs.RequiredString(command, "id");
             HarnessArgs.Refuse(HarnessGameLocator.Require().EnterInterior(id, out var interior));
-            return new JObject { ["requested"] = true, ["interior"] = interior, ["pollState"] = "the room is loaded once state reports the interior" };
+            return new JObject { ["requested"] = true, ["interior"] = interior, ["pollState"] = "the room has loaded once state reports a new position" };
+        }
+
+        // Sets the saved story day (0 is a fresh game; shops open from day 1) and the highest floor reached; re-enter the room to see characters react.
+        private static JObject TownProgress(HarnessCommand command)
+        {
+            var day = HarnessArgs.OptionalInt(command, "day");
+            var floor = HarnessArgs.OptionalInt(command, "highest_floor");
+            if (!day.HasValue && !floor.HasValue) throw new ArgumentException("town_progress needs day and/or highest_floor");
+            if (day.HasValue) HarnessArgs.Refuse(HarnessRules.CheckRange("day", day.Value, 0, MaxStoryDay));
+            if (floor.HasValue) HarnessArgs.Refuse(HarnessRules.CheckRange("highest_floor", floor.Value, 0, MaxTowerFloor));
+            HarnessArgs.Refuse(HarnessGameLocator.Require().SetTownProgress(day, floor));
+            var result = new JObject();
+            if (day.HasValue) result["day"] = day.Value;
+            if (floor.HasValue) result["highest_floor"] = floor.Value;
+            return result;
         }
 
         // Puts a new item in Koh's hands in town, so talking to a heroine offers it as a gift.

@@ -139,6 +139,16 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        // Written to the in-memory town variables only; the room's characters read them the next time it loads.
+        string IHarnessGame.SetTownProgress(int? day, int? highestFloor)
+        {
+            var guard = HarnessTownGuard();
+            if (guard != null) return guard;
+            if (day.HasValue) TownSaveVariables.SetInt(StoryPrefix + "day", day.Value);
+            if (highestFloor.HasValue) TownSaveVariables.SetInt(TownReputation.HighestFloorKey, highestFloor.Value);
+            return null;
+        }
+
         string IHarnessGame.HoldItem(string name, out string item)
         {
             item = null;
