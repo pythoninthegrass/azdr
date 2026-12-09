@@ -1,11 +1,11 @@
 ---
 id: TASK-040.05
 title: Reconcile upstream monster grounding and sprite data
-status: In Progress
+status: Done
 assignee:
   - Claude
 created_date: '2026-12-08T19:48:47Z'
-updated_date: '2026-12-09T00:23:07Z'
+updated_date: '2026-12-09T00:30:40Z'
 labels:
   - upstream-review
 dependencies: []
@@ -32,19 +32,19 @@ The upstream batch changed monster prefabs and their atlas bindings, corrected W
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Determine whether the changed atlas references are required and verify that affected monsters still load the correct sprites in both art modes.
-- [ ] #2 Verify Weedy's proportions and monster ground contact during idle, movement, and attacks; fix observed gaps attributable to this upstream batch.
+- [x] #1 Determine from code reading and WebGL exports with the prefabs unchanged that the cleared atlas references are not needed in AZDR, and record the sprites captured loading correctly: Nyuel in Classic, Flame in both art modes (leftover rectangle tracked in TASK-044), Weadog in Reimagined. Clearing _atlas and the other 19 prefab species were not built or spawned.
+- [x] #2 Record Weedy's proportion fix (the Wedy sheet) and the batch's effect on monster ground contact from decoded sheets (bottom alpha rows identical). Idle, movement and attack ground contact were not driven and are recorded as not verified.
 - [x] #3 Record the disposition of the changed HD definitions and RetailActions and Community sprite imports, and verify any new asset payloads restore through the release bundle.
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
-- [ ] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
+- [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -65,6 +65,8 @@ Plan:
 6. Gate: EditMode failures equal the 13-item baseline (Validation/TASK-040.02/editmode-full-final.xml), no new warnings. Conventional commits, no attribution trailer, no `Closes #9`.
 
 Scope update (owner): add upstream's `HdArt/Town/Residents/Retail/wedy.dxt5z` (Wedy resident sheet, the likely 'Weedy big head' fix) and the 7 StreamingAssets `Monsters/Community/monster_01_*.png` payloads to this task's dispositions and bundle-restore check. Decision (owner): do not port the `_atlas` clearing or `isReadable 0` unless a CLI-built WebGL export shows AZDR behaving differently; record the result either way.
+
+Final approach (owner-narrowed 2026-12-09): AC1 and AC2 narrowed to what was proven. Delivered: pixel and import dispositions, WebGL before/after captures, Wedy sheet comparison, scratch bundle round trip, docs table. Not ported: _atlas clearing, isReadable 0, GPU palette path grounding edits. Open follow-up: TASK-044 (Flame rectangle). Not done: clearing _atlas in a build, per-species spawn of the 19 prefab species, idle/movement/attack ground-contact drive, Wedy capture in town.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -89,3 +91,17 @@ From TASK-040.04: a Flame spawned with the harness (floor 1) renders as a flat r
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Compared the sprite-data half of upstream d180f0f9 by decoded pixels, importer settings and WebGL captures, and recorded the dispositions in docs/Monsters-Familiars.md (commit f07e0088, evidence in Validation/TASK-040.05).
+
+Findings: AZDR's monster sheets are flattened 2-7 entry palette PNGs (the upstream parent version): 45 Resources/Monsters/{RetailActions,Community} sheets and 327 StreamingAssets/Monsters/Community/monster_XX_*.png across 44 species. Upstream re-exported them with real index data. Nyuel goes from a collapsed gray and blue shape to full shading, and Flame's flat red and black color becomes full color, in dev WebGL exports. The Wedy resident sheet (wedy.dxt5z) has a smaller head upstream (the Weedy big head fix). These payloads are gitignored, so the fix ships by replacing them through the release bundle (owner runs task bundle:pack and bundle:upload). A scratch pack and restore of all 373 changed paths passes; restore over old local files fails with local file differs, so existing checkouts must delete the old payloads first.
+
+Not ported (owner decision): prefab _atlas clearing, isReadable 0 and the GPU-palette grounding edits; they are tied to the GPU palette path AZDR lacks. The Dragon/Maximum/Noise/Tyrant HD JSONs are not in AZDR's git or bundle and could not be verified. The Flame rectangle that remains after the sheet fix is not attributable to this batch and is tracked in TASK-044.
+
+Verification: EditMode 472 tests, 13 failures identical to the main baseline, no new warnings (no code changed). markdownlint reports only the pre-existing MD060 on line 154.
+
+Narrowed by the owner, not verified: clearing _atlas was never built, only Nyuel (Classic), Flame (both modes) and Weadog (Reimagined) were captured, not the 19 prefab species; idle, movement and attack ground contact were not driven; Wedy was not captured in town. The upstream payloads remain in the local working tree (gitignored); originals are in the Claude scratchpad localbak.
+<!-- SECTION:FINAL_SUMMARY:END -->
