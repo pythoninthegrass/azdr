@@ -99,7 +99,7 @@ namespace AzureDreamsReimagined
             if (_beldoCreditsTexture && Event.current.type == EventType.Repaint)
                 DrawPrologueFilm(screen, _beldoCreditsTexture);
             DrawDialogueSkipPrompt(width, _beldoCreditsSkipHold / KewneSkipHoldSeconds);
-            string label = T("Skip credits", "Pular créditos");
+            const string label = "Skip credits";
             var labelSize = GUI.skin.button.CalcSize(new GUIContent(label));
             if (CrispButton(BeldoCreditsSkipRect(width, height, labelSize), label))
                 SkipBeldoCredits();
