@@ -35,40 +35,6 @@ WALLPAPER = HOME / 'Wallpaper'
 # Index 0 = no wallpaper, 1..3 = goods types 11..13. The original code never changes house 2's walls.
 HOUSE_TEXTURE_SETS = {0: [8047, 8053, 8059, 8065], 2: [8077, 8083, 8089, 8095]}
 
-PORTUGUESE = {
-    1: 'Uma cama.\nGarante bons sonhos.',
-    2: 'Uma cama com dossel.\nLinda e muito confortável.',
-    3: 'Uma mesa de jantar baixa.',
-    4: 'Bonsai. Deve dar muito trabalho.',
-    5: 'Uma planta de folhagem.',
-    6: 'Um belo tapete.\nTecido com magia.',
-    7: 'Um tapete fofo.\nWeedy vai gostar deste.',
-    8: 'Um tapete deslumbrante.\nCoisa deslumbrante combina com o meu gosto.',
-    9: 'Uma pele de tigre.',
-    10: 'Um veado empalhado.\nImportado da região de Chelbo.',
-    11: 'Papel de parede cafona.\nTotalmente pop.',
-    12: 'Papel de parede da moda.\nDe grife.',
-    13: 'Papel de parede tranquilo.\nMinha mãe vai ficar feliz com ele.',
-    14: 'Um quadro estranho. Pintado por\nToir, um gênio da arte mágica.',
-    15: 'Uma pintura em pergaminho.',
-    16: 'Ai, meu...',
-    17: 'Uma escultura de uma Vênus.',
-    18: 'Uma forma de vida mágica que\nprecisa de um quarto grande.',
-    19: 'Uma televisão. Isto é uma TV?\nParece uma bola de cristal.',
-    20: 'Uma geladeira.\nQue me refresque no verão também.',
-    21: 'Máquina de lavar.',
-    22: 'Um fogão de aura.',
-    23: 'Uma luminária chique.\nAgora me sinto seguro à noite.',
-    24: 'Um bom colete. Igualzinho\naos que eu estou usando.',
-    25: 'Uma boa jaqueta. Mesmo modelo\nda que eu estou usando.',
-    26: 'Uma boa calça. Igualzinha\nàs que eu estou usando.',
-    27: 'Bons sapatos.\nChamam-se Air alguma coisa.\nComo se parecem com os meus.',
-    28: 'Uma moto de aura.\nUm dia eu vou ter uma.',
-    29: 'Um propulsor. Opcional para reforçar\na potência de uma moto de aura.',
-    30: 'Um telefone.',
-    31: 'Um troféu.',
-}
-
 # Animation record pointers: D_800D216C (table, plant, range, TV, fridge), town_item_layout_coordinates
 # (light, washer) and D_800D21B4 (static goods). Order: idle (A0), on examine (A4), afterwards (A8).
 SPRITES = {
@@ -504,7 +470,7 @@ def main():
         box_index = capture.unpack('<b', 0x800D2238 + kind)[0]  # -1: the original has nothing to examine
         box = [v / 65536 / 64 for v in capture.unpack('<6i', 0x800D225C + 24 * box_index)] if box_index >= 0 else []
         item = dict(type=kind, name=text(capture, capture.u32(records + kind * 20 + 4)),
-                    en=text(capture, capture.u32(records + kind * 20 + 8)), pt=PORTUGUESE[kind], box=box)
+                    en=text(capture, capture.u32(records + kind * 20 + 8)), box=box)
         if kind in sprites:
             item['sprite'] = sprites[kind]
         items.append(item)

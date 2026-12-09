@@ -29,10 +29,6 @@ def response(a):
  return dict(address=a,pages=pages,accepted=accept,increment=increment)
 addresses=sorted(set(sum(matrices,[])+[0x8006bc7a]))
 data=dict(source='SLUS_006.14 gift scripts 0x8006B32C–0x8006C894; TOWN.BIN matrices 0x800D0E78; item_query_checks_g01145.c',heroes=[dict(id=n,group=g,loveFlag=f,matrix=m) for n,g,f,m in zip(names,groups,flags,matrices)],responses=[response(a) for a in addresses])
-translations=json.loads((Path(__file__).parent/'heroine_gifts_pt.json').read_text(encoding='utf-8'))
-for r in data['responses']:
- r['portuguese']=translations[str(r['address'])]
- assert len(r['portuguese'])==len(r['pages'])
 p=project/'Assets/AzureDreams/Resources/Town/Retail/heroine-gifts.json';p.write_text(json.dumps(data,ensure_ascii=True,indent=2)+'\n',encoding='utf-8')
 if not Path(str(p)+'.meta').exists():Path(str(p)+'.meta').write_text('fileFormatVersion: 2\nguid: '+uuid.uuid4().hex+'\n')
 print(len(data['heroes']),'heroines;',len(data['responses']),'native response scripts')
