@@ -234,7 +234,7 @@ Original evidence:
 
 The native counter increments only where the script calls 0x800A9C18, clamped at three. No invented affection bonus is added and no romance quest completes. Quest kind 13 allows only dumplings (3) and music box (4); other quest objects keep dedicated handovers. Kind 1 / subtype 8 is excluded by the original filter.
 
-Regenerate `Resources/Town/Retail/heroine-gifts.json` with `python tools/extract_heroine_gifts.py` (rejects unknown instructions rather than guessing side effects); `tools/heroine_gifts_pt.json` supplies translations. `TownHeroineGiftTests` covers catalog completeness, thresholds, relationship flags and item filters.
+Regenerate `Resources/Town/Retail/heroine-gifts.json` with `python tools/extract_heroine_gifts.py` (rejects unknown instructions rather than guessing side effects). `TownHeroineGiftTests` covers catalog completeness, thresholds, relationship flags and item filters.
 
 ### Comedy staging
 
