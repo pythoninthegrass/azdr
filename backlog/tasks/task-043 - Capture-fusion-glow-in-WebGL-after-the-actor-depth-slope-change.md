@@ -1,11 +1,11 @@
 ---
 id: TASK-043
 title: Capture fusion glow in WebGL after the actor depth slope change
-status: In Progress
+status: Done
 assignee:
   - claude
 created_date: '2026-12-08T22:45:03Z'
-updated_date: '2026-12-09T03:40:21Z'
+updated_date: '2026-12-09T05:50:21Z'
 labels:
   - upstream-review
 dependencies: []
@@ -37,7 +37,7 @@ TASK-040.04 changed the actor depth slope in ActorSpriteDepth.shader (commit 2ba
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
+- [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
@@ -62,4 +62,12 @@ Plan:
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-08: Captured Classic and Reimagined fusion, upright and under Reversal, on dev-043 and dev-043b (temporary verbs, deleted, never committed). Evidence and limits in Validation/TASK-043/capture-notes.md; result noted in docs/Monsters-Familiars.md. No glow-layer or depth defect seen. Open question for the owner: the surviving Kewne stays fully lit during the fade while the Troll fades to black; not compared against retail or a pre-change build. No code changed, so the EditMode baseline run was not performed.
+
+2026-12-09: EditMode run (task test TAG=043): 472 total, 457 passed, 13 failed; failing test names identical to Validation/TASK-040.02/editmode-full-final.xml. Results in Validation/TASK-043/editmode-043.xml. Follow-up for the survivor fade: TASK-045.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Staged the familiar fusion in CLI-built WebGL exports (temporary harness verbs, deleted) and captured the glow, halo, trails, burst and merged Kewne in Classic and Reimagined, upright and under Reversal. No glow-layer or depth defect seen after the actor depth slope change. Evidence and limits: Validation/TASK-043/capture-notes.md; result noted in docs/Monsters-Familiars.md. Limits: survivor always a Kewne; no retail or pre-change comparison. The surviving Kewne does not visibly fade while the Troll does; tracked in TASK-045. No code changed; EditMode run matches the 13-failure baseline.
+<!-- SECTION:FINAL_SUMMARY:END -->
