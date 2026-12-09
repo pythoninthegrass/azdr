@@ -105,6 +105,53 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        // Null when the town is up and idle, otherwise why the town-only commands refuse.
+        private string HarnessTownGuard()
+        {
+            if (_area != Area.Town || !_player) return $"this command needs the town; the area is {_area}";
+            if (_titlePage != TitlePage.Closed || _prologue != Prologue.Off) return "the title screen or the prologue is still up";
+            if (_changingInterior || _enteringViaTrigger) return "a scene change is in progress";
+            return null;
+        }
+
+        // The bag commands work in the tower (the run bag) and in the town (the carried town bag).
+        private string HarnessBagGuard() => _area == Area.Town ? HarnessTownGuard() : HarnessTowerGuard();
+
+        string IHarnessGame.EnterInterior(string id, out string interior)
+        {
+            interior = null;
+            var guard = HarnessTownGuard();
+            if (guard != null) return guard;
+            if (_heldTownPot || _carriedItem != null) return "put down what Koh is holding first";
+            const string folder = "Assets/AzureDreams/Scenes/Interiors/";
+            var ids = new List<string>();
+            for (int index = 0; index < UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings; index++)
+            {
+                var path = UnityEngine.SceneManagement.SceneUtility.GetScenePathByBuildIndex(index);
+                if (path.StartsWith(folder, System.StringComparison.Ordinal)) ids.Add(System.IO.Path.GetFileNameWithoutExtension(path));
+            }
+
+            var error = HarnessInteriorRules.Resolve(id, ids, out var match);
+            if (error != null) return error;
+            if (_interior && _interior.interiorId == match) return $"already inside {match}";
+            interior = match;
+            StartCoroutine(LoadInterior(match));
+            return null;
+        }
+
+        string IHarnessGame.HoldItem(string name, out string item)
+        {
+            item = null;
+            var guard = HarnessTownGuard();
+            if (guard != null) return guard;
+            if (_heldTownPot || _carriedItem != null) return "Koh is already holding something";
+            var error = HarnessResolveItem(name, out var entry);
+            if (error != null) return error;
+            _carriedItem = OffBody(BuildDebugItem(entry.kind, entry.id));
+            item = entry.label;
+            return null;
+        }
+
         string IHarnessGame.SetFloor(int floor)
         {
             var guard = HarnessTowerGuard();
@@ -141,7 +188,7 @@ namespace AzureDreamsReimagined
         string IHarnessGame.GiveItem(string name, int amount, out string item)
         {
             item = null;
-            var guard = HarnessTowerGuard();
+            var guard = HarnessBagGuard();
             if (guard != null) return guard;
             var error = HarnessResolveItem(name, out var entry);
             if (error != null) return error;
@@ -156,7 +203,7 @@ namespace AzureDreamsReimagined
         string IHarnessGame.TakeItem(string name, int amount, out string item)
         {
             item = null;
-            var guard = HarnessTowerGuard();
+            var guard = HarnessBagGuard();
             if (guard != null) return guard;
             var error = HarnessResolveItem(name, out var entry);
             if (error != null) return error;

@@ -338,6 +338,56 @@ namespace AzureDreams.Harness.Tests
             Assert.AreEqual(0, _game.EnterCalls);
         }
 
+        [Test]
+        public void EnterInteriorLoadsTheNamedRoom()
+        {
+            var result = Ok(Run("{\"command\":\"enter_interior\",\"id\":\"Interior_14_monster_shop\"}"));
+            Assert.AreEqual("Interior_14_monster_shop", _game.LastInterior);
+            Assert.AreEqual("Interior_14_monster_shop", result.Value<string>("interior"));
+            Assert.IsTrue(result.Value<bool>("requested"));
+        }
+
+        [Test]
+        public void EnterInteriorRelaysTheGamesRefusal()
+        {
+            _game.InteriorError = "unknown interior \"nope\"";
+            StringAssert.Contains("unknown interior", Error(Run("{\"command\":\"enter_interior\",\"id\":\"nope\"}")));
+            Assert.IsNull(_game.LastInterior);
+        }
+
+        [TestCase("{\"command\":\"enter_interior\"}")]
+        [TestCase("{\"command\":\"enter_interior\",\"id\":\"\"}")]
+        [TestCase("{\"command\":\"enter_interior\",\"id\":5}")]
+        public void EnterInteriorNeedsAnId(string json)
+        {
+            Error(Run(json));
+            Assert.IsNull(_game.LastInterior);
+        }
+
+        [Test]
+        public void HoldPutsTheItemInKohsHands()
+        {
+            var result = Ok(Run("{\"command\":\"hold\",\"item\":\"potion\"}"));
+            Assert.AreEqual("potion", _game.LastHold);
+            Assert.AreEqual("POTION", result.Value<string>("item"));
+        }
+
+        [Test]
+        public void HoldRelaysTheGamesRefusal()
+        {
+            _game.HoldError = "this command needs the town";
+            StringAssert.Contains("needs the town", Error(Run("{\"command\":\"hold\",\"item\":\"potion\"}")));
+            Assert.IsNull(_game.LastHold);
+        }
+
+        [TestCase("{\"command\":\"hold\"}")]
+        [TestCase("{\"command\":\"hold\",\"item\":\"\"}")]
+        public void HoldNeedsAnItem(string json)
+        {
+            Error(Run(json));
+            Assert.IsNull(_game.LastHold);
+        }
+
         [TestCase("classic", ArtStyle.Classic)]
         [TestCase("Reimagined", ArtStyle.Reimagined)]
         [TestCase("redesigned", ArtStyle.Reimagined)]
@@ -355,6 +405,52 @@ namespace AzureDreams.Harness.Tests
         [Test]
         public void ArtRefusesAnUnknownStyle() =>
             StringAssert.Contains("unknown art style", Error(Run("{\"command\":\"art\",\"style\":\"neon\"}")));
+    }
+
+    public class HarnessInteriorRulesTests
+    {
+        private static readonly string[] Ids =
+        {
+            "Interior_13_carpenter", "Interior_14_monster_shop", "Interior_15_blacksmith", "Interior_19_generic_building", "Interior_1a_generic_building",
+        };
+
+        [Test]
+        public void ExactIdResolves()
+        {
+            Assert.IsNull(HarnessInteriorRules.Resolve("interior_14_monster_shop", Ids, out var match));
+            Assert.AreEqual("Interior_14_monster_shop", match);
+        }
+
+        [Test]
+        public void UniquePrefixResolves()
+        {
+            Assert.IsNull(HarnessInteriorRules.Resolve("Interior_15", Ids, out var match));
+            Assert.AreEqual("Interior_15_blacksmith", match);
+        }
+
+        [Test]
+        public void UniqueNameWithoutThePrefixResolves()
+        {
+            Assert.IsNull(HarnessInteriorRules.Resolve("monster_shop", Ids, out var match));
+            Assert.AreEqual("Interior_14_monster_shop", match);
+        }
+
+        [Test]
+        public void AmbiguousNameListsTheCandidates()
+        {
+            var error = HarnessInteriorRules.Resolve("generic_building", Ids, out var match);
+            Assert.IsNull(match);
+            StringAssert.Contains("ambiguous interior", error);
+            StringAssert.Contains("Interior_19_generic_building", error);
+        }
+
+        [Test]
+        public void UnknownIdIsRefusedByName()
+        {
+            var error = HarnessInteriorRules.Resolve("castle", Ids, out var match);
+            Assert.IsNull(match);
+            StringAssert.Contains("unknown interior \"castle\"", error);
+        }
     }
 
     public class HarnessRulesTests

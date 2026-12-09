@@ -24,6 +24,8 @@ namespace AzureDreams.Harness
             DevHarness.Register("key", Key);
             DevHarness.Register("art", Art);
             DevHarness.Register("new_game", _ => Start(game => game.StartGame(), "area becomes Town"));
+            DevHarness.Register("enter_interior", EnterInterior);
+            DevHarness.Register("hold", Hold);
             DevHarness.Register("enter_tower", command => Start(game => game.EnterTowerRun(HarnessArgs.OptionalBool(command, "generated")), "area becomes Tower"));
         }
 
@@ -109,6 +111,22 @@ namespace AzureDreams.Harness
         {
             HarnessArgs.Refuse(call(HarnessGameLocator.Require()));
             return new JObject { ["requested"] = true, ["pollState"] = poll };
+        }
+
+        // Starts loading an interior scene from the town; the reply says what to poll for instead of waiting.
+        private static JObject EnterInterior(HarnessCommand command)
+        {
+            var id = HarnessArgs.RequiredString(command, "id");
+            HarnessArgs.Refuse(HarnessGameLocator.Require().EnterInterior(id, out var interior));
+            return new JObject { ["requested"] = true, ["interior"] = interior, ["pollState"] = "the room is loaded once state reports the interior" };
+        }
+
+        // Puts a new item in Koh's hands in town, so talking to a heroine offers it as a gift.
+        private static JObject Hold(HarnessCommand command)
+        {
+            var name = HarnessArgs.RequiredString(command, "item");
+            HarnessArgs.Refuse(HarnessGameLocator.Require().HoldItem(name, out var item));
+            return new JObject { ["item"] = item };
         }
 
         private static JObject Seed(HarnessCommand command)

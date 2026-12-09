@@ -45,6 +45,11 @@ namespace AzureDreamsReimagined
         // generated: false keeps the retail floor layouts (floor 40 then has the seal, egg and planted sword); true is the Kewne-meeting layout.
         string EnterTowerRun(bool generated);
 
+        // Town only. EnterInterior starts loading the named interior scene (poll state for the new room); HoldItem puts a new item in Koh's hands, as picking one up off the ground does, so talking to a heroine offers it as a gift.
+        string EnterInterior(string id, out string interior);
+
+        string HoldItem(string name, out string item);
+
         // Read-only lookups of the game's own data; they work in town as well as the tower.
         string ItemInfo(string name, out HarnessItemInfo info);
 
@@ -132,6 +137,33 @@ namespace AzureDreamsReimagined
             return prefixed.Count == 0
                 ? $"unknown name \"{input}\""
                 : $"ambiguous name \"{input}\": {string.Join(", ", prefixed.Take(8))}{(prefixed.Count > 8 ? ", ..." : string.Empty)}";
+        }
+    }
+
+    public static class HarnessInteriorRules
+    {
+        // Exact id ignoring case, then a unique prefix, then a unique substring such as "monster_shop"; anything else is refused.
+        public static string Resolve(string input, IReadOnlyList<string> ids, out string match)
+        {
+            match = null;
+            foreach (var id in ids)
+                if (string.Equals(id, input, StringComparison.OrdinalIgnoreCase))
+                {
+                    match = id;
+                    return null;
+                }
+
+            var found = ids.Where(id => id.StartsWith(input, StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
+            if (found.Count == 0) found = ids.Where(id => id.IndexOf(input, StringComparison.OrdinalIgnoreCase) >= 0).Distinct().ToList();
+            if (found.Count == 1)
+            {
+                match = found[0];
+                return null;
+            }
+
+            return found.Count == 0
+                ? $"unknown interior \"{input}\""
+                : $"ambiguous interior \"{input}\": {string.Join(", ", found.Take(8))}{(found.Count > 8 ? ", ..." : string.Empty)}";
         }
     }
 
