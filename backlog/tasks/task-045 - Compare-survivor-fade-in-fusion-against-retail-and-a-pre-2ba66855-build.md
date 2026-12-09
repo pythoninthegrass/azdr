@@ -5,7 +5,7 @@ status: Done
 assignee:
   - Claude
 created_date: '2026-12-09T05:49:50Z'
-updated_date: '2026-12-09T06:40:01Z'
+updated_date: '2026-12-09T06:42:46Z'
 labels:
   - upstream-review
 dependencies: []
@@ -59,6 +59,8 @@ Verdict: not a regression from 2ba66855 (shader depth slope only). Defect in the
 DoD #1 and #3 left unchecked: no code changed and no build or visual check was run, because AC1 was narrowed to a code read.
 
 Fix applied (owner approved 2026-12-09): KewneSpriteView.HoldRendererColor skips the per-frame color write; PresentFamiliarFusion holds it on both views for the whole fusion (HoldFusionColor). Red: Validation/TASK-045/editmode-045-red-before-fix.xml, only LateUpdate_KeepsRendererColorWhileHeld failed against the no-op stub. Green: editmode-045.xml, 475 tests, 13 failures with the same names as Validation/TASK-040.02/editmode-full-final.xml, no new failures. Not verified: compiler warnings (Editor.log from the CLI run held no compile output) and the fade in a running build; the coroutine call site has no unit test.
+
+2026-12-09: Owner waived the WebGL confirmation run; EditMode evidence accepted. DoD #3 stays unchecked because no visual check was run. DoD #1 stays unchecked because compiler warnings were not confirmed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
