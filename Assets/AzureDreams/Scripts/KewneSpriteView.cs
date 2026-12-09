@@ -6,6 +6,8 @@ namespace AzureDreamsReimagined
     public sealed partial class KewneSpriteView : MonoBehaviour
     {
         internal float PlaybackSpeed { get; set; } = 1f;
+        // Lets another system (the fusion fade) own the renderer color instead of LateUpdate resetting it.
+        internal bool HoldRendererColor { get; set; }
         private float AnimationTime => Time.time * PlaybackSpeed;
         private static readonly int[] Rows = { 4, 3, 2, 1, 0, 1, 2, 3 };
         // Register the side cycle on Kewne's body so the tail swing does not shift the sprite.
@@ -165,10 +167,11 @@ namespace AzureDreamsReimagined
                     + _facing.normalized * lunge * 0.32f + Vector3.up * (lunge * (0.12f + attackRise) + idleBob)
                     + (_locomotion ? _locomotion.HitOffset : Vector3.zero);
             int row = Rows[octant];
-            _renderer.color = !_townFlight && _paralyzed ? TowerStatusColors.Paralysis :
-                !_townFlight && !_carried && _exhausted
-                ? Color.Lerp(Color.white, new Color(0.28f, 0.55f, 1f), 0.48f + 0.45f * Mathf.Sin(AnimationTime * 12f))
-                : Color.white;
+            if (!HoldRendererColor)
+                _renderer.color = !_townFlight && _paralyzed ? TowerStatusColors.Paralysis :
+                    !_townFlight && !_carried && _exhausted
+                    ? Color.Lerp(Color.white, new Color(0.28f, 0.55f, 1f), 0.48f + 0.45f * Mathf.Sin(AnimationTime * 12f))
+                    : Color.white;
             float hit = _locomotion ? _locomotion.HitProgress : 1f;
             if (PresentReimaginedFrame(octant, moving, landingIdle, groundedIdle, hit)) return;
             if (!_carried && hit < 1f && _actions != null)

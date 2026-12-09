@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 06:39:13Z" end-time="2026-12-09 06:39:14Z" duration="0.0334659">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="475" result="Failed" site="Child" start-time="2026-12-09 06:39:13Z" end-time="2026-12-09 06:39:14Z" duration="0.033466" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1571" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="295" result="Failed" site="Child" start-time="2026-12-09 06:39:14Z" end-time="2026-12-09 06:39:14Z" duration="0.024047" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20671" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1572" name="AzureDreamsReimagined" fullname="AzureDreamsReimagined" runstate="Runnable" testcasecount="36" result="Failed" site="Child" start-time="2026-12-09 06:39:14Z" end-time="2026-12-09 06:39:14Z" duration="0.021733" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1573" name="Tests" fullname="AzureDreamsReimagined.Tests" runstate="Runnable" testcasecount="36" result="Failed" site="Child" start-time="2026-12-09 06:39:14Z" end-time="2026-12-09 06:39:14Z" duration="0.021375" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1329" name="KewneRendererColorTests" fullname="AzureDreamsReimagined.Tests.KewneRendererColorTests" classname="AzureDreamsReimagined.Tests.KewneRendererColorTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-09 06:39:14Z" end-time="2026-12-09 06:39:14Z" duration="0.020171" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1331" name="LateUpdate_KeepsRendererColorWhileHeld" fullname="AzureDreamsReimagined.Tests.KewneRendererColorTests.LateUpdate_KeepsRendererColorWhileHeld" methodname="LateUpdate_KeepsRendererColorWhileHeld" classname="AzureDreamsReimagined.Tests.KewneRendererColorTests" runstate="Runnable" seed="2044807935" result="Failed" start-time="2026-12-09 06:39:14Z" end-time="2026-12-09 06:39:14Z" duration="0.012600" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: RGBA(0.250, 0.250, 0.250, 1.000)
+  But was:  RGBA(1.000, 1.000, 1.000, 1.000)
+]]></message>
+                <stack-trace><![CDATA[at AzureDreamsReimagined.Tests.KewneRendererColorTests.LateUpdate_KeepsRendererColorWhileHeld () [0x00028] in /Users/lance/git/azdr/Assets/Tests/Editor/KewneRendererColorTests.cs:58
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1332" name="LateUpdate_ResetsRendererColorAfterHoldIsReleased" fullname="AzureDreamsReimagined.Tests.KewneRendererColorTests.LateUpdate_ResetsRendererColorAfterHoldIsReleased" methodname="LateUpdate_ResetsRendererColorAfterHoldIsReleased" classname="AzureDreamsReimagined.Tests.KewneRendererColorTests" runstate="Runnable" seed="645278269" result="Passed" start-time="2026-12-09 06:39:14Z" end-time="2026-12-09 06:39:14Z" duration="0.001184" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1330" name="LateUpdate_ResetsRendererColorToWhiteByDefault" fullname="AzureDreamsReimagined.Tests.KewneRendererColorTests.LateUpdate_ResetsRendererColorToWhiteByDefault" methodname="LateUpdate_ResetsRendererColorToWhiteByDefault" classname="AzureDreamsReimagined.Tests.KewneRendererColorTests" runstate="Runnable" seed="192562377" result="Passed" start-time="2026-12-09 06:39:14Z" end-time="2026-12-09 06:39:14Z" duration="0.000309" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

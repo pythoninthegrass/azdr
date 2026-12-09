@@ -96,6 +96,8 @@ namespace AzureDreamsReimagined
 
             try
             {
+                HoldFusionColor(redView, true);
+                HoldFusionColor(blueView, true);
                 EnsureFusionGlowAssets();
                 darkness = CreateFusionDarkness(camera);
                 glowCamera = CreateFusionGlowCamera(camera);
@@ -202,6 +204,8 @@ namespace AzureDreamsReimagined
             {
                 TintFusionSprites(redSprites, redColors, 1f, 1f);
                 TintFusionSprites(blueSprites, blueColors, 1f, 1f);
+                HoldFusionColor(redView, false);
+                HoldFusionColor(blueView, false);
                 if (redView) redView.transform.position = redStart;
                 if (blueView) blueView.transform.position = blueStart;
                 foreach (var (visual, layer) in layers)
@@ -289,6 +293,12 @@ namespace AzureDreamsReimagined
         {
             for (int i = 0; i < sprites.Length && i < colors.Length; i++)
                 if (sprites[i]) sprites[i].color = colors[i] * new Color(brightness, brightness, brightness, alpha);
+        }
+
+        // Kewne's view rewrites its renderer color every frame, which would undo the fade tint.
+        private static void HoldFusionColor(GameObject view, bool hold)
+        {
+            if (view && view.TryGetComponent<KewneSpriteView>(out var kewne)) kewne.HoldRendererColor = hold;
         }
 
         private static void MoveToFusionGlowLayer(GameObject view, List<(GameObject Visual, int Layer)> layers)
