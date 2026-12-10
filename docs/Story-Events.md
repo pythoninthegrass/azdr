@@ -56,7 +56,7 @@ The route follows the day-by-day order from the town-event reference and keeps t
 
 Nico's eight original portrait variants are in `StreamingAssets/Media/Portraits/Dialogue`; their four-frame expressions animate during Nico story dialogue.
 
-Dialogue is decoded directly from the US `TOWN.BIN` Shift-JIS script data, not paraphrased. The Portuguese text localizes those verified English pages; English keeps retail wording and page breaks.
+Dialogue is decoded directly from the US `TOWN.BIN` Shift-JIS script data, not paraphrased. English keeps retail wording and page breaks.
 
 | Retail offset | Route use |
 | --- | --- |
@@ -87,7 +87,7 @@ The extracted Monsbaiya mesh `Town/Retail/Construction/fountain.bytes` supplies 
 
 Reaching the 3,000 G target writes `town.construction.fountain.pending`. On return from the tower, `ApplyPendingConstruction` sets `town.construction.fountain` and the town builds the original project. Nico, Ghosh and Chero appear at their story stages with vertical position following the raised floor. Wookie keeps its existing spot beside the square, unscaled, above the captured geometry.
 
-`FountainResidentTalk` connects seven square residents to normal dialogue windows, without inheriting the restaurant customer's line. Source: 0x2CE000-0x2CF218. Commands `57 <speaker>` identify narder (61), kiku (60), obasan (45), oyaji (62), der (44), nouhuko (31) and ran (64); earlier provisional three-alias banks were corrected to these IDs, and existing instance IDs were kept. Content: children's songs, controls explained with current bindings instead of PSX symbols, farming, T-shirts, comments about the tamer, and the resident's lines on floors 10, 15 and 20. English comes from the disc with width and apostrophe normalization; Portuguese is translated.
+`FountainResidentTalk` connects seven square residents to normal dialogue windows, without inheriting the restaurant customer's line. Source: 0x2CE000-0x2CF218. Commands `57 <speaker>` identify narder (61), kiku (60), obasan (45), oyaji (62), der (44), nouhuko (31) and ran (64); earlier provisional three-alias banks were corrected to these IDs, and existing instance IDs were kept. Content: children's songs, controls explained with current bindings instead of PSX symbols, farming, T-shirts, comments about the tamer, and the resident's lines on floors 10, 15 and 20. English comes from the disc with width and apostrophe normalization.
 
 Open: the three-fan group staging in the same script block is not implemented. Full main-scene appearance of the fountain was not inspected.
 
@@ -129,7 +129,7 @@ Lines: welcome 0x65F0D2; request to look after Cherrl 0x65FFFF-0x66048C (uses th
 
 ### Homecoming
 
-After the tower-return flow transfers Beldo's victory rewards, the ordinary wake-up scene is replaced by a rainy homecoming: Koh's house in the rain, the guests waiting inside, Koh walking in, a reunion with English and Portuguese dialogue, then the full-screen credits movie before control returns in the house. Interact or the on-screen prompt advances dialogue; gameplay and menus are blocked throughout.
+After the tower-return flow transfers Beldo's victory rewards, the ordinary wake-up scene is replaced by a rainy homecoming: Koh's house in the rain, the guests waiting inside, Koh walking in, a reunion dialogue, then the full-screen credits movie before control returns in the house. Interact or the on-screen prompt advances dialogue; gameplay and menus are blocked throughout.
 
 Cast (14): Wreath, Weedy, Nico, Fur, Selfi, Patty, Vivian, Mia, Cherrl, Ghosh, Jorda, Aunt, Grandpa, Kewne, using existing prefabs and resident sprite banks. The dialogue is written for this implementation, not a recovered retail script. All seven heroines attend regardless of romance progress; quest states are unchanged. The cast uses each of the three home upgrades' real floor and furniture data, stays in the living area away from the bedroom and walls, and leaves an aisle for Koh's entrance. Ordinary residents are hidden and restored afterward. Rain ambience respects SFX volume and is removed with the temporary cast on completion or controller disable.
 
@@ -199,7 +199,7 @@ Validation passed in an isolated Unity test (receipt `Validation/NpcRestaurant/o
 
 The earlier dishwashing escort in `TowerGameController.RestaurantBillScenes.cs` walked x18,z15.5 straight to x30,z15.5 then x30,z13, crossing the captured divider (solid upper span x26..27,z12.25..19; doorway z10.75..12.25). `RestaurantDishDoorRoute` now takes Koh around the dining table via x24.5,z15.5, turns to z11.5, crosses the doorway center to x27.5,z11.5, then approaches Coppe. Patty follows the same corridor; her final point (29,11.5) stays separate from Koh (30,12) and Coppe (31,12). Koh faces +Z toward the worktop x29..32,z13..14. No separate sink fixture exists in the scene, so the standing point is inferred from the counter, not native choreography.
 
-On arrival Patty says "Father. He hasn't got enough money to pay." (a Portuguese localization of the line also exists). Dismissing the page starts `PlayRestaurantPattyReturn`, which reverses the route and restores Patty's exact start position and direction; only then does Coppe's dishwashing dialogue appear. Both failed payment and the explicit insufficient-money choice use this sequence. Debt settlement still happens at the end of the washing dialogue; running away stays a separate exit sequence. Input is locked by `_restaurantMealAnimating`, released in `finally`. No scene, prefab, collision or save-format changes. Validation (`Validation/RestaurantBillScenes/Route.cs` and its result file) used inactive isolated objects: trajectory collision probes, arrival-before-dialogue and return-before-continuation.
+On arrival Patty says "Father. He hasn't got enough money to pay.". Dismissing the page starts `PlayRestaurantPattyReturn`, which reverses the route and restores Patty's exact start position and direction; only then does Coppe's dishwashing dialogue appear. Both failed payment and the explicit insufficient-money choice use this sequence. Debt settlement still happens at the end of the washing dialogue; running away stays a separate exit sequence. Input is locked by `_restaurantMealAnimating`, released in `finally`. No scene, prefab, collision or save-format changes. Validation (`Validation/RestaurantBillScenes/Route.cs` and its result file) used inactive isolated objects: trajectory collision probes, arrival-before-dialogue and return-before-continuation.
 
 ### Ghosh at the restaurant
 
@@ -212,7 +212,7 @@ The ordinary meal encounter has four recovered reactions:
 | Special (300 G) | Approves of Koh ordering something decent. |
 | Sushi (500 G) | Insults Koh's ability to appreciate its taste, then leaves angrily. |
 
-English text is from NTSC-U `TOWN.BIN`: greeting 0x56CE2D, cheap response 0x56CEBD-0x56D0E2, intermediate 0x56D0EE-0x56D2CE, Special 0x56D337, sushi 0x56D3A1; Portuguese follows the same branches. The table-sharing exchange (0x56D519-0x56D624) is available when Ghosh is already present. Repeated orders can draw reactions while he stays; leaving blocks re-entry until the next visit. Open: the exact native event-flag eligibility and meal-index comparisons were not reconstructed.
+English text is from NTSC-U `TOWN.BIN`: greeting 0x56CE2D, cheap response 0x56CEBD-0x56D0E2, intermediate 0x56D0EE-0x56D2CE, Special 0x56D337, sushi 0x56D3A1. The table-sharing exchange (0x56D519-0x56D624) is available when Ghosh is already present. Repeated orders can draw reactions while he stays; leaving blocks re-entry until the next visit. Open: the exact native event-flag eligibility and meal-index comparisons were not reconstructed.
 
 Ghosh's theme starts when his restaurant actor appears and continues through the conversation, including intervening Patty lines; the Patty theme resumes when it ends or is cancelled, and restaurant cleanup releases the music state. After his story order of the Special, Ghosh sits in the vacant middle chair of the left table at `(13.5, 0, 12.6)` facing +Z, with Dar and Bet adjacent; Koh keeps `(19.5, 0, 12.6)` at the right table. This reuses the seated resident sprite/depth presentation, and `Resources/Town/Interiors/Interior_0e_restaurant/geometry.json` confirms matching seat/back geometry at both tables.
 
@@ -229,7 +229,7 @@ Original evidence:
 - 0x800D1054: recipient group IDs 11, 7, 9, 10, 8, 12, 13 (Nico, Selfi, Fur, Mia, Patty, Vivian, Cherrl).
 - 0x800D1064: their love flags; quarrel flags 4602/4603 and Mia flags 1274/1275 also affect selection.
 - 0x800D1074: item kinds whose sell prices are classified; thresholds at 0x800D1080 are 100 and 5000 G; unlisted kinds use column 3.
-- `SLUS` 0x8006B32C-0x8006C894: 47 responses with original English, page breaks, acceptance callback and counter increment. Portuguese is separate.
+- `SLUS` 0x8006B32C-0x8006C894: 47 responses with original English, page breaks, acceptance callback and counter increment.
 - `SLUS` 0x8006C894: shared offer choices. 0x8006BC7A: Fur's repeat dumplings response after flag 4811; her first dumplings conversation is 0x410E6E-0x4111D5.
 
 The native counter increments only where the script calls 0x800A9C18, clamped at three. No invented affection bonus is added and no romance quest completes. Quest kind 13 allows only dumplings (3) and music box (4); other quest objects keep dedicated handovers. Kind 1 / subtype 8 is excluded by the original filter.
