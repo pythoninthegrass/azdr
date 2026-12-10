@@ -37,3 +37,14 @@ Limit: the second session did not run the tower commands of session 1; those do 
 task test (Editor closed, Web-Dev activated by the task): 544 tests, 13 failed.
 Failing set identical by name to Validation/TASK-040.02/editmode-full-final.xml (no new, none missing).
 warning CS lines in Logs/editmode-20261210-012238-profile.log: 0.
+
+## Addendum: seed and kill re-check (session 3, same dev-050 export)
+
+Flow: `new_game`, `enter_tower`, `floor 12`.
+
+- `kill {"all":true}` returned `{killed:4}`. A second `kill {"all":true}` was refused with "no enemies on this floor", so the floor was clear. (Session 1 killed 9 on a different run with a spawn added; the counts are not comparable.)
+- `seed 173` then `floor 12`: arrival cell [4,10] (`*-seed173-a.png`). Repeating `seed 173` then `floor 12`: arrival cell [4,10] and the same room, enemy in the same place (`*-seed173-b.png`). `seed 999` then `floor 12`: arrival cell [7,12] and a different room (`*-seed999.png`). Session 1 with no seed set arrived at [40,37]. The same seed reproduced the floor and a different seed changed it.
+- The creature that stays next to Koh after `kill all` (and appears on every fresh floor, moving relative to Koh between shots) is consistent with the party Kewne familiar. Not confirmed by a state field.
+- Owner plist: it was not recorded at the start of this session, so there is no before/after pair for it. It now has mtime 01:23:03, size 102 and the same SHA-256 as the first baseline (UnityGraphicsQuality gone). 01:23:03 is during the `task test` run (started 01:22:38) and before this session opened, so this session did not write it. The plist therefore flipped between its two states at the CLI build (01:13:13, 102 to 131 bytes) and at the Unity test run (01:23:03, back to 102 bytes). Both are Unity batch runs, which makes them the likely writers; the browser sessions never changed it (sessions 1 and 2 are covered by the before/after files above). Inference from timing, not proven.
+
+Still not observed: bag contents after `give` and `take` (`state` has no bag field; command replies only).
