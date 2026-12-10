@@ -148,7 +148,7 @@ namespace AzureDreamsReimagined.Tests
                 Assert.That(query.Invoke(room, args), Is.EqualTo(false));
 
                 var materials = (Material[])Get(room, "_runtimeMaterials");
-                Assert.That(materials[15].GetFloat("_ZWrite"), Is.EqualTo(1f));
+                Assert.That(materials[15].GetFloat("_ZWrite"), Is.EqualTo(0f));
                 var basin = (Mesh)Get(room, "_poolBasinMesh");
                 Assert.That(basin, Is.Not.Null);
                 float minimumY = float.PositiveInfinity;

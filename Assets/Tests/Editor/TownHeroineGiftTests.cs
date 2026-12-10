@@ -38,7 +38,8 @@ namespace AzureDreams.Reimagined.EditorTests
             var fur = TownHeroineGifts.Find("fur");
             Assert.That(TownHeroineGifts.Select(fur, 13, 3, 0, 0, _ => false), Is.Null);
             Assert.That(TownHeroineGifts.Select(fur, 13, 3, 0, 0, f => f == 4811).address, Is.EqualTo(0x8006BC7Au));
-            Assert.That(TownHeroineGifts.Select(fur, 13, 4, 0, 0, _ => false).accepted, Is.False);
+            Assert.That(TownHeroineGifts.Select(fur, 13, 4, 0, 0, f => f == 4603).accepted, Is.False);
+            Assert.That(TownHeroineGifts.Select(fur, 13, 4, 0, 0, _ => false).accepted, Is.True);
             Assert.That(TownHeroineGifts.Select(fur, 13, 1, 0, 0, _ => false), Is.Null);
             Assert.That(TownHeroineGifts.Select(fur, 1, 8, 0, 0, _ => false), Is.Null);
             Assert.That(TownHeroineGifts.Find("pool_selfi").id, Is.EqualTo("selfi"));

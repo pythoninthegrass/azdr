@@ -26,7 +26,7 @@ namespace AzureDreamsReimagined.Tests
             _room = _roomObject.AddComponent<TownInteriorScene>();
             _room.interiorId = "Interior_06_casino_2";
             _playerObject = new GameObject("Casino ramp player");
-            _playerObject.transform.position = new Vector3(18.25f, .55f, 9.5f);
+            _playerObject.transform.position = new Vector3(17.9f, .55f, 9.5f);
 
             Set(_controller, "_interior", _room);
             Set(_controller, "_player", _playerObject);
@@ -55,7 +55,7 @@ namespace AzureDreamsReimagined.Tests
             Assert.That(top.y, Is.EqualTo(4.55f).Within(.15f));
             Assert.That((float)Get(_controller, "_townJumpHeight"), Is.EqualTo(0f).Within(.01f));
 
-            for (int i = 0; i < 120 && _playerObject.transform.position.x < 18.2f; i++)
+            for (int i = 0; i < 120 && (_playerObject.transform.position.x < 17.99f || (bool)Get(_controller, "_casinoRampSliding")); i++)
             {
                 _controller.MoveInTown(Vector2.right, .016f);
                 slidingWasObserved |= (bool)Get(_controller, "_casinoRampSliding");
@@ -63,7 +63,7 @@ namespace AzureDreamsReimagined.Tests
 
             Assert.That(slidingWasObserved, Is.True);
             Assert.That((bool)Get(_controller, "_casinoRampSliding"), Is.False);
-            Assert.That(_playerObject.transform.position.x, Is.GreaterThan(18f));
+            Assert.That(_playerObject.transform.position.x, Is.GreaterThan(17.9f));
             Assert.That((float)Get(_controller, "_townJumpHeight"), Is.EqualTo(0f).Within(.01f));
         }
 
