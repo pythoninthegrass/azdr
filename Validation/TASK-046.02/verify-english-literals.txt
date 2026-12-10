@@ -1,0 +1,278 @@
+TowerGameController.AmbientTown.cs: removed 116, added 0
+TowerGameController.Arcade.cs: removed 1, added 0
+TowerGameController.ArcadeResidents.cs: removed 28, added 0
+TowerGameController.BeldoScript.cs: removed 76, added 0
+TowerGameController.Casino.cs: removed 44, added 0
+TowerGameController.CheroConcert.cs: removed 5, added 0
+TowerGameController.CherrlWalk.cs: removed 17, added 0
+TowerGameController.CherrlWindow.cs: removed 3, added 0
+TowerGameController.Construction.cs: removed 257, added 0
+TowerGameController.DrHal.cs: removed 24, added 0
+TowerGameController.EventFloor.cs: removed 16, added 0
+TowerGameController.EventFollowups.cs: removed 5, added 0
+TowerGameController.FountainTownspeople.cs: removed 24, added 0
+TowerGameController.GeneralStore.cs: removed 2, added 0
+TowerGameController.GhoshStory.cs: removed 32, added 0
+TowerGameController.Gym.cs: removed 47, added 0
+TowerGameController.HeroineGifts.cs: removed 10, added 0
+TowerGameController.HomeResidents.cs: removed 117, added 0
+TowerGameController.JordaPrologue.cs: removed 86, added 0
+TowerGameController.KewneGateDialogue.cs: removed 33, added 0
+TowerGameController.KewneReturn.cs: removed 1, added 0
+TowerGameController.MonsterShop.cs: removed 2, added 0
+TowerGameController.NicoMorningWake.cs: removed 11, added 0
+TowerGameController.NicoStory.cs: removed 251, added 0
+TowerGameController.OctopusDumplingStall.cs: removed 9, added 0
+TowerGameController.OkamiBar.cs: removed 13, added 0
+TowerGameController.Pool.cs: removed 17, added 0
+TowerGameController.PoolResidents.cs: removed 34, added 0
+TowerGameController.PriestBlessing.cs: removed 14, added 0
+TowerGameController.Prologue.cs: removed 49, added 0
+TowerGameController.Racetrack.cs: removed 1, added 0
+TowerGameController.RacetrackResidents.cs: removed 29, added 0
+TowerGameController.RestaurantBillScenes.cs: removed 1, added 0
+TowerGameController.Roost.cs: removed 13, added 0
+TowerGameController.SelfiStory.cs: removed 121, added 0
+TowerGameController.Shiela.cs: removed 116, added 0
+TowerGameController.ShielaCharge.cs: removed 6, added 0
+TowerGameController.StoryActors.cs: removed 70, added 0
+TowerGameController.Theater.cs: removed 31, added 0
+TowerGameController.TheaterStage.cs: removed 28, added 0
+TowerGameController.TownStories.cs: removed 582, added 0
+TowerGameController.TownStoryServices.cs: removed 635, added 1
+TowerGameController.VivianPoolDate.cs: removed 4, added 0
+TowerGameController.VivianWalk.cs: removed 8, added 0
+TownDialogueProgress.cs: removed 26, added 0
+TOTAL removed 3015 added 1
+ADDED literals: 1
+  + TowerGameController.TownStoryServices.cs $"{meal.English}{status}  ·  {meal.Gold} G" 1
+REMOVED literals that do not look Portuguese: 229
+  - TowerGameController.AmbientTown.cs "A Nico anda meio estranha ultimamente." 1
+  - TowerGameController.AmbientTown.cs "Seria melhor fundir os monstros no alojamento." 1
+  - TowerGameController.AmbientTown.cs "(Glup, glup...)" 4
+  - TowerGameController.Arcade.cs "Parar de jogar?" 1
+  - TowerGameController.ArcadeResidents.cs $"{score} toupeiras!\nNada mal!" 1
+  - TowerGameController.ArcadeResidents.cs "Aaaah!\nUaaau!" 1
+  - TowerGameController.BeldoScript.cs "Ha, ha, ha." 1
+  - TowerGameController.BeldoScript.cs "Uooooou...!" 1
+  - TowerGameController.BeldoScript.cs "Estarei esperando." 1
+  - TowerGameController.Casino.cs "Ai...\nPerdi 200 G hoje." 1
+  - TowerGameController.Casino.cs "Boa sorte." 2
+  - TowerGameController.CherrlWalk.cs "Senhorita," 1
+  - TowerGameController.Construction.cs "Carpintaria · Tonka" 1
+  - TowerGameController.Construction.cs "Oi, {name}." 2
+  - TowerGameController.Construction.cs "{name}, me escute." 1
+  - TowerGameController.Construction.cs "Ei, {name}! Ei, {name}!\nObrigado! Adorei!" 1
+  - TowerGameController.Construction.cs "Eu sou o entretenimento!" 1
+  - TowerGameController.Construction.cs "Desejo-lhe sorte." 1
+  - TowerGameController.Construction.cs "Ler o livro sagrado" 2
+  - TowerGameController.Construction.cs "De jeito nenhum." 4
+  - TowerGameController.Construction.cs "Depois" 1
+  - TowerGameController.Construction.cs "Terreno sudeste" 1
+  - TowerGameController.Construction.cs "Terreno sudoeste" 1
+  - TowerGameController.Construction.cs "Terreno nordeste" 1
+  - TowerGameController.Construction.cs "Terreno centro-oeste" 1
+  - TowerGameController.Construction.cs "Terreno oeste" 1
+  - TowerGameController.Construction.cs "Construir o cassino" 1
+  - TowerGameController.Construction.cs "Construir o teatro" 1
+  - TowerGameController.Construction.cs "Construir a pista de corrida" 1
+  - TowerGameController.Construction.cs "Construir a academia" 1
+  - TowerGameController.Construction.cs "Construir o boliche" 1
+  - TowerGameController.Construction.cs "Construir a fonte" 1
+  - TowerGameController.Construction.cs "Construir a biblioteca" 1
+  - TowerGameController.Construction.cs "Reformar o templo" 1
+  - TowerGameController.Construction.cs "Reformar o hospital" 1
+  - TowerGameController.DrHal.cs "Deve haver algo\nnaquele livro..." 1
+  - TowerGameController.EventFloor.cs "Aceito o desafio." 1
+  - TowerGameController.EventFloor.cs "Eu voltarei." 1
+  - TowerGameController.GhoshStory.cs "He, he, he." 1
+  - TowerGameController.GhoshStory.cs "Nico, vamos falar de cultura e de amor." 1
+  - TowerGameController.Gym.cs $"Sr. {HeroName}. Flex." 1
+  - TowerGameController.Gym.cs "porque vivia cansado\ne estressado." 1
+  - TowerGameController.Gym.cs "Uf, uf.\nIsso deve valer uns\n10 quilos." 1
+  - TowerGameController.Gym.cs "Preciso emagrecer." 2
+  - TowerGameController.Gym.cs $"[{HeroName}: Arrepios, arrepios, brrrrrrrrr...]" 1
+  - TowerGameController.HeroineGifts.cs "Nhac, nhac." 1
+  - TowerGameController.HomeResidents.cs "Anterior" 1
+  - TowerGameController.HomeResidents.cs "Fechar" 1
+  - TowerGameController.HomeResidents.cs "Todos" 1
+  - TowerGameController.HomeResidents.cs "Vento" 1
+  - TowerGameController.HomeResidents.cs "Fogo" 1
+  - TowerGameController.HomeResidents.cs "Salvar jogo" 1
+  - TowerGameController.HomeResidents.cs "Vender Itens" 1
+  - TowerGameController.HomeResidents.cs "Tome cuidado." 1
+  - TowerGameController.HomeResidents.cs "Avise se estiver pensando em sair." 2
+  - TowerGameController.HomeResidents.cs "a!" 1
+  - TowerGameController.HomeResidents.cs "Ta!" 1
+  - TowerGameController.HomeResidents.cs "Vanta!" 1
+  - TowerGameController.HomeResidents.cs "Levanta!" 1
+  - TowerGameController.HomeResidents.cs "Cheguei." 1
+  - TowerGameController.HomeResidents.cs "Levanta!\nIsso!\nVanta!\nTa!\na!\n!" 1
+  - TowerGameController.JordaPrologue.cs "Pronto. Terminamos." 1
+  - TowerGameController.JordaPrologue.cs "Toc!" 1
+  - TowerGameController.JordaPrologue.cs "Pronto." 1
+  - TowerGameController.JordaPrologue.cs "Resmungo, resmungo... Resmungo, resmungo..." 1
+  - TowerGameController.KewneGateDialogue.cs "Mentiroso." 1
+  - TowerGameController.KewneGateDialogue.cs $"Eu sou o senhor {HeroName}." 1
+  - TowerGameController.KewneGateDialogue.cs $"Eu sou {HeroName}." 1
+  - TowerGameController.KewneGateDialogue.cs "Humm......\nVai entrar sozinho?" 1
+  - TowerGameController.NicoMorningWake.cs "Tome." 1
+  - TowerGameController.NicoMorningWake.cs "Levanta!" 1
+  - TowerGameController.NicoMorningWake.cs "Levante!" 1
+  - TowerGameController.NicoStory.cs "Eu entendi naquele momento." 1
+  - TowerGameController.NicoStory.cs "Ei, {name}!" 2
+  - TowerGameController.NicoStory.cs "Snif, snif..." 1
+  - TowerGameController.NicoStory.cs "Tome cuidado!" 1
+  - TowerGameController.NicoStory.cs "{name}, descanse." 1
+  - TowerGameController.NicoStory.cs "{name}! {name}! Ei! Consegue me ouvir?!" 1
+  - TowerGameController.NicoStory.cs "Boa sorte." 2
+  - TowerGameController.NicoStory.cs "Adoro os dois." 1
+  - TowerGameController.NicoStory.cs "Gosto assim." 1
+  - TowerGameController.NicoStory.cs "{name}. Desculpe." 1
+  - TowerGameController.NicoStory.cs "Grr... Idiotas!" 2
+  - TowerGameController.NicoStory.cs "Continue." 1
+  - TowerGameController.NicoStory.cs "Saia daqui, vagabundo." 1
+  - TowerGameController.NicoStory.cs "Saiam, saiam, saiam!" 1
+  - TowerGameController.NicoStory.cs "(Risada nojenta.)" 1
+  - TowerGameController.NicoStory.cs "He, he." 1
+  - TowerGameController.NicoStory.cs "{name}! {name}! Olha! Olha! Olha!" 1
+  - TowerGameController.NicoStory.cs "Aquele sujeito confuso?" 1
+  - TowerGameController.NicoStory.cs "Hunf, {name} idiota." 1
+  - TowerGameController.NicoStory.cs "1.000 G" 1
+  - TowerGameController.NicoStory.cs "De jeito nenhum." 1
+  - TowerGameController.NicoStory.cs "Tanto faz." 1
+  - TowerGameController.OctopusDumplingStall.cs "(ganhou bolinhos de polvo.)" 2
+  - TowerGameController.Pool.cs "Divirta-se bastante!" 1
+  - TowerGameController.PoolResidents.cs "Aaaaaai!" 2
+  - TowerGameController.PoolResidents.cs "E agora eu. Flexionar!" 1
+  - TowerGameController.PoolResidents.cs "Tchau!" 3
+  - TowerGameController.PriestBlessing.cs "*TOC!*" 2
+  - TowerGameController.PriestBlessing.cs "Murmura, murmura, murmura, murmura..." 1
+  - TowerGameController.Prologue.cs "Levante!" 1
+  - TowerGameController.Prologue.cs "Aaah, ......\nGuy!" 1
+  - TowerGameController.Prologue.cs "Deixe-me pensar...\nQue tal Koh?" 1
+  - TowerGameController.RacetrackResidents.cs "Aaaaaaah!\nMe perdoe, Naco!" 1
+  - TowerGameController.RacetrackResidents.cs "Continue tentando." 1
+  - TowerGameController.RacetrackResidents.cs "Claro!" 1
+  - TowerGameController.RacetrackResidents.cs "Boa sorte!" 1
+  - TowerGameController.RacetrackResidents.cs "Gostaria de comprar bilhetes de aposta?" 1
+  - TowerGameController.SelfiStory.cs "Bons sonhos..." 1
+  - TowerGameController.SelfiStory.cs "Boa sorte!" 1
+  - TowerGameController.SelfiStory.cs "Selfi, afaste-se dessa coisa imunda!" 1
+  - TowerGameController.SelfiStory.cs "Somos amigos." 1
+  - TowerGameController.SelfiStory.cs "A Selfi parece pesada." 1
+  - TowerGameController.SelfiStory.cs "Ha ha ha.\nTenha cuidado de agora em diante." 1
+  - TowerGameController.SelfiStory.cs "Sr. {name}!" 1
+  - TowerGameController.Shiela.cs "Carregar — 200 G" 2
+  - TowerGameController.StoryActors.cs "Uauuuuu...!" 1
+  - TowerGameController.StoryActors.cs "Socorro!\nAhhh." 1
+  - TowerGameController.Theater.cs "Talvez tenha sido pedir demais subir ao palco sem ensaiar o suficiente!" 1
+  - TowerGameController.TheaterStage.cs "A - M - O - R\nMe ame!" 1
+  - TowerGameController.TheaterStage.cs "Vivian! Eu te amo!" 1
+  - TowerGameController.TheaterStage.cs "Eu adoro vir\naqui." 1
+  - TowerGameController.TheaterStage.cs "Ai, ai..." 1
+  - TowerGameController.TownStories.cs "Eu estava acordada, {name}!" 1
+  - TowerGameController.TownStories.cs "Mesmo sem nadar?" 1
+  - TowerGameController.TownStories.cs "Vamos." 1
+  - TowerGameController.TownStories.cs "Oi, {name}!" 1
+  - TowerGameController.TownStories.cs "Hi, hi..." 1
+  - TowerGameController.TownStories.cs "Divirta-se bastante!" 1
+  - TowerGameController.TownStories.cs "Gosto da piscina rasa." 1
+  - TowerGameController.TownStories.cs "Vamos agora." 1
+  - TowerGameController.TownStories.cs "Boa ideia." 1
+  - TowerGameController.TownStories.cs "Infelizmente preciso ir, pois tenho outros planos hoje." 1
+  - TowerGameController.TownStories.cs "Ei, Ghosh, venha conosco." 1
+  - TowerGameController.TownStories.cs "Eu... eu preciso... voltar..." 1
+  - TowerGameController.TownStories.cs "No teatro...\nEu...!?" 1
+  - TowerGameController.TownStories.cs "Dance de novo no teatro!" 1
+  - TowerGameController.TownStories.cs "Vamos ao bar!" 1
+  - TowerGameController.TownStories.cs "Concordo." 1
+  - TowerGameController.TownStories.cs "De jeito nenhum." 1
+  - TowerGameController.TownStories.cs "Divirta-se." 1
+  - TowerGameController.TownStories.cs "Eu morava na cidade de Haruka." 1
+  - TowerGameController.TownStories.cs "Prazer, Sr. {name}." 1
+  - TowerGameController.TownStories.cs "Prazer, {name}." 1
+  - TowerGameController.TownStories.cs "Algo forte." 1
+  - TowerGameController.TownStories.cs "Chamavam-no de guerreiro azul." 1
+  - TowerGameController.TownStories.cs "Depois" 1
+  - TowerGameController.TownStories.cs "Entregar a Capa Azul" 1
+  - TowerGameController.TownStories.cs "Tanto faz." 1
+  - TowerGameController.TownStories.cs "Pronto, terminei!" 1
+  - TowerGameController.TownStories.cs "... he, he..." 2
+  - TowerGameController.TownStories.cs "Vim ver a Cherrl." 1
+  - TowerGameController.TownStories.cs "He, he." 1
+  - TowerGameController.TownStories.cs "Colecionar todos os monstros." 1
+  - TowerGameController.TownStories.cs "Talvez... namorados?" 1
+  - TowerGameController.TownStories.cs "Desculpe." 1
+  - TowerGameController.TownStories.cs "Eu volto." 2
+  - TowerGameController.TownStories.cs "Porque eu quis ir." 1
+  - TowerGameController.TownStories.cs "Continuar" 10
+  - TowerGameController.TownStories.cs "E se eu quiser trocar de roupa?" 1
+  - TowerGameController.TownStories.cs "Claro, sem problema." 1
+  - TowerGameController.TownStories.cs $"Sou {HeroName}." 1
+  - TowerGameController.TownStories.cs "Se tiver tempo, venha de novo." 1
+  - TowerGameController.TownStories.cs "Entregar o pote" 1
+  - TowerGameController.TownStories.cs "Talvez depois" 1
+  - TowerGameController.TownStoryServices.cs "Vim vender." 4
+  - TowerGameController.TownStoryServices.cs "Vim comprar." 4
+  - TowerGameController.TownStoryServices.cs "Sempre fui de primeira." 1
+  - TowerGameController.TownStoryServices.cs "Mesmo assim..." 1
+  - TowerGameController.TownStoryServices.cs "Mas..." 1
+  - TowerGameController.TownStoryServices.cs "Desculpe. Desculpe." 1
+  - TowerGameController.TownStoryServices.cs "Pega leve, Fur." 1
+  - TowerGameController.TownStoryServices.cs "Aceito suas desculpas." 1
+  - TowerGameController.TownStoryServices.cs "Esquece." 1
+  - TowerGameController.TownStoryServices.cs "Fiz de novo.\nComo sou tola." 1
+  - TowerGameController.TownStoryServices.cs "Mas pega leve, Fur." 1
+  - TowerGameController.TownStoryServices.cs "Claro!" 1
+  - TowerGameController.TownStoryServices.cs "{name}! Te adoro!" 1
+  - TowerGameController.TownStoryServices.cs "Sou homem de verdade." 1
+  - TowerGameController.TownStoryServices.cs "Eu gostava da moleca." 1
+  - TowerGameController.TownStoryServices.cs "... sem piadas pesadas hoje?" 1
+  - TowerGameController.TownStoryServices.cs "Continue assim." 1
+  - TowerGameController.TownStoryServices.cs "Sei, sei, claro." 1
+  - TowerGameController.TownStoryServices.cs "Continuo o mesmo de sempre." 1
+  - TowerGameController.TownStoryServices.cs "Claro." 1
+  - TowerGameController.TownStoryServices.cs "Cale a boca." 2
+  - TowerGameController.TownStoryServices.cs "Eu... eu entendo...\nAaa...\nUaaaa." 1
+  - TowerGameController.TownStoryServices.cs "Mas...\npode falar comigo de novo." 1
+  - TowerGameController.TownStoryServices.cs "Eu te odeio." 1
+  - TowerGameController.TownStoryServices.cs "Snif, snif...\nBuaaa!" 1
+  - TowerGameController.TownStoryServices.cs "Tenho medo de ir a lugares cheios de gente." 2
+  - TowerGameController.TownStoryServices.cs "De jeito nenhum." 1
+  - TowerGameController.TownStoryServices.cs "Eu adoraria." 1
+  - TowerGameController.TownStoryServices.cs "O aparelho de escuta usa esses insetos." 1
+  - TowerGameController.TownStoryServices.cs "Bom, preciso ir." 1
+  - TowerGameController.TownStoryServices.cs "Ultimamente, nem os meus livros preferidos me satisfazem..." 1
+  - TowerGameController.TownStoryServices.cs "Oi, {name}!" 2
+  - TowerGameController.TownStoryServices.cs "C...Certo..." 1
+  - TowerGameController.TownStoryServices.cs "Vamos ver..." 1
+  - TowerGameController.TownStoryServices.cs "Hmmmmmmm.\nVou embora." 1
+  - TowerGameController.TownStoryServices.cs "Nhac, nhac, nhac." 1
+  - TowerGameController.TownStoryServices.cs "Esfrega, esfrega.\nEsfrega, esfrega.\nEsfrega, esfrega." 1
+  - TowerGameController.TownStoryServices.cs "Certo, tchau." 1
+  - TowerGameController.TownStoryServices.cs "Ei! Espere!" 1
+  - TowerGameController.TownStoryServices.cs $"A conta fica em {due} G." 1
+  - TowerGameController.TownStoryServices.cs "Sair" 1
+  - TowerGameController.TownStoryServices.cs $"{T(meal.English, meal.Portuguese)}{status}  ·  {meal.Gold} G" 1
+  - TowerGameController.TownStoryServices.cs " (Provado)" 1
+  - TowerGameController.TownStoryServices.cs "tivesse preparado o prato." 1
+  - TowerGameController.TownStoryServices.cs "Eu adoraria!" 1
+  - TowerGameController.TownStoryServices.cs "Oi, {name}.\nBoas-vindas." 1
+  - TowerGameController.TownStoryServices.cs "Arroz frito em espiral" 2
+  - TowerGameController.TownStoryServices.cs "Curry de cristal" 2
+  - TowerGameController.TownStoryServices.cs "Qualquer coisa serve." 1
+  - TowerGameController.TownStoryServices.cs "Oi, {name}.\nHoje estamos fechados." 2
+  - TowerGameController.TownStoryServices.cs "Sushi verde" 1
+  - TowerGameController.TownStoryServices.cs "Sushi amarelo" 1
+  - TowerGameController.TownStoryServices.cs "Sushi azul" 1
+  - TowerGameController.TownStoryServices.cs "Sushi vermelho" 1
+  - TowerGameController.TownStoryServices.cs "Especial" 1
+  - TowerGameController.TownStoryServices.cs "Frango yakitori" 1
+  - TowerGameController.TownStoryServices.cs "Costeleta zuroro" 1
+  - TowerGameController.TownStoryServices.cs "Tofu hiyayakko" 1
+  - TowerGameController.TownStoryServices.cs "Soja natto" 1
+  - TowerGameController.TownStoryServices.cs "Arroz" 1
+  - TowerGameController.VivianPoolDate.cs "Volte sempre!" 2
+  - TownDialogueProgress.cs "Piu!" 1
+  - TownDialogueProgress.cs "Miau." 1

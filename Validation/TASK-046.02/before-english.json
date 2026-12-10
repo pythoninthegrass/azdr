@@ -1075,6 +1075,12 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 873,
+  "kind": "SilverAsk-call",
+  "english": "What is it?"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
   "line": 874,
   "kind": "T-call",
   "english": "Nothing."
@@ -1087,15 +1093,33 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 877,
+  "kind": "SilverAsk-call",
+  "english": "It’ll cost 30000G."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
   "line": 878,
   "kind": "T-call",
   "english": "I don’t have enough money."
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 879,
+  "kind": "SilverTalk-call",
+  "english": "Didn’t think so."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
   "line": 880,
   "kind": "T-call",
   "english": "Money is not a concern."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 907,
+  "kind": "SilverTalk-call",
+  "english": "... I don’t believe it.\nYou are serious.\nThen will you let me manage the place?"
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
@@ -1177,9 +1201,39 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 1052,
+  "kind": "SilverTalk-call",
+  "english": "How are the Nyuels doing out at the track?"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 1088,
+  "kind": "TonkaWorkChoice-call",
+  "english": "He was a great warrior and tamer.\nWhat is it today?"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
   "line": 1096,
   "kind": "StoryTalk-call",
   "english": "Oh, it’s you {name}.\nI’m still busy with the job you paid for.\nIt’ll be finished by the time you come back from the tower."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 1102,
+  "kind": "TonkaWorkChoice-call",
+  "english": "For some reason, when I see you, I can’t wait to get right to work."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 1105,
+  "kind": "TonkaWorkChoice-call",
+  "english": "Oh, it’s you {name}.\nDid you bring something for me to do?"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
+  "line": 1107,
+  "kind": "TonkaWorkChoice-call",
+  "english": "Oh, it’s you {name}.\nWhat is it today?"
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.Construction.cs",
@@ -4045,9 +4099,21 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1038,
+  "kind": "NadiaAsk-call",
+  "english": "Welcome.\nI don't know how to thank you.\nI hear you found the doll."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
   "line": 1039,
   "kind": "T-call",
   "english": "Continue"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1040,
+  "kind": "NadiaAsk-call",
+  "english": "It's been years since she has been able to speak to someone around the same age as herself.\nShe has been weak ever since birth."
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
@@ -4102,6 +4168,18 @@
   "line": 1054,
   "kind": "CherrlStoryLine-ctor",
   "english": "{name}.... It's {name}, right?\nThis is {name}, Chuppie."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1062,
+  "kind": "CherrlFriendshipReply-call",
+  "english": "{name}, you've come to see me.\nDo you want to be my friend?"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1065,
+  "kind": "CherrlFriendshipReply-call",
+  "english": "I'm sorry, I'll ask again.\nPlease be my friend."
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
@@ -4237,9 +4315,21 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1130,
+  "kind": "NadiaAsk-call",
+  "english": "It is not unusual for Cherrl to faint.\nDo not feel guilty about it."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
   "line": 1131,
   "kind": "T-call",
   "english": "Continue"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1132,
+  "kind": "NadiaAsk-call",
+  "english": "If time permits,\nplease, make yourself at home."
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
@@ -4249,9 +4339,21 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1139,
+  "kind": "NadiaAsk-call",
+  "english": "Thank you very much."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
   "line": 1140,
   "kind": "T-call",
   "english": "Continue"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1141,
+  "kind": "NadiaAsk-call",
+  "english": "{name}, can I ask you to take care of her while I'm gone?"
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
@@ -4273,9 +4375,21 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1145,
+  "kind": "NadiaAsk-call",
+  "english": "{name}, can I ask you to take care of her while I'm gone?"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
   "line": 1147,
   "kind": "T-call",
   "english": "Continue"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1148,
+  "kind": "NadiaAsk-call",
+  "english": "Oh, {name}.  I'm sorry.\nWhenever I have to go out, she will sometimes act in this manner.\n{name} is here to see you.  I have to get going now."
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
@@ -4292,6 +4406,12 @@
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
   "line": 1153,
+  "kind": "NadiaAsk-call",
+  "english": "You can get changed yourself."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1153,
   "kind": "T-call",
   "english": "Continue"
  },
@@ -4300,6 +4420,12 @@
   "line": 1154,
   "kind": "CherrlTalk-call",
   "english": "Then,  who's going to give me water to drink?"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1155,
+  "kind": "NadiaAsk-call",
+  "english": "It's right here when you need it."
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
@@ -5647,6 +5773,12 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1928,
+  "kind": "VivianCasinoLoanQuestion-call",
+  "english": "Lend me some.\nPlease, I just need a little."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
   "line": 1931,
   "kind": "VivianTalk-call",
   "english": "Yes, yes.\nCome on, come on, aaaah,\nawww, almost.\nOh, {name}."
@@ -5692,6 +5824,12 @@
   "line": 1957,
   "kind": "VivianTalk-call",
   "english": "Okay, once more!"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
+  "line": 1963,
+  "kind": "VivianCasinoLoanQuestion-call",
+  "english": "Why, are you going to lend me some, {name}?"
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs",
@@ -7996,6 +8134,18 @@
   "line": 1818,
   "kind": "T-call",
   "english": "Were you being honest?"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStoryServices.cs",
+  "line": 1821,
+  "kind": "FurGhoshLikeQuestion-call",
+  "english": "Discussions might tend to be positive but more than needed."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStoryServices.cs",
+  "line": 1823,
+  "kind": "FurGhoshLikeQuestion-call",
+  "english": "When I don't like a customer, I often charge more."
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.TownStoryServices.cs",
