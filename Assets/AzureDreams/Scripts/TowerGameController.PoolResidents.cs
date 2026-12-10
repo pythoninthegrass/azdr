@@ -8,37 +8,37 @@ namespace AzureDreamsReimagined
     /// script pointer (file = VA - 0x80010000 + 0x5298D0) and the bytecode marks speaker changes
     /// with 0x57 &lt;person slot&gt;. Their swimsuit bodies are the initializers at 0x51690+ rendered
     /// with the swimsuit package at TOWN.BIN 0x8B8000 (banks "pool_*").
-    /// English is the retail text (Shift-JIS, 0x534282-0x534C87); Portuguese is a translation.
+    /// English is the retail text (Shift-JIS, 0x534282-0x534C87).
     /// </summary>
     public sealed partial class TowerGameController
     {
-        private static readonly (string Id, string Prefab, string English, string Portuguese)[] PoolResidents =
+        private static readonly (string Id, string Prefab, string English)[] PoolResidents =
         {
-            ("pool_swimmer_a", "dar", "Swimmer", "Banhista"),    // slot 83
-            ("pool_swimmer_b", "dar", "Swimmer", "Banhista"),    // slot 84
-            ("pool_girl", "dar", "Girl", "Menina"),              // slot 60, F_act_kiku
-            ("pool_kid", "dar", "Boy", "Garoto"),                // slot 59, F_act_miru
-            ("pool_grandpa", "dar", "Grandpa", "Vovô"),          // slot 47, F_act_gigi
-            ("pool_woman", "dar", "Woman", "Mulher"),            // slot 61, F_act_narder (no swimsuit body)
-            ("pool_hunter", "dar", "Hunter", "Caçador"),         // slot 52, F_act_hunter1
-            ("pool_aunt", "dar", "Aunt", "Tia"),                 // slot 45, F_act_obasan
-            ("pool_man", "dar", "Man", "Homem"),                 // slot 62, F_act_oyaji
-            ("pool_grandma", "dar", "Grandma", "Vovó"),          // slot 48, F_act_baba
-            ("pool_barry", "dar", "Barry", "Barry"),             // slot 16
-            ("pool_kim_big", "dar", "Big Bro Kim", "Kim, o irmão mais velho"),       // slot 41
-            ("pool_kim_little", "dar", "Little Bro Kim", "Kim, o irmão mais novo"),  // slot 42
+            ("pool_swimmer_a", "dar", "Swimmer"),    // slot 83
+            ("pool_swimmer_b", "dar", "Swimmer"),    // slot 84
+            ("pool_girl", "dar", "Girl"),              // slot 60, F_act_kiku
+            ("pool_kid", "dar", "Boy"),                // slot 59, F_act_miru
+            ("pool_grandpa", "dar", "Grandpa"),          // slot 47, F_act_gigi
+            ("pool_woman", "dar", "Woman"),            // slot 61, F_act_narder (no swimsuit body)
+            ("pool_hunter", "dar", "Hunter"),         // slot 52, F_act_hunter1
+            ("pool_aunt", "dar", "Aunt"),                 // slot 45, F_act_obasan
+            ("pool_man", "dar", "Man"),                 // slot 62, F_act_oyaji
+            ("pool_grandma", "dar", "Grandma"),          // slot 48, F_act_baba
+            ("pool_barry", "dar", "Barry"),             // slot 16
+            ("pool_kim_big", "dar", "Big Bro Kim"),       // slot 41
+            ("pool_kim_little", "dar", "Little Bro Kim"),  // slot 42
         };
 
         private void SpawnPoolResidents()
         {
             foreach (var resident in PoolResidents)
-                SpawnStoryResident(resident.Prefab, resident.Id, T(resident.English, resident.Portuguese), default);
+                SpawnStoryResident(resident.Prefab, resident.Id, resident.English, default);
             // The two brothers (slots 57/58, F_act_aniki/otouto) only matter while Koh is at the
             // pool with Vivian: their whole script is about him being friendly with her.
             if (TownSaveVariables.GetInt(VivianPoolDateKey) is 1 or 2)
             {
-                SpawnStoryResident("dar", "pool_heckler_big", T("Big Brother", "Irmão mais velho"), default);
-                SpawnStoryResident("dar", "pool_heckler_little", T("Little Brother", "Irmão mais novo"), default);
+                SpawnStoryResident("dar", "pool_heckler_big", "Big Brother", default);
+                SpawnStoryResident("dar", "pool_heckler_little", "Little Brother", default);
             }
         }
 
@@ -125,9 +125,9 @@ namespace AzureDreamsReimagined
                 StoryTalk(barry, "And my turn.  Flex!", () =>
                 StoryTalk(barry, "The three of us together make\nup the Kim Step Brothers.", () =>
                 StoryAsk(barry, $"Won’t you swim with us?\nWe are truly fond of you,\n{HeroName}.",
-                    (T("Well I’m not fond of you.", "Pois eu não gosto de vocês."), () =>
+                    ("Well I’m not fond of you.", () =>
                         StoryTalk(barry, "You’re so mean, sob...")),
-                    (T("I’ll pass on that thought.", "Vou deixar essa ideia de lado."), () =>
+                    ("I’ll pass on that thought.", () =>
                         StoryTalk(big, "Eeeeeek!", () =>
                         StoryTalk(little, "Eeeeeek!", () =>
                         StoryTalk(barry, "Eeek!  ...is how I feel about\nthis."))))))))));

@@ -29,25 +29,25 @@ namespace AzureDreamsReimagined
 
         private string SpeciesCommandLabel(ActorRecord actor) => (MonsterSpecies)actor.Species switch
         {
-            MonsterSpecies.U_BOAT => IsSubmerged(actor) ? T("Surface", "Emergir") : T("Dive", "Mergulhar"),
-            MonsterSpecies.VOLCANO => T("Create Rock", "Criar pedra"),
-            MonsterSpecies.GLACIER => T("Ice Boulder", "Bloco de gelo"),
-            MonsterSpecies.DREAMIN => T("Hypnosis", "Hipnose"),
-            MonsterSpecies.ZU => T("Bark", "Latir"),
-            MonsterSpecies.MANDARA => T("Spin", "Girar alvo"),
-            MonsterSpecies.NOISE => T("Seal Magic", "Selar magia"),
-            MonsterSpecies.CYCLONE => T("Cure Appetite", "Curar apetite"),
-            MonsterSpecies.SABER or MonsterSpecies.SNOWMAN => T("Heavy Strike", "Golpe forte"),
-            MonsterSpecies.WEADOG => T("Throw Meat", "Jogar carne"),
-            MonsterSpecies.BALOON => T("Fly", "Voar"),
-            MonsterSpecies.MANOEVA => T("Revert Form", "Forma Original"),
-            MonsterSpecies.GOLEM => T("Rocket Punch", "Soco à distância"),
-            MonsterSpecies.TYRANT => T("Berserk", "Fúria"),
-            MonsterSpecies.KILLER => T("Psych Up", "Golpe poderoso"),
-            MonsterSpecies.VIPER => T("Bite", "Mordida"),
-            MonsterSpecies.BLUME => T("Brainwash", "Lavagem cerebral"),
-            MonsterSpecies.STEALTH => IsInvisible(actor) ? T("Appear", "Aparecer") : T("Vanish", "Sumir"),
-            MonsterSpecies.PICKET => T("Throw up", "Vomitar"),
+            MonsterSpecies.U_BOAT => IsSubmerged(actor) ? "Surface" : "Dive",
+            MonsterSpecies.VOLCANO => "Create Rock",
+            MonsterSpecies.GLACIER => "Ice Boulder",
+            MonsterSpecies.DREAMIN => "Hypnosis",
+            MonsterSpecies.ZU => "Bark",
+            MonsterSpecies.MANDARA => "Spin",
+            MonsterSpecies.NOISE => "Seal Magic",
+            MonsterSpecies.CYCLONE => "Cure Appetite",
+            MonsterSpecies.SABER or MonsterSpecies.SNOWMAN => "Heavy Strike",
+            MonsterSpecies.WEADOG => "Throw Meat",
+            MonsterSpecies.BALOON => "Fly",
+            MonsterSpecies.MANOEVA => "Revert Form",
+            MonsterSpecies.GOLEM => "Rocket Punch",
+            MonsterSpecies.TYRANT => "Berserk",
+            MonsterSpecies.KILLER => "Psych Up",
+            MonsterSpecies.VIPER => "Bite",
+            MonsterSpecies.BLUME => "Brainwash",
+            MonsterSpecies.STEALTH => IsInvisible(actor) ? "Appear" : "Vanish",
+            MonsterSpecies.PICKET => "Throw up",
             _ => string.Empty
         };
 
@@ -135,7 +135,7 @@ namespace AzureDreamsReimagined
             if (target == null || HasTalent(target, 0x00020000)) return false;
             var name = TowerCombatName(actor);
             var familiarName = TowerCombatName(target);
-            AddSpeciesMessage(T($"{name} carries {familiarName} away!", $"{name} levou {familiarName} pelos ares!"));
+            AddSpeciesMessage($"{name} carries {familiarName} away!");
             WarpTrapActor(targetCell, target);
             return true;
         }
@@ -160,15 +160,13 @@ namespace AzureDreamsReimagined
                 {
                     _manoevaDisguised[actor] = false;
                     var copiedName = TowerCombatName(_creatures[enemy].Actor);
-                    AddSpeciesMessage(T($"{TowerCombatName(actor)} copies {copiedName}!",
-                        $"{TowerCombatName(actor)} copiou {copiedName}!"));
+                    AddSpeciesMessage($"{TowerCombatName(actor)} copies {copiedName}!");
                     return true;
                 }
             }
             if (_towerItemTraps?.GetItemAt(cell) == null) return false;
             _manoevaDisguised[actor] = true;
-            AddSpeciesMessage(T($"{TowerCombatName(actor)} disguises as the item!",
-                $"{TowerCombatName(actor)} se disfarcou do item!"));
+            AddSpeciesMessage($"{TowerCombatName(actor)} disguises as the item!");
             return true;
         }
 
@@ -178,7 +176,7 @@ namespace AzureDreamsReimagined
         {
             if (actor == null || !_manoevaDisguised.Remove(actor)) return false;
             var name = TowerCombatName(actor);
-            AddSpeciesMessage(T($"{name} reverts to its true form!", $"{name} voltou a forma verdadeira!"));
+            AddSpeciesMessage($"{name} reverts to its true form!");
             return true;
         }
 
@@ -194,8 +192,7 @@ namespace AzureDreamsReimagined
             _viperCarriedEgg[actor] = item;
             if (_itemMarkers.Remove(cell, out var view) && view) RemoveGenerated(view);
             PlayRetailSound(RetailSfx.Pickup);
-            AddSpeciesMessage(T($"{TowerCombatName(actor)} picked up the egg!",
-                $"{TowerCombatName(actor)} pegou o ovo!"));
+            AddSpeciesMessage($"{TowerCombatName(actor)} picked up the egg!");
             return true;
         }
 
@@ -237,8 +234,7 @@ namespace AzureDreamsReimagined
             clone.Actor.Hp = StatByte(half);
             clone.Health = half;
             _creatures[cloneIndex] = clone;
-            AddSpeciesMessage(T($"{TowerCombatName(target)} splits in two!",
-                $"{TowerCombatName(target)} se multiplicou!"));
+            AddSpeciesMessage($"{TowerCombatName(target)} splits in two!");
             return target.Hp - half; // dano ajustado para que o HP final seja exatamente 'half'
         }
 
@@ -251,7 +247,7 @@ namespace AzureDreamsReimagined
         {
             SpawnFx(_fxMagic, CellPosition(cell));
             var name = TowerCombatName(actor);
-            AddSpeciesMessage(T($"{name} nods off.", $"{name} cochilou."));
+            AddSpeciesMessage($"{name} nods off.");
             Status(actor, StatusId.SLEEP, 4);
         }
 
@@ -264,7 +260,7 @@ namespace AzureDreamsReimagined
             UBoatPuddleView.Create(view.transform, CellPosition(cell) - Vector3.up * 0.55f);
             SpawnFx(_fxMagic, CellPosition(cell));
             var name = TowerCombatName(actor);
-            AddSpeciesMessage(T($"{name} dives underground.", $"{name} mergulhou no chão."));
+            AddSpeciesMessage($"{name} dives underground.");
         }
 
         private void Surface(ActorRecord actor, Vector2Int cell)
@@ -275,7 +271,7 @@ namespace AzureDreamsReimagined
             if (dive.View) UBoatPuddleView.Remove(dive.View.transform);
             SpawnFx(_fxMagic, CellPosition(cell));
             var name = TowerCombatName(actor);
-            AddSpeciesMessage(T($"{name} surfaces.", $"{name} emergiu."));
+            AddSpeciesMessage($"{name} surfaces.");
         }
 
         private bool IsOpenSpeciesTile(Vector2Int cell) =>
@@ -315,7 +311,7 @@ namespace AzureDreamsReimagined
                 view.AddComponent<TowerObstacleArtView>().Initialize(false);
                 _creatures.Add(new CreatureState { Actor = actor, Cell = cell, Health = actor.Hp, View = view });
                 SpawnFx(AssetMode.Load<GameObject>("FX/FX_Smoke"), CellPosition(cell) + Vector3.up * 0.4f);
-                AddSpeciesMessage(T($"{name} created a rock.", $"{name} criou uma pedra."));
+                AddSpeciesMessage($"{name} created a rock.");
             }
             _pendingRocks.Clear();
             ResolveSpeciesEffects();
@@ -361,7 +357,7 @@ namespace AzureDreamsReimagined
             QueueMonsterSpriteAction(view, direction, casting: true);
             RevealStarGlassesTargets();
             string name = TowerCombatName(actor);
-            AddSpeciesMessage(T($"{name} scouted the floor.", $"{name} explorou o andar."));
+            AddSpeciesMessage($"{name} scouted the floor.");
             return true;
         }
 
@@ -378,9 +374,9 @@ namespace AzureDreamsReimagined
                 SpawnFx(_fxMagic, CellPosition(impact));
                 string name = TowerCombatName(target);
                 string itemName = InventoryItemName(item);
-                AddSpeciesMessage(T($"{name} spat out {itemName}.", $"{name} cuspiu {itemName}."));
+                AddSpeciesMessage($"{name} spat out {itemName}.");
             }
-            else AddSpeciesMessage(T("There is no room for the recycled item.", "Não há espaço para o item reciclado."));
+            else AddSpeciesMessage("There is no room for the recycled item.");
             return true;
         }
 

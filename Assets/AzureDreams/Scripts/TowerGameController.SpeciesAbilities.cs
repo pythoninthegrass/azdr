@@ -146,11 +146,11 @@ namespace AzureDreamsReimagined
                     break;
                 case MonsterSpecies.TYRANT:
                     used = QueueHeavyStrike(actor, view, from, direction, BerserkMp, 0x809, BerserkNum, BerserkDen,
-                        T("went berserk!", "ficou furioso!"));
+                        "went berserk!");
                     break;
                 case MonsterSpecies.KILLER:
                     used = QueueHeavyStrike(actor, view, from, direction, PsychedMp, 0x606, PsychedNum, PsychedDen,
-                        T("revealed its true power!", "revelou seu verdadeiro poder!"));
+                        "revealed its true power!");
                     break;
                 case MonsterSpecies.VIPER:
                     used = TryFamiliarBite(actor, view, from, direction);
@@ -172,7 +172,7 @@ namespace AzureDreamsReimagined
                     return false;
             }
             if (!used)
-                AddSpeciesMessage(T("The familiar could not use that ability.", "O familiar não conseguiu usar a habilidade."));
+                AddSpeciesMessage("The familiar could not use that ability.");
             return true;
         }
 
@@ -195,10 +195,10 @@ namespace AzureDreamsReimagined
             var name = TowerCombatName(caster);
             if (!QueueSpeciesAbility(caster, view, direction, 12, 0x812, true, () =>
                 {
-                    AddSpeciesMessage(T($"{name} used hypnosis.", $"{name} usou hipnose."));
+                    AddSpeciesMessage($"{name} used hypnosis.");
                     if (target.Actor != null)
                         InflictByLuck(target.Actor, StatusId.SLEEP, 8, SpeciesStatusTurns,
-                            "fell asleep", "adormeceu");
+                            "fell asleep");
                 })) return false;
             // Reimagined: no thrown orb for hypnosis; the swinging pocket watch (MonsterTurnSpriteView.DreaminWatch.cs) is the whole cue.
             return true;
@@ -213,21 +213,20 @@ namespace AzureDreamsReimagined
             {
                 if (target.Hp == 0) return;
                 var victim = TowerCombatName(target);
-                AddSpeciesMessage(T($"{name} barked loudly.", $"{name} latiu alto."));
+                AddSpeciesMessage($"{name} barked loudly.");
                 if (IsTraitProtected(target, RoarProofTalent))
                 {
                     // Retail D_800E18F5.
-                    AddSpeciesMessage(T($"{victim} was not affected by the barking.",
-                        $"{victim} não foi afetado pelo latido."));
+                    AddSpeciesMessage($"{victim} was not affected by the barking.");
                     return;
                 }
                 if (TryMakeFamiliarPassive(target))
                 {
                     // Retail D_800E195C.
-                    AddSpeciesMessage(T($"{victim}'s behaviour changed!", $"O comportamento de {victim} mudou!"));
+                    AddSpeciesMessage($"{victim}'s behaviour changed!");
                     return;
                 }
-                InflictByLuck(target, StatusId.PARALYSIS, 16, SpeciesStatusTurns, "was paralyzed", "ficou paralisado");
+                InflictByLuck(target, StatusId.PARALYSIS, 16, SpeciesStatusTurns, "was paralyzed");
             });
         }
 
@@ -256,8 +255,7 @@ namespace AzureDreamsReimagined
             if (!QueueSpeciesAbility(caster, view, target.Cell - from, 8, 0x60A, true, () =>
                 {
                     if (target.Actor.Hp == 0) return;
-                    AddSpeciesMessage(T($"{name} spun {TowerCombatName(target.Actor)} around.",
-                        $"{name} fez {TowerCombatName(target.Actor)} girar."));
+                    AddSpeciesMessage($"{name} spun {TowerCombatName(target.Actor)} around.");
                     if (target.Actor == _playerActor)
                     {
                         _towerFacing = RollTowerDirection(allowDiagonals: true);
@@ -265,7 +263,7 @@ namespace AzureDreamsReimagined
                     }
                     else MindOf(target.Actor).Heading = RollActorRange(8);
                     InflictByLuck(target.Actor, StatusId.CONFUSION, 40, SpeciesStatusTurns,
-                        "became confused", "ficou confuso");
+                        "became confused");
                 })) return false;
             QueueSpellCue(0, UnitElement(caster), from, target.Cell); // 0 = giro sem magia
             return true;
@@ -282,8 +280,7 @@ namespace AzureDreamsReimagined
                 var cell = from + HeadingStep(heading);
                 if (CreatureAt(cell) >= 0 && CanStrike(from, cell)) return QueueViperStrike(actor, view, from, cell);
             }
-            AddSpeciesMessage(T("The familiar could not find anything to bite.",
-                "O familiar não encontrou nada para morder."));
+            AddSpeciesMessage("The familiar could not find anything to bite.");
             return false;
         }
 
@@ -309,7 +306,7 @@ namespace AzureDreamsReimagined
             int level = caster.Level;
             return QueueSpeciesAbility(caster, view, direction, 4, 0x80D, true, () =>
                 InflictByLuck(target, StatusId.MAGIC_BIND, level * 4, level / 4 + 16,
-                    "had its magic sealed", "teve a magia selada"));
+                    "had its magic sealed"));
         }
 
         private bool QueueAnorexia(ActorRecord caster, GameObject view, Vector2Int direction, ActorRecord target)
@@ -317,7 +314,7 @@ namespace AzureDreamsReimagined
             int level = caster.Level;
             if (!QueueSpeciesAbility(caster, view, direction, 4, 0x708, true, () =>
                     InflictByLuck(target, StatusId.ANOREXIA, 16, level / 4 + 32 + RollSpawnRange(4),
-                        "lost its appetite", "perdeu o apetite"))) return false;
+                        "lost its appetite"))) return false;
             if (TryActorCell(caster, out var from) && TryActorCell(target, out var to))
                 QueueSpellCue(0, UnitElement(caster), from, to, cycloneSmoke: true);
             return true;
@@ -328,8 +325,7 @@ namespace AzureDreamsReimagined
             {
                 if (target.Hp == 0) return;
                 Status(target, StatusId.ANOREXIA, 0);
-                AddSpeciesMessage(T($"{TowerCombatName(target)} got its appetite back.",
-                    $"{TowerCombatName(target)} recuperou o apetite."));
+                AddSpeciesMessage($"{TowerCombatName(target)} got its appetite back.");
             });
 
         // Lavagem cerebral: rand % sorte do atacante + nivel/4 >= 48.
@@ -342,23 +338,22 @@ namespace AzureDreamsReimagined
                 int luck = caster.Luck;
                 if ((luck > 0 ? RollSpawnRange(luck) : 0) + bonus < 48 ||
                     !InflictSpeciesStatus(target, StatusId.BRAINWASH, SpeciesStatusTurns))
-                    AddSpeciesMessage(T($"{TowerCombatName(target)} resisted.", $"{TowerCombatName(target)} resistiu."));
+                    AddSpeciesMessage($"{TowerCombatName(target)} resisted.");
                 else
-                    AddSpeciesMessage(T($"{TowerCombatName(target)} was brainwashed!",
-                        $"{TowerCombatName(target)} sofreu lavagem cerebral!"));
+                    AddSpeciesMessage($"{TowerCombatName(target)} was brainwashed!");
             });
         }
 
         // rand % sorte < limite.
         private void InflictByLuck(ActorRecord target, sbyte status, int limit, int turns,
-            string english, string portuguese)
+            string english)
         {
             if (target.Hp == 0) return;
             string name = TowerCombatName(target);
             int luck = TargetLuck(target);
             if ((luck <= 0 || RollSpawnRange(luck) < limit) && InflictSpeciesStatus(target, status, turns))
-                AddSpeciesMessage(T($"{name} {english}!", $"{name} {portuguese}!"));
-            else AddSpeciesMessage(T($"{name} resisted.", $"{name} resistiu."));
+                AddSpeciesMessage($"{name} {english}!");
+            else AddSpeciesMessage($"{name} resisted.");
         }
 
         private int TargetLuck(ActorRecord target) => target == _playerActor && _area == Area.Tower
@@ -385,8 +380,7 @@ namespace AzureDreamsReimagined
                     PlaceActorAt(caster, cell);
                     SpawnFx(_fxMagic, CellPosition(cell));
                     PlayRetailSound((RetailSfx)0x705);
-                    AddSpeciesMessage(T($"{TowerCombatName(caster)} floated away.",
-                        $"{TowerCombatName(caster)} saiu voando."));
+                    AddSpeciesMessage($"{TowerCombatName(caster)} floated away.");
                     return;
                 }
             });
@@ -414,7 +408,7 @@ namespace AzureDreamsReimagined
                 if (index < 0) return;
                 AdjustItemHealth(actor, family == 9 ? actor.MaxHp : 20);
                 actor.Hp = StatByte(_creatures[index].Health);
-                AddSpeciesMessage(T($"{TowerCombatName(actor)} healed itself.", $"{TowerCombatName(actor)} se curou."));
+                AddSpeciesMessage($"{TowerCombatName(actor)} healed itself.");
             }));
             return true;
         }
@@ -503,8 +497,7 @@ namespace AzureDreamsReimagined
                 {
                     PlayRetailSound((RetailSfx)(ice ? 0x80B : 0x601));
                     if (ice) RemoveIceBlock(cell);
-                    AddSpeciesMessage(T($"{TowerCombatName(caster)} smashed the obstacle.",
-                        $"{TowerCombatName(caster)} destruiu o obstáculo."));
+                    AddSpeciesMessage($"{TowerCombatName(caster)} smashed the obstacle.");
                 })) return false;
             if (rock >= 0) QueueCreatureDamage(caster, rock, Mathf.Max(1, _creatures[rock].Health));
             return true;
@@ -552,7 +545,7 @@ namespace AzureDreamsReimagined
             return QueueSpeciesAbility(caster, view, direction, 32, 0x707, false, () =>
             {
                 if (DropTowerReward(landing, ItemSystem.CreateFloorItem(MeatItemId, CollarKind, 0)))
-                    AddSpeciesMessage(T($"{name} threw a piece of meat.", $"{name} jogou um pedaço de carne."));
+                    AddSpeciesMessage($"{name} threw a piece of meat.");
             });
         }
 
@@ -582,7 +575,7 @@ namespace AzureDreamsReimagined
             if (Combat.HasStatus(actor, StatusId.ANOREXIA) || _towerItemTraps.TakeItem(from) == null) return false;
             if (_itemMarkers.Remove(from, out var view) && view) RemoveGenerated(view);
             PlayRetailSound(RetailSfx.Eat);
-            AddSpeciesMessage(T($"{TowerCombatName(actor)} ate the meat.", $"{TowerCombatName(actor)} comeu a carne."));
+            AddSpeciesMessage($"{TowerCombatName(actor)} ate the meat.");
             return true;
         }
 
@@ -592,7 +585,7 @@ namespace AzureDreamsReimagined
             if (item == null || actor == null || !Combat.HasStatus(actor, StatusId.ANOREXIA) ||
                 !(item.Kind is ItemKind.Herb or ItemKind.Fruit or ItemKind.Seed || item.Kind == MonsterEgg.Kind ||
                   IsMeat(item))) return false;
-            _message = T("The familiar has no appetite and refuses it.", "O familiar está sem apetite e recusa.");
+            _message = "The familiar has no appetite and refuses it.";
             return true;
         }
 
@@ -632,8 +625,7 @@ namespace AzureDreamsReimagined
                 if (casterIndex >= 0 && _creatureDamage.ForTarget(casterIndex) >= _creatures[casterIndex].Health) continue;
                 if (!TryActorCell(caster, out var from)) continue;
                 var spawn = from + direction;
-                AddSpeciesMessage(T($"{TowerCombatName(caster)} rolled a block of ice.",
-                    $"{TowerCombatName(caster)} lançou um bloco de gelo."));
+                AddSpeciesMessage($"{TowerCombatName(caster)} rolled a block of ice.");
                 if (!IceBoulderStep(from, direction) || BellCellOccupied(spawn))
                 {
                     StartCoroutine(RollIceBoulder(spawn, spawn));
@@ -846,8 +838,7 @@ namespace AzureDreamsReimagined
                     continue; // height difference must be under 0x21 (33)
                 return QueueBrainwash(actor, view, cell - from, target);
             }
-            AddSpeciesMessage(T("The familiar could not find anyone to brainwash.",
-                "O familiar não encontrou ninguém para lavar o cérebro."));
+            AddSpeciesMessage("The familiar could not find anyone to brainwash.");
             return false;
         }
     }

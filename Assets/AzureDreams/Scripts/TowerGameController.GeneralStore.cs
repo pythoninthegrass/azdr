@@ -13,47 +13,47 @@ namespace AzureDreamsReimagined
         private enum GeneralStorePage { Closed, Services, Buy, Purchased }
 
         // Prices documented from the PS1 shop. IDs are stable across save slots.
-        private static readonly (string Id, string English, string Portuguese, int Price, bool Unique)[] GeneralStock =
+        private static readonly (string Id, string English, int Price, bool Unique)[] GeneralStock =
         {
-            ("bed", "Bed", "Cama", 2500, false),
-            ("canopy", "Canopy", "Dossel", 6000, false),
-            ("table", "Table", "Mesa", 500, false),
-            ("bonsai", "Bonsai", "Bonsai", 1000, false),
-            ("plant", "Plant", "Planta", 2500, false),
-            ("carpet_1", "Carpet 1", "Tapete 1", 1000, false),
-            ("carpet_2", "Carpet 2", "Tapete 2", 2000, false),
-            ("carpet_3", "Carpet 3", "Tapete 3", 5000, false),
-            ("tiger_fur", "Tiger Fur", "Pele de tigre", 8000, false),
-            ("stuffed_deer", "Stuffed Deer", "Cervo empalhado", 1000, false),
-            ("painting", "Painting", "Quadro", 1000, false),
-            ("scrolls", "Scrolls", "Pergaminhos decorativos", 5000, false),
-            ("poster", "Poster", "Pôster", 10000, false),
-            ("wallpaper_1", "Wallpaper 1", "Papel de parede 1", 1000, false),
-            ("wallpaper_2", "Wallpaper 2", "Papel de parede 2", 5000, false),
-            ("wallpaper_3", "Wallpaper 3", "Papel de parede 3", 3000, false),
-            ("sculpture", "Sculpture", "Escultura", 12000, false),
-            ("something", "Something", "Alguma coisa", 5000, false),
-            ("tv", "TV", "Televisão", 2000, false),
-            ("fridge", "Fridge", "Geladeira", 2000, false),
-            ("washer", "Washing Machine", "Máquina de lavar", 1500, false),
-            ("range", "Range", "Fogão", 1500, false),
-            ("light", "Light", "Luminária", 1000, false),
-            ("telephone", "Telephone", "Telefone", 5000, false),
-            ("trophy", "Trophy", "Troféu", 5000, false),
-            ("vest", "Good Vest", "Colete", 500, true),
-            ("jacket", "Jacket", "Jaqueta", 1000, true),
-            ("trousers", "Trousers", "Calça", 800, true),
-            ("shoes", "Shoes", "Sapatos", 500, true),
-            ("aura_bike", "Aura Bike", "Moto de aura", 20000, true),
-            ("booster", "Booster", "Propulsor", 15000, true),
-            ("music_box", "Music Box", "Caixa de música", 700, false),
+            ("bed", "Bed", 2500, false),
+            ("canopy", "Canopy", 6000, false),
+            ("table", "Table", 500, false),
+            ("bonsai", "Bonsai", 1000, false),
+            ("plant", "Plant", 2500, false),
+            ("carpet_1", "Carpet 1", 1000, false),
+            ("carpet_2", "Carpet 2", 2000, false),
+            ("carpet_3", "Carpet 3", 5000, false),
+            ("tiger_fur", "Tiger Fur", 8000, false),
+            ("stuffed_deer", "Stuffed Deer", 1000, false),
+            ("painting", "Painting", 1000, false),
+            ("scrolls", "Scrolls", 5000, false),
+            ("poster", "Poster", 10000, false),
+            ("wallpaper_1", "Wallpaper 1", 1000, false),
+            ("wallpaper_2", "Wallpaper 2", 5000, false),
+            ("wallpaper_3", "Wallpaper 3", 3000, false),
+            ("sculpture", "Sculpture", 12000, false),
+            ("something", "Something", 5000, false),
+            ("tv", "TV", 2000, false),
+            ("fridge", "Fridge", 2000, false),
+            ("washer", "Washing Machine", 1500, false),
+            ("range", "Range", 1500, false),
+            ("light", "Light", 1000, false),
+            ("telephone", "Telephone", 5000, false),
+            ("trophy", "Trophy", 5000, false),
+            ("vest", "Good Vest", 500, true),
+            ("jacket", "Jacket", 1000, true),
+            ("trousers", "Trousers", 800, true),
+            ("shoes", "Shoes", 500, true),
+            ("aura_bike", "Aura Bike", 20000, true),
+            ("booster", "Booster", 15000, true),
+            ("music_box", "Music Box", 700, false),
             // Gifts (item kind 12, ids 11-14; prices from the SLUS item records 0x80072348-0x80072384).
             // Cream is bought here in the original (Ghosh's scene, TOWN.BIN 0x40B2FA); the others share
             // the gift category and are assumed to be sold alongside it.
-            ("gift_cream", "Cream", "Creme", 100, false),
-            ("gift_roses", "Roses", "Rosas", 400, false),
-            ("gift_hand_bag", "Hand Bag", "Bolsa", 1500, false),
-            ("gift_ring", "Ring", "Anel", 8000, false)
+            ("gift_cream", "Cream", 100, false),
+            ("gift_roses", "Roses", 400, false),
+            ("gift_hand_bag", "Hand Bag", 1500, false),
+            ("gift_ring", "Ring", 8000, false)
         };
 
         private static int GiftSubtype(string id) => id switch
@@ -158,24 +158,24 @@ namespace AzureDreamsReimagined
             // already record a previous purchase; never treat them as unique furniture.
             if (item.Id != "music_box" && item.Unique && owned > 0)
             {
-                _generalStoreFeedback = T("You already bought this item.", "Você já comprou este item.");
+                _generalStoreFeedback = "You already bought this item.";
                 return;
             }
             if (item.Id == "booster" && GeneralStoreOwned("aura_bike") == 0)
             {
-                _generalStoreFeedback = T("You need the Aura Bike first.", "Você precisa comprar a Moto de aura primeiro.");
+                _generalStoreFeedback = "You need the Aura Bike first.";
                 return;
             }
             if (_gold < item.Price)
             {
-                _generalStoreFeedback = T("You haven't got enough money.", "Você não tem dinheiro suficiente.");
+                _generalStoreFeedback = "You haven't got enough money.";
                 return;
             }
             if (GiftSubtype(item.Id) > 0)
             {
                 if (!_townInventory.HasSpace())
                 {
-                    _generalStoreFeedback = T("There is no room in your inventory.", "Não há espaço no inventário.");
+                    _generalStoreFeedback = "There is no room in your inventory.";
                     return;
                 }
                 _townInventory.AddDungeonItem(new AzureDreams.Core.DungeonItemEntry((byte)GiftSubtype(item.Id), 12, 0, 0));
@@ -184,7 +184,7 @@ namespace AzureDreamsReimagined
             {
                 if (!_townInventory.HasSpace())
                 {
-                    _generalStoreFeedback = T("There is no room in your inventory.", "Não há espaço no inventário.");
+                    _generalStoreFeedback = "There is no room in your inventory.";
                     return;
                 }
                 _townInventory.AddDungeonItem(new AzureDreams.Core.DungeonItemEntry(4, 13, 0, 0));
@@ -197,13 +197,12 @@ namespace AzureDreamsReimagined
             _gold -= item.Price;
             RecordFurPurchase();
             _generalStoreConfirm = false;
-            _generalStoreFeedback = T($"Thank you very much!\n{item.English} will be set up at Koh's house.",
-                $"Muito obrigada!\n{item.Portuguese} será colocado na casa do Koh.");
+            _generalStoreFeedback = $"Thank you very much!\n{item.English} will be set up at Koh's house.";
             if (item.Id == "music_box")
-                _generalStoreFeedback = T("Music Box added to your inventory.", "Caixa de música adicionada ao inventário.");
+                _generalStoreFeedback = "Music Box added to your inventory.";
             else if (item.Id is "vest" or "jacket" or "trousers" or "shoes" or "aura_bike" or "booster")
                 // Original: these goods are only recorded as owned; nothing is set up in the house.
-                _generalStoreFeedback = T("Thank you very much!", "Muito obrigada!");
+                _generalStoreFeedback = "Thank you very much!";
             PlayRetailSound(RetailSfx.Confirm);
             TownEventBus.Publish(TownEventBus.EventId.ShopPurchased, item.Id);
             if (item.Id == "music_box" && owned == 0 && FindStoryActor("fur") is { } fur && fur)
@@ -271,12 +270,12 @@ namespace AzureDreamsReimagined
         {
             if (_generalStorePage == GeneralStorePage.Closed) return;
             DrawHudPanel(new Rect(85, 86, 470, 301));
-            ShopTitle(new Rect(103, 101, 432, 24), T("General Store · Fur", "Loja Geral · Fur"));
+            ShopTitle(new Rect(103, 101, 432, 24), "General Store · Fur");
             if (_generalStoreConfirm)
             {
                 var item = GeneralStock[_generalStoreStockRows[_generalStoreSelection]];
                 ShopLabel(new Rect(103, 144, 432, 50), _generalStoreFeedback ??
-                    T($"Buy {item.English} for {item.Price} G?", $"Comprar {item.Portuguese} por {item.Price} G?"));
+                    $"Buy {item.English} for {item.Price} G?");
                 var icon = GeneralStoreIcon(item.Id);
                 if (icon) GUI.DrawTexture(new Rect(103, 190, 32, 32), icon, ScaleMode.ScaleToFit);
                 string description = GeneralStoreDescription(item.Id);
@@ -288,10 +287,10 @@ namespace AzureDreamsReimagined
             }
             string prompt = _generalStorePage switch
             {
-                GeneralStorePage.Services => T("What can I do for you?", "Em que posso ajudar?"),
-                GeneralStorePage.Buy => T("Choose an item to buy.", "Escolha um item para comprar."),
-                _ => GeneralStoreOptionCount == 0 ? T("You haven't bought anything yet.", "Você ainda não comprou nenhum item.") :
-                    T("Your purchases", "Suas compras")
+                GeneralStorePage.Services => "What can I do for you?",
+                GeneralStorePage.Buy => "Choose an item to buy.",
+                _ => GeneralStoreOptionCount == 0 ? "You haven't bought anything yet." :
+                    "Your purchases"
             };
             ShopLabel(new Rect(103, 144, 432, 48), _generalStoreFeedback ?? prompt);
             int first = _generalStoreSelection / GeneralStoreRows * GeneralStoreRows;
@@ -302,13 +301,13 @@ namespace AzureDreamsReimagined
                 string label;
                 Texture2D rowIcon = null;
                 if (_generalStorePage == GeneralStorePage.Services)
-                    label = i == 0 ? T("Buy", "Comprar") : i == 1 ? T("Purchases", "Compras") : T("Leave", "Sair");
+                    label = i == 0 ? "Buy" : i == 1 ? "Purchases" : "Leave";
                 else
                 {
                     bool buying = _generalStorePage == GeneralStorePage.Buy;
                     var item = GeneralStock[buying ? _generalStoreStockRows[i] : _generalStorePurchasedRows[i]];
                     rowIcon = GeneralStoreIcon(item.Id);
-                    label = T(item.English, item.Portuguese) + (buying ? $"   {item.Price} G" : $"   ×{GeneralStoreOwned(item.Id)}");
+                    label = item.English + (buying ? $"   {item.Price} G" : $"   ×{GeneralStoreOwned(item.Id)}");
                 }
                 bool clicked = ShopButton(row, i == _generalStoreSelection ? "› " + label : label);
                 if (rowIcon) GUI.DrawTexture(new Rect(row.x + 6f, row.y + 3f, 18f, 18f), rowIcon, ScaleMode.ScaleToFit);

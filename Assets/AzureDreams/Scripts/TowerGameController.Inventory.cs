@@ -54,10 +54,9 @@ namespace AzureDreamsReimagined
             {
                 _message = mode switch
                 {
-                    ItemTargetMode.Restore => T("No familiar has 0 HP.", "Nenhum familiar está com 0 PV."),
-                    ItemTargetMode.Identify => T("There are no unidentified items in the bag.", "Não há itens não identificados na bolsa."),
-                    _ => T("There are no magic balls with 8 or fewer charges in the bag.",
-                        "Não há bolas de cristal com 8 cargas ou menos na bolsa.")
+                    ItemTargetMode.Restore => "No familiar has 0 HP.",
+                    ItemTargetMode.Identify => "There are no unidentified items in the bag.",
+                    _ => "There are no magic balls with 8 or fewer charges in the bag."
                 };
                 return;
             }
@@ -110,9 +109,9 @@ namespace AzureDreamsReimagined
             var mode = _itemTargetSource.Value.Mode;
             string title = mode switch
             {
-                ItemTargetMode.Restore => T("Choose a familiar to restore", "Escolha um familiar para restaurar"),
-                ItemTargetMode.Identify => T("Choose an item to identify", "Escolha um item para identificar"),
-                _ => T("Choose a magic ball", "Escolha uma bola de cristal")
+                ItemTargetMode.Restore => "Choose a familiar to restore",
+                ItemTargetMode.Identify => "Choose an item to identify",
+                _ => "Choose a magic ball"
             };
             DrawInventoryText(new Rect(panel.x + 10f, panel.y + 6f, panel.width - 20f, 24f), title, _bodyStyle);
             var viewport = new Rect(panel.x + 10f, panel.y + 31f, panel.width - 20f, ItemTargetListHeight);
@@ -143,7 +142,7 @@ namespace AzureDreamsReimagined
                 if (CrispButton(row, GUIContent.none, GUIStyle.none)) clicked = i;
             }
             _itemTargetScroll.y = EndHudForm(out _, ItemTargetRowHeight);
-            if (DrawInventoryButton(new Rect(viewport.x, viewport.yMax + 5f, viewport.width, 25f), T("Cancel", "Cancelar")))
+            if (DrawInventoryButton(new Rect(viewport.x, viewport.yMax + 5f, viewport.width, 25f), "Cancel"))
                 _itemTargetSource = null;
             else if (clicked >= 0) ConfirmItemTarget(clicked);
         }
@@ -282,7 +281,7 @@ namespace AzureDreamsReimagined
             _rotateRightAction?.WasPressedThisFrame() == true ? 1 : 0;
 
         private string InventoryCharacterKeys => $"{_rotateLeftAction?.GetBindingDisplayString() ?? "K"}/{_rotateRightAction?.GetBindingDisplayString() ?? "L"}";
-        private string InventoryCharacterHint => T($"{InventoryCharacterKeys}: character", $"{InventoryCharacterKeys}: personagem");
+        private string InventoryCharacterHint => $"{InventoryCharacterKeys}: character";
 
         private void DrawTowerInventory(float width, float height)
         {
@@ -323,10 +322,10 @@ namespace AzureDreamsReimagined
             // understated how full the bag actually was whenever familiars were carried.
             bool showSort = !_familiarStatus && _itemCommandIndex < 0 && itemCount > 1;
             DrawInventoryFittedText(new Rect(items.x + 10f, items.y + 6f, panelWidth - 54f - (showSort ? 104f : 0f), 30f),
-                _familiarStatus ? T("Familiars", "Familiares") + $" {FamiliarInventoryCount}/{Inventory.SlotCapacity}" :
-                    T("Items", "Itens") + $" {count}/{Inventory.SlotCapacity}", InventoryEmphasisStyle(_bodyStyle));
+                _familiarStatus ? "Familiars" + $" {FamiliarInventoryCount}/{Inventory.SlotCapacity}" :
+                    "Items" + $" {count}/{Inventory.SlotCapacity}", InventoryEmphasisStyle(_bodyStyle));
             if (!_familiarStatus && _itemCommandIndex < 0 && itemCount > 1 && DrawInventoryFittedButton(
-                new Rect(items.xMax - 136, items.y + 6, 92, 24), T("Sort", "Ordenar"))) SortInventory();
+                new Rect(items.xMax - 136, items.y + 6, 92, 24), "Sort")) SortInventory();
             DrawCornerSettingsButton(new Rect(items.xMax-36f,items.y+6f,26f,26f));
             DrawInventoryTabs(items);
             int first = _familiarStatus ? Mathf.Max(0, _inventoryOffset) / InventoryRowsPerPage * InventoryRowsPerPage :
@@ -348,8 +347,8 @@ namespace AzureDreamsReimagined
                 bool familiarRow = _inventoryOrder[i] <= FamiliarInventoryRow;
                 var reserve = ReserveForRow(_inventoryOrder[i]);
                 string label = familiarRow
-                    ? T("Familiar: ", "Familiar: ") + (reserve?.Name ?? FamiliarDisplayName)
-                    : item == null ? T("Medicinal Herb", "Erva medicinal") : InventoryItemName(item);
+                    ? "Familiar: " + (reserve?.Name ?? FamiliarDisplayName)
+                    : item == null ? "Medicinal Herb" : InventoryItemName(item);
                 if (item != null && Equipped(item)) label += " [E]";
                 if (item?.Kind == ItemKind.Ball && !SecondTowerItems.IsUnknown(item)) label += $" ({Mathf.Max(0, (int)item.Param)})";
                 var hitArea = row;
@@ -391,11 +390,11 @@ namespace AzureDreamsReimagined
                 var selected = SelectedInventoryItem(out _);
                 if (SelectedRawIndex <= FamiliarInventoryRow)
                     DrawInventoryParagraph(new Rect(description.x + 10f, description.y + 6f, description.width - 20f, description.height - 12f - WindowDesignSystem.Footer),
-                        T("E: Familiar actions", "E: Ações do familiar"));
+                        "E: Familiar actions");
                 else if (selected != null)
                     DrawInventoryParagraph(new Rect(description.x + 10f, description.y + 6f, description.width - 20f, description.height - 12f - WindowDesignSystem.Footer),
                         ItemDescription(selected) + (selected.Kind == ItemKind.Ball && !SecondTowerItems.IsUnknown(selected) ?
-                            "  " + BallChargeText(selected) + T(" · Spell Lv. ", " · Nív. da magia ") +
+                            "  " + BallChargeText(selected) + " · Spell Lv. " +
                             BallSpellLevel(selected.Param) : ""));
             }
 
@@ -404,14 +403,14 @@ namespace AzureDreamsReimagined
             var actor = DrawInventoryActorStatus(stats, actorRow);
             if (FamiliarInventoryCount > 0 && _itemCommandIndex < 0 &&
                 DrawInventoryFittedButton(new Rect(shortcuts.x+8f,shortcuts.y+4f,shortcuts.width-16f,24f),
-                    _familiarStatus ? T("Items [F]", "Itens [F]") : T("Familiars [F]", "Familiares [F]")))
+                    _familiarStatus ? "Items [F]" : "Familiars [F]"))
                 ToggleInventoryFamiliars();
             DrawInventoryFittedText(new Rect(shortcuts.x+8f,shortcuts.y+30f,shortcuts.width-16f,22f),
-                T($"Left/Right: tabs · {InventoryCharacterKeys}: character", $"Esq./Dir.: abas · {InventoryCharacterKeys}: personagem"),_messageStyle);
+                $"Left/Right: tabs · {InventoryCharacterKeys}: character",_messageStyle);
             if (_familiarStatus && actor != null && _itemCommandIndex < 0)
             {
                 var talents = new Rect(layout.Description.x+10f,descriptionY+33f,layout.Description.width-20f,layout.Description.height-40f);
-                DrawInventoryParagraph(talents,T("Talents: ", "Talentos: ")+DescribeTalents(actor),3);
+                DrawInventoryParagraph(talents,"Talents: "+DescribeTalents(actor),3);
             }
             DrawItemCommands(width, height);
         }
@@ -444,7 +443,7 @@ namespace AzureDreamsReimagined
             int count = FamiliarInventoryCount;
             var panel = new Rect(items.x, items.yMax + 10f, items.width, Mathf.Max(56f,bottom-items.yMax-10f));
             DrawDialogueFrame(panel);
-            DrawInventoryText(new Rect(panel.x + 9f, panel.y + 3f, panel.width - 18f, 20f), T("Familiars", "Familiares"), _bodyStyle);
+            DrawInventoryText(new Rect(panel.x + 9f, panel.y + 3f, panel.width - 18f, 20f), "Familiars", _bodyStyle);
             var list = new Rect(panel.x + 9f, panel.y + 22f, panel.width - 18f - WindowDesignSystem.Footer, panel.height - 25f);
             // Own row list instead of GUI.BeginScrollView (its clip kept the names blurry); the
             // focused familiar is kept in view when the selection moves.
@@ -645,13 +644,13 @@ namespace AzureDreamsReimagined
                 }
             }
             DrawInventoryFittedText(new Rect(left + 53f, top, width - 53f, large ? 30f : 20f), HeroName, large ? InventoryEmphasisStyle(_bodyStyle) : _bodyStyle);
-            DrawInventoryFittedText(new Rect(left + 53f, top + (large ? 28f : 23f), width - 105f, large ? 24f : 20f), T("TAMER", "DOMADOR"), _messageStyle);
+            DrawInventoryFittedText(new Rect(left + 53f, top + (large ? 28f : 23f), width - 105f, large ? 24f : 20f), "TAMER", _messageStyle);
             DrawInventoryFittedText(new Rect(left + width - 48f, top + (large ? 28f : 23f), 48f, large ? 24f : 20f),
-                T("LV ", "NÍV ") + Mathf.Max(1, actor.Level), _messageStyle);
-            DrawInventoryFittedText(new Rect(left, top + 50f, 50f, 33f), T("HLTH", "VIDA"), _bodyStyle);
+                "LV " + Mathf.Max(1, actor.Level), _messageStyle);
+            DrawInventoryFittedText(new Rect(left, top + 50f, 50f, 33f), "HLTH", _bodyStyle);
             DrawFamiliarStatusIcon(new Rect(left + 50f, top + 51f, 14f, 14f), "hp");
             DrawInventoryFittedText(new Rect(left + 68f, top + (large ? 54f : 49f), width - 68f, large ? 28f : 17f),
-                T("HP ", "PV ") + $"{Mathf.Max(0, health)} / {maxHp}", large ? InventoryEmphasisStyle(_messageStyle) : _messageStyle);
+                "HP " + $"{Mathf.Max(0, health)} / {maxHp}", large ? InventoryEmphasisStyle(_messageStyle) : _messageStyle);
 
             var inventory = CarriedInventory;
             float shieldX = left + (width + 49f) * 0.5f;
@@ -716,15 +715,15 @@ namespace AzureDreamsReimagined
             DrawInventoryFittedText(new Rect(left + 74f, top, width - 74f, large ? 30f : 20f), displayName, large ? InventoryEmphasisStyle(_bodyStyle) : _bodyStyle);
             DrawInventoryFittedText(new Rect(left + 53f, top + (large ? 28f : 23f), width - 105f, large ? 24f : 20f), species.ToUpperInvariant(), _messageStyle);
             DrawInventoryFittedText(new Rect(left + width - 48f, top + (large ? 28f : 23f), 48f, large ? 24f : 20f),
-                T("LV ", "NÍV ") + Mathf.Max(1, actor.Level), _messageStyle);
+                "LV " + Mathf.Max(1, actor.Level), _messageStyle);
 
-            if (!large) DrawInventoryFittedText(new Rect(left, top + 51f, 51f, 34f), T("HLTH", "VIDA"), _bodyStyle);
+            if (!large) DrawInventoryFittedText(new Rect(left, top + 51f, 51f, 34f), "HLTH", _bodyStyle);
             DrawFamiliarStatusIcon(new Rect(left + (large ? 2f : 50f), top + (large ? 60f : 52f), 14f, 14f), "hp");
             DrawFamiliarStatusIcon(new Rect(left + (large ? 2f : 50f), top + (large ? 88f : 69f), 14f, 14f), "mp");
             DrawInventoryFittedText(new Rect(left + (large ? 20f : 68f), top + (large ? 54f : 49f), large ? width*.52f-30f : width-68f, large ? 28f : 17f),
-                T("HP ", "PV ") + $"{Mathf.Max(0, health)} / {maxHp}", large ? InventoryEmphasisStyle(_messageStyle) : _messageStyle);
+                "HP " + $"{Mathf.Max(0, health)} / {maxHp}", large ? InventoryEmphasisStyle(_messageStyle) : _messageStyle);
             DrawInventoryFittedText(new Rect(left + (large ? 20f : 68f), top + (large ? 82f : 66f), large ? width*.52f-30f : width-68f, large ? 28f : 17f),
-                T("MP ", "PM ") + $"{actor.CurrentMp} / {actor.MaxMp}", large ? InventoryEmphasisStyle(_messageStyle) : _messageStyle);
+                "MP " + $"{actor.CurrentMp} / {actor.MaxMp}", large ? InventoryEmphasisStyle(_messageStyle) : _messageStyle);
 
             DrawStatusAttributes(left, top+(large ? 22f : 0f), width, actor, attack, defense, large);
 
@@ -736,7 +735,7 @@ namespace AzureDreamsReimagined
                 var held = heldWeapon ?? new DungeonItemEntry(4, ItemKind.Fruit, 0, 0);
                 DrawInventoryItemIcon(new Rect(left+(large ? width*.52f : 0f), top + (large ? 54f : 136f), 14f, 14f), held);
                 DrawInventoryFittedText(new Rect(left+(large ? width*.52f : 0f)+18f, top+(large ? 52f : 135f), large ? width*.48f-18f : width-18f,large ? 24f : 16f),
-                    heldWeapon != null ? InventoryItemName(heldWeapon) : T("Leva Fruit", "Fruta Leva"), _messageStyle);
+                    heldWeapon != null ? InventoryItemName(heldWeapon) : "Leva Fruit", _messageStyle);
             }
             var spells = large
                 ? new Rect(left+width*.52f,top+(hasHeldItem ? 78f : 54f),width*.48f,54f)
@@ -751,10 +750,10 @@ namespace AzureDreamsReimagined
             float columnWidth=width*(large ? .34f : .5f);
             float defenseX=left+width*(large ? .39f : .5f);
             float rowHeight=large ? 28f : 17f;
-            DrawValue(left,top+(large ? 110f : 85f),T("ATK","ATQ"),attack);
+            DrawValue(left,top+(large ? 110f : 85f),"ATK",attack);
             DrawValue(defenseX,top+(large ? 110f : 85f),"DEF",IsFrog(actor) ? Mathf.Max(1,defense/2) : defense);
-            DrawValue(left,top+(large ? 138f : 102f),T("MAX","MÁX"),actor.EffectiveAttack);
-            DrawValue(defenseX,top+(large ? 138f : 102f),T("MAX","MÁX"),actor.EffectiveDefense);
+            DrawValue(left,top+(large ? 138f : 102f),"MAX",actor.EffectiveAttack);
+            DrawValue(defenseX,top+(large ? 138f : 102f),"MAX",actor.EffectiveDefense);
             void DrawValue(float x,float y,string label,int value)
             {
                 float numberWidth=columnWidth*.4f;
@@ -884,7 +883,7 @@ namespace AzureDreamsReimagined
             }
             if (row == 0) DrawSpell(UnitProfile(actor.Species)?.nativeSpellId ?? 0, actor.Level);
             if (row == 0) DrawInventoryFittedText(new Rect(panel.x + 6f, panel.y + 6f, panel.width - 12f, _drawingInventoryStats ? 21f : 17f),
-                T("No spells", "Sem magias"), _messageStyle);
+                "No spells", _messageStyle);
 
             void DrawSpell(int id, int level)
             {
@@ -895,7 +894,7 @@ namespace AzureDreamsReimagined
                     (id - 1) % 3 == 1 ? Element.Water : Element.Wind;
                 DrawFamiliarStatusIcon(new Rect(panel.x + 6f, y + 1f, 13f, 13f), FamiliarGenusIcon(element));
                 DrawInventoryFittedText(new Rect(panel.x + 23f, y, panel.width - 73f, _drawingInventoryStats ? 19f : 16f), FamiliarSpellNames[family], _messageStyle);
-                DrawInventoryFittedText(new Rect(panel.xMax - 47f, y, 43f, _drawingInventoryStats ? 19f : 16f), T("LV ", "NÍV ") + Mathf.Clamp(level, 1, 99), _messageStyle);
+                DrawInventoryFittedText(new Rect(panel.xMax - 47f, y, 43f, _drawingInventoryStats ? 19f : 16f), "LV " + Mathf.Clamp(level, 1, 99), _messageStyle);
             }
         }
 
@@ -916,10 +915,9 @@ namespace AzureDreamsReimagined
         private string ItemDescription(DungeonItemEntry item)
         {
             if (Inventory.IsUnrevealedEquipment(item))
-                return T("The properties of this equipment are unknown.", "As propriedades deste equipamento são desconhecidas.");
+                return "The properties of this equipment are unknown.";
             if (SecondTowerItems.IsUnknown(item))
-                return T("An unidentified item. Use it or look at it through Truth Glasses to learn what it is.",
-                    "Um item não identificado. Use-o ou examine-o com os Óculos da Verdade para descobrir o que é.");
+                return "An unidentified item. Use it or look at it through Truth Glasses to learn what it is.";
             var text = InventoryText.Find(item);
             if (text == null) return InventoryItemName(item);
             string description = text.descriptionEn;
@@ -928,7 +926,7 @@ namespace AzureDreamsReimagined
             int effectiveStat = Inventory.EquipmentStat(item, text);
             if (effectiveStat == text.gear) return description;
 
-            string statLabel = item.Kind == ItemKind.Shield ? "DEF" : T("ATK", "ATQ");
+            string statLabel = item.Kind == ItemKind.Shield ? "DEF" : "ATK";
             string baseStat = $"{statLabel} {text.gear}.";
             return description.EndsWith(baseStat, System.StringComparison.Ordinal)
                 ? description.Substring(0, description.Length - baseStat.Length) + $"{statLabel} {effectiveStat}."
@@ -936,29 +934,29 @@ namespace AzureDreamsReimagined
         }
 
         private static string BallChargeText(DungeonItemEntry ball) =>
-            T("Charges: ", "Cargas: ") + Mathf.Max(0, (int)ball.Param);
+            "Charges: " + Mathf.Max(0, (int)ball.Param);
 
         private void ShowItemPickup(DungeonItemEntry item)
         {
             string name = InventoryItemName(item);
-            _message = T($"You pick up {name}.", $"Você recolhe: {name}.");
+            _message = $"You pick up {name}.";
         }
 
         private string InventoryItemName(DungeonItemEntry item)
         {
             if (item.Kind == MonsterEgg.Kind) return DescribeEgg(item);
-            if (item.Kind == ItemKind.Familiar) return FindEggSpecies(item.Subtype)?.name ?? T("Familiar", "Familiar");
+            if (item.Kind == ItemKind.Familiar) return FindEggSpecies(item.Subtype)?.name ?? "Familiar";
             if (SecondTowerItems.IsUnknown(item)) return SecondTowerItems.AppearanceName(item);
             if (Inventory.IsUnrevealedEquipment(item))
                 return item.Kind switch
                 {
-                    ItemKind.Shield => T("Unidentified shield", "Escudo não identificado"),
-                    ItemKind.Wand => T("Unidentified wand", "Cajado não identificado"),
-                    _ => T("Unidentified sword", "Espada não identificada")
+                    ItemKind.Shield => "Unidentified shield",
+                    ItemKind.Wand => "Unidentified wand",
+                    _ => "Unidentified sword"
                 };
             var text = InventoryText.Find(item);
             string name = text != null ? text.en
-                : T($"Unknown item ({item.Kind:X2}:{item.Subtype:X2})", $"Item desconhecido ({item.Kind:X2}:{item.Subtype:X2})");
+                : $"Unknown item ({item.Kind:X2}:{item.Subtype:X2})";
             int modifier = Equipment(item) ? ItemSystem.GetEquipmentModifier(item) : 0;
             return modifier == 0 ? name : $"{name} {modifier:+0;-0}";
         }
