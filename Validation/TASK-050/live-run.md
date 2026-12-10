@@ -34,3 +34,6 @@ First baseline was taken at 01:13:01 while the CLI build was still running (the 
 Clean check: with no Unity process running, plist state recorded, then a full session (`open_build`, `new_game`, `enter_tower`, `state`, `close_build`), then recorded again. `owner-prefs-before-session.txt` and `owner-prefs-after-session.txt` are identical (mtime 01:13:13, size 131, same SHA-256, same keys). `EnterTower()` calls `TownSaveVariables.Save()` and `new_game` clears the save stores, so those PlayerPrefs writes did happen, in the WebGL page's own browser storage in the isolated headless profile, never in the Editor's plist.
 
 Limit: the second session did not run the tower commands of session 1; those do not write PlayerPrefs on their own, but this was not separately measured.
+task test (Editor closed, Web-Dev activated by the task): 544 tests, 13 failed.
+Failing set identical by name to Validation/TASK-040.02/editmode-full-final.xml (no new, none missing).
+warning CS lines in Logs/editmode-20261210-012238-profile.log: 0.

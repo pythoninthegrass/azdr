@@ -1,10 +1,10 @@
 ---
 id: TASK-050
 title: Let the harness start a tower run so tower commands can be verified live
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T06:54:17Z'
-updated_date: '2026-12-10T07:21:58Z'
+updated_date: '2026-12-10T07:23:21Z'
 labels:
   - tooling
   - harness
@@ -36,11 +36,11 @@ The harness cannot start a tower run: a headless Web-Dev run starts in town, and
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
+- [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -73,4 +73,16 @@ Steps:
 2026-12-10: Owner approved the reduced scope (no C# change; enter_tower from TASK-040.02 is the mechanism). Built `task build:dev TAG=050` (TAG goes after the task name per taskfile.dev; dry run resolved to Build/WebGL-dev-050). 0 warning CS. Live run and PlayerPrefs check recorded in Validation/TASK-050/live-run.md. The first owner-plist baseline overlapped the CLI build and the plist changed during it; it is documented and not used as evidence. The clean before/after session check is byte-identical.
 
 Not observed live: effect of seed (applies to the next floor built), bag contents after give/take (only command replies checked), enemy count after kill beyond its reply. DoD #1 (EditMode run at the 13-item baseline) was not run because no file under Assets changed; the export built with 0 warning CS.
+
+2026-12-10: task test run after the live pass: 544 tests, 13 failures, identical by name to Validation/TASK-040.02/editmode-full-final.xml; 0 warning CS in the run log. Saved as Validation/TASK-050/editmode-full.xml. This supersedes the earlier note that DoD #1 was not run.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The harness could already start a tower run: `enter_tower` (TASK-040.02) calls the game's own EnterTower through IHarnessGame and finishes by polling `state`, so no C# changed. This task closed the gap the task text assumed: it ran the tower commands against a live CLI-built Web-Dev export (`task build:dev TAG=050`, isolated headless session, no Editor Play mode) and removed the stale "cannot start a tower run" sentence from docs/development.md, which now also says where PlayerPrefs live.
+
+Verified live: a tower command from town is refused; `new_game` then `enter_tower` reaches floor 1; `teleport` (cell 6,6), `floor` (1 to 12), `spawn` (Kewne L5, screenshot), `kill all` (9 killed), `hp`, `mp`, `give`, `take` and `seed` returned the expected values, and `state` agreed for teleport, floor, hp and mp. The owner PlayerPrefs plist was byte-identical before and after a clean `new_game` plus `enter_tower` session; those commands do write PlayerPrefs, but into the isolated Chrome profile's page storage. `task test`: 544 tests, the same 13 failures as the baseline, 0 warning CS.
+
+Not verified: the effect of `seed` (applies to the next floor built), bag contents after `give` and `take`, and the enemy count after `kill` beyond its reply and a screenshot. A first owner-plist baseline overlapped the Unity build and the plist changed during it; the build is the likely cause but unproven, so it is not used as evidence (details in Validation/TASK-050/live-run.md). Evidence is under Validation/TASK-050/.
+<!-- SECTION:FINAL_SUMMARY:END -->
