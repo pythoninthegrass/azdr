@@ -99,15 +99,22 @@ namespace AzureDreams.Harness
             return new JObject { ["style"] = AssetMode.Current.ToString() };
         }
 
-        // Holds a keyboard key for `frames` frames (default 3, 1..600); a long hold expresses gestures such as hold-Q to skip.
+        // Holds a keyboard key for `frames` frames (1..600) or `ms` milliseconds of unscaled time (1..30000), default 3 frames; a long hold expresses gestures such as hold-Q to skip.
         private static JObject Key(HarnessCommand command)
         {
             var name = HarnessArgs.RequiredString(command, "key");
-            var frames = HarnessArgs.OptionalInt(command, "frames") ?? 3;
-            HarnessArgs.Refuse(HarnessRules.CheckRange("frames", frames, 1, 600));
+            var framesArg = HarnessArgs.OptionalInt(command, "frames");
+            var ms = HarnessArgs.OptionalInt(command, "ms");
+            if (framesArg.HasValue && ms.HasValue) throw new ArgumentException("key takes frames or ms, not both");
+            var frames = framesArg ?? 3;
+            if (ms.HasValue) HarnessArgs.Refuse(HarnessRules.CheckRange("ms", ms.Value, 1, 30000));
+            else HarnessArgs.Refuse(HarnessRules.CheckRange("frames", frames, 1, 600));
             HarnessArgs.Refuse(HarnessKeys.Resolve(name, out var key));
-            HarnessArgs.Refuse(HarnessKeyDriver.Press(key, frames));
-            return new JObject { ["key"] = key.ToString(), ["frames"] = frames };
+            HarnessArgs.Refuse(HarnessKeyDriver.Press(key, frames, ms ?? 0));
+            var result = new JObject { ["key"] = key.ToString() };
+            if (ms.HasValue) result["ms"] = ms.Value;
+            else result["frames"] = frames;
+            return result;
         }
 
         // These begin asynchronous work, so the reply says what to poll for instead of waiting for it.

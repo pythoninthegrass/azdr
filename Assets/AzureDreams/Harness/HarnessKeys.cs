@@ -28,29 +28,39 @@ namespace AzureDreams.Harness
         }
     }
 
-    // Holds one key on the keyboard device for a number of frames, then releases it; Tick runs once per frame.
+    // Holds one key on the keyboard device for a number of frames or milliseconds, then releases it; Tick runs once per frame.
     public static class HarnessKeyDriver
     {
         private static Key _held = Key.None;
         private static int _framesLeft;
+        private static float _secondsLeft;
+        private static bool _timed;
         private static GameObject _runner;
 
-        public static string Press(Key key, int frames)
+        // A positive milliseconds counts unscaled seconds, the clock the game's hold-to-skip uses; otherwise frames count.
+        public static string Press(Key key, int frames, int milliseconds = 0)
         {
             var keyboard = Keyboard.current;
             if (keyboard == null) return "no keyboard device";
             if (_held != Key.None) return $"key {_held} is already held";
             _held = key;
+            _timed = milliseconds > 0;
             _framesLeft = frames;
+            _secondsLeft = milliseconds / 1000f;
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
             EnsureRunner();
             return null;
         }
 
-        public static void Tick()
+        public static void Tick(float unscaledDeltaSeconds = 0f)
         {
             if (_held == Key.None) return;
-            if (--_framesLeft > 0) return;
+            if (_timed)
+            {
+                _secondsLeft -= unscaledDeltaSeconds;
+                if (_secondsLeft > 0f) return;
+            }
+            else if (--_framesLeft > 0) return;
             if (Keyboard.current != null) InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
             _held = Key.None;
         }
@@ -60,6 +70,8 @@ namespace AzureDreams.Harness
         {
             _held = Key.None;
             _framesLeft = 0;
+            _secondsLeft = 0f;
+            _timed = false;
         }
 
         private static void EnsureRunner()
@@ -72,7 +84,7 @@ namespace AzureDreams.Harness
 
         private sealed class Runner : MonoBehaviour
         {
-            private void Update() => Tick();
+            private void Update() => Tick(Time.unscaledDeltaTime);
         }
     }
 }

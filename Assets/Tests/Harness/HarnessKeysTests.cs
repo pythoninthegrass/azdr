@@ -75,6 +75,50 @@ namespace AzureDreams.Harness.Tests
             Assert.IsFalse(_keyboard.enterKey.isPressed);
         }
 
+        [TestCase(0)]
+        [TestCase(30001)]
+        public void MillisecondsOutsideTheRangeAreRefused(int ms)
+        {
+            var reply = Run("{\"command\":\"key\",\"key\":\"Enter\",\"ms\":" + ms + "}");
+            Assert.IsFalse(reply.Value<bool>("ok"));
+            StringAssert.Contains("ms", reply.Value<string>("error"));
+        }
+
+        [Test]
+        public void FramesAndMillisecondsTogetherAreRefused()
+        {
+            var reply = Run("{\"command\":\"key\",\"key\":\"Enter\",\"frames\":3,\"ms\":500}");
+            Assert.IsFalse(reply.Value<bool>("ok"));
+            StringAssert.Contains("not both", reply.Value<string>("error"));
+        }
+
+        [Test]
+        public void KeyIsDownUntilTheMillisecondsRunOut()
+        {
+            var reply = Run("{\"command\":\"key\",\"key\":\"Q\",\"ms\":2000}");
+            Assert.IsTrue(reply.Value<bool>("ok"), reply.ToString());
+            Assert.AreEqual(2000, reply.Value<JObject>("result").Value<int>("ms"));
+            InputSystem.Update();
+            Assert.IsTrue(_keyboard.qKey.isPressed);
+
+            HarnessKeyDriver.Tick(1.5f);
+            InputSystem.Update();
+            Assert.IsTrue(_keyboard.qKey.isPressed, "still held after 1.5 of 2 s");
+
+            HarnessKeyDriver.Tick(0.5f);
+            InputSystem.Update();
+            Assert.IsFalse(_keyboard.qKey.isPressed);
+        }
+
+        [Test]
+        public void MillisecondHoldIgnoresFrameCount()
+        {
+            Run("{\"command\":\"key\",\"key\":\"Q\",\"ms\":1000}");
+            for (var i = 0; i < 10; i++) HarnessKeyDriver.Tick(0.01f);
+            InputSystem.Update();
+            Assert.IsTrue(_keyboard.qKey.isPressed, "ten short frames must not release a one second hold");
+        }
+
         [Test]
         public void SecondKeyIsRefusedWhileOneIsHeld()
         {
