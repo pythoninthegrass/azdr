@@ -5,7 +5,7 @@ status: Done
 assignee:
   - claude
 created_date: '2026-12-07T22:35:00Z'
-updated_date: '2026-12-07T22:44:00Z'
+updated_date: '2026-12-10T06:54:26Z'
 labels:
   - tooling
   - harness
@@ -51,9 +51,8 @@ Transport-independent core. `DevHarness.Run(HarnessCommand) -> HarnessResult` ex
 <!-- DOD:BEGIN -->
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [x] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #3 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -67,6 +66,12 @@ Transport-independent core. `DevHarness.Run(HarnessCommand) -> HarnessResult` ex
 6. Verify: run the harness tests with the define set for the Editor, then the default EditMode run and confirm exactly the 13-item baseline, and a compile check without the define showing no harness types and no new warnings.
 7. Commit with conventional commits, no attribution trailer; .meta files committed with their assets.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-10: removed the task-specific copy of DoD #3 (WebGL visual check). The Final Summary already recorded it as not applicable to this slice, which has no visual surface; the WebGL evidence lives in TASK-038.02 (Validation/TASK-038.02/dev-build-boot.png and dev-build-bridge-eval.txt) and TASK-038.03.
+<!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
