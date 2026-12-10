@@ -1,0 +1,29 @@
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:114:            Assert.That(names.FindAll(IsPortugueseName), Is.Empty, reader.Name + " still has Portuguese members");
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:118:        public void InventoryTextEntryHasNoPortugueseMembers()
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:125:            Assert.That(names.FindAll(n => IsPortugueseName(n) || n.EndsWith("PtBr", StringComparison.Ordinal)), Is.Empty);
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:13:    // TASK-046.01: the Town JSON data carries US English only, and its readers load it without any Portuguese member.
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:151:        // Mirrors Validation/TASK-046.01/english_hash.py: every scalar except Portuguese keys and the root "source".
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:159:                    if (IsPortugueseName(pair.Key) || (depth == 0 && pair.Key == "source")) continue;
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:74:        private static bool IsPortugueseName(string name) =>
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:75:            name == "pt" || name == "ptBr" || name == "portuguese" || name == "translationLanguage" || name.EndsWith("PtBr", StringComparison.Ordinal);
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:78:        public void DataFileHasNoPortugueseKeyOrText(DataFile file)
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:83:            Assert.That(keys.FindAll(IsPortugueseName), Is.Empty, file.Path + " has Portuguese keys");
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:85:            Assert.That(text, Does.Not.Contain("pt-BR"), file.Path);
+Assets/Tests/Editor/EnglishOnlyDataTests.cs:99:        public void ReaderTypeLoadsTheFileWithoutPortugueseMembers(DataFile file)
+Assets/Tests/Editor/EnglishOnlySettingsTests.cs:21:    public void StoreLegacyPortuguesePreference()
+Assets/Tests/Editor/EnglishOnlySettingsTests.cs:25:        PlayerPrefs.SetString(LegacyLanguageKey, "pt-BR");
+Assets/Tests/Editor/EnglishOnlySettingsTests.cs:43:    public void StoredPortuguesePreferenceLeavesTheSettingsLabelsEnglish()
+Assets/Tests/Editor/EnglishOnlySettingsTests.cs:45:        Assert.That(MainSettingsRowLabels(), Does.Not.Contain("Idioma"));
+Assets/Tests/Editor/EnglishOnlySettingsTests.cs:6:// TASK-046.05: the game has no language setting; a stored ad_language value changes no text and is left untouched.
+Assets/Tests/Editor/EnglishOnlySettingsTests.cs:85:        Assert.That(PlayerPrefs.GetString(LegacyLanguageKey, null), Is.EqualTo("pt-BR"), "the saved value is left in place");
+Assets/Tests/Editor/EnglishOnlySettingsTests.cs:9:    private const string LegacyLanguageKey = "ad_language";
+docs/development.md:2804:Added English and Portuguese T-to-summon instructions to the Aura Bike description in Resources/Town/GeneralStore/catalog.json. JSON parsing passed; no gameplay behavior changed or Play Mode used.
+docs/development.md:2840:IsaacStory in TowerGameController.TownStories.cs: the WindmillQuestCompleteFlag branch now shows the exact requested English text, in two consecutive lines, thanking for the windmills and pointing to Roost with a final pun. Portuguese translation included by the existing T/StoryTalk. Flag and progress preserved. Compile without errors, preexisting UAC0005 warning; no Play.
+docs/development.md:3057:- **Adaptations:** rugs overlaid at 0.012 off the floor (original 8/64) so as not to hide Koh's feet; sprite depth pulled to the front edge of the object; Portuguese descriptions translated by the agent.
+docs/development.md:3130:- Viper: a melee hit reduces ATK by 1 (rand % of the target's luck < 16, minimum 1, sound 0x615); 0x4000 blocks it. English retail messages decoded from DUNGEON.BIN; the Portuguese versions are a translation.
+docs/development.md:317:  - **Damage**: `TowerGameController.Movement.cs`, new helper `DamageLogSpan(int damage) => $"<color=#FF5454>{damage}</color>"`, used at the two places that build damage text for the log (`RecordTowerHit` — attack damage — and `RecordTowerHazard` — trap/hazard damage), in both English and Portuguese. I enabled `richText = true` explicitly on `_bodyStyle` (and by inheritance on `_messageStyle`/`_dialogueTextStyle`/`_logLineStyle`) to make sure the tag actually renders as a color instead of appearing as literal text. Checked that the log's line wrapper (`WrapTowerLogLines`) measures width via `GUIStyle.CalcSize`, which already ignores rich text tags correctly, so the tag does not interfere with line breaking.
+docs/development.md:352:in Portuguese).
+docs/development.md:365:- `_portugueseHpStyle` (HP HUD in Portuguese): 14 -> 12
+docs/development.md:3764:- A capture that has served well holds: the raw `PlayerPrefs` container as the game wrote it; a variant with the language key pinned (`ad_language=en`, a key the game no longer reads); `idbfs-snapshot.json` with every `FILE_DATA` row base64 encoded plus its `mode` and `timestamp`; `restore.js`, which replays those rows and remaps the hash directory to the target origin; a decoded `ad_checkpoint_0.json` for reading and diffing; and a `README.md` with the steps. The machine-local path and the hashes of the current captures are in `CLAUDE.local.md`, which is not committed.
+tools/render_town_cells_topdown.py:33:    m,t=tris[k]; tx=T(m); th,tw=tx.shape[:2]
+tools/render_town_cells_topdown.py:5:def T(m):
