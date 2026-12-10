@@ -12,13 +12,12 @@ namespace AzureDreamsReimagined
         private static readonly TownRetailSelectionTable WakeUpSelection = TownRetailSelectionTable.CreateForScene3E5000();
         private readonly struct WakeUpVisitorDefinition
         {
-            internal readonly string Id, English, Portuguese, PortraitPath;
+            internal readonly string Id, English, PortraitPath;
 
-            internal WakeUpVisitorDefinition(string id, string english, string portuguese, string portraitPath)
+            internal WakeUpVisitorDefinition(string id, string english, string portraitPath)
             {
                 Id = id;
                 English = english;
-                Portuguese = portuguese;
                 PortraitPath = portraitPath;
             }
         }
@@ -28,17 +27,17 @@ namespace AzureDreamsReimagined
         private static readonly WakeUpVisitorDefinition[] WakeUpVisitors =
         {
             default,
-            new WakeUpVisitorDefinition("nico", null, null, null),
-            new WakeUpVisitorDefinition("selfi", null, null, null),
-            new WakeUpVisitorDefinition("fur", null, null, null),
-            new WakeUpVisitorDefinition("patty", null, null, null),
-            new WakeUpVisitorDefinition("vivian", null, null, null),
-            new WakeUpVisitorDefinition("mia", null, null, null),
-            new WakeUpVisitorDefinition("cherrl", null, null, null)
+            new WakeUpVisitorDefinition("nico", null, null),
+            new WakeUpVisitorDefinition("selfi", null, null),
+            new WakeUpVisitorDefinition("fur", null, null),
+            new WakeUpVisitorDefinition("patty", null, null),
+            new WakeUpVisitorDefinition("vivian", null, null),
+            new WakeUpVisitorDefinition("mia", null, null),
+            new WakeUpVisitorDefinition("cherrl", null, null)
         };
 
-        private static readonly WakeUpVisitorDefinition WreathWakeUpVisitor = new("wreath", null, null, WreathPortrait);
-        private static readonly WakeUpVisitorDefinition WeedyWakeUpVisitor = new("weedy", null, null, WeedyPortrait);
+        private static readonly WakeUpVisitorDefinition WreathWakeUpVisitor = new("wreath", null, WreathPortrait);
+        private static readonly WakeUpVisitorDefinition WeedyWakeUpVisitor = new("weedy", null, WeedyPortrait);
         private const string FamilyWakeCursorKey = StoryPrefix + "home.family_wake_cursor";
 
         // Mattress centers from the three captured bedroom meshes.
@@ -154,7 +153,6 @@ namespace AzureDreamsReimagined
             byte entry = 0;
             var visitor = WreathWakeUpVisitor;
             string english = visitor.English;
-            string portuguese = visitor.Portuguese;
             string portraitPath = visitor.PortraitPath;
             if (nicoThanks || nicoConfession) visitor = WakeUpVisitors[1];
             else
@@ -170,7 +168,6 @@ namespace AzureDreamsReimagined
                 {
                     visitor = WakeUpVisitors[entry];
                     english = visitor.English;
-                    portuguese = visitor.Portuguese;
                     portraitPath = visitor.PortraitPath;
                 }
                 else entry = 0;
@@ -231,13 +228,12 @@ namespace AzureDreamsReimagined
             TownSaveVariables.SetInt(TownReputation.WakeEntryKey, entry);
             TownSaveVariables.Save();
             _wakeUpVisitorArriving = true;
-            StartCoroutine(PlayWakeUpVisitorArrival(npc, destination, english, portuguese, portraitPath, survived,
+            StartCoroutine(PlayWakeUpVisitorArrival(npc, destination, english, portraitPath, survived,
                 nicoThanks, nicoConfession));
             return true;
         }
 
-        private IEnumerator PlayWakeUpVisitorArrival(NPCController npc, Vector3 destination, string english,
-            string portuguese, string portraitPath, bool survived, bool nicoThanks, bool nicoConfession)
+        private IEnumerator PlayWakeUpVisitorArrival(NPCController npc, Vector3 destination, string english, string portraitPath, bool survived, bool nicoThanks, bool nicoConfession)
         {
             if (!npc) { _wakeUpVisitorArriving = false; yield break; }
             while (!_wakeUpKohUp && !_nicoPowHoldKoh && npc) yield return null;
@@ -273,7 +269,7 @@ namespace AzureDreamsReimagined
                 WreathWakeUpStory(npc, survived);
             else if (npc.npcId == "weedy")
                 WeedyWakeUpStory(npc);
-            else StoryTalk(npc, english, portuguese, portraitPath);
+            else StoryTalk(npc, english, portraitPath);
         }
 
         private IEnumerator WalkWakeUpVisitor(NPCController npc, Vector3 target)

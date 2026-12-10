@@ -55,10 +55,8 @@ namespace AzureDreamsReimagined
 
         private bool CheroConcertOffer(NPCController chero) =>
             StoryAsk(chero, "Hello again, {name}. Would you like to hear a song?",
-                "Olá de novo, {name}. Quer ouvir uma música?",
                 (T("Yes, please.", "Sim, por favor."), () => CheroSongPicker(chero)),
-                (T("Not now.", "Agora não."), () => StoryTalk(chero, "Come back anytime. My cello is always ready.",
-                    "Volte quando quiser. Meu violoncelo está sempre pronto.")));
+                (T("Not now.", "Agora não."), () => StoryTalk(chero, "Come back anytime. My cello is always ready.")));
 
         private void CheroSongPicker(NPCController chero)
         {
@@ -69,16 +67,15 @@ namespace AzureDreamsReimagined
                 choices[i] = (T(song.En, song.Pt), () => CheroPlaySong(chero, song.Cue, T(song.En, song.Pt)));
             }
             choices[CheroSongs.Length] = (T("Never mind.", "Deixa pra lá."), () => StoryTalk(chero,
-                "Another time, then.", "Fica para outra vez, então."));
-            StoryAsk(chero, "Which song shall I play?", "Qual música devo tocar?", choices);
+                "Another time, then."));
+            StoryAsk(chero, "Which song shall I play?", choices);
         }
 
         private void CheroPlaySong(NPCController chero, string cue, string title)
         {
             _cheroConcertCue = cue;
             PlayAreaMusic(cue);
-            StoryTalk(chero, $"♪ ... \"{title}\". I hope you enjoy it.",
-                $"♪ ... \"{title}\". Espero que goste.");
+            StoryTalk(chero, $"♪ ... \"{title}\". I hope you enjoy it.");
         }
 
         /// <summary>Called every frame from UpdateOutdoorSelfiMusic.</summary>

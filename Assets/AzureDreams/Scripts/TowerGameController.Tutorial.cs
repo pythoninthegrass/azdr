@@ -213,7 +213,7 @@ namespace AzureDreamsReimagined
                 if (++_kewneIntroPage < _kewneGateLines.Length)
                 {
                     var line = _kewneGateLines[_kewneIntroPage];
-                    SetKewneMeetingLine(T(line.En, line.Pt));
+                    SetKewneMeetingLine(line);
                 }
                 else _kewneGateNext?.Invoke();
                 return;

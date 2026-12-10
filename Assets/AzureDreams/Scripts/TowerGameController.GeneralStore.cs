@@ -211,8 +211,8 @@ namespace AzureDreamsReimagined
                 SetGeneralStorePage(GeneralStorePage.Closed);
                 // TOWN.BIN 0x410744 and 0x4107A9, after buying the music box.
                 FurSequence(fur, 4, () => SetGeneralStorePage(GeneralStorePage.Buy),
-                    ("It's a gem.  You've got a great sense for quality.", "É uma joia. Você sabe reconhecer qualidade."),
-                    ("You've made an excellent purchase if I may say so myself, {name}.", "Foi uma excelente compra, se posso dizer, {name}."));
+                    "It's a gem.  You've got a great sense for quality.",
+                    "You've made an excellent purchase if I may say so myself, {name}.");
             }
         }
 

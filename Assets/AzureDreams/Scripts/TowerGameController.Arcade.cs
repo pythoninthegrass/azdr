@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -175,7 +175,7 @@ namespace AzureDreamsReimagined
             if (_cancel?.WasPressedThisFrame() == true)
             {
                 if (_arcadePhase == ArcadePhase.Results) EndArcadeGame();
-                else StoryAsk(FindStoryActor("arcade_attendant"), "Stop playing?", "Parar de jogar?",
+                else StoryAsk(FindStoryActor("arcade_attendant"), "Stop playing?",
                     (T("Keep playing", "Continuar jogando"), () => { }),
                     (T("Stop", "Parar"), EndArcadeGame));
                 return true;

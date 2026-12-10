@@ -110,12 +110,12 @@ namespace AzureDreamsReimagined
             _cherrlWalkAnimating = false;
             GhoshSequence(ghosh, () => CherrlTalkSequence(cherrl,
                 () => { _cherrlWalkAnimating=true; StartCoroutine(PlayCherrlFaint(cherrl,ghosh,version)); },
-                new CherrlStoryLine(1,"{name} is not an airhead.\n{name}'s no airhead.","O {name} não é um cabeça de vento.\nNão é, não."),
-                new CherrlStoryLine(1,"{name} is, {name} is ...","O {name} é... O {name} é...")),
-                ("Hey {name}.\nWho's that cute girl beside you?","Ei, {name}.\nQuem é essa garota bonita do seu lado?"),
-                ("Miss,","Senhorita,"),
-                ("if you stand too close to him, you might catch his airhead disease.","se ficar tão perto dele, corre o risco de pegar essa doença de cabeça de vento."),
-                ("I don't know where you're going, but I will escort you to your destination.","Não sei aonde você vai, mas faço questão de acompanhá-la."));
+                new CherrlStoryLine(1,"{name} is not an airhead.\n{name}'s no airhead."),
+                new CherrlStoryLine(1,"{name} is, {name} is ...")),
+                "Hey {name}.\nWho's that cute girl beside you?",
+                "Miss,",
+                "if you stand too close to him, you might catch his airhead disease.",
+                "I don't know where you're going, but I will escort you to your destination.");
         }
 
         private IEnumerator PlayCherrlFaint(NPCController cherrl,NPCController ghosh,int version)
@@ -127,7 +127,7 @@ namespace AzureDreamsReimagined
             yield return new WaitForSecondsRealtime(20f/60f); // original script wait 0x14
             if (version != _cherrlWalkVersion || !cherrl || !ghosh) yield break;
             _cherrlWalkAnimating=false;
-            GhoshTalk(ghosh,"I didn't do anything!","Eu não fiz nada!",()=>
+            GhoshTalk(ghosh,"I didn't do anything!",()=>
             { _cherrlWalkAnimating=true; StartCoroutine(CarryCherrlToClinic(cherrl,ghosh,version)); });
         }
 
@@ -201,35 +201,29 @@ namespace AzureDreamsReimagined
             var hush=FindStoryActor("hush");
             void Assessment(){ if(hush)CherrlWalkAssessment(hush); else AdvanceTownStory("cherrl",CherrlHerbAvailable); }
             if(!cherrl){ Assessment(); return; }
-            CherrlTalkSequence(cherrl,()=>StoryAsk(cherrl,"Phew...\nI think I'm getting tired.","Ufa...\nAcho que estou ficando cansada.",
+            CherrlTalkSequence(cherrl,()=>StoryAsk(cherrl,"Phew...\nI think I'm getting tired.",
                     (T("Get some sleep.","Durma um pouco."),Goodnight),(T("All right, see you later.","Tudo bem, até mais tarde."),Goodnight)),
-                new CherrlStoryLine(0,"I'm really sorry, {name}.\nI'm always causing trouble for\nyou.","Sinto muito, {name}.\nEstou sempre dando trabalho\npara você."),
-                new CherrlStoryLine(0,"But I'm still very happy.\n... even if it was for a short\nwhile, my dream did come true.",
-                    "Mas estou muito feliz.\n... mesmo que tenha sido por pouco\ntempo, meu sonho se realizou."));
-            void Goodnight()=>StoryTalk(cherrl,"Okay.\nSee you again, {name}.","Está bem.\nAté a próxima, {name}.",()=>
+                new CherrlStoryLine(0,"I'm really sorry, {name}.\nI'm always causing trouble for\nyou."),
+                new CherrlStoryLine(0,"But I'm still very happy.\n... even if it was for a short\nwhile, my dream did come true."));
+            void Goodnight()=>StoryTalk(cherrl,"Okay.\nSee you again, {name}.",()=>
             {
-                if(nadia) StoryTalk(nadia,"It is not unusual for Cherrl to\nfaint.\nDo not feel guilty about it.",
-                    "Não é raro a Cherrl\ndesmaiar.\nNão se sinta culpado.",()=>{ TownSaveVariables.SetBool(CherrlWalkApologyKey,true); PersistTownProgress(); Assessment(); });
+                if(nadia) StoryTalk(nadia,"It is not unusual for Cherrl to\nfaint.\nDo not feel guilty about it.",()=>{ TownSaveVariables.SetBool(CherrlWalkApologyKey,true); PersistTownProgress(); Assessment(); });
                 else Assessment();
             });
         }
 
         private bool CherrlWalkAssessment(NPCController hush) =>
             TownTalkSequence(hush,()=>AdvanceTownStory("cherrl",CherrlHerbAvailable),
-                new TownStoryLine("Don't worry, it's nothing serious.\nEverything will be okay.",
-                    "Não se preocupe, não é grave.\nVai ficar tudo bem."));
+                new TownStoryLine("Don't worry, it's nothing serious.\nEverything will be okay."));
 
         private bool CherrlWalkApology(NPCController cherrl) =>
             CherrlTalkSequence(cherrl,()=>CherrlRestConversation(cherrl,()=>NadiaAsk(cherrl,
                 "It is not unusual for Cherrl to faint.\nDo not feel guilty about it.",
-                "A Cherrl desmaia às vezes.\nNão se sinta culpado.",
                 (T("Continue","Continuar"),()=>
                 { TownSaveVariables.SetBool(CherrlWalkApologyKey,true); PersistTownProgress(); }))),
-                new CherrlStoryLine(0,"... don't worry about it.","... não se preocupe."),
-                new CherrlStoryLine(0,"I'm really sorry, {name}.\nI'm always causing trouble for you.",
-                    "Sinto muito, {name}.\nEstou sempre dando trabalho para você."),
-                new CherrlStoryLine(0,"But I'm still very happy.\n... even if it was for a short while, my dream did come true.",
-                    "Mas estou muito feliz.\n... mesmo que tenha sido por pouco tempo, meu sonho se realizou."));
+                new CherrlStoryLine(0,"... don't worry about it."),
+                new CherrlStoryLine(0,"I'm really sorry, {name}.\nI'm always causing trouble for you."),
+                new CherrlStoryLine(0,"But I'm still very happy.\n... even if it was for a short while, my dream did come true."));
         private void UpdateCherrlWalkCarry()
         {
             if(!_cherrlWalkCarrying || !_cherrlWalkCompanion || !_player)return;

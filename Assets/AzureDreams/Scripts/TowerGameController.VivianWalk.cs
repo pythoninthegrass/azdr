@@ -62,14 +62,13 @@ namespace AzureDreamsReimagined
 
             yield return VivianWalkTogether(vivian, forward * 2f, 1.6f);
             _vivianWalkAnimating = false;
-            StoryAsk(vivian, "", "", null,
+            StoryAsk(vivian, "", null,
                 (T("[Let's go to the Restaurant.]", "[Vamos ao restaurante.]"), () => VivianWalkFreshAir(vivian, forward)),
                 (T("[Let me introduce U to my Mom!]", "[Quero te apresentar à minha mãe!]"), () => VivianWalkFreshAir(vivian, forward)));
         }
 
         private void VivianWalkFreshAir(NPCController vivian, Vector3 forward) =>
             VivianTalk(vivian, VivianWalkFace, "I'd rather take a walk outside\nand take in all that fresh air.\nPhew...",
-                "Prefiro dar uma volta lá fora\ne respirar um pouco de ar fresco.\nUfa...",
                 () => StartCoroutine(VivianWalkUnderTheSky(vivian, forward)));
 
         private IEnumerator VivianWalkUnderTheSky(NPCController vivian, Vector3 forward)
@@ -81,8 +80,7 @@ namespace AzureDreamsReimagined
             yield return new WaitForSecondsRealtime(0.8f);
             _vivianWalkAnimating = false;
             if (!vivian) yield break;
-            VivianTalk(vivian, VivianWalkFace, "Wow...\nI had forgotten how blue the\nsky is.",
-                "Nossa...\nEu tinha esquecido como o\ncéu é azul.", () => StartCoroutine(VivianWalkGhoshArrives(vivian, forward)));
+            VivianTalk(vivian, VivianWalkFace, "Wow...\nI had forgotten how blue the\nsky is.", () => StartCoroutine(VivianWalkGhoshArrives(vivian, forward)));
         }
 
         private IEnumerator VivianWalkGhoshArrives(NPCController vivian, Vector3 forward)
@@ -107,14 +105,12 @@ namespace AzureDreamsReimagined
             }
             // TOWN.BIN 0x6B88D0–0x6B8C61 (speaker 06 = Ghosh).
             GhoshSequence(ghosh, () =>
-                    VivianTalk(vivian, VivianWalkFace, "Are you talking about {name}?\nHe's an important friend of\nmine.",
-                        "Está falando do {name}?\nEle é um amigo muito importante\npara mim.", () =>
+                    VivianTalk(vivian, VivianWalkFace, "Are you talking about {name}?\nHe's an important friend of\nmine.", () =>
                             GhoshSequence(ghosh, () => VivianBarOrTheaterChoice(vivian, ghosh),
-                                ("It mustn't be.\nYou are being deceived.", "Não pode ser.\nEle está enganando você."),
-                                ("Here, come to the bar with me.\nPlease let me see your\nwonderful dancing.",
-                                    "Venha comigo ao bar.\nPor favor, quero ver você\ndançar de novo."))),
-                ("Hello, Miss Vivian.\nI bless this day, for being\nable to meet you.", "Olá, senhorita Vivian.\nQue dia abençoado, encontrar\nvocê assim."),
-                ("By the way...\nWhat is your relationship with\nthat scum beside you?", "A propósito...\nQuem é esse canalha ao seu\nlado?"));
+                                "It mustn't be.\nYou are being deceived.",
+                                "Here, come to the bar with me.\nPlease let me see your\nwonderful dancing.")),
+                "Hello, Miss Vivian.\nI bless this day, for being\nable to meet you.",
+                "By the way...\nWhat is your relationship with\nthat scum beside you?");
         }
 
         // Koh and Vivian walk the same offset together (cutscene: input is held by _vivianWalkAnimating).

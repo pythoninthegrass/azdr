@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using AzureDreams.Core;
 using UnityEngine;
 
@@ -186,7 +186,7 @@ namespace AzureDreamsReimagined
         {
             yield return BeldoWait(15);
             yield return BeldoSay(scene, "Kewne", KewneFace(KewneThanksPortrait),
-                "I knew you would come back! Thank you so much!", "Eu sabia que você ia voltar! Muito obrigado!");
+                "I knew you would come back! Thank you so much!");
             if (scene != _beldoGeneration) yield break;
             BeldoCloseWindow();
             BeldoEndScene();

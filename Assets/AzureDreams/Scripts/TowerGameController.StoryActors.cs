@@ -352,103 +352,88 @@ namespace AzureDreamsReimagined
             new VisitorLine[]
             {
                 // DUNGEON.BIN 0x7D2E7A. Portrait bank 0 is selected by default.
-                new(true, "Hi there, Puffy lips!", "Oi, Bocão!"),
-                new(true, "You look so handsome inside the tower. Must be the darkness.\nHa ha ha ha.",
-                    "Você parece tão bonito dentro da Torre. Deve ser a escuridão.\nHa ha ha ha.")
+                new(true, "Hi there, Puffy lips!"),
+                new(true, "You look so handsome inside the tower. Must be the darkness.\nHa ha ha ha.")
             },
             new VisitorLine[]
             {
                 // 0x7D207B and 0x7D20F7 explicitly select speakers 7 and 6.
-                new(true, "What?\nI put an end to it, so this monster’s money is mine!",
-                    "O quê? Eu dei o golpe final, então o dinheiro do monstro é meu!"),
-                new(false, "What are you talking about? I’m the one who damaged him the most. So the money is mine!",
-                    "Do que você está falando? Eu causei mais dano nele. Então o dinheiro é meu!", 1),
-                new(true, "I treat you as my big brother in\ntown, but it’s different here in\nthe tower.",
-                    "Na cidade eu trato você como meu\nirmão mais velho, mas aqui na\nTorre é diferente."),
-                new(false, "It’s my money!", "O dinheiro é meu!", 1),
-                new(true, "It’s mine!", "É meu!"),
-                new(false, "Huh, it’s {name}.", "Ah, é o {name}."),
-                new(true, "Hey! Puffy lips.", "Ei! Bocão."),
-                new(false, "Selfi, How dare you talk like that?", "Selfi, como você ousa falar assim?", 1),
-                new(false, "As a member of the legendary Rode family, and as the sister of the best swordsman in the world, I'm so ashamed of you.",
-                    "Como membro da lendária família Rode e irmã do melhor espadachim do mundo, tenho muita vergonha de você.", 1),
-                new(true, "I'm so sorry, Brother.", "Sinto muito, irmão."),
-                new(false, "{name}! It would be a million years before such a peasant like you could talk to Selfi.",
-                    "{name}! Levaria um milhão de anos para um camponês como você poder falar com a Selfi.", 1),
-                new(false, "Don't you ever go near her again!", "Nunca mais chegue perto dela!", 1)
+                new(true, "What?\nI put an end to it, so this monster’s money is mine!"),
+                new(false, "What are you talking about? I’m the one who damaged him the most. So the money is mine!", 1),
+                new(true, "I treat you as my big brother in\ntown, but it’s different here in\nthe tower."),
+                new(false, "It’s my money!", 1),
+                new(true, "It’s mine!"),
+                new(false, "Huh, it’s {name}."),
+                new(true, "Hey! Puffy lips."),
+                new(false, "Selfi, How dare you talk like that?", 1),
+                new(false, "As a member of the legendary Rode family, and as the sister of the best swordsman in the world, I'm so ashamed of you.", 1),
+                new(true, "I'm so sorry, Brother."),
+                new(false, "{name}! It would be a million years before such a peasant like you could talk to Selfi.", 1),
+                new(false, "Don't you ever go near her again!", 1)
             },
             new VisitorLine[]
             {
-                new(true, "Hi there, Puffy lips!\nHow are things with you?",
-                    "Oi, Bocão!\nComo vão as coisas?"),
-                new(true, "You seem so busy treasure-hunting, unlike me,",
-                    "Você parece tão ocupado caçando tesouros, ao contrário de mim,"),
-                new(true, "a daughter of the noble Rode family.\nHa ha ha ha.",
-                    "filha da nobre família Rode.\nHa ha ha ha.")
+                new(true, "Hi there, Puffy lips!\nHow are things with you?"),
+                new(true, "You seem so busy treasure-hunting, unlike me,"),
+                new(true, "a daughter of the noble Rode family.\nHa ha ha ha.")
             },
             new VisitorLine[]
             {
-                new(true, "Hi there, Puffy lips!", "Oi, Bocão!"),
-                new(true, "How do you feel coming across an oasis like me in the desert of the dungeon?",
-                    "Como se sente ao encontrar um oásis como eu no deserto da masmorra?")
+                new(true, "Hi there, Puffy lips!"),
+                new(true, "How do you feel coming across an oasis like me in the desert of the dungeon?")
             },
             new VisitorLine[]
             {
-                new(true, "{name}!", "{name}!"),
-                new(true, "Help!\nAhhh.", "Socorro!\nAhhh.")
+                new(true, "{name}!"),
+                new(true, "Help!\nAhhh.")
             },
             null,
             new VisitorLine[]
             {
-                new(true, "Hi there, Puffy lips!", "Oi, Bocão!"),
-                new(true, "My brother talks about {name} all the time at home. I know so much about you.",
-                    "Meu irmão fala do {name} o tempo todo em casa. Sei tanta coisa sobre você."),
-                new(true, "I heard you put fire on nails for the light in the tower.",
-                    "Ouvi dizer que você põe fogo em pregos para iluminar a Torre.")
+                new(true, "Hi there, Puffy lips!"),
+                new(true, "My brother talks about {name} all the time at home. I know so much about you."),
+                new(true, "I heard you put fire on nails for the light in the tower.")
             },
             new VisitorLine[]
             {
-                new(true, "I heard you wet your pants in the tower.", "Ouvi dizer que você fez xixi nas calças na Torre.")
+                new(true, "I heard you wet your pants in the tower.")
             },
             new VisitorLine[]
             {
-                new(true, "I heard you can tell where the monsters are with your nose.",
-                    "Ouvi dizer que você consegue farejar onde os monstros estão.")
+                new(true, "I heard you can tell where the monsters are with your nose.")
             },
             new VisitorLine[]
             {
-                new(true, "Hi there, Puffy lips!", "Oi, Bocão!"),
-                new(true, "Well, I thought I did...", "Bem, achei que sabia..."),
-                new(true, "{name} is such a mystery.", "{name} é um verdadeiro mistério."),
-                new(true, "Hi there, Puffy lips!", "Oi, Bocão!"),
-                new(true, "I thought I knew so much about you.", "Achei que sabia tanto sobre você."),
-                new(true, "But there is still a lot I don’t yet know.", "Mas ainda há muita coisa que não sei."),
-                new(true, "Listen! I will uncover the mystery surrounding you.", "Escute! Vou desvendar o mistério que cerca você.")
+                new(true, "Hi there, Puffy lips!"),
+                new(true, "Well, I thought I did..."),
+                new(true, "{name} is such a mystery."),
+                new(true, "Hi there, Puffy lips!"),
+                new(true, "I thought I knew so much about you."),
+                new(true, "But there is still a lot I don’t yet know."),
+                new(true, "Listen! I will uncover the mystery surrounding you.")
             },
             new VisitorLine[]
             {
                 // DUNGEON.BIN 0x7D2600–0x7D2A40; the actions between lines are in TowerGameController.SelfiUBoatChase.cs.
-                new(VisitorSpeaker.Koh, "?", "?"),
-                new(VisitorSpeaker.Koh, "!!", "!!"),
-                new(VisitorSpeaker.Koh, "!!!!!!", "!!!!!!"),
-                new(VisitorSpeaker.Koh, "Woahhhhh...!", "Uauuuuu...!"),
-                new(VisitorSpeaker.Koh, "Oh!", "Oh!"),
-                new(VisitorSpeaker.Koh, "Selfi!?", "Selfi!?"),
-                new(VisitorSpeaker.Koh, "S...Selfi.", "S...Selfi."),
-                new(true, "Puffy lips...\nAre you OK?", "Bocão...\nVocê está bem?")
+                new(VisitorSpeaker.Koh, "?"),
+                new(VisitorSpeaker.Koh, "!!"),
+                new(VisitorSpeaker.Koh, "!!!!!!"),
+                new(VisitorSpeaker.Koh, "Woahhhhh...!"),
+                new(VisitorSpeaker.Koh, "Oh!"),
+                new(VisitorSpeaker.Koh, "Selfi!?"),
+                new(VisitorSpeaker.Koh, "S...Selfi."),
+                new(true, "Puffy lips...\nAre you OK?")
             }
         };
 
         private static readonly VisitorLine[] SelfiPulunpaDeclinedScript =
         {
-            new(true, "You are so cruel, {name}.\nI hope you rot in hell.",
-                "Você é tão cruel, {name}.\nEspero que apodreça no inferno.")
+            new(true, "You are so cruel, {name}.\nI hope you rot in hell.")
         };
 
         private static readonly VisitorLine[] SelfiPulunpaSecondPleaScript =
         {
-            new(true, "Please I beg you. {name}!\nPlease help...",
-                "Por favor, eu imploro. {name}!\nPor favor, ajude...")
+            new(true, "Please I beg you. {name}!\nPlease help...")
         };
 
         private const int SelfiSavedInTowerFlag = 5000; // F_selfy_dungeon_tasuketa
@@ -457,19 +442,17 @@ namespace AzureDreamsReimagined
         // DUNGEON.BIN 0x7D1C90: Ghosh reacts to the failed rescue.
         private static readonly VisitorLine[] SelfiRefusedRescueArgument =
         {
-            new(false, "My money!", "Meu dinheiro!"),
-            new(true, "No, it’s my money.", "Não, é meu dinheiro."),
-            new(false, "Huh, it’s {name}.....", "Ah, é o {name}....."),
-            new(false, "I heard you left Selfi to die.", "Ouvi dizer que você deixou a Selfi para morrer."),
-            new(true, "You are such a bastard.", "Você é um desgraçado."),
-            new(false, "Selfi, that’s not true!", "Selfi, não é verdade!"),
-            new(false, "{name} is the worst.", "{name} é o pior."),
-            new(true, "You are so right, Brother.", "Você tem toda a razão, irmão."),
-            new(false, "Men who cannot help a lady in a crisis are not true men no matter how nice they usually are.",
-                "Homens que não ajudam uma dama em perigo não são homens de verdade, por mais gentis que sejam."),
-            new(false, "{name}! I, as a man myself, wouldn’t regard you as a man.",
-                "{name}! Como homem, eu não considero você um homem de verdade."),
-            new(true, "You are the worst.", "Você é o pior.")
+            new(false, "My money!"),
+            new(true, "No, it’s my money."),
+            new(false, "Huh, it’s {name}....."),
+            new(false, "I heard you left Selfi to die."),
+            new(true, "You are such a bastard."),
+            new(false, "Selfi, that’s not true!"),
+            new(false, "{name} is the worst."),
+            new(true, "You are so right, Brother."),
+            new(false, "Men who cannot help a lady in a crisis are not true men no matter how nice they usually are."),
+            new(false, "{name}! I, as a man myself, wouldn’t regard you as a man."),
+            new(true, "You are the worst.")
         };
 
         private VisitorLine[] SelfiArgumentScript()
@@ -496,38 +479,34 @@ namespace AzureDreamsReimagined
         private VisitorLine[] SelfiVisitorReply(bool right) => _selfiVisitorStory switch
         {
             SelfiOasis => right
-                ? new VisitorLine[] { new(true, "I am an oasis.", "Eu sou um oásis.") }
-                : new VisitorLine[] { new(true, "Fine!", "Ótimo!") },
+                ? new VisitorLine[] { new(true, "I am an oasis.") }
+                : new VisitorLine[] { new(true, "Fine!") },
             SelfiNailRumor or SelfiPantsRumor or SelfiNoseRumor =>
-                new VisitorLine[] { new(true, "{name} is such a mystery.", "{name} é um verdadeiro mistério.") },
+                new VisitorLine[] { new(true, "{name} is such a mystery.") },
             SelfiMainInterest => new VisitorLine[]
             {
-                right ? new(true, "I don’t care if I don’t find out.", "Não me importo se não descobrir.")
-                    : new(true, "No need to hide!", "Não precisa esconder!"),
-                new(true, "You are my main interest right now.", "Você é meu principal interesse agora.")
+                right ? new(true, "I don’t care if I don’t find out.")
+                    : new(true, "No need to hide!"),
+                new(true, "You are my main interest right now.")
             },
             SelfiUBoatRescue => new VisitorLine[]
             {
-                right ? new(true, "That’s good. Really.", "Que bom. De verdade.")
-                    : new(true, "I’m OK.\nJust surprised a bit.", "Estou bem.\nSó fiquei um pouco surpresa."),
-                new(true, "Phew.", "Ufa."),
-                new(true, "But come to think of it, why do I jeopardize my life for {name}?",
-                    "Mas, pensando bem, por que arrisco minha vida pelo {name}?"),
-                new(true, "That’s really stupid. When I realized {name} was in trouble, I couldn’t help myself...",
-                    "Que burrice. Quando percebi que {name} estava em apuros, não consegui me conter..."),
-                new(true, "What’s wrong with me?", "O que há de errado comigo?")
+                right ? new(true, "That’s good. Really.")
+                    : new(true, "I’m OK.\nJust surprised a bit."),
+                new(true, "Phew."),
+                new(true, "But come to think of it, why do I jeopardize my life for {name}?"),
+                new(true, "That’s really stupid. When I realized {name} was in trouble, I couldn’t help myself..."),
+                new(true, "What’s wrong with me?")
             },
             _ => null
         };
 
         private static readonly VisitorLine[] SelfiRescueThanks =
         {
-            new(true, "Phew, Thank you for helping me. But you killed him like it was a piece of cake.",
-                "Ufa, obrigada por me ajudar. Você acabou com ele como se fosse a coisa mais fácil do mundo."),
-            new(true, "I guess I underestimated you.", "Acho que subestimei você."),
-            new(true, "Umm... Well, it must be an honor for you to rescue me though.",
-                "Hum... Bem, deve ser uma honra para você me resgatar."),
-            new(true, "Ha ha ha ha.", "Ha ha ha ha.")
+            new(true, "Phew, Thank you for helping me. But you killed him like it was a piece of cake."),
+            new(true, "I guess I underestimated you."),
+            new(true, "Umm... Well, it must be an honor for you to rescue me though."),
+            new(true, "Ha ha ha ha.")
         };
 
         private int _selfiVisitorStory;

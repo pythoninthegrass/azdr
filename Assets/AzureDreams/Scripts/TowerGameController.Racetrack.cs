@@ -163,7 +163,7 @@ namespace AzureDreamsReimagined
                     PlayRetailSound(RetailSfx.Confirm);
                     _raceScreen = RaceScreen.Closed;
                     var clerk = FindStoryActor("race_clerk");
-                    if (clerk) StoryTalk(clerk, "Good luck with the race itself too.", "Boa sorte na corrida também.");
+                    if (clerk) StoryTalk(clerk, "Good luck with the race itself too.");
                     break;
                 case RaceScreen.Results: ReturnFromRace(); break;
             }

@@ -132,13 +132,13 @@ namespace AzureDreamsReimagined
             var speaker = PoolChangingRoomSpeaker();
             if (_poolKohWearingSwimsuit)
             {
-                StoryAsk(speaker, "Koh is wearing his swimsuit.", "Koh está usando sua roupa de banho.",
+                StoryAsk(speaker, "Koh is wearing his swimsuit.",
                     (T("Change back", "Trocar de volta"), RemoveKohSwimsuit),
                     (T("Keep it on", "Continuar usando"), null));
                 return;
             }
 
-            StoryAsk(speaker, "Use the changing room?", "Usar o vestiário?",
+            StoryAsk(speaker, "Use the changing room?",
                 (T("Change into swimwear", "Trocar para roupa de banho"), WearKohSwimsuit),
                 (T("Not now", "Agora não"), null));
         }
@@ -269,15 +269,15 @@ namespace AzureDreamsReimagined
             }
         }
 
-        private bool PoolTalk(NPCController npc, string portrait, string en, string pt, System.Action next = null) =>
-            StoryTalk(npc, en, pt, portrait, next);
+        private bool PoolTalk(NPCController npc, string portrait, string en, System.Action next = null) =>
+            StoryTalk(npc, en, portrait, next);
 
-        private bool PoolAsk(NPCController npc, string portrait, string en, string pt,
+        private bool PoolAsk(NPCController npc, string portrait, string en,
             params (string Label, System.Action Apply)[] choices) =>
-            StoryAsk(npc, en, pt, portrait, choices);
+            StoryAsk(npc, en, portrait, choices);
 
         private void PoolSequence(NPCController npc, string portrait, System.Action done,
-            params (string English, string Portuguese)[] lines)
+            params string[] lines)
         {
             void ShowLine(int index)
             {
@@ -286,7 +286,7 @@ namespace AzureDreamsReimagined
                     done?.Invoke();
                     return;
                 }
-                PoolTalk(npc, portrait, lines[index].English, lines[index].Portuguese,
+                PoolTalk(npc, portrait, lines[index],
                     () => ShowLine(index + 1));
             }
             ShowLine(0);
@@ -301,14 +301,13 @@ namespace AzureDreamsReimagined
                     if (StoryRoom == PoolOpenRoom)
                     {
                         // TOWN.BIN 0x533614: pool manager's repeat welcome.
-                        return StoryTalk(npc, "Have lots of fun!", "Divirta-se bastante!");
+                        return StoryTalk(npc, "Have lots of fun!");
                     }
-                    return StoryTalk(npc, $"Hey, {HeroName}! You are free to come and go as you wish!",
-                        $"Oi, {HeroName}! Pode entrar e sair quando quiser!");
+                    return StoryTalk(npc, $"Hey, {HeroName}! You are free to come and go as you wish!");
                 }
 
                 if (FindStoryItem(QuestItemKind, WaterMedalId) >= 0)
-                    return StoryAsk(npc, "Th-this is the Water Medal!", "E-esse é o Medalhão da Água!",
+                    return StoryAsk(npc, "Th-this is the Water Medal!",
                         (T("Return the Water Medal", "Devolver o Medalhão da Água"), () =>
                         {
                             int medal = FindStoryItem(QuestItemKind, WaterMedalId);
@@ -319,30 +318,24 @@ namespace AzureDreamsReimagined
                                 AdvanceTownStory("hal", HalPoolRestored);
                             PersistTownProgress();
                             PoolSequence(npc, null, () => StartCoroutine(LoadInterior(PoolOpenRoom)),
-                                ("The Water Medal! The water is clean again!", "O Medalhão da Água! A água está limpa novamente!"),
-                                ($"Thank you, my friend! {HeroName}, you are free to come and go as you wish!",
-                                    $"Obrigado, meu amigo! {HeroName}, você ganhou um passe vitalício. Entre quando quiser!"),
-                                ("The Woogie Woogie Pool is open again. Come in and enjoy yourself!",
-                                    "A piscina Woogie Woogie está aberta de novo. Entre e divirta-se!"));
+                                "The Water Medal! The water is clean again!",
+                                $"Thank you, my friend! {HeroName}, you are free to come and go as you wish!",
+                                "The Woogie Woogie Pool is open again. Come in and enjoy yourself!");
                         }), (T("Later", "Depois"), null));
 
                 if (TownSaveVariables.GetBool(PoolRequestSeen))
-                    return StoryTalk(npc, $"Hey, {HeroName}. Did you get the Water Medal back? I'm depending on you.",
-                        $"Oi, {HeroName}. Recuperou o Medalhão da Água? Estou contando com você.");
+                    return StoryTalk(npc, $"Hey, {HeroName}. Did you get the Water Medal back? I'm depending on you.");
                 return StoryAsk(npc, "A thief stole the Water Medal! I went after him, but he ran into the tower. Please! Could you get it back?",
-                    "Um ladrão roubou o Medalhão da Água! Corri atrás dele, mas ele fugiu para a torre. Por favor, pode recuperá-lo?",
                     (T("I'll get it back for you.", "Vou recuperá-lo para você."), () =>
                     {
                         TownSaveVariables.SetBool(PoolRequestSeen, true);
                         if (StoryStage("hal") == HalPoolRequest)
                             AdvanceTownStory("hal", HalWaterMedalSearch);
                         PersistTownProgress();
-                        StoryTalk(npc, "I'm certain it was Picket. He lives on level 25. Bring it back and I'll give you a lifetime pass!",
-                            "Tenho certeza de que foi um Picket. Ele vive no 25º andar. Traga o medalhão e você ganha um passe vitalício!");
+                        StoryTalk(npc, "I'm certain it was Picket. He lives on level 25. Bring it back and I'll give you a lifetime pass!");
                     }),
                     (T("What are you talking about?", "Do que você está falando?"), () =>
-                        StoryTalk(npc, "The medal keeps the water clean. Without it, there's no way we can operate the pool.",
-                            "O medalhão mantém a água limpa. Sem ele, a piscina precisa ficar fechada.")));
+                        StoryTalk(npc, "The medal keeps the water clean. Without it, there's no way we can operate the pool.")));
             }
 
             if (!PoolRestored || StoryRoom != PoolOpenRoom) return false;
@@ -359,14 +352,11 @@ namespace AzureDreamsReimagined
                 case "pool_nico":
                     // TOWN.BIN 0x535687–0x5357E5.
                     return NicoPages(npc, NicoSwimsuit, null,
-                        ("Hello, {name}.  You came too.", "Olá, {name}. Você também veio."),
-                        ("Thanks to the pool, we no longer have to swim in the lake.",
-                            "Graças à piscina, não precisamos mais nadar no lago."),
-                        ("We don’t have to be afraid of being attacked by monsters.",
-                            "Agora podemos nadar sem medo de sermos atacados por monstros."),
-                        ("We can relax while we’re swimming.", "Dá para relaxar enquanto nadamos."),
-                        ("I guess you could say that the pool is also very cultural.",
-                            "Acho que dá para dizer que a piscina também é muito culta."));
+                        "Hello, {name}.  You came too.",
+                        "Thanks to the pool, we no longer have to swim in the lake.",
+                        "We don’t have to be afraid of being attacked by monsters.",
+                        "We can relax while we’re swimming.",
+                        "I guess you could say that the pool is also very cultural.");
                 case "pool_fur":
                     return FurPoolStory(npc);
                 // The retail pool residents (TowerGameController.PoolResidents.cs) replace the

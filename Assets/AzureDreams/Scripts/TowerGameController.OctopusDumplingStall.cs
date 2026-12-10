@@ -92,19 +92,18 @@ namespace AzureDreamsReimagined
                 PersistTownProgress();
                 return true;
             }
-            void Full() => StoryTalk(shin, "(...can't wait any longer)", "(...não aguento mais esperar)");
+            void Full() => StoryTalk(shin, "(...can't wait any longer)");
             if (!flags.IsFlagSet(TakoyakiGiftFlag))
                 return TownDialogueSequence(shin, null, () =>
                     {
                         if (!GiveDumplings()) { Full(); return; }
                         flags.SetBit(TakoyakiGiftFlag);
                         PersistTownProgress();
-                        StoryTalk(shin, "(got octopus ball.)", "(ganhou bolinhos de polvo.)");
+                        StoryTalk(shin, "(got octopus ball.)");
                     },
-                    ("I started an octopus ball\nrestaurant, thanks to you.", "Abri uma barraca de bolinhos\nde polvo, graças a você."),
-                    ("Take some for today's opening\ncelebration.", "Leve alguns para comemorar\na inauguração."));
+                    "I started an octopus ball\nrestaurant, thanks to you.",
+                    "Take some for today's opening\ncelebration.");
             return StoryAsk(shin, $"Hey, {{name}}. Octopus balls are\n{OctopusDumplingPrice}G, do you want to buy some?",
-                $"Ei, {{name}}. Os bolinhos de polvo custam\n{OctopusDumplingPrice}G, quer comprar?",
                 (T("OK, I'll buy some.", "Tá, vou comprar."), () =>
                 {
                     if (!_townInventory.HasSpace()) { Full(); return; }
@@ -113,17 +112,15 @@ namespace AzureDreamsReimagined
                         _gold -= OctopusDumplingPrice;
                         GiveDumplings();
                         TownEventBus.Publish(TownEventBus.EventId.ShopPurchased, "octopus_dumplings");
-                        StoryTalk(shin, "Here you go. One order ready\nto go.\n(got octopus ball.)",
-                            "Aqui está. Uma porção\npara viagem.\n(ganhou bolinhos de polvo.)");
+                        StoryTalk(shin, "Here you go. One order ready\nto go.\n(got octopus ball.)");
                         return;
                     }
                     GiveDumplings();
                     StoryTalk(shin, "Don't you have any money?\nWell it's alright, take it,\nyou thief!",
-                        "Você não tem dinheiro?\nTudo bem, pode levar,\nseu ladrãozinho!",
-                        () => StoryTalk(shin, "(got octopus ball.)", "(ganhou bolinhos de polvo.)"));
+                        () => StoryTalk(shin, "(got octopus ball.)"));
                 }),
                 (T("No thank you.", "Não, obrigado."), () =>
-                    StoryTalk(shin, "Is that right?\nWell, next time maybe.", "É mesmo?\nFica pra próxima, então.")));
+                    StoryTalk(shin, "Is that right?\nWell, next time maybe.")));
         }
 
         private void OpenOctopusDumplingStall()

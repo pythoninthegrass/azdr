@@ -50,24 +50,21 @@ namespace AzureDreamsReimagined
             return GhoshIrritatedFrame(started) == 0 ? 0f : -1f / 105f;
         }
 
-        private bool GhoshTalk(NPCController npc, string en, string pt, Action next = null) =>
-            StoryTalk(npc, en, pt, StoryRoom == PoolOpenRoom ? GhoshSwimsuitPortrait : GhoshPortrait, next);
+        private bool GhoshTalk(NPCController npc, string en, Action next = null) =>
+            StoryTalk(npc, en, StoryRoom == PoolOpenRoom ? GhoshSwimsuitPortrait : GhoshPortrait, next);
 
-        private bool GhoshIrritatedTalk(NPCController npc, string en, string pt, Action next = null) =>
-            StoryTalk(npc, en, pt, GhoshIrritatedPortrait, next);
+        private bool GhoshIrritatedTalk(NPCController npc, string en, Action next = null) =>
+            StoryTalk(npc, en, GhoshIrritatedPortrait, next);
 
         // Use the original remark about the Rhodes house in his ordinary home interaction.
         private bool GhoshHouseTalk(NPCController npc) =>
-            GhoshTalk(npc, "My house has nine rooms. How many rooms does yours have?",
-                "Minha casa tem nove cômodos. Quantos a sua tem?");
+            GhoshTalk(npc, "My house has nine rooms. How many rooms does yours have?");
 
         // TOWN.BIN 0x2DF009–0x2DF0EA.
         private bool GhoshAtNicoDoor(NPCController ghosh) =>
-            GhoshTalk(ghosh, "Nico, it’s me. Ghosh, the prince of Monsbaiya. Why can’t you let me in?",
-                "Nico, sou eu. Ghosh, o príncipe de Monsbaiya. Por que você não me deixa entrar?", () =>
-                    GhoshIrritatedTalk(ghosh, "Go away!", "Vá embora!", () =>
+            GhoshTalk(ghosh, "Nico, it’s me. Ghosh, the prince of Monsbaiya. Why can’t you let me in?", () =>
+                    GhoshIrritatedTalk(ghosh, "Go away!", () =>
                         GhoshIrritatedTalk(ghosh, "Whaaaaa... Oh no. Why would you let a stupid guy like Mr. {name} in and not ME?",
-                            "O quêêê... Ah, não. Por que deixa um idiota como o Sr. {name} entrar e não EU?",
                             () =>
                             {
                                 // A repeat of the scene must not restart the route's day.
@@ -87,17 +84,15 @@ namespace AzureDreamsReimagined
             _nicoFountainGhoshGuest = ghosh;
 
             BeginNicoGhoshArrival(ghosh, () =>
-            GhoshSequence(ghosh, () => NicoTalk(nico, NicoCollecting, $"He donated {amount} G.", $"Ele doou {amount} G.", () =>
-                    GhoshTalk(ghosh, $"Well then, I shall donate {amount + 1} G.", $"Então vou doar {amount + 1} G.", () =>
-                        NicoTalk(nico, NicoCollecting, "Wow, Thank you.", "Nossa, obrigada.", () =>
-                            GhoshTalk(ghosh, "Well, will you excuse me, Lady?", "Bem, com licença, milady.", () =>
+            GhoshSequence(ghosh, () => NicoTalk(nico, NicoCollecting, $"He donated {amount} G.", () =>
+                    GhoshTalk(ghosh, $"Well then, I shall donate {amount + 1} G.", () =>
+                        NicoTalk(nico, NicoCollecting, "Wow, Thank you.", () =>
+                            GhoshTalk(ghosh, "Well, will you excuse me, Lady?", () =>
                             {
                                 FinishNicoGhoshVisit(done);
                             })))),
-                ("Nico Southey. Here I am, I, Ghosh Rode have come to you.",
-                    "Nico Southey. Aqui estou eu, Ghosh Rode, para vê-la."),
-                ("By the way, did this dummy make a donation for the fountain?",
-                    "Aliás, esse bobo fez alguma doação para a fonte?")));
+                "Nico Southey. Here I am, I, Ghosh Rode have come to you.",
+                "By the way, did this dummy make a donation for the fountain?"));
         }
 
         // TOWN.BIN 0x2D220D–0x2D24EF.
@@ -117,23 +112,18 @@ namespace AzureDreamsReimagined
                 FinishNicoGhoshVisit(() => AdvanceTownStory("nico", NicoAfterSelfiEgg), companion: nico);
             }
 
-            void Invite() => GhoshTalk(ghosh, "Nico,let’s talk about culture and love.",
-                "Nico, vamos falar de cultura e de amor.", () =>
-                    NicoTalk(nico, NicoFlustered, "Alright.", "Está bem.", () =>
-                        GhoshTalk(ghosh, "Aha ha ha ha ha. Ahem.", "Ah, ha, ha, ha, ha. Aham.", Finish)));
+            void Invite() => GhoshTalk(ghosh, "Nico,let’s talk about culture and love.", () =>
+                    NicoTalk(nico, NicoFlustered, "Alright.", () =>
+                        GhoshTalk(ghosh, "Aha ha ha ha ha. Ahem.", Finish)));
 
             BeginNicoGhoshArrival(ghosh, () =>
-            GhoshTalk(ghosh, "Magnificent, Nico. A beautiful place like this really suits you.",
-                "Magnífico, Nico. Um lugar bonito assim combina mesmo com você.", () =>
-                    NicoTalk(nico, NicoFlustered, "Heh heh heh.", "He, he, he.", () =>
-                        StoryAsk(ghosh, "It’s {name} who’s not a good match for this beautiful place or for you.",
-                            "Quem não combina com este lugar bonito nem com você é o {name}.", GhoshPortrait,
+            GhoshTalk(ghosh, "Magnificent, Nico. A beautiful place like this really suits you.", () =>
+                    NicoTalk(nico, NicoFlustered, "Heh heh heh.", () =>
+                        StoryAsk(ghosh, "It’s {name} who’s not a good match for this beautiful place or for you.", GhoshPortrait,
                             (T("Neither do you.", "Você também não combina."), () =>
-                                GhoshIrritatedTalk(ghosh, "A barbarian wouldn’t understand elegance.",
-                                    "Um bárbaro jamais entenderia a elegância.", Invite)),
+                                GhoshIrritatedTalk(ghosh, "A barbarian wouldn’t understand elegance.", Invite)),
                             (T("We make a good couple.", "Nós formamos um belo casal."), () =>
-                                NicoTalk(nico, NicoWorried, "Who’s the couple you’re talking about, {name}?",
-                                    "De que casal você está falando, {name}?", Invite))))));
+                                NicoTalk(nico, NicoWorried, "Who’s the couple you’re talking about, {name}?", Invite))))));
         }
 
         private void DismissNicoFountainGhosh()
@@ -145,21 +135,16 @@ namespace AzureDreamsReimagined
         private bool GhoshPoolStory(NPCController ghosh)
         {
             if (TownSaveVariables.GetBool(GhoshPoolVisitKey))
-                return PoolTalk(ghosh, GhoshSwimsuitPortrait, "Hi!  {name}!", "Olá, {name}!", () =>
+                return PoolTalk(ghosh, GhoshSwimsuitPortrait, "Hi!  {name}!", () =>
                     PoolAsk(ghosh, GhoshSwimsuitPortrait,
                         "I wouldn’t want to see any accidents at this pool due to the lack of staff looking over it. So I’ve decided to come here from time to time.",
-                        "Não quero que aconteça nenhum acidente por falta de gente para tomar conta da piscina. Por isso decidi vir aqui de vez em quando.",
                         (T("You’ve got a tiresome life.", "Que vida cansativa a sua."), () =>
-                            GhoshTalk(ghosh, "What do you mean by that!? How rude can you get! Good-bye!",
-                                "O que quer dizer com isso?! Que falta de educação! Até logo!")),
+                            GhoshTalk(ghosh, "What do you mean by that!? How rude can you get! Good-bye!")),
                         (T("I’ve come to see the girls.", "Vim ver as garotas."), () =>
                             GhoshSequence(ghosh, null,
-                                ("That’s right. I mean, what a beautiful sight this is.",
-                                    "Pois é. Quer dizer, que vista bonita."),
-                                ("It’s just natural for any man to want to come here to see the girls...",
-                                    "É natural que qualquer homem queira vir aqui para ver as garotas..."),
-                                ("I honestly came to look over the pool, to be a gentleman... ... I’ll come again.",
-                                    "De verdade, vim só para vigiar a piscina e agir como um cavalheiro... Eu volto outra hora.")))));
+                                "That’s right. I mean, what a beautiful sight this is.",
+                                "It’s just natural for any man to want to come here to see the girls...",
+                                "I honestly came to look over the pool, to be a gentleman... ... I’ll come again."))));
 
             void Finish()
             {
@@ -167,25 +152,17 @@ namespace AzureDreamsReimagined
                 TownSaveVariables.Save();
             }
 
-            return PoolTalk(ghosh, GhoshSwimsuitPortrait, "Hi!  {name}! I thought I’d do you a favor and come here.",
-                "Olá, {name}! Achei que faria um favor a você vindo aqui.", () =>
+            return PoolTalk(ghosh, GhoshSwimsuitPortrait, "Hi!  {name}! I thought I’d do you a favor and come here.", () =>
                     PoolTalk(ghosh, GhoshSwimsuitPortrait,
-                        "Otherwise the city probably would not acknowledge this as a building for the city.",
-                        "Senão, talvez a cidade nem reconhecesse isto como uma obra da cidade.", () =>
+                        "Otherwise the city probably would not acknowledge this as a building for the city.", () =>
                             PoolAsk(ghosh, GhoshSwimsuitPortrait, "I would think the least you could do is thank me for coming here.",
-                                "Acho que o mínimo que você podia fazer era agradecer pela minha presença.",
                                 (T("Which girl do you like?", "De qual garota você gosta?"), () => GhoshSequence(ghosh, Finish,
-                                    ("Let’s see, I’d say the one that girl’s wearing over... wait a minute!",
-                                        "Deixe-me ver. Eu diria o daquela garota ali... Espere um minuto!"),
-                                    ("How shameless. Are you implying I came here just to gaze at the girls’ swimsuits?",
-                                        "Que descaramento. Está insinuando que vim só para olhar os maiôs das garotas?"),
-                                    ("How rude. I never came here for... Umm... Good bye!",
-                                        "Que grosseria. Eu jamais viria aqui para... Hum... Até logo!"))),
+                                    "Let’s see, I’d say the one that girl’s wearing over... wait a minute!",
+                                    "How shameless. Are you implying I came here just to gaze at the girls’ swimsuits?",
+                                    "How rude. I never came here for... Umm... Good bye!")),
                                 (T("I am honored to have you come", "É uma honra receber você."), () => GhoshSequence(ghosh, Finish,
-                                    ("You’re obedience is appreciated. Don’t forget that feeling.",
-                                        "Aprecio sua obediência. Guarde esse sentimento."),
-                                    ("In that case, I support the presence of this pool. Ha, ha, ha...",
-                                        "Nesse caso, apoio a existência desta piscina. Ha, ha, ha..."))))));
+                                    "You’re obedience is appreciated. Don’t forget that feeling.",
+                                    "In that case, I support the presence of this pool. Ha, ha, ha...")))));
         }
     }
 }

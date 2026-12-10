@@ -53,11 +53,10 @@ namespace AzureDreamsReimagined
                 return false;
             }
             if (!TownSaveVariables.GetBool(CherrlToyThrownKey))
-                return CherrlTalk(npc, 3, "What..?\nAhhh!!!!!", "O quê...?\nAhhh!!!!!",
+                return CherrlTalk(npc, 3, "What..?\nAhhh!!!!!",
                     () => StartCoroutine(PlayCherrlToyDrop(npc)));
             if (TownSaveVariables.GetBool(CherrlToyReturnedKey)) return false;
-            return CherrlTalk(npc, 4, "Oh my god...\nI was so surprised, I threw my precious Chappy.",
-                "Meu Deus...\nLevei um susto tão grande que joguei o meu querido Chappy.");
+            return CherrlTalk(npc, 4, "Oh my god...\nI was so surprised, I threw my precious Chappy.");
         }
 
         private IEnumerator PlayCherrlToyDrop(NPCController npc)
@@ -87,8 +86,7 @@ namespace AzureDreamsReimagined
                 TownSaveVariables.SetBool(CherrlToyThrownKey, true);
                 TownSaveVariables.Save();
                 view?.ResumeLocomotion();
-                if (npc) CherrlTalk(npc, 4, "Oh my god...\nI was so surprised, I threw my precious Chappy.",
-                    "Meu Deus...\nLevei um susto tão grande que joguei o meu querido Chappy.");
+                if (npc) CherrlTalk(npc, 4, "Oh my god...\nI was so surprised, I threw my precious Chappy.");
             }
             finally { _cherrlWindowAnimating = false; }
         }

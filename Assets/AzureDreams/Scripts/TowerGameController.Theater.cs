@@ -106,7 +106,7 @@ namespace AzureDreamsReimagined
                 return FonComedyInvitation(npc);
             if (TheaterAudienceTalk(npc)) return true;
             if (npc.npcId == "vivian")
-                return VivianAsk(npc, 1, "Did you see me on stage?", "Você me viu no palco?",
+                return VivianAsk(npc, 1, "Did you see me on stage?",
                     (T("Watch the dance", "Ver a dança"), () => WatchVivian(npc)), (T("Later", "Depois"), null));
             return false;
         }
@@ -115,49 +115,39 @@ namespace AzureDreamsReimagined
         private bool FonComedyInvitation(NPCController npc)
         {
             bool played = TownSaveVariables.GetBool(StoryPrefix + "fon.comedyPlayed");
-            return FonTalk(npc, "You’ve come at the perfect time!  {name}!", "Você chegou na hora certa! {name}!",
+            return FonTalk(npc, "You’ve come at the perfect time!  {name}!",
                 () =>
                 {
                     if (played)
                     {
                         FonTalkSequence(npc, () => FonAsk(npc, "Could you please be my partner again?\nI beg you!",
-                                "Por favor, seja meu parceiro de novo!\nEu imploro!",
                                 (T("No problem, I’ll do it", "Sem problema, eu topo"), () =>
-                                    FonTalk(npc, "Really?\nGreat!\nWell, let’s go then, Dodo!", "Sério?\nÓtimo!\nEntão vamos, Dodo!", () => StartFonComedy(npc))),
+                                    FonTalk(npc, "Really?\nGreat!\nWell, let’s go then, Dodo!", () => StartFonComedy(npc))),
                                 (T("No way, not again", "De jeito nenhum, outra vez não"), () =>
-                                    FonTalk(npc, "I didn’t realize you were so cold hearted!",
-                                        "Eu não sabia que você tinha um coração tão frio!")),
+                                    FonTalk(npc, "I didn’t realize you were so cold hearted!")),
                                 (T("Watch Vivian dance", "Ver Vivian dançar"), () => WatchVivian(npc))),
-                            new FonStoryLine("Could you help?  We’ve got a problem again!", "Pode ajudar? Estamos com um problema de novo!"),
-                            new FonStoryLine("I still can’t find a new partner.\nSo you, {name}! Or Mr. {name}, sir!",
-                                "Ainda não consegui achar um parceiro novo.\nEntão você, {name}! Ou melhor, senhor {name}!"));
+                            new FonStoryLine("Could you help?  We’ve got a problem again!"),
+                            new FonStoryLine("I still can’t find a new partner.\nSo you, {name}! Or Mr. {name}, sir!"));
                         return;
                     }
-                    FonTalkSequence(npc, () => FonAsk(npc, "I’m counting on you, Dodo!", "Estou contando com você, Dodo!",
+                    FonTalkSequence(npc, () => FonAsk(npc, "I’m counting on you, Dodo!",
                             (T("Who’s Dodo!?", "Quem é Dodo!?"), () => FonComedyInstructions(npc)),
                             (T("Watch Vivian dance", "Ver Vivian dançar"), () => WatchVivian(npc))),
-                        new FonStoryLine("Could you help?  We’ve got a problem!", "Pode ajudar? Estamos com um problema!"),
-                        new FonStoryLine("My stand-up partner ran away! So voila!  {name}!  You will be my partner!",
-                            "Meu parceiro de comédia fugiu! Então pronto! {name}! Você vai ser meu parceiro!"));
+                        new FonStoryLine("Could you help?  We’ve got a problem!"),
+                        new FonStoryLine("My stand-up partner ran away! So voila!  {name}!  You will be my partner!"));
                 });
         }
 
         private void FonComedyInstructions(NPCController npc)
         {
             FonTalkSequence(npc, () => StartFonComedy(npc),
-                new FonStoryLine("It’s your stage name, of course!\nOkay, lets get going!",
-                    "É seu nome artístico, claro!\nCerto, vamos nessa!"),
-                new FonStoryLine("Dodo, there’s not much time, so I can’t teach you much!\nListen well!",
-                    "Dodo, temos pouco tempo, então não posso ensinar muita coisa!\nEscute bem!"),
-                new FonStoryLine("Okay?\nThere are two ways to respond to my comments, you would either let the comment pass in agreement, or talk back to me!",
-                    "Certo?\nHá duas maneiras de responder ao que eu disser. Você pode concordar ou retrucar!"),
-                new FonStoryLine("On stage, listen to my lines carefully and respond by agreeing, or talking back!",
-                    "No palco, ouça minhas falas com atenção e responda concordando ou retrucando!"),
-                new FonStoryLine("If you talk back when you shouldn’t, make a wrong comment, or take too much time responding, I’ll bonk ya on the head!",
-                    "Se retrucar na hora errada, fizer um comentário errado ou demorar demais para responder, vou dar uma pancada na sua cabeça!"),
-                new FonStoryLine("You’ll probably faint after three of my bonks, which would end our performance right on the spot!",
-                    "Você provavelmente vai desmaiar depois de três pancadas, e aí nosso espetáculo acaba na hora!"),
-                new FonStoryLine("Anyway,\nWe’re on!\nLet’s go!", "Enfim,\né a nossa vez!\nVamos!"));
+                new FonStoryLine("It’s your stage name, of course!\nOkay, lets get going!"),
+                new FonStoryLine("Dodo, there’s not much time, so I can’t teach you much!\nListen well!"),
+                new FonStoryLine("Okay?\nThere are two ways to respond to my comments, you would either let the comment pass in agreement, or talk back to me!"),
+                new FonStoryLine("On stage, listen to my lines carefully and respond by agreeing, or talking back!"),
+                new FonStoryLine("If you talk back when you shouldn’t, make a wrong comment, or take too much time responding, I’ll bonk ya on the head!"),
+                new FonStoryLine("You’ll probably faint after three of my bonks, which would end our performance right on the spot!"),
+                new FonStoryLine("Anyway,\nWe’re on!\nLet’s go!"));
         }
 
         private void StartFonComedy(NPCController npc)
@@ -173,8 +163,8 @@ namespace AzureDreamsReimagined
             if (!dancer || StoryStage("vivian") is 7 or 8)
             {
                 if (host && host.npcId == "theater_fon")
-                    FonTalk(host, "Vivian isn't performing today.", "Vivian não se apresenta hoje.");
-                else StoryTalk(host, "Vivian isn't performing today.", "Vivian não se apresenta hoje.");
+                    FonTalk(host, "Vivian isn't performing today.");
+                else StoryTalk(host, "Vivian isn't performing today.");
                 return;
             }
             int stage = StoryStage("vivian");
@@ -556,37 +546,28 @@ namespace AzureDreamsReimagined
             if (_comedyMistakes < 3)
             {
                 FonTalk(fon, "Hey, great show, thanks!\nYou stayed with me right to the end!",
-                    "Ei, foi um ótimo espetáculo, obrigado!\nVocê ficou comigo até o fim!",
                     () => FonAsk(fon, "Your timing in talking back was right on!\nHow did you like the content?",
-                        "Você retrucou na hora certa!\nO que achou das falas?",
                         (T("They were great lines.", "As falas foram ótimas."), () =>
-                            FonTalk(fon, "Really!?\nGee, thanks, that’s a real compliment!",
-                                "Sério!?\nPuxa, obrigado, isso sim é um elogio!", () => FonComedyThanks(fon))),
+                            FonTalk(fon, "Really!?\nGee, thanks, that’s a real compliment!", () => FonComedyThanks(fon))),
                         (T("They were stale.", "Eram batidas."), () =>
-                            FonTalk(fon, "Tsk.\nI’ve got to study much more.", "Tsc.\nTenho que estudar muito mais.", () => FonComedyThanks(fon))),
+                            FonTalk(fon, "Tsk.\nI’ve got to study much more.", () => FonComedyThanks(fon))),
                         (T("Average. No originality.", "Na média. Sem originalidade."), () =>
                             FonTalkSequence(fon, () => FonComedyThanks(fon),
-                                new FonStoryLine("... you speak to me like you’re the pro.\nBut just you see, {name}!",
-                                    "... você fala comigo como se fosse o profissional.\nMas é só esperar para ver, {name}!"),
-                                new FonStoryLine("By the next time you come to my show, I will have studied extensively to become Fon the Superstar Performer!",
-                                    "Da próxima vez que vier ao meu espetáculo, terei estudado muito para me tornar Fon, o artista superestrela!"),
-                                new FonStoryLine("So make sure you catch my next show!  Just sit back and enjoy!",
-                                    "Então não perca meu próximo espetáculo! É só sentar e aproveitar!")))));
+                                new FonStoryLine("... you speak to me like you’re the pro.\nBut just you see, {name}!"),
+                                new FonStoryLine("By the next time you come to my show, I will have studied extensively to become Fon the Superstar Performer!"),
+                                new FonStoryLine("So make sure you catch my next show!  Just sit back and enjoy!")))));
                 return;
             }
 
             FonTalkSequence(fon, null,
-                new FonStoryLine("Oh, I’m sorry!\nPlease forgive me!", "Ah, foi mal!\nPor favor, me perdoe!"),
-                new FonStoryLine("When on stage, I just get carried away, and hold back nothing!",
-                    "Quando estou no palco, eu me empolgo e não me contenho!"),
-                new FonStoryLine("Going on stage without sufficient practice may have been a bit too much to ask for!",
-                    "Talvez tenha sido pedir demais subir ao palco sem ensaiar o suficiente!"),
-                new FonStoryLine("Oh well...\nIf it’s okay with you, you’re welcome to help out again!",
-                    "Bom...\nSe você quiser, pode me ajudar de novo!"));
+                new FonStoryLine("Oh, I’m sorry!\nPlease forgive me!"),
+                new FonStoryLine("When on stage, I just get carried away, and hold back nothing!"),
+                new FonStoryLine("Going on stage without sufficient practice may have been a bit too much to ask for!"),
+                new FonStoryLine("Oh well...\nIf it’s okay with you, you’re welcome to help out again!"));
         }
 
         private void FonComedyThanks(NPCController fon) =>
-            FonTalk(fon, "Thanks a million for today!\nCome again.", "Muitíssimo obrigado por hoje!\nVolte sempre.");
+            FonTalk(fon, "Thanks a million for today!\nCome again.");
 
         private void EndTheaterAct()
         {

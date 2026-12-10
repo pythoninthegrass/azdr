@@ -17,18 +17,17 @@ namespace AzureDreamsReimagined
         private readonly struct VisitorLine
         {
             public readonly VisitorSpeaker Speaker;
-            public readonly string English, Portuguese;
+            public readonly string English;
             public readonly int PortraitVariant;
-            public VisitorLine(bool selfi, string english, string portuguese, int portraitVariant = 0)
-                : this(selfi ? VisitorSpeaker.Selfi : VisitorSpeaker.Ghosh, english, portuguese, portraitVariant)
+            public VisitorLine(bool selfi, string english, int portraitVariant = 0)
+                : this(selfi ? VisitorSpeaker.Selfi : VisitorSpeaker.Ghosh, english, portraitVariant)
             {
             }
 
-            public VisitorLine(VisitorSpeaker speaker, string english, string portuguese, int portraitVariant = 0)
+            public VisitorLine(VisitorSpeaker speaker, string english, int portraitVariant = 0)
             {
                 Speaker = speaker;
                 English = english;
-                Portuguese = portuguese;
                 PortraitVariant = portraitVariant;
             }
         }
@@ -37,9 +36,8 @@ namespace AzureDreamsReimagined
         // Koh is inserted where the original script uses the player's name token.
         private static readonly VisitorLine[] GhoshOpeningScript =
         {
-            new(false, "Huh, it’s just {name}. You feel lonely and want my help, don’t you?",
-                "Ah, é só o {name}. Está se sentindo sozinho e quer a minha ajuda, não é?"),
-            new(false, "Do you wish to stay close to me?", "Quer ficar perto de mim?")
+            new(false, "Huh, it’s just {name}. You feel lonely and want my help, don’t you?"),
+            new(false, "Do you wish to stay close to me?")
         };
 
         // DUNGEON.BIN 0x7D152C: Ghosh has three distinct replies after his
@@ -47,34 +45,30 @@ namespace AzureDreamsReimagined
         // pacing before the duel (or his departure).
         private static readonly VisitorLine[] GhoshModestyScript =
         {
-            new(false, "Stupid {name} finally learned about being modest toward noble people.",
-                "O tolo do {name} finalmente aprendeu a ser modesto diante de pessoas nobres.")
+            new(false, "Stupid {name} finally learned about being modest toward noble people.")
         };
 
         private static readonly VisitorLine[] GhoshChallengeScript =
         {
-            new(false, "Hummmm. How rude! Your speech and behavior are not very courteous.",
-                "Hummmm. Que rude! Sua fala e seu comportamento não são nada corteses.", 1),
-            new(false, "I cannot allow it any more. We shall battle right now, right here!",
-                "Não posso mais permitir isso. Nós vamos lutar agora mesmo, aqui mesmo!", 1)
+            new(false, "Hummmm. How rude! Your speech and behavior are not very courteous.", 1),
+            new(false, "I cannot allow it any more. We shall battle right now, right here!", 1)
         };
 
         private static readonly VisitorLine[] GhoshChallengeRefusalScript =
         {
-            new(false, "You’re afraid of me, aren’t you? Well, that’s fine. Be careful in the future.",
-                "Você está com medo de mim, não está? Pois bem. Tome cuidado no futuro.")
+            new(false, "You’re afraid of me, aren’t you? Well, that’s fine. Be careful in the future.")
         };
 
         private static readonly VisitorLine[] GhoshDuelVictoryScript =
         {
-            new(false, "W w wait.. oh no, wait. I’ll give you this herb.", "E-espera... Ah, espera. Vou te dar esta erva.", 1),
-            new(false, "Ummmmm... I guess I let my guard down a little.", "Hmmmmm... Acho que baixei um pouco a guarda.", 1),
-            new(false, "I’ll be back.", "Eu voltarei.")
+            new(false, "W w wait.. oh no, wait. I’ll give you this herb.", 1),
+            new(false, "Ummmmm... I guess I let my guard down a little.", 1),
+            new(false, "I’ll be back.")
         };
 
         private static readonly VisitorLine[] GhoshDuelLossScript =
         {
-            new(false, "Huh, you are worse than rust on a sword.", "Hã, você é pior do que ferrugem numa espada.")
+            new(false, "Huh, you are worse than rust on a sword.")
         };
 
         private TowerEventNpc _towerEventGhosh, _towerEventSelfi;
@@ -450,10 +444,10 @@ namespace AzureDreamsReimagined
             if (_visitorStage is not (VisitorStage.Choice or VisitorStage.Challenge)) return;
             bool challenge = _visitorStage == VisitorStage.Challenge;
             var selfiChoices = SelfiVisitorChoices();
-            string leftLabel = challenge ? T("I don't have time for that.", "Não tenho tempo para isso.") :
-                selfiChoices.Left ?? T("No thank you.", "Não, obrigado.");
-            string rightLabel = challenge ? T("I accept your challenge.", "Aceito o desafio.") :
-                selfiChoices.Right ?? T("I feel lonelier.", "Eu me sentiria mais sozinho.");
+            string leftLabel = challenge ? "I don't have time for that." :
+                selfiChoices.Left ?? "No thank you.";
+            string rightLabel = challenge ? "I accept your challenge." :
+                selfiChoices.Right ?? "I feel lonelier.";
             int reply = DrawDialogueChoices(choices, _visitorReply ? 1 : 0, leftLabel, rightLabel);
             if (reply >= 0) AnswerVisitor(reply == 1);
         }
@@ -465,7 +459,7 @@ namespace AzureDreamsReimagined
             SpawnManagedCreature(FloorTwoVisitorCell, MonsterSpecies.GHOSH, levelOverride: 2, allowSpawnSleep: false,
                 visual: _floorTwoGhosh);
             _ghoshDuelActive = true;
-            _message = T("The duel with Ghosh begins.", "O duelo com Ghosh começou.");
+            _message = "The duel with Ghosh begins.";
         }
 
         private static int GhoshDuelWins => TownSaveVariables.GetInt(GhoshDuelWinsKey,
@@ -478,8 +472,7 @@ namespace AzureDreamsReimagined
             int losses = TownSaveVariables.GetInt(GhoshDuelLossesKey);
             BeginGhoshDuelDialogue(VisitorStage.DuelIntro, new[]
             {
-                new VisitorLine(VisitorSpeaker.Narrator, $"So, {wins} wins and {losses} losses for you.",
-                    $"Então, você tem {wins} vitórias e {losses} derrotas.")
+                new VisitorLine(VisitorSpeaker.Narrator, $"So, {wins} wins and {losses} losses for you.")
             });
         }
 
@@ -572,7 +565,7 @@ namespace AzureDreamsReimagined
                 VisitorSpeaker.Ghosh => "Ghosh",
                 VisitorSpeaker.Narrator => string.Empty,
                 _ => "Koh"
-            }, T(line.English, line.Portuguese), portrait);
+            }, line.English, portrait);
         }
 
         private Vector3 FrameVisitorEvent(Vector3 playerTarget)

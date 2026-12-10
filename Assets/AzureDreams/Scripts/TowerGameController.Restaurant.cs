@@ -184,7 +184,7 @@ namespace AzureDreamsReimagined
                     return;
                 }
                 // These descriptions are Koh's thoughts in the original script.
-                StoryTalk(patty, pages[page], null, () => ShowPage(page + 1));
+                StoryTalk(patty, pages[page], () => ShowPage(page + 1));
                 _dialogueSpeaker = HeroName;
                 _dialoguePortrait = null;
                 _storyPortraitPath = null;

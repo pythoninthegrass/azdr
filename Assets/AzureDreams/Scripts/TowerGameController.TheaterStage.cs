@@ -75,71 +75,63 @@ namespace AzureDreamsReimagined
                     if (!mother) mother = npc;
                     if (!kid) kid = npc;
                     return StoryTalk(mother, "You two had better keep quiet, or I won't bring you here anymore!",
-                        "É bom vocês ficarem quietos ou não trago mais vocês aqui!",
                         () => StoryTalk(kid, "Look, Mom, I can do Vivian's dance!\nChoo choo choo!",
-                            "Olha, mãe, eu sei fazer a dança da Vivian!\nTchuu tchuu tchuu!",
-                            () => StoryTalk(mother, "Oh, dear...", "Ai, ai...")));
+                            () => StoryTalk(mother, "Oh, dear...")));
                 }
                 case "theater_aniki" when set == 0: // 0x4BD5D8
-                    return StoryTalk(npc, "Stand-up comedy is so much fun!\nI can't wait for it to start.",
-                        "Comédia stand-up é muito divertida!\nMal posso esperar para começar.");
+                    return StoryTalk(npc, "Stand-up comedy is so much fun!\nI can't wait for it to start.");
                 case "theater_otouto" when set == 0: // 0x4BD655
                     return TownDialogueSequence(npc, null, null,
-                        ("I really look forward to coming\nhere.", "Eu adoro vir\naqui."),
-                        ("I can even put up with work\nknowing I can come here for a\ngood time.",
-                            "Até aguento o trabalho\nsabendo que posso vir aqui\nme divertir."),
-                        ("I'm so glad that guy built this\nplace.", "Que bom que aquele cara construiu\neste lugar."));
+                        "I really look forward to coming\nhere.",
+                        "I can even put up with work\nknowing I can come here for a\ngood time.",
+                        "I'm so glad that guy built this\nplace.");
                 case "theater_hunter" when set == 0: // 0x4BD777
                     return TownDialogueSequence(npc, null, null,
-                        ("Hey, you're in the way.", "Ei, você está atrapalhando."),
-                        ("Oh!  You!  I hear you built\nthis theater.", "Ah! Você! Ouvi dizer que você construiu\neste teatro."),
-                        ("You've really done well in\nbuilding such a great place.", "Você mandou muito bem\nconstruindo um lugar tão bom."));
+                        "Hey, you're in the way.",
+                        "Oh!  You!  I hear you built\nthis theater.",
+                        "You've really done well in\nbuilding such a great place.");
                 case "theater_romi": // 0x4BD86C
                     return TownDialogueSequence(npc, null, null,
-                        ("I'm in heaven, I'm in heaven.\nTo be able to see beautiful\ngirls in this beautiful dance.",
-                            "Estou no céu, estou no céu.\nPoder ver lindas moças\nnesta linda dança."),
-                        ("I'm in heaven, I've got to be\nin heaven.", "Estou no céu, só posso estar\nno céu."));
+                        "I'm in heaven, I'm in heaven.\nTo be able to see beautiful\ngirls in this beautiful dance.",
+                        "I'm in heaven, I've got to be\nin heaven.");
 
                 case "theater_aniki" when set == 1: // 0x4BD970
-                    return StoryTalk(npc, "The dancing is great, but I\ncan't wait to hear the stand-up\ncomedy.",
-                        "A dança é ótima, mas mal posso\nesperar pelo número de\ncomédia.");
+                    return StoryTalk(npc, "The dancing is great, but I\ncan't wait to hear the stand-up\ncomedy.");
                 case "theater_otouto" when set == 1: // 0x4BD9F8
-                    return StoryTalk(npc, "All right!  Let's go, let's go,\none, two, three.", "Isso aí! Vamos lá, vamos lá,\num, dois, três.",
-                        () => StoryTalk(aniki ? aniki : npc, "You fool.\nGet a grip on yourself.", "Seu bobo.\nSe controla.",
-                            () => StoryTalk(npc, "Sorry, dude.", "Foi mal, cara.")));
+                    return StoryTalk(npc, "All right!  Let's go, let's go,\none, two, three.",
+                        () => StoryTalk(aniki ? aniki : npc, "You fool.\nGet a grip on yourself.",
+                            () => StoryTalk(npc, "Sorry, dude.")));
                 case "theater_hunter" when set == 1: // 0x4BDAC2
-                    return StoryTalk(npc, "Vivian...\nShe was so much livelier when\nshe danced at the night club.",
-                        "Vivian...\nEla era bem mais animada quando\ndançava na casa noturna.");
+                    return StoryTalk(npc, "Vivian...\nShe was so much livelier when\nshe danced at the night club.");
 
                 case "theater_aniki" or "theater_otouto": // 0x4BDB50 / 0x4BDB7C (set 2)
                 {
                     var big = aniki ? aniki : npc;
                     var little = otouto ? otouto : npc;
                     if (npc.npcId == "theater_aniki")
-                        return StoryTalk(big, "Vivian!  I love you!", "Vivian! Eu te amo!", () => VivianFanChant(big, little));
+                        return StoryTalk(big, "Vivian!  I love you!", () => VivianFanChant(big, little));
                     return VivianFanChant(big, little);
                 }
                 case "theater_hunter": // 0x4BDC99 (set 2): the hunter, then Nico (speaker 11)
                 {
                     var second = nico ? nico : npc;
-                    return StoryTalk(npc, "Phew!  This is some kinda show,\nalright!", "Ufa! Que espetáculo,\nhein!",
+                    return StoryTalk(npc, "Phew!  This is some kinda show,\nalright!",
                         () => TownDialogueSequence(second, null, null,
-                            ("I hear that {name} made this\ntheater.", "Ouvi dizer que o {name} fez este\nteatro."),
-                            ("Yup!  It certainly has the\nsmell of culture to it.", "Pois é! Tem mesmo um\ncheiro de cultura."),
-                            ("I truly hope this will bring\nmore comfort to the people of\nthis city.",
-                                "Espero mesmo que isto traga\nmais conforto para o povo\ndesta cidade."),
-                            ("Man, {name} really is a\ncultural kind of guy.", "Puxa, o {name} é mesmo um\ncara culto.")));
+                            "I hear that {name} made this\ntheater.",
+                            "Yup!  It certainly has the\nsmell of culture to it.",
+                            "I truly hope this will bring\nmore comfort to the people of\nthis city.",
+                            "Man, {name} really is a\ncultural kind of guy."));
                 }
             }
             return false;
         }
 
         private bool VivianFanChant(NPCController big, NPCController little) =>
-            StoryTalk(little, "Yeah!  Vivian's dancing is just\nawesome!", "É! A dança da Vivian é\ndemais!",
-                () => StoryTalk(little, "L - O - V - E\nLove Me!", "A - M - O - R\nMe ame!",
-                    () => StoryTalk(little, "V - I - V - I - A - N - !", "V - I - V - I - A - N - !",
-                        () => StoryTalk(big, "You fool!\nYou're too loud!", "Seu bobo!\nVocê está alto demais!",
-                            () => StoryTalk(little, "Sorry, dude.", "Foi mal, cara.")))));
+            StoryTalk(little, "Yeah!  Vivian's dancing is just\nawesome!",
+                () => StoryTalk(little, "L - O - V - E\nLove Me!",
+                    () => StoryTalk(little, "V - I - V - I - A - N - !",
+                        () => StoryTalk(big, "You fool!\nYou're too loud!",
+                            () => StoryTalk(little, "Sorry, dude.")))));
 
         /// <summary>
         /// The captured mesh has no wall right of the entrance mat (X18..20, Z28..30): the foyer opened onto

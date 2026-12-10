@@ -72,8 +72,7 @@ namespace AzureDreamsReimagined
             // Speak only after both have reached the kitchen. Closing this page
             // starts Patty's return; the washing dialogue waits for that return.
             if (patty)
-                PattyTalk(patty, 1, "Father. He hasn't got enough money to pay.",
-                    "Pai, ele não tem dinheiro para pagar.", () =>
+                PattyTalk(patty, 1, "Father. He hasn't got enough money to pay.", () =>
                         StartCoroutine(PlayRestaurantPattyReturn(patty, originalPosition, originalFacing, after)));
             else after?.Invoke();
         }

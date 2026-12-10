@@ -29,14 +29,14 @@ namespace AzureDreamsReimagined
                 // TOWN.BIN 0x53935C / 0x5393B4.
                 if (wotta)
                     TownDialogueSequence(wotta, null, null,
-                        ("Wookieeee!?\nYou going out to town in that?", "Wookieeee!?\nVocê vai sair pra cidade assim?"),
-                        ("Use the changing room to get\nchanged.", "Use o vestiário para se\ntrocar."));
+                        "Wookieeee!?\nYou going out to town in that?",
+                        "Use the changing room to get\nchanged.");
                 else _message = T("I need to change first.", "Preciso me trocar primeiro.");
                 return true;
             }
             if (!wotta) return false;
             // TOWN.BIN 0x539409.
-            StoryTalk(wotta, "Come again!", "Volte sempre!", () => StartCoroutine(LeaveInterior()));
+            StoryTalk(wotta, "Come again!", () => StartCoroutine(LeaveInterior()));
             return true;
         }
 
@@ -109,7 +109,7 @@ namespace AzureDreamsReimagined
             if (_poolKohWearingSwimsuit) RemoveKohSwimsuit();
             var wotta = FindStoryActor("wookie");
             _poolExitContact = true;
-            if (wotta) StoryTalk(wotta, "Come again!", "Volte sempre!", () => StartCoroutine(LeaveInterior()));
+            if (wotta) StoryTalk(wotta, "Come again!", () => StartCoroutine(LeaveInterior()));
             else yield return LeaveInterior();
         }
     }

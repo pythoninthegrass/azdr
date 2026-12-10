@@ -146,13 +146,11 @@ namespace AzureDreamsReimagined
             if (available.Length == 0) return false;
             var dialogue = available[Mathf.Max(0, StoryDay) % available.Length];
             if (dialogue.kewneChoice)
-                return StoryAsk(speaker, dialogue.lines[0], null,
+                return StoryAsk(speaker, dialogue.lines[0],
                     (T("I just heard about it now", "Acabei de ouvir falar"), () =>
-                        StoryTalk(speaker, "What should we do if this monster is a scary creature?",
-                            "O que vamos fazer se esse monstro for assustador?")),
+                        StoryTalk(speaker, "What should we do if this monster is a scary creature?")),
                     (T("I haven’t heard about it", "Não ouvi falar disso"), () =>
-                        StoryTalk(speaker, "Oh, right.  You’d better be careful yourself.",
-                            "Ah, certo. É melhor você tomar cuidado também.")));
+                        StoryTalk(speaker, "Oh, right.  You’d better be careful yourself.")));
             speaker.dialogue = null;
             speaker.dialogueLines = dialogue.lines;
             return false;
@@ -171,7 +169,7 @@ namespace AzureDreamsReimagined
         {
             if (!InMonsterShop || _monsterShopData == null) return false;
             if (StoryDay <= 0)
-                return StoryTalk(master, _monsterShopData.buy, null);
+                return StoryTalk(master, _monsterShopData.buy);
 
             const string introduced = "dialogue.master.introduced";
             int tier = MasterReputationTier(TownReputation.Read());
@@ -188,7 +186,7 @@ namespace AzureDreamsReimagined
                 if (index < lines.Length)
                 {
                     string line = lines[index];
-                    StoryTalk(master, line, line, () => Continue(index + 1));
+                    StoryTalk(master, line, () => Continue(index + 1));
                     return;
                 }
                 if (firstVisit)
