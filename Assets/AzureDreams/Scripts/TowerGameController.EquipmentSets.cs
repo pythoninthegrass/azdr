@@ -14,19 +14,19 @@ namespace AzureDreamsReimagined
 
         private string EquipmentSetLabel(EquipmentSet set) => set switch
         {
-            EquipmentSet.BurningSkin => T("Burning Skin", "Pele Ardente"),
-            EquipmentSet.ManaSap => T("Mana Sap", "Seiva de Mana"),
-            EquipmentSet.Terraform => T("Terraform", "Terraformar"),
-            EquipmentSet.IronFist => T("Iron Fist", "Punho de Ferro"),
-            EquipmentSet.SteelResolve => T("Steel Resolve", "Resolução de Aço"),
-            EquipmentSet.Penicilin => T("Penicilin", "Penicilina"),
-            EquipmentSet.Lifeline => T("Lifeline", "Linha da Vida"),
+            EquipmentSet.BurningSkin => "Burning Skin",
+            EquipmentSet.ManaSap => "Mana Sap",
+            EquipmentSet.Terraform => "Terraform",
+            EquipmentSet.IronFist => "Iron Fist",
+            EquipmentSet.SteelResolve => "Steel Resolve",
+            EquipmentSet.Penicilin => "Penicilin",
+            EquipmentSet.Lifeline => "Lifeline",
             EquipmentSet.KungFu => "Kung Fu",
-            EquipmentSet.MeekWrath => T("Meek Wrath", "Ira dos Mansos"),
-            EquipmentSet.DivineProtection => T("Divine Protection", "Proteção Divina"),
-            EquipmentSet.Corruption => T("Corruption", "Corrupção"),
-            EquipmentSet.HeroResolve => T("Hero's Resolve", "Determinação do Herói"),
-            EquipmentSet.RiskManagement => T("Risk Management", "Gestão de Risco"),
+            EquipmentSet.MeekWrath => "Meek Wrath",
+            EquipmentSet.DivineProtection => "Divine Protection",
+            EquipmentSet.Corruption => "Corruption",
+            EquipmentSet.HeroResolve => "Hero's Resolve",
+            EquipmentSet.RiskManagement => "Risk Management",
             EquipmentSet.Witcher => "Witcher",
             _ => null
         };

@@ -62,16 +62,14 @@ namespace AzureDreamsReimagined
                 if (firstDumplings)
                 {
                     TownDialogueSequence(npc, portrait, () => CompleteHeldGift(item, hero, true, false, true),
-                        ("Really?  Thanks. Appreciate it.", "Sério? Obrigada. Agradeço."),
-                        ("Yay, octopus dumplings.", "Oba, bolinhos de polvo."),
-                        ("Munch, munch.", "Nhac, nhac."),
-                        ("For me to receive something from {name}! Life never ceases to amaze me.",
-                            "Eu recebendo algo de {name}! A vida não para de me surpreender."),
-                        ("Food stand by the windmill. Haven't been to one of those in a while.",
-                            "A barraca perto do moinho. Faz tempo que não vou a uma dessas."),
-                        ("Back out west, I had this every day.", "Lá no oeste, eu comia isto todos os dias."),
-                        ("Munch, munch.  This is good.", "Nhac, nhac. Está bom."),
-                        ("Munch, munch.  Thanks.", "Nhac, nhac. Obrigada."));
+                        "Really?  Thanks. Appreciate it.",
+                        "Yay, octopus dumplings.",
+                        "Munch, munch.",
+                        "For me to receive something from {name}! Life never ceases to amaze me.",
+                        "Food stand by the windmill. Haven't been to one of those in a while.",
+                        "Back out west, I had this every day.",
+                        "Munch, munch.  This is good.",
+                        "Munch, munch.  Thanks.");
                     return;
                 }
                 void Page(int index)
@@ -83,7 +81,7 @@ namespace AzureDreamsReimagined
                         return;
                     }
                     string line = response.pages[index];
-                    StoryTalk(npc, line, null, portrait, () => Page(index + 1));
+                    StoryTalk(npc, line, portrait, () => Page(index + 1));
                 }
                 Page(0);
             }
@@ -91,10 +89,9 @@ namespace AzureDreamsReimagined
             // with only the two choices.
             return StoryAsk(npc, firstDumplings
                     ? "Welcome. What is it? I smell something delicious. You've got octopus dumplings, don't you?" : "",
-                firstDumplings ? "Boas-vindas. O que é? Estou sentindo um cheiro delicioso. Você está com bolinhos de polvo, não está?" : "",
                 firstDumplings ? portrait : null,
-                (T("[This is for you.]", "[Isto é para você.]"), Give),
-                (T("[Well... Nothing.]", "[Bem... Nada.]"), null));
+                ("[This is for you.]", Give),
+                ("[Well... Nothing.]", null));
         }
 
         private void CompleteHeldGift(AzureDreams.Core.DungeonItemEntry item, TownHeroineGifts.Hero hero,

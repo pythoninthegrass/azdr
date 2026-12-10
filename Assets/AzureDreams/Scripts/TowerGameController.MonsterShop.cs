@@ -63,39 +63,33 @@ namespace AzureDreamsReimagined
                 5 => new[] { MasterLateWelcome() },
                 4 => new[]
                 {
-                    GameLanguage.Text("As of late, there’s not one person in this city who does not know of you.",
-                        "Ultimamente, não há uma só pessoa nesta cidade que não conheça você."),
-                    GameLanguage.Text("At this rate, you could surpass even Guy himself as a monster tamer.",
-                        "Nesse ritmo, você pode superar até o próprio Guy como domador de monstros."),
+                    "As of late, there’s not one person in this city who does not know of you.",
+                    "At this rate, you could surpass even Guy himself as a monster tamer.",
                     MasterLateWelcome()
                 },
                 3 => new[]
                 {
-                    GameLanguage.Text("Welcome.\nHow may I assist you today.",
-                        "Boas-vindas. Como posso ajudar hoje?")
+                    "Welcome.\nHow may I assist you today."
                 },
                 2 => new[]
                 {
-                    GameLanguage.Text("You know, you’re becoming a pretty good tamer.",
-                        "Sabe, você está se tornando um domador muito bom."),
-                    GameLanguage.Text("Welcome.\nHow may I assist you today.", "Boas-vindas.\nComo posso ajudar hoje?")
+                    "You know, you’re becoming a pretty good tamer.",
+                    "Welcome.\nHow may I assist you today."
                 },
                 1 => new[]
                 {
-                    GameLanguage.Text("Welcome.\nHow can I help you today.",
-                        "Boas-vindas. Como posso ajudar hoje?")
+                    "Welcome.\nHow can I help you today."
                 },
                 _ => new[]
                 {
-                    GameLanguage.Text("Your father, Guy, was super.", "Seu pai, Guy, era incrível."),
-                    GameLanguage.Text("He would frequently come to sell top quality monsters.", "Ele vinha sempre vender monstros de primeira.")
+                    "Your father, Guy, was super.",
+                    "He would frequently come to sell top quality monsters."
                 }
             };
         }
 
         private static string MasterLateWelcome() =>
-            GameLanguage.Text("Welcome.  I’ve been waiting for you, {name}.\nHow may I assist you today.",
-                "Boas-vindas. Estive esperando por você, {name}. Como posso ajudar hoje?");
+            "Welcome.  I’ve been waiting for you, {name}.\nHow may I assist you today.";
 
         private string MasterShopGreeting()
         {
@@ -107,8 +101,7 @@ namespace AzureDreamsReimagined
 
         private string MasterServicesPrompt()
         {
-            return T("My stock has been low for some time on familiars.\nI’m especially interested in the eggs, I’ll offer a lot more for them.",
-                "Meu estoque de familiares está baixo há algum tempo.\nTenho interesse especial em ovos e vou oferecer muito mais por eles.");
+            return "My stock has been low for some time on familiars.\nI’m especially interested in the eggs, I’ll offer a lot more for them.";
         }
 
         private void SetupMonsterShop()
@@ -129,7 +122,7 @@ namespace AzureDreamsReimagined
                 // Scene order matches the three original hunter speaker slots.
                 // Replace the legacy captured body only after assigning its identity.
                 RetailResidentBanks.Apply(npc.gameObject, npc.npcId);
-                npc.GetComponent<CharacterStats>().displayName = T("Hunter", "Caçador");
+                npc.GetComponent<CharacterStats>().displayName = "Hunter";
             }
         }
 
@@ -146,13 +139,11 @@ namespace AzureDreamsReimagined
             if (available.Length == 0) return false;
             var dialogue = available[Mathf.Max(0, StoryDay) % available.Length];
             if (dialogue.kewneChoice)
-                return StoryAsk(speaker, dialogue.lines[0], null,
-                    (T("I just heard about it now", "Acabei de ouvir falar"), () =>
-                        StoryTalk(speaker, "What should we do if this monster is a scary creature?",
-                            "O que vamos fazer se esse monstro for assustador?")),
-                    (T("I haven’t heard about it", "Não ouvi falar disso"), () =>
-                        StoryTalk(speaker, "Oh, right.  You’d better be careful yourself.",
-                            "Ah, certo. É melhor você tomar cuidado também.")));
+                return StoryAsk(speaker, dialogue.lines[0],
+                    ("I just heard about it now", () =>
+                        StoryTalk(speaker, "What should we do if this monster is a scary creature?")),
+                    ("I haven’t heard about it", () =>
+                        StoryTalk(speaker, "Oh, right.  You’d better be careful yourself.")));
             speaker.dialogue = null;
             speaker.dialogueLines = dialogue.lines;
             return false;
@@ -171,7 +162,7 @@ namespace AzureDreamsReimagined
         {
             if (!InMonsterShop || _monsterShopData == null) return false;
             if (StoryDay <= 0)
-                return StoryTalk(master, _monsterShopData.buy, null);
+                return StoryTalk(master, _monsterShopData.buy);
 
             const string introduced = "dialogue.master.introduced";
             int tier = MasterReputationTier(TownReputation.Read());
@@ -188,7 +179,7 @@ namespace AzureDreamsReimagined
                 if (index < lines.Length)
                 {
                     string line = lines[index];
-                    StoryTalk(master, line, line, () => Continue(index + 1));
+                    StoryTalk(master, line, () => Continue(index + 1));
                     return;
                 }
                 if (firstVisit)
@@ -271,8 +262,8 @@ namespace AzureDreamsReimagined
             PlayRetailSound(RetailSfx.Confirm);
             var egg = _eggsForSale[_monsterShopSelection];
             int cost = PurchasePrice(egg);
-            if (_gold < cost) { _shopPurchaseMessage = T("You don't have enough gold.", "Você não tem ouro suficiente."); return; }
-            if (!_townInventory.HasSpace()) { _shopPurchaseMessage = T("Your inventory is full.", "Seu inventário está cheio."); return; }
+            if (_gold < cost) { _shopPurchaseMessage = "You don't have enough gold."; return; }
+            if (!_townInventory.HasSpace()) { _shopPurchaseMessage = "Your inventory is full."; return; }
             _townInventory.AddDungeonItem(MonsterEgg.Create((byte)egg.id, true));
             _gold -= cost;
             PersistTownProgress();
@@ -294,13 +285,13 @@ namespace AzureDreamsReimagined
             _gold += offer.Price.sell;
             PersistTownProgress();
             ReadEggOffers();
-            _shopPurchaseMessage = T($"(Receives {offer.Price.sell}G.)", $"(Recebe {offer.Price.sell}G.)");
+            _shopPurchaseMessage = $"(Receives {offer.Price.sell}G.)";
             SetMonsterShopPage(MonsterShopPage.Sell);
         }
 
         private void DeclineEggSale()
         {
-            _shopPurchaseMessage = T("Don’t waste my time.", "Não perca meu tempo.");
+            _shopPurchaseMessage = "Don’t waste my time.";
             SetMonsterShopPage(MonsterShopPage.Sell);
         }
 
@@ -389,7 +380,7 @@ namespace AzureDreamsReimagined
         {
             if (!InMonsterShop || _monsterShopData == null || _monsterShopPage == MonsterShopPage.Closed) return;
             DrawHudPanel(new Rect(85, 86, 470, 301));
-            ShopTitle(new Rect(103, 101, 432, 24), T("Monster Shop - Master", "Loja de Monstros - Master"));
+            ShopTitle(new Rect(103, 101, 432, 24), "Monster Shop - Master");
             string dialogue = _monsterShopPage switch
             {
                 MonsterShopPage.Greeting => MasterShopGreeting(),
@@ -398,14 +389,14 @@ namespace AzureDreamsReimagined
                 MonsterShopPage.Farewell => _monsterShopData.thanks,
                 MonsterShopPage.Buy => _shopPurchaseMessage ?? (_eggsForSale.Count == 0
                     ? _monsterShopData.buy
-                    : T("Select an egg to buy.", "Escolha um ovo para comprar.")),
+                    : "Select an egg to buy."),
                 MonsterShopPage.ConfirmBuy => _shopPurchaseMessage ??
                     $"Buy {_eggsForSale[_monsterShopSelection].name} Egg for {PurchasePrice(_eggsForSale[_monsterShopSelection])}G?",
                 MonsterShopPage.Sell => _shopPurchaseMessage ?? (_eggOffers.Count > 0
                     ? _monsterShopData.sellPrompt
-                    : T("No eggs to sell.", "Nenhum ovo para vender.")),
+                    : "No eggs to sell."),
                 MonsterShopPage.InfusionFamiliar or MonsterShopPage.InfusionSpell => MagicInfusionDialogue(),
-                MonsterShopPage.Confirm => T("How about for ", "Que tal por ") + _eggOffers[_monsterShopSelection].Price.sell + "G.",
+                MonsterShopPage.Confirm => "How about for " + _eggOffers[_monsterShopSelection].Price.sell + "G.",
                 _ => ""
             };
             _shopDialogueStyle ??= new GUIStyle(_messageStyle) { wordWrap = true, fontSize = 13 };
@@ -414,15 +405,15 @@ namespace AzureDreamsReimagined
             switch (_monsterShopPage)
             {
                 case MonsterShopPage.Greeting:
-                    DrawShopOptions(T("I’m a customer.", "Sou um cliente."), T("Okay, okay, I’ll go home.", "Está bem, está bem, vou para casa."));
+                    DrawShopOptions("I’m a customer.", "Okay, okay, I’ll go home.");
                     break;
                 case MonsterShopPage.CustomerIntro:
                 case MonsterShopPage.Farewell:
-                    DrawShopOptions(WithInteractHint("Continue", "Continuar"));
+                    DrawShopOptions(WithInteractHint("Continue"));
                     break;
                 case MonsterShopPage.Services:
-                    DrawShopOptions(T("I’ve come to sell.", "Vim vender."), T("I’ve come to buy.", "Vim comprar."),
-                        T("Magic Infusion", "Infusão Mágica"), T("Just looking around.", "Só estou olhando."));
+                    DrawShopOptions("I’ve come to sell.", "I’ve come to buy.",
+                        "Magic Infusion", "Just looking around.");
                     break;
                 case MonsterShopPage.InfusionFamiliar:
                 case MonsterShopPage.InfusionSpell:
@@ -442,8 +433,8 @@ namespace AzureDreamsReimagined
                     if (ShopBackButton(new Rect(416, 350, 119, 26))) SetMonsterShopPage(MonsterShopPage.Services);
                     break;
                 case MonsterShopPage.ConfirmBuy:
-                    if (ShopButton(new Rect(103, 249, 215, 30), WithInteractHint("Buy", "Comprar"))) BuySelectedEgg();
-                    if (CrispButton(new Rect(320, 249, 215, 30), WithCancelHint("Cancel", "Cancelar")))
+                    if (ShopButton(new Rect(103, 249, 215, 30), WithInteractHint("Buy"))) BuySelectedEgg();
+                    if (CrispButton(new Rect(320, 249, 215, 30), WithCancelHint("Cancel")))
                     { _monsterShopPage = MonsterShopPage.Buy; _shopPurchaseMessage = null; }
                     break;
                 case MonsterShopPage.Sell:
@@ -457,8 +448,8 @@ namespace AzureDreamsReimagined
                     if (ShopBackButton(new Rect(416, 350, 119, 26))) SetMonsterShopPage(MonsterShopPage.Services);
                     break;
                 case MonsterShopPage.Confirm:
-                    if (ShopButton(new Rect(103, 249, 215, 30), WithInteractHint("I'll sell.", "Aceito."))) SellSelectedEgg();
-                    if (CrispButton(new Rect(320, 249, 215, 30), WithCancelHint("My mistake.", "Cancelar"))) DeclineEggSale();
+                    if (ShopButton(new Rect(103, 249, 215, 30), WithInteractHint("I'll sell."))) SellSelectedEgg();
+                    if (CrispButton(new Rect(320, 249, 215, 30), WithCancelHint("My mistake."))) DeclineEggSale();
                     break;
             }
         }

@@ -114,19 +114,18 @@ namespace AzureDreamsReimagined
             if (equipment == null)
             {
                 _message = shield
-                    ? T("Equip a shield first.", "Equipe um escudo primeiro.")
-                    : T("Equip a weapon first.", "Equipe uma arma primeiro.");
+                    ? "Equip a shield first."
+                    : "Equip a weapon first.";
                 return null;
             }
             if (!CanTemperEquipment(equipment, shield))
             {
-                _message = T("Red Sand can temper swords and the Trained Wand.",
-                    "A areia vermelha pode aprimorar espadas e a Varinha de treino.");
+                _message = "Red Sand can temper swords and the Trained Wand.";
                 return null;
             }
             if (ItemSystem.GetEquipmentModifier(equipment) >= MaximumTemper)
             {
-                _message = T("This equipment is already at +99.", "Este equipamento já está em +99.");
+                _message = "This equipment is already at +99.";
                 return null;
             }
             return equipment;
@@ -145,8 +144,8 @@ namespace AzureDreamsReimagined
                 Status(_playerActor, StatusId.CONFUSION, 0);
             string name = InventoryItemName(equipment);
             _message = equipment.Kind == ItemKind.Shield
-                ? T($"{name} gained 1 defense.", $"{name} ganhou 1 ponto de defesa.")
-                : T($"{name} gained 1 attack.", $"{name} ganhou 1 ponto de ataque.");
+                ? $"{name} gained 1 defense."
+                : $"{name} gained 1 attack.";
         }
 
         private void ApplyInventoryEffect(DungeonItemEntry item, ActorRecord target, bool thrown = false)
@@ -225,17 +224,16 @@ namespace AzureDreamsReimagined
                 ApplyMetal(target);
             }
             SecondTowerItems.Learn(item);
-            string used = T("Used ", "Usou ") + InventoryItemName(item) + ".";
+            string used = "Used " + InventoryItemName(item) + ".";
             if (changedGenus != 0)
             {
                 string genus = changedGenus switch
                 {
-                    Element.Fire => T("Fire", "Fogo"),
-                    Element.Water => T("Water", "Água"),
-                    _ => T("Wind", "Vento")
+                    Element.Fire => "Fire",
+                    Element.Water => "Water",
+                    _ => "Wind"
                 };
-                _message = T($"{used} {TowerCombatName(target)} is now {genus} genus.",
-                    $"{used} {TowerCombatName(target)} agora é do gênero {genus}.");
+                _message = $"{used} {TowerCombatName(target)} is now {genus} genus.";
             }
             else _message = originalSpecies == target.Species ? used : JoinTowerMessages(used, _message);
         }
@@ -724,12 +722,11 @@ namespace AzureDreamsReimagined
             if (rustShield) shield.Param--;
             if (actor != _playerActor) return rustWeapon || rustShield;
             if (rustWeapon && rustShield)
-                _message = T("Your sword and shield rusted. You lost 1 ATK and 1 DEF.",
-                    "Sua espada e seu escudo enferrujaram. Você perdeu 1 ATQ e 1 DEF.");
+                _message = "Your sword and shield rusted. You lost 1 ATK and 1 DEF.";
             else if (rustWeapon)
-                _message = T("Your sword rusted and lost 1 ATK.", "Sua espada enferrujou e perdeu 1 ATQ.");
+                _message = "Your sword rusted and lost 1 ATK.";
             else if (rustShield)
-                _message = T("Your shield rusted and lost 1 DEF.", "Seu escudo enferrujou e perdeu 1 DEF.");
+                _message = "Your shield rusted and lost 1 DEF.";
             return rustWeapon || rustShield;
         }
 
@@ -768,7 +765,7 @@ namespace AzureDreamsReimagined
                 return null;
             }
             string monster = TowerCombatName(creature.Actor);
-            return T($"{monster} turned into coins.", $"{monster} se transformou em moedas.");
+            return $"{monster} turned into coins.";
         }
 
         private bool RollCombatItemEffect(int percent) => _towerRun?.Rng != null && RollSpawnRange(100) < percent;
@@ -1314,7 +1311,7 @@ namespace AzureDreamsReimagined
                 AdjustItemHealth(actor, -damage);
                 actor.Hp = StatByte(remaining);
                 if (actor == _playerActor) _towerRun?.SetHealth(_health);
-                RecordTowerHazard(actor, damage, "poison", "envenenamento");
+                RecordTowerHazard(actor, damage, "poison");
             }
             _pendingPoison.Clear();
         }
@@ -1449,7 +1446,7 @@ namespace AzureDreamsReimagined
                 bool occupied = landing == _playerCell || CreatureAt(landing) >= 0 ||
                     (_familiar && landing == _familiarCell) || _thrownEggs.Exists(ally => ally.Cell == landing);
                 if (occupied && !TryFindHatchCell(out landing))
-                { _message = T("There is no room for the egg to hatch.", "Não há espaço para o ovo chocar."); return; }
+                { _message = "There is no room for the egg to hatch."; return; }
                 var view = SpawnActor(HatchedFamiliarPrefab(item.Subtype), landing, data.name + " (thrown egg)",
                     species: item.Subtype, palette: FamiliarPalette(item.Subtype));
                 var actor = new ActorRecord { Species = item.Subtype };
@@ -1460,7 +1457,7 @@ namespace AzureDreamsReimagined
                 _thrownEggs.Add(new ThrownEggAlly { View = view, Cell = landing, Actor = actor });
                 SpawnFx(_fxMagic, CellPosition(landing));
                 PlayRetailSound(RetailSfx.Summon);
-                _message = $"{data.name} " + T("hatched at level ", "nasceu no nível ") + hatchLevel + ".";
+                _message = $"{data.name} " + "hatched at level " + hatchLevel + ".";
             }
             else if (target != null && item.Kind == ItemKind.Crystal && item.Subtype == 3 &&
                 _creatures.Exists(creature => creature.Actor == target))

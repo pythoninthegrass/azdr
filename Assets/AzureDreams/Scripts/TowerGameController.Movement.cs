@@ -80,7 +80,7 @@ namespace AzureDreamsReimagined
             _kohCollapsePlaying = true;
             try
             {
-                _message = T("Koh collapses!", "Koh desmaiou!");
+                _message = "Koh collapses!";
                 if (_kohSprite) _kohSprite.PresentSleep(true);
                 yield return new WaitForSecondsRealtime(1f);
 
@@ -362,7 +362,7 @@ namespace AzureDreamsReimagined
             if (!wait && (!CanTowerStep(_playerCell, step) || (!pushing && CreatureAt(destination) >= 0))) return false;
             if (!wait && _carriedView && destination == _stairCell)
             {
-                _message = T("Put down or throw what you are holding before using the elevator.", "Coloque no chão ou arremesse o que está segurando antes de usar o elevador.");
+                _message = "Put down or throw what you are holding before using the elevator.";
                 return false;
             }
             Vector2Int? yieldingDestination = null;
@@ -1219,7 +1219,7 @@ namespace AzureDreamsReimagined
                 RetireTowerHitView(_familiar);
                 _familiar = null;
                 _familiarDefeated = true;
-                _message = T("Your familiar cannot fight and returns to the bag.", "Seu familiar não pode lutar e volta para a bolsa.");
+                _message = "Your familiar cannot fight and returns to the bag.";
             }
             ResolveSelfiRescue();
             ResolveSpeciesObstacles();
@@ -1343,7 +1343,7 @@ namespace AzureDreamsReimagined
         {
             if (actor == _playerActor) return HeroName;
             if (actor.Species == (byte)BeldoBossSpecies) return "Beldo";
-            if (actor.Species == RockSpecies) return T("Rock", "Pedra");
+            if (actor.Species == RockSpecies) return "Rock";
             if (actor == _familiarActor && _familiarDefinition) return FamiliarDisplayName;
             if (_blueCollarFamiliar?.Actor == actor) return _blueCollarFamiliar.Name;
             return FindEggSpecies(actor.Species)?.name ?? ((AzureDreams.Core.MonsterSpecies)actor.Species).ToString();
@@ -1363,19 +1363,18 @@ namespace AzureDreamsReimagined
             string name = TowerCombatName(target);
             string amount = DamageLogSpan(damage);
             string line = shock
-                ? T($"{name} took {amount} damage from {source}'s shock.", $"{name} sofreu {amount} de dano do choque de {source}.")
-                : T($"{source} hit {name} for {amount} damage.", $"{source} atingiu {name} e causou {amount} de dano.");
+                ? $"{name} took {amount} damage from {source}'s shock."
+                : $"{source} hit {name} for {amount} damage.";
             _turnDamageMessages.Add((target, line, needsActiveFamiliar, !shock, attacker,
                 element ?? (GearElement(CombatGear(attacker, false)) is var weaponElement && weaponElement != 0
                     ? weaponElement : UnitElement(attacker)), damage, shock));
         }
 
-        private void RecordTowerHazard(CoreActor target, int damage, string sourceEn, string sourcePt)
+        private void RecordTowerHazard(CoreActor target, int damage, string sourceEn)
         {
             if (damage <= 0) return;
             string name = TowerCombatName(target);
-            _turnDamageMessages.Add((target, T($"{name} took {DamageLogSpan(damage)} damage from {sourceEn}.",
-                $"{name} sofreu {DamageLogSpan(damage)} de dano por {sourcePt}."), false, false, null, 0, damage, false));
+            _turnDamageMessages.Add((target, $"{name} took {DamageLogSpan(damage)} damage from {sourceEn}.", false, false, null, 0, damage, false));
         }
 
         private void ResolveMonsterWakeUps()
@@ -1510,7 +1509,7 @@ namespace AzureDreamsReimagined
                     if (_runInventory == null) _runInventory = new Inventory();
                     _runInventory.AddItem(_potionItem, 1);
                 }
-                _message = T("You found tower salvage. Return safely to town to keep it.", "Você achou tesouros da torre. Volte em segurança para guardá-los.");
+                _message = "You found tower salvage. Return safely to town to keep it.";
             }
             if (_demoItemsConvertedToGold && _towerItemTraps == null && _itemMarkers.ContainsKey(_playerCell))
             {

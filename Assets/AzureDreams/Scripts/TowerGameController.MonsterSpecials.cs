@@ -53,7 +53,7 @@ namespace AzureDreamsReimagined
             RevertManoevaDisguise(actor);
             QueueMonsterSpriteAction(view, direction, casting: true);
             SetInvisible(actor, true);
-            AddSpeciesMessage(T($"{TowerCombatName(actor)} vanished!", $"{TowerCombatName(actor)} sumiu de vista!"));
+            AddSpeciesMessage($"{TowerCombatName(actor)} vanished!");
             return true;
         }
 
@@ -68,18 +68,18 @@ namespace AzureDreamsReimagined
                 switch ((MonsterSpecies)actor.Species)
                 {
                     case MonsterSpecies.TYRANT when aware && RollSpawnRange(32) == 0:
-                        AddSpeciesMessage(T($"{name} went berserk!", $"{name} ficou furioso!"));
+                        AddSpeciesMessage($"{name} went berserk!");
                         return (BerserkNum, BerserkDen, BerserkMp * 256, 0x809);
                     case MonsterSpecies.KILLER when RollSpawnRange(64) == 0:
-                        AddSpeciesMessage(T($"{name} is psyched up!", $"{name} está empolgado!"));
-                        AddSpeciesMessage(T($"{name} revealed its true power!", $"{name} revelou seu verdadeiro poder!"));
+                        AddSpeciesMessage($"{name} is psyched up!");
+                        AddSpeciesMessage($"{name} revealed its true power!");
                         return (PsychedNum, PsychedDen, PsychedMp * 256, 0x606);
                 }
             }
             if (IsInvisible(actor))
             {
                 RevealActor(actor);
-                AddSpeciesMessage(T($"{name} struck from the shadows!", $"{name} atacou das sombras!"));
+                AddSpeciesMessage($"{name} struck from the shadows!");
             }
             return (1, 1, 256, 0);
         }
@@ -110,7 +110,7 @@ namespace AzureDreamsReimagined
             if (!TryActorCell(caster, out var cell)) return;
             bool wild = CreatureIndexOf(caster) >= 0;
             string name = TowerCombatName(caster);
-            AddSpeciesMessage(T($"{name} fired a rocket punch.", $"{name} disparou um soco à distância."));
+            AddSpeciesMessage($"{name} fired a rocket punch.");
             for (int i = 0; i < GolemPunchRange && HasTowerPassage(cell, direction); i++)
             {
                 cell += direction;

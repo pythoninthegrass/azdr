@@ -162,8 +162,8 @@ namespace AzureDreamsReimagined
         {
             yield return BathWait(11);
             yield return BathSay(rank == 0
-                ? T("Ooh, a bath is so relaxing.", "Ah, um banho é tão relaxante.")
-                : T("This bath is so relaxing.", "Este banho é tão relaxante."));
+                ? "Ooh, a bath is so relaxing."
+                : "This bath is so relaxing.");
             yield return BathButton();
             yield return BathWait(31);
         }
@@ -171,7 +171,7 @@ namespace AzureDreamsReimagined
         private IEnumerator HomeBathVisitScript()
         {
             yield return BathWait(11);
-            yield return BathSay(T("Ooh, a bath is so relaxing.", "Ah, um banho é tão relaxante."));
+            yield return BathSay("Ooh, a bath is so relaxing.");
             yield return BathButton();
             yield return BathWait(21);
             var kiku = AddBathVisitor("kiku", new Vector3(0x88, 0x130, 0));
@@ -185,25 +185,25 @@ namespace AzureDreamsReimagined
             yield return BathWait(11);
             kiku.FaceTowards(_homeBathKoh.Position);
             ClearHomeBathDialogue();
-            yield return BathSay(T("Oh, right there, see?", "Ah, bem ali, está vendo?"));
+            yield return BathSay("Oh, right there, see?");
             yield return BathWait(21);
             narder.FaceTowards(_homeBathKoh.Position);
             yield return null;
-            yield return BathSay(T("He's taking a bath.", "Ele está tomando banho."));
+            yield return BathSay("He's taking a bath.");
             yield return BathWait(11);
             SetHomeBathPose(BathTurnedPose);
             yield return BathWait(31);
             kiku.WalkTo(0x3c0, kiku.Position.y, -10);
             yield return null;
             narder.WalkTo(0x3e0, narder.Position.y, -14);
-            yield return BathSay(T("Giggle.", "Hi, hi."));
+            yield return BathSay("Giggle.");
             yield return BathWait(11);
             yield return null;
             while (kiku.Moving || narder.Moving) yield return null;
             kiku.WalkTo(0x5e0, kiku.Position.y, 16);
             yield return null;
             narder.WalkTo(0x5e0, narder.Position.y, 24);
-            yield return BathSay(T("Eeeek. Giggle.", "Iiiih! Hi, hi."));
+            yield return BathSay("Eeeek. Giggle.");
             yield return null;
             while (kiku.Moving) yield return null;
             kiku.Visible = false;
@@ -214,7 +214,7 @@ namespace AzureDreamsReimagined
             SetHomeBathPose(BathFrontPose);
             yield return BathWait(11);
             ClearHomeBathDialogue();
-            yield return BathSay(T("[... but this feels good like\n this.]", "[... mas assim está tão\n gostoso.]"));
+            yield return BathSay("[... but this feels good like\n this.]");
             yield return BathButton();
             yield return BathWait(31);
         }

@@ -55,48 +55,38 @@ namespace AzureDreamsReimagined
         // a wrong agree runs 0x8001C129, a wrong talk-back 0x8001C1E5 and no
         // answer 0x8001C29B (each ends in a bonk).  "Laugh" lines play scene
         // selector 0x701 (audience laughter) after Koh's reply.
-        private static readonly (string En, string Pt, ComedyAnswer Answer,
-            string AgreeEn, string AgreePt, string TalkEn, string TalkPt, bool Laugh)[] ComedyLines =
+        private static readonly (string En, ComedyAnswer Answer,
+            string AgreeEn, string TalkEn, bool Laugh)[] ComedyLines =
         {
-            ("Hi everyone!\nWe’re Fon and Dodo! I’m Fon! And this is the Poet.",
-                "Olá, pessoal!\nSomos Fon e Dodo! Eu sou Fon! E este é o Poeta.", ComedyAnswer.TalkBack,
-                "[What is your name?\nAnd your blood type?]", "[Qual é o seu nome?\nE o seu tipo sanguíneo?]",
-                "[Hold on!  My name’s Dodo!]", "[Peraí! Meu nome é Dodo!]", true),
-            ("Yes! Well, as you can see, we’ve been given the opportunity to stand up here to entertain you!\nDoes everyone here from the town of Monsbaiya know what a performer does?",
-                "Sim! Como podem ver, tivemos a oportunidade de subir aqui para divertir vocês!\nTodo mundo aqui em Monsbaiya sabe o que faz um artista?", ComedyAnswer.Agree,
-                "[Well, do you know?]", "[E aí, vocês sabem?]", null, null, false),
-            ("Ah, we’re the ones behind the meat counter, separating the sirloin from the bone; grinding, cutting, or stuffing sausages to the customer’s liking, at your local meat store.",
-                "Ah, somos quem fica atrás do balcão do açougue, desossando o contrafilé e moendo, cortando ou enchendo linguiças ao gosto do freguês.", ComedyAnswer.TalkBack,
-                null, null, "[No, that would be a Butcher!]", "[Não, isso aí é açougueiro!]", true),
-            ("We’ve got the best pepperoni in town!\nCan I see a show of hands to see how many want pepperoni?",
-                "Temos o melhor pepperoni da cidade!\nQuem quer pepperoni? Levante a mão!", ComedyAnswer.TalkBack,
-                null, null, "[I’m telling ya!  That’s a Butcher!\nThe subject is Performer!  Performer!]",
-                "[Estou dizendo! Isso é açougueiro!\nO assunto é Artista! Artista!]", true),
-            ("Performer!?\nYou mean...\nYou and I are people that perform!?", "Artista!?\nQuer dizer...\nQue eu e você fazemos apresentações!?",
-                ComedyAnswer.Agree, "[That’s right!]", "[Isso mesmo!]", null, null, false),
-            ("Perform, right?\nIt’s a good smelling word for the things we do.", "Apresentar, certo?\nÉ uma palavra muito cheirosa para o que fazemos.",
-                ComedyAnswer.TalkBack, null, null,
-                "[Close but yet so way way off.  That’s Perfume!\nWe’re PERFORMERS, here to PER-FORM!]",
-                "[Quase, mas muito longe. Isso é Perfume!\nSomos ARTISTAS, aqui para nos APRE-SENTAR!]", true),
-            ("Fur-Worm?\nThose are the hairy worms that, ah, eat strawberries right?", "Lagarta peluda?\nDaquelas que, ah, comem morangos, certo?",
-                ComedyAnswer.TalkBack, null, null, "[What in the world are you\ntalking about?]", "[Do que é que você\nestá falando?]", true),
+            ("Hi everyone!\nWe’re Fon and Dodo! I’m Fon! And this is the Poet.", ComedyAnswer.TalkBack,
+                "[What is your name?\nAnd your blood type?]",
+                "[Hold on!  My name’s Dodo!]", true),
+            ("Yes! Well, as you can see, we’ve been given the opportunity to stand up here to entertain you!\nDoes everyone here from the town of Monsbaiya know what a performer does?", ComedyAnswer.Agree,
+                "[Well, do you know?]", null, false),
+            ("Ah, we’re the ones behind the meat counter, separating the sirloin from the bone; grinding, cutting, or stuffing sausages to the customer’s liking, at your local meat store.", ComedyAnswer.TalkBack,
+                null, "[No, that would be a Butcher!]", true),
+            ("We’ve got the best pepperoni in town!\nCan I see a show of hands to see how many want pepperoni?", ComedyAnswer.TalkBack,
+                null, "[I’m telling ya!  That’s a Butcher!\nThe subject is Performer!  Performer!]", true),
+            ("Performer!?\nYou mean...\nYou and I are people that perform!?",
+                ComedyAnswer.Agree, "[That’s right!]", null, false),
+            ("Perform, right?\nIt’s a good smelling word for the things we do.",
+                ComedyAnswer.TalkBack, null,
+                "[Close but yet so way way off.  That’s Perfume!\nWe’re PERFORMERS, here to PER-FORM!]", true),
+            ("Fur-Worm?\nThose are the hairy worms that, ah, eat strawberries right?",
+                ComedyAnswer.TalkBack, null, "[What in the world are you\ntalking about?]", true),
             ("Fur-worm dolls!  A tradition of Monsbaiya!\nOh, by the way, a few years ago, on my way home from buying a hamburger for a dime, I saw a bunch of furry caterpillars hanging from a tree!",
-                "Bonecas de lagarta peluda! Uma tradição de Monsbaiya!\nAh, a propósito, faz uns anos eu voltava para casa depois de comprar um hambúrguer por dez centavos e vi um monte de lagartas peludas penduradas numa árvore!",
-                ComedyAnswer.TalkBack, null, null,
-                "[What are you talking about!  You’re going way off the topic!\nAnd a burger cost a dime a few years ago?  Exactly how long ago?]",
-                "[Do que você está falando! Está fugindo do assunto!\nE um hambúrguer custava dez centavos faz uns anos? Faz quanto tempo?]", true),
-            ("Calm down.\nSo, now do you understand what it is to be a performer?", "Calma.\nEntão, agora você entendeu o que é ser artista?",
-                ComedyAnswer.Either, "[Yes, but you’re the one\nconfusing the audience!]", "[Sim, mas é você quem está\nconfundindo a plateia!]",
-                "[!!  You’re the one\nconfusing the audience!]", "[!! É você quem está\nconfundindo a plateia!]", true),
-            ("Yes, we’re performers!\nIn particular, we’re stand up comedians, and we’re here to provide you with laughter.",
-                "Sim, somos artistas!\nMais precisamente, somos comediantes e estamos aqui para fazer vocês rirem.", ComedyAnswer.Agree,
-                "[That’s right!]", "[Isso mesmo!]", null, null, false),
-            ("!!\nDon’t laugh!\nYou guys looked at us and laughed, didn’t you!", "!!\nNão riam!\nVocês olharam para nós e riram, não foi!",
-                ComedyAnswer.TalkBack, null, null, "[Hey, hey, come on!  What’s\ngotten into you!?]", "[Ei, ei, calma aí! O que\ndeu em você!?]", true),
-            ("Don’t stop me!\nDoesn’t it bother you?\nThese guys are laughing at us!", "Não me segure!\nIsso não incomoda você?\nEstão rindo da gente!",
-                ComedyAnswer.Agree, "[That’s a good thing.\nAs comedians, to keep ’em laughing is the only way we’re going to survive!]",
-                "[Isso é bom.\nComo comediantes, fazer eles rirem é o único jeito de sobreviver!]", null, null, true),
-            ("Fur-Worm?", "Lagarta peluda?", ComedyAnswer.TalkBack, null, null, "[I give up!]", "[Eu desisto!]", true)
+                ComedyAnswer.TalkBack, null,
+                "[What are you talking about!  You’re going way off the topic!\nAnd a burger cost a dime a few years ago?  Exactly how long ago?]", true),
+            ("Calm down.\nSo, now do you understand what it is to be a performer?",
+                ComedyAnswer.Either, "[Yes, but you’re the one\nconfusing the audience!]",
+                "[!!  You’re the one\nconfusing the audience!]", true),
+            ("Yes, we’re performers!\nIn particular, we’re stand up comedians, and we’re here to provide you with laughter.", ComedyAnswer.Agree,
+                "[That’s right!]", null, false),
+            ("!!\nDon’t laugh!\nYou guys looked at us and laughed, didn’t you!",
+                ComedyAnswer.TalkBack, null, "[Hey, hey, come on!  What’s\ngotten into you!?]", true),
+            ("Don’t stop me!\nDoesn’t it bother you?\nThese guys are laughing at us!",
+                ComedyAnswer.Agree, "[That’s a good thing.\nAs comedians, to keep ’em laughing is the only way we’re going to survive!]", null, true),
+            ("Fur-Worm?", ComedyAnswer.TalkBack, null, "[I give up!]", true)
         };
 
         private bool TheaterService(NPCController npc)
@@ -106,8 +96,8 @@ namespace AzureDreamsReimagined
                 return FonComedyInvitation(npc);
             if (TheaterAudienceTalk(npc)) return true;
             if (npc.npcId == "vivian")
-                return VivianAsk(npc, 1, "Did you see me on stage?", "Você me viu no palco?",
-                    (T("Watch the dance", "Ver a dança"), () => WatchVivian(npc)), (T("Later", "Depois"), null));
+                return VivianAsk(npc, 1, "Did you see me on stage?",
+                    ("Watch the dance", () => WatchVivian(npc)), ("Later", null));
             return false;
         }
 
@@ -115,49 +105,39 @@ namespace AzureDreamsReimagined
         private bool FonComedyInvitation(NPCController npc)
         {
             bool played = TownSaveVariables.GetBool(StoryPrefix + "fon.comedyPlayed");
-            return FonTalk(npc, "You’ve come at the perfect time!  {name}!", "Você chegou na hora certa! {name}!",
+            return FonTalk(npc, "You’ve come at the perfect time!  {name}!",
                 () =>
                 {
                     if (played)
                     {
                         FonTalkSequence(npc, () => FonAsk(npc, "Could you please be my partner again?\nI beg you!",
-                                "Por favor, seja meu parceiro de novo!\nEu imploro!",
-                                (T("No problem, I’ll do it", "Sem problema, eu topo"), () =>
-                                    FonTalk(npc, "Really?\nGreat!\nWell, let’s go then, Dodo!", "Sério?\nÓtimo!\nEntão vamos, Dodo!", () => StartFonComedy(npc))),
-                                (T("No way, not again", "De jeito nenhum, outra vez não"), () =>
-                                    FonTalk(npc, "I didn’t realize you were so cold hearted!",
-                                        "Eu não sabia que você tinha um coração tão frio!")),
-                                (T("Watch Vivian dance", "Ver Vivian dançar"), () => WatchVivian(npc))),
-                            new FonStoryLine("Could you help?  We’ve got a problem again!", "Pode ajudar? Estamos com um problema de novo!"),
-                            new FonStoryLine("I still can’t find a new partner.\nSo you, {name}! Or Mr. {name}, sir!",
-                                "Ainda não consegui achar um parceiro novo.\nEntão você, {name}! Ou melhor, senhor {name}!"));
+                                ("No problem, I’ll do it", () =>
+                                    FonTalk(npc, "Really?\nGreat!\nWell, let’s go then, Dodo!", () => StartFonComedy(npc))),
+                                ("No way, not again", () =>
+                                    FonTalk(npc, "I didn’t realize you were so cold hearted!")),
+                                ("Watch Vivian dance", () => WatchVivian(npc))),
+                            new FonStoryLine("Could you help?  We’ve got a problem again!"),
+                            new FonStoryLine("I still can’t find a new partner.\nSo you, {name}! Or Mr. {name}, sir!"));
                         return;
                     }
-                    FonTalkSequence(npc, () => FonAsk(npc, "I’m counting on you, Dodo!", "Estou contando com você, Dodo!",
-                            (T("Who’s Dodo!?", "Quem é Dodo!?"), () => FonComedyInstructions(npc)),
-                            (T("Watch Vivian dance", "Ver Vivian dançar"), () => WatchVivian(npc))),
-                        new FonStoryLine("Could you help?  We’ve got a problem!", "Pode ajudar? Estamos com um problema!"),
-                        new FonStoryLine("My stand-up partner ran away! So voila!  {name}!  You will be my partner!",
-                            "Meu parceiro de comédia fugiu! Então pronto! {name}! Você vai ser meu parceiro!"));
+                    FonTalkSequence(npc, () => FonAsk(npc, "I’m counting on you, Dodo!",
+                            ("Who’s Dodo!?", () => FonComedyInstructions(npc)),
+                            ("Watch Vivian dance", () => WatchVivian(npc))),
+                        new FonStoryLine("Could you help?  We’ve got a problem!"),
+                        new FonStoryLine("My stand-up partner ran away! So voila!  {name}!  You will be my partner!"));
                 });
         }
 
         private void FonComedyInstructions(NPCController npc)
         {
             FonTalkSequence(npc, () => StartFonComedy(npc),
-                new FonStoryLine("It’s your stage name, of course!\nOkay, lets get going!",
-                    "É seu nome artístico, claro!\nCerto, vamos nessa!"),
-                new FonStoryLine("Dodo, there’s not much time, so I can’t teach you much!\nListen well!",
-                    "Dodo, temos pouco tempo, então não posso ensinar muita coisa!\nEscute bem!"),
-                new FonStoryLine("Okay?\nThere are two ways to respond to my comments, you would either let the comment pass in agreement, or talk back to me!",
-                    "Certo?\nHá duas maneiras de responder ao que eu disser. Você pode concordar ou retrucar!"),
-                new FonStoryLine("On stage, listen to my lines carefully and respond by agreeing, or talking back!",
-                    "No palco, ouça minhas falas com atenção e responda concordando ou retrucando!"),
-                new FonStoryLine("If you talk back when you shouldn’t, make a wrong comment, or take too much time responding, I’ll bonk ya on the head!",
-                    "Se retrucar na hora errada, fizer um comentário errado ou demorar demais para responder, vou dar uma pancada na sua cabeça!"),
-                new FonStoryLine("You’ll probably faint after three of my bonks, which would end our performance right on the spot!",
-                    "Você provavelmente vai desmaiar depois de três pancadas, e aí nosso espetáculo acaba na hora!"),
-                new FonStoryLine("Anyway,\nWe’re on!\nLet’s go!", "Enfim,\né a nossa vez!\nVamos!"));
+                new FonStoryLine("It’s your stage name, of course!\nOkay, lets get going!"),
+                new FonStoryLine("Dodo, there’s not much time, so I can’t teach you much!\nListen well!"),
+                new FonStoryLine("Okay?\nThere are two ways to respond to my comments, you would either let the comment pass in agreement, or talk back to me!"),
+                new FonStoryLine("On stage, listen to my lines carefully and respond by agreeing, or talking back!"),
+                new FonStoryLine("If you talk back when you shouldn’t, make a wrong comment, or take too much time responding, I’ll bonk ya on the head!"),
+                new FonStoryLine("You’ll probably faint after three of my bonks, which would end our performance right on the spot!"),
+                new FonStoryLine("Anyway,\nWe’re on!\nLet’s go!"));
         }
 
         private void StartFonComedy(NPCController npc)
@@ -173,8 +153,8 @@ namespace AzureDreamsReimagined
             if (!dancer || StoryStage("vivian") is 7 or 8)
             {
                 if (host && host.npcId == "theater_fon")
-                    FonTalk(host, "Vivian isn't performing today.", "Vivian não se apresenta hoje.");
-                else StoryTalk(host, "Vivian isn't performing today.", "Vivian não se apresenta hoje.");
+                    FonTalk(host, "Vivian isn't performing today.");
+                else StoryTalk(host, "Vivian isn't performing today.");
                 return;
             }
             int stage = StoryStage("vivian");
@@ -254,7 +234,7 @@ namespace AzureDreamsReimagined
                 for (int i = 0; i < banks.Length; i++)
                 {
                     string id = "comedy_guest_" + i;
-                    SpawnStoryResident("monster_shop_hunter", id, T("Spectator", "Espectador"), default);
+                    SpawnStoryResident("monster_shop_hunter", id, "Spectator", default);
                     var guest = FindStoryActor(id);
                     if (!guest) continue;
                     RetailResidentBanks.ApplyBank(guest.gameObject, banks[i]);
@@ -313,7 +293,7 @@ namespace AzureDreamsReimagined
         private void StartComedyLine()
         {
             var line = ComedyLines[_comedyLine];
-            string text = T(line.En, line.Pt);
+            string text = line.En;
             // Long lines get extra time to be read before the answer window closes.
             SetComedyBeat(ComedyBeat.FonLine, 4f + text.Length * 0.035f, FonName, text);
         }
@@ -328,7 +308,7 @@ namespace AzureDreamsReimagined
                                         (agree ? line.Answer == ComedyAnswer.Agree : line.Answer == ComedyAnswer.TalkBack));
             if (correct)
             {
-                string reply = agree ? T(line.AgreeEn, line.AgreePt) : T(line.TalkEn, line.TalkPt);
+                string reply = agree ? line.AgreeEn : line.TalkEn;
                 if (string.IsNullOrEmpty(agree ? line.AgreeEn : line.TalkEn))
                 {
                     SetComedyBeat(line.Laugh ? ComedyBeat.Laugh : ComedyBeat.Next, line.Laugh ? 1.5f : 0.3f);
@@ -346,13 +326,13 @@ namespace AzureDreamsReimagined
             if (!answered)
             {
                 SetComedyBeat(ComedyBeat.Scold, 2f, FonName, _comedyLine == 0
-                    ? T("Hurry up and say something!\nYou’re name’s Dodo!", "Anda, diga alguma coisa!\nSeu nome é Dodo!")
-                    : T("Say something!", "Diga alguma coisa!"));
+                    ? "Hurry up and say something!\nYou’re name’s Dodo!"
+                    : "Say something!");
                 return;
             }
             string koh = agree
-                ? (_comedyLine == 0 ? T(line.AgreeEn, line.AgreePt) : T("[That’s right!]", "[Isso mesmo!]"))
-                : T("[You gotta be kidding!]", "[Só pode estar brincando!]");
+                ? (_comedyLine == 0 ? line.AgreeEn : "[That’s right!]")
+                : "[You gotta be kidding!]";
             SetComedyBeat(ComedyBeat.KohReply, 1.8f, HeroName, koh);
         }
 
@@ -429,10 +409,10 @@ namespace AzureDreamsReimagined
                     {
                         // 0x8001C129 / 0x8001C1E5: Fon scolds, then bonks.
                         string scold = _comedyLine == 0 && !_comedyAnswerWasTalkBack
-                            ? T("No way!  Your name is Dodo!", "Nada disso! Seu nome é Dodo!")
+                            ? "No way!  Your name is Dodo!"
                             : _comedyAnswerWasTalkBack
-                                ? T("This is not where you talk\nbackkkkk!", "Aqui não é hora de\nretrucaaaaar!")
-                                : T("What are you agreeing for!\nTalk back, why don’t you!?", "Por que está concordando!\nRetruque, ora essa!?");
+                                ? "This is not where you talk\nbackkkkk!"
+                                : "What are you agreeing for!\nTalk back, why don’t you!?";
                         SetComedyBeat(ComedyBeat.Scold, 2f, FonName, scold);
                     }
                     break;
@@ -466,7 +446,7 @@ namespace AzureDreamsReimagined
                     }
                     else if (_comedyLine >= ComedyLines.Length)
                     {
-                        SetComedyBeat(ComedyBeat.Bow, 3f, FonName, T("Thank you very much, we love\nyou!", "Muito obrigado, adoramos\nvocês!"));
+                        SetComedyBeat(ComedyBeat.Bow, 3f, FonName, "Thank you very much, we love\nyou!");
                         PlayTheaterSound("Theater700");
                         StartComedyLaugh();
                         PlayAreaMusic(ComedyExitMusicCue, loop: false);
@@ -556,37 +536,28 @@ namespace AzureDreamsReimagined
             if (_comedyMistakes < 3)
             {
                 FonTalk(fon, "Hey, great show, thanks!\nYou stayed with me right to the end!",
-                    "Ei, foi um ótimo espetáculo, obrigado!\nVocê ficou comigo até o fim!",
                     () => FonAsk(fon, "Your timing in talking back was right on!\nHow did you like the content?",
-                        "Você retrucou na hora certa!\nO que achou das falas?",
-                        (T("They were great lines.", "As falas foram ótimas."), () =>
-                            FonTalk(fon, "Really!?\nGee, thanks, that’s a real compliment!",
-                                "Sério!?\nPuxa, obrigado, isso sim é um elogio!", () => FonComedyThanks(fon))),
-                        (T("They were stale.", "Eram batidas."), () =>
-                            FonTalk(fon, "Tsk.\nI’ve got to study much more.", "Tsc.\nTenho que estudar muito mais.", () => FonComedyThanks(fon))),
-                        (T("Average. No originality.", "Na média. Sem originalidade."), () =>
+                        ("They were great lines.", () =>
+                            FonTalk(fon, "Really!?\nGee, thanks, that’s a real compliment!", () => FonComedyThanks(fon))),
+                        ("They were stale.", () =>
+                            FonTalk(fon, "Tsk.\nI’ve got to study much more.", () => FonComedyThanks(fon))),
+                        ("Average. No originality.", () =>
                             FonTalkSequence(fon, () => FonComedyThanks(fon),
-                                new FonStoryLine("... you speak to me like you’re the pro.\nBut just you see, {name}!",
-                                    "... você fala comigo como se fosse o profissional.\nMas é só esperar para ver, {name}!"),
-                                new FonStoryLine("By the next time you come to my show, I will have studied extensively to become Fon the Superstar Performer!",
-                                    "Da próxima vez que vier ao meu espetáculo, terei estudado muito para me tornar Fon, o artista superestrela!"),
-                                new FonStoryLine("So make sure you catch my next show!  Just sit back and enjoy!",
-                                    "Então não perca meu próximo espetáculo! É só sentar e aproveitar!")))));
+                                new FonStoryLine("... you speak to me like you’re the pro.\nBut just you see, {name}!"),
+                                new FonStoryLine("By the next time you come to my show, I will have studied extensively to become Fon the Superstar Performer!"),
+                                new FonStoryLine("So make sure you catch my next show!  Just sit back and enjoy!")))));
                 return;
             }
 
             FonTalkSequence(fon, null,
-                new FonStoryLine("Oh, I’m sorry!\nPlease forgive me!", "Ah, foi mal!\nPor favor, me perdoe!"),
-                new FonStoryLine("When on stage, I just get carried away, and hold back nothing!",
-                    "Quando estou no palco, eu me empolgo e não me contenho!"),
-                new FonStoryLine("Going on stage without sufficient practice may have been a bit too much to ask for!",
-                    "Talvez tenha sido pedir demais subir ao palco sem ensaiar o suficiente!"),
-                new FonStoryLine("Oh well...\nIf it’s okay with you, you’re welcome to help out again!",
-                    "Bom...\nSe você quiser, pode me ajudar de novo!"));
+                new FonStoryLine("Oh, I’m sorry!\nPlease forgive me!"),
+                new FonStoryLine("When on stage, I just get carried away, and hold back nothing!"),
+                new FonStoryLine("Going on stage without sufficient practice may have been a bit too much to ask for!"),
+                new FonStoryLine("Oh well...\nIf it’s okay with you, you’re welcome to help out again!"));
         }
 
         private void FonComedyThanks(NPCController fon) =>
-            FonTalk(fon, "Thanks a million for today!\nCome again.", "Muitíssimo obrigado por hoje!\nVolte sempre.");
+            FonTalk(fon, "Thanks a million for today!\nCome again.");
 
         private void EndTheaterAct()
         {
@@ -762,7 +733,7 @@ namespace AzureDreamsReimagined
                 var caption = new Rect(width * 0.25f, height - 56f, width * 0.50f, 38f);
                 DrawDialogueFrame(caption);
                 DrawHudText(new Rect(caption.x + 10f, caption.y + 5f, caption.width - 20f, 26f),
-                    T("Vivian's dance", "Dança da Vivian"), _messageStyle);
+                    "Vivian's dance", _messageStyle);
                 if (StoryRoom == BarRoom && Event.current.type == EventType.Repaint)
                 {
                     // The bar scripts select Vivian's dance portrait before the first movement.
@@ -782,8 +753,8 @@ namespace AzureDreamsReimagined
             if (_theaterAct == TheaterAct.Results && !closing)
             {
                 speaker = FonName;
-                text = _comedyMistakes < 3 ? T("Thank you very much, we love you!", "Muito obrigado, adoramos vocês!")
-                    : T("Three bonks! The show is over.", "Três pancadas! Fim do espetáculo.");
+                text = _comedyMistakes < 3 ? "Thank you very much, we love you!"
+                    : "Three bonks! The show is over.";
             }
             var box = new Rect(width * 0.13f, height - 156f, width * 0.74f, 140f);
             if (!string.IsNullOrEmpty(text))
@@ -799,17 +770,17 @@ namespace AzureDreamsReimagined
             else if (_comedySilentReaction && AssetMode.IsReimagined)
                 DrawDialoguePortrait(ComedyKohPortrait(2), box, rightAligned: true);
             DrawHudText(new Rect(width - 190f, 12f, 178f, 22f),
-                T($"Bonks: {_comedyMistakes}/3", $"Pancadas: {_comedyMistakes}/3"), _bodyStyle);
+                $"Bonks: {_comedyMistakes}/3", _bodyStyle);
             if (_theaterAnswerReady && _comedyBeat == ComedyBeat.FonLine)
             {
                 float timeLeft = Mathf.Clamp01(1f - (Time.unscaledTime - _comedyBeatStarted) / _comedyBeatLength);
                 DrawHudFill(new Rect(box.x + 12f, box.yMax - 68f, (box.width - 24f) * timeLeft, 3f),
                     new Color(0.9f, 0.67f, 0.25f));
                 float button = (box.width - 32f) * 0.5f;
-                if (CrispButton(new Rect(box.x + 12f, box.yMax - 60f, button, 25f), "× " + WithInteractHint("Agree", "Concordar")))
+                if (CrispButton(new Rect(box.x + 12f, box.yMax - 60f, button, 25f), "× " + WithInteractHint("Agree")))
                     AnswerComedyLine(true, true);
                 if (CrispButton(new Rect(box.xMax - button - 12f, box.yMax - 60f, button, 25f),
-                    "○ " + T("Talk back", "Retrucar") + $" [{_cancel?.GetBindingDisplayString() ?? "Esc"}]"))
+                    "○ " + "Talk back" + $" [{_cancel?.GetBindingDisplayString() ?? "Esc"}]"))
                     AnswerComedyLine(true, false);
             }
             if (_theaterAct == TheaterAct.Results && !closing) DrawContinuePrompt(box, FinishComedyDialogue);

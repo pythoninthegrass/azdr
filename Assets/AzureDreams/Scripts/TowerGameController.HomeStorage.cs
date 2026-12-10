@@ -63,7 +63,7 @@ namespace AzureDreamsReimagined
         private IReadOnlyList<DungeonItemEntry> StorageRows(bool depot) => depot ? _storageDepotRows : _storageBagRows;
         private int StorageCount(bool depot) => StorageRows(depot).Count + StorageSide(depot).GetCount(_potionItem);
         private string StorageItemName(DungeonItemEntry item) =>
-            item == null ? T("Medicinal Herb", "Erva Medicinal") : InventoryItemName(item);
+            item == null ? "Medicinal Herb" : InventoryItemName(item);
 
         private bool HandleHomeStorageInput()
         {
@@ -100,13 +100,13 @@ namespace AzureDreamsReimagined
             if (_storageRow >= StorageCount(withdrawing)) return;
             if (withdrawing && _townInventory.TotalItems + FamiliarInventoryCount >= Inventory.SlotCapacity)
             {
-                _storageFeedback = T("Your bag is full.", "Sua sacola está cheia.");
+                _storageFeedback = "Your bag is full.";
                 return;
             }
 
             if (!withdrawing && _townStorage.TotalItems >= HomeStorageCapacity)
             {
-                _storageFeedback = T("The item storage is full.", "O depósito de itens está cheio.");
+                _storageFeedback = "The item storage is full.";
                 return;
             }
 
@@ -123,7 +123,7 @@ namespace AzureDreamsReimagined
             {
                 if (item.Kind == ItemSystem.Kind.Familiar)
                 {
-                    _storageFeedback = T("Familiars stay in the monster hut.", "Os familiares ficam no alojamento de monstros.");
+                    _storageFeedback = "Familiars stay in the monster hut.";
                     return;
                 }
                 if (!source.ConsumeDungeonItem(_storageRow, item.Kind)) return;
@@ -131,7 +131,7 @@ namespace AzureDreamsReimagined
             }
 
             string name = StorageItemName(item);
-            _storageFeedback = withdrawing ? T($"Took {name}.", $"Retirou {name}.") : T($"Stored {name}.", $"Guardou {name}.");
+            _storageFeedback = withdrawing ? $"Took {name}." : $"Stored {name}.";
             RefreshHomeStorageRows();
             _storageRow = Mathf.Clamp(_storageRow, 0, Mathf.Max(0, StorageCount(withdrawing) - 1));
             PersistTownProgress();
@@ -149,7 +149,7 @@ namespace AzureDreamsReimagined
             OpenGiveRecipientPicker(item,actor=>GiveItemToRecipient(source,index,item,actor,
                 ()=>source.ConsumeDungeonItem(index,item.Kind),()=>
                 {
-                    _storageFeedback=T("Item given to familiar.","Item entregue ao familiar.");
+                    _storageFeedback="Item given to familiar.";
                     RefreshHomeStorageRows();
                     _storageRow=Mathf.Clamp(_storageRow,0,Mathf.Max(0,StorageCount(withdrawing)-1));
                 }));
@@ -160,17 +160,17 @@ namespace AzureDreamsReimagined
             var panel = new Rect(width * 0.5f - 280f, height * 0.5f - 161f, 560f, 322f);
             DrawDialogueFrame(panel);
             DrawHudText(new Rect(panel.x + 13f, panel.y + 8f, 370f, 24f),
-                T("Koh's item storage", "Depósito de itens do Koh"), _bodyStyle);
+                "Koh's item storage", _bodyStyle);
             DrawStorageColumn(false, panel.x + 13f, panel.y + 42f);
             DrawStorageColumn(true, panel.x + 284f, panel.y + 42f);
-            string action = _storageSelectDepot ? WithInteractHint("Take", "Retirar") : WithInteractHint("Store", "Guardar");
+            string action = _storageSelectDepot ? WithInteractHint("Take") : WithInteractHint("Store");
             DrawHudText(new Rect(panel.x + 13f, panel.y + 249f, 534f, 30f), _storageFeedback ??
-                T("Select an item to move it between the bag and storage.", "Selecione um item para mover entre a sacola e o depósito."), _messageStyle);
+                "Select an item to move it between the bag and storage.", _messageStyle);
             bool previousEnabled = GUI.enabled;
             GUI.enabled = previousEnabled && StorageCount(_storageSelectDepot) > 0;
             if (CrispButton(new Rect(panel.x + 13f, panel.y + 282f, 262f, 26f), action)) TransferHomeStorageItem();
             GUI.enabled = previousEnabled;
-            if (CrispButton(new Rect(panel.x + 284f, panel.y + 282f, 262f, 26f), T("Back", "Voltar"))) CloseHomeStorage();
+            if (CrispButton(new Rect(panel.x + 284f, panel.y + 282f, 262f, 26f), "Back")) CloseHomeStorage();
         }
 
         private void DrawStorageColumn(bool depot, float x, float y)
@@ -180,11 +180,11 @@ namespace AzureDreamsReimagined
             int page = active ? _storageRow / StorageRowsPerPage : 0;
             int first = page * StorageRowsPerPage;
             var items = StorageRows(depot);
-            string title = depot ? T("Storage", "Depósito") : T("Bag", "Sacola");
+            string title = depot ? "Storage" : "Bag";
             string tally = depot ? $"{_townStorage.TotalItems}/{HomeStorageCapacity}" : $"{_townInventory.TotalItems + FamiliarInventoryCount}/{Inventory.SlotCapacity}";
             if (CrispButton(new Rect(x, y, 262f, 23f), $"{(active ? "› " : "")}{title} · {tally}")) SelectStorageSide(depot);
             if (count == 0)
-                DrawHudText(new Rect(x + 8f, y + 28f, 245f, 23f), T("Empty", "Vazio"), _messageStyle);
+                DrawHudText(new Rect(x + 8f, y + 28f, 245f, 23f), "Empty", _messageStyle);
             for (int i = first; i < Mathf.Min(count, first + StorageRowsPerPage); i++)
             {
                 var item = i < items.Count ? items[i] : null;
@@ -204,14 +204,14 @@ namespace AzureDreamsReimagined
                 DrawHudText(row, name, item == null ? _messageStyle : InventoryNameStyle(item));
                 if (item != null && IsGiveableToFamiliar(item) && active && _storageRow == i)
                 {
-                    if (CrispButton(new Rect(row.xMax - 52f, row.y + 2f, 50f, 17f), T("Give", "Dar")))
+                    if (CrispButton(new Rect(row.xMax - 52f, row.y + 2f, 50f, 17f), "Give"))
                         GiveHomeStorageItem();
                 }
                 }
-            if (first > 0 && CrispButton(new Rect(x, y + 183f, 126f, 22f), T("Previous", "Anterior")))
+            if (first > 0 && CrispButton(new Rect(x, y + 183f, 126f, 22f), "Previous"))
                 _storageRow = first - StorageRowsPerPage;
             if (first + StorageRowsPerPage < count &&
-                CrispButton(new Rect(x + 132f, y + 183f, 130f, 22f), T("Next", "Próxima")))
+                CrispButton(new Rect(x + 132f, y + 183f, 130f, 22f), "Next"))
             {
                 SelectStorageSide(depot);
                 _storageRow = first + StorageRowsPerPage;

@@ -57,8 +57,7 @@ namespace AzureDreamsReimagined
                 }
                 string name = TowerCombatName(target);
                 string source = TowerCombatName(attacker);
-                report = JoinTowerMessages(report, T($"{name} evaded {source}'s attack!",
-                    $"{name} se esquivou do ataque de {source}!"));
+                report = JoinTowerMessages(report, $"{name} evaded {source}'s attack!");
             }
             _turnEvasions.Clear();
             return report;
@@ -68,7 +67,7 @@ namespace AzureDreamsReimagined
         {
             PlayRetailSound(RetailSfx.Critical);
             _criticalFlashStarted = Time.unscaledTime;
-            return T("Critical hit!", "Golpe crítico!");
+            return "Critical hit!";
         }
 
         private GameObject TowerViewOf(CoreActor actor)

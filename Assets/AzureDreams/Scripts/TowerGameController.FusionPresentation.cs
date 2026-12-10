@@ -146,7 +146,7 @@ namespace AzureDreamsReimagined
                 for (int tick = 0; tick < 8; tick++) { if (!Alive()) yield break; yield return _fusionTickWait; }
 
                 // State 8.
-                _message = T($"{redName} was fused with {blueName}.", $"{redName} foi fundido com {blueName}.");
+                _message = $"{redName} was fused with {blueName}.";
                 StartCoroutine(FusionSpiral(redTarget, fx));
                 StartCoroutine(FusionSpiral(blueTarget, fx));
                 var frontLight = SpawnFusionGlow(front + Vector3.up * 0.45f, 1.1f, FusionLightColor, fx);
@@ -179,7 +179,7 @@ namespace AzureDreamsReimagined
                 PresentFusionFacing(winnerView, toCamera, false);
                 string talents = DescribeTalents(winnerRecord);
                 bool hasTalents = winnerRecord.StatusFlags != 0;
-                _message = T($"{winnerName} absorbed {loserName}.", $"{winnerName} absorveu {loserName}.") +
+                _message = $"{winnerName} absorbed {loserName}." +
                     (hasTalents ? "\n" + talents : string.Empty);
                 _fusionWindows.Clear();
                 _fusionWindows.Add(new FusionStatusWindow { Name = winnerName, Actor = winnerRecord });
@@ -244,7 +244,7 @@ namespace AzureDreamsReimagined
                 DrawFusionStatusWindow(panel, window);
                 if (_fusionTalents != null)
                     DrawHudText(new Rect(panel.x + 10f, panel.y + windowHeight - 4f, panel.width - 20f, 44f),
-                        T("Talents: ", "Talentos: ") + _fusionTalents, _messageStyle);
+                        "Talents: " + _fusionTalents, _messageStyle);
                 return;
             }
             DrawFusionStatusWindow(new Rect(16f, 16f, windowWidth, windowHeight), _fusionWindows[0]);

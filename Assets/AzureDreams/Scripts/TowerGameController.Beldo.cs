@@ -35,11 +35,11 @@ namespace AzureDreamsReimagined
         private int _beldoGeneration;
         private Coroutine _beldoRoutine;
         // Current message window: no speaker means no window; empty text is a window that only waits.
-        private string _beldoSpeaker, _beldoEnglish, _beldoPortuguese, _beldoPortrait;
+        private string _beldoSpeaker, _beldoEnglish, _beldoPortrait;
         private float _beldoPageStarted, _beldoVoiceEnds;
         private bool _beldoAwaiting, _beldoPressed, _beldoChoosing;
         private int _beldoChoice;
-        private (string En, string Pt) _beldoFirstChoice, _beldoSecondChoice;
+        private string _beldoFirstChoice, _beldoSecondChoice;
         private AudioSource _beldoVoice;
         private Texture2D _beldoPicture, _beldoLeavingPicture;
         private float _beldoLeavingStarted;
@@ -199,24 +199,23 @@ namespace AzureDreamsReimagined
         // ------------------------------------------------------------------ script steps
         // Every step carries the generation of its scene, so a floor change or reload ends it silently.
 
-        private void BeldoWindow(string speaker, string portrait, string english, string portuguese)
+        private void BeldoWindow(string speaker, string portrait, string english)
         {
             _beldoSpeaker = speaker;
             _beldoPortrait = portrait;
             _beldoEnglish = english;
-            _beldoPortuguese = portuguese;
             _beldoPageStarted = Time.unscaledTime;
             _dialogueTextScroll = Vector2.zero;
         }
 
-        private void BeldoClearText() => _beldoEnglish = _beldoPortuguese = string.Empty;
+        private void BeldoClearText() => _beldoEnglish = string.Empty;
 
         private void BeldoCloseWindow() => _beldoSpeaker = null;
 
-        private IEnumerator BeldoSay(int generation, string speaker, string portrait, string english, string portuguese)
+        private IEnumerator BeldoSay(int generation, string speaker, string portrait, string english)
         {
             if (generation != _beldoGeneration) yield break;
-            BeldoWindow(speaker, portrait, english, portuguese);
+            BeldoWindow(speaker, portrait, english);
             yield return BeldoButton(generation);
         }
 
@@ -431,10 +430,8 @@ namespace AzureDreamsReimagined
             _towerRun.Victory();
             ReturnToTown(true);
             _message = sentHome
-                ? T("Beldo was defeated. Rewards that did not fit are in your item storage.",
-                    "Beldo foi derrotado. As recompensas que não couberam estão no depósito da casa.")
-                : T("Beldo was defeated. You obtained Seraphim and the Ultimate Egg.",
-                    "Beldo foi derrotado. Você recebeu a Seraphim e o Ovo Supremo.");
+                ? "Beldo was defeated. Rewards that did not fit are in your item storage."
+                : "Beldo was defeated. You obtained Seraphim and the Ultimate Egg.";
         }
 
         // ------------------------------------------------------------------ drawing
@@ -465,7 +462,7 @@ namespace AzureDreamsReimagined
             if (_beldoChoosing)
             {
                 int picked = DrawDialogueChoices(content, _beldoChoice,
-                    T(_beldoFirstChoice.En, _beldoFirstChoice.Pt), T(_beldoSecondChoice.En, _beldoSecondChoice.Pt));
+                    _beldoFirstChoice, _beldoSecondChoice);
                 if (picked >= 0)
                 {
                     _beldoChoice = picked;
@@ -473,7 +470,7 @@ namespace AzureDreamsReimagined
                 }
                 return;
             }
-            string line = ResolveHeroName(T(_beldoEnglish, _beldoPortuguese));
+            string line = ResolveHeroName(_beldoEnglish);
             DrawDialogueText(content, line, line);
             DrawContinuePrompt(panel, PressBeldoButton, _beldoAwaiting && Time.unscaledTime >= _beldoVoiceEnds);
         }

@@ -213,7 +213,7 @@ namespace AzureDreamsReimagined
                 (_area == Area.Tower && KohIsAsleep)) return;
             if (_area == Area.Tower && command != ItemCommand.Rename && IsFamiliarLost(reserve?.Actor ?? _familiarActor))
             {
-                _message = T("Your familiar is too far away.", "Seu familiar está muito distante.");
+                _message = "Your familiar is too far away.";
                 _itemCommandIndex = -1;
                 return;
             }
@@ -221,7 +221,7 @@ namespace AzureDreamsReimagined
             if (_area == Area.Tower && command is ItemCommand.Select or ItemCommand.Deselect or ItemCommand.Return &&
                 IsAbsorbedKewne(reserve?.Actor ?? _familiarActor))
             {
-                _message = T("Kewne is part of Beldo now and does not answer.", "Kewne agora faz parte do Beldo e não responde.");
+                _message = "Kewne is part of Beldo now and does not answer.";
                 _itemCommandIndex = -1;
                 return;
             }
@@ -235,7 +235,7 @@ namespace AzureDreamsReimagined
                         if (reserve == null) return;
                         if (reserve.Defeated || reserve.Actor.Hp == 0)
                         {
-                            _message = T("Your familiar cannot fight.", "Seu familiar não pode lutar.");
+                            _message = "Your familiar cannot fight.";
                             return;
                         }
                         _familiarReplacement = reserve;
@@ -246,7 +246,7 @@ namespace AzureDreamsReimagined
                     if (reserve != null && !useBlueCollar && !CanRemoveFamiliarEquipment()) return;
                     if (reserve?.Defeated ?? _familiarDefeated)
                     {
-                        _message = T("Your familiar cannot fight.", "Seu familiar não pode lutar.");
+                        _message = "Your familiar cannot fight.";
                         _inventoryOpen = false;
                         return;
                     }
@@ -268,7 +268,7 @@ namespace AzureDreamsReimagined
                             summonCell: _playerCell + direction);
                     else
                     {
-                        _message = T("There is no room to summon your familiar.", "Não há espaço para invocar seu familiar.");
+                        _message = "There is no room to summon your familiar.";
                         _inventoryOpen = false;
                     }
                     break;
@@ -299,7 +299,7 @@ namespace AzureDreamsReimagined
 
             _inventoryOpen = false;
             _itemCommandIndex = -1;
-            _message = T($"{name} is too far away", $"{name} está muito distante");
+            _message = $"{name} is too far away";
             return false;
         }
 
@@ -342,7 +342,7 @@ namespace AzureDreamsReimagined
             var cell = blue ? _blueCollarAlly.Cell : _familiarCell;
             if (TileDistance(_playerCell, cell) > AwarenessLossDistance || IsFamiliarLost(actor))
             {
-                _familiarReplacementNotice = T("Your familiar is too far away.", "Seu familiar está muito distante.");
+                _familiarReplacementNotice = "Your familiar is too far away.";
                 return;
             }
             if (!CanRemoveFamiliarEquipment(blue ? BlueFamiliarEquipped : FamiliarEquipped))
@@ -357,7 +357,7 @@ namespace AzureDreamsReimagined
                 CanSummonFamiliarAt(-_towerFacing, actor) ? -_towerFacing : -left;
             if (!CanSummonFamiliarAt(direction, actor))
             {
-                _familiarReplacementNotice = T("There is no room to summon your familiar.", "Não há espaço para invocar seu familiar.");
+                _familiarReplacementNotice = "There is no room to summon your familiar.";
                 return;
             }
             if (ScheduleInventoryAction(() => _finishFamiliarAction = () =>
@@ -393,12 +393,12 @@ namespace AzureDreamsReimagined
             var panel = new Rect((width - panelWidth) * .5f, (height - panelHeight) * .5f, panelWidth, panelHeight);
             DrawDialogueFrame(panel);
             DrawInventoryFittedText(new Rect(panel.x + 12f, panel.y + 8f, panel.width - 24f, 28f),
-                T("Choose a familiar to replace", "Escolha um familiar para substituir"), _bodyStyle);
+                "Choose a familiar to replace", _bodyStyle);
             for (int i = 0; i < count; i++)
             {
                 bool blue = ReplacementUsesBlueCollar(i);
-                string label = blue ? T($"Blue collar: {_blueCollarFamiliar.Name}", $"Colar azul: {_blueCollarFamiliar.Name}") :
-                    T($"Red collar: {FamiliarDisplayName}", $"Colar vermelho: {FamiliarDisplayName}");
+                string label = blue ? $"Blue collar: {_blueCollarFamiliar.Name}" :
+                    $"Red collar: {FamiliarDisplayName}";
                 if (DrawInventoryFittedButton(new Rect(panel.x + 12f, panel.y + 42f + i * 36f, panel.width - 24f, 32f),
                     label, i == _familiarReplacementRow))
                 {
@@ -408,8 +408,8 @@ namespace AzureDreamsReimagined
                 }
             }
             DrawInventoryFittedText(new Rect(panel.x + 12f, panel.yMax - 88f, panel.width - 24f, 42f),
-                _familiarReplacementNotice ?? T($"Summon: {_familiarReplacement.Name}", $"Invocar: {_familiarReplacement.Name}"), _bodyStyle);
-            if (DrawInventoryFittedButton(new Rect(panel.x + 12f, panel.yMax - 38f, panel.width - 24f, 28f), T("Cancel", "Cancelar")))
+                _familiarReplacementNotice ?? $"Summon: {_familiarReplacement.Name}", _bodyStyle);
+            if (DrawInventoryFittedButton(new Rect(panel.x + 12f, panel.yMax - 38f, panel.width - 24f, 28f), "Cancel"))
             {
                 _familiarReplacement = null;
                 PlayRetailSound(RetailSfx.Cancel);
@@ -420,7 +420,7 @@ namespace AzureDreamsReimagined
         {
             if (!CanSummonFamiliarAt(direction))
             {
-                _message = T("There is no room to summon your familiar.", "Não há espaço para invocar seu familiar.");
+                _message = "There is no room to summon your familiar.";
                 return;
             }
             _familiarInBag = false;
@@ -459,7 +459,7 @@ namespace AzureDreamsReimagined
         {
             if (_area == Area.Tower && IsFamiliarLost(reserve?.Actor ?? _familiarActor))
             {
-                _message = T("Your familiar is too far away.", "Seu familiar está muito distante.");
+                _message = "Your familiar is too far away.";
                 return;
             }
             if ((reserve != null && reserve == _blueCollarFamiliar) || reserve?.Temporary == true || (reserve == null && (!_familiarDefinition || _parkedFamiliarActor != null))) return;
@@ -468,7 +468,7 @@ namespace AzureDreamsReimagined
             int slot = roster.FindIndex(entry => entry == EmptyHutSlot);
             if (slot < 0 || slot >= HutPads.Length)
             {
-                _message = T("The monster hut is full.", "O alojamento de monstros está cheio.");
+                _message = "The monster hut is full.";
                 _inventoryOpen = false;
                 return;
             }
@@ -496,7 +496,7 @@ namespace AzureDreamsReimagined
             }
             RefreshInventoryCommands();
             _inventoryOpen = false;
-            _message = T("The familiar returned to the monster hut.", "O familiar voltou ao alojamento.");
+            _message = "The familiar returned to the monster hut.";
         }
 
         private bool CanRemoveFamiliarEquipment(byte wearer = FamiliarEquipped)
@@ -600,13 +600,13 @@ namespace AzureDreamsReimagined
             var panel = new Rect(width * 0.5f - 140f, height * 0.5f - 56f, 280f, 112f);
             DrawDialogueFrame(panel);
             CrispLabel(new Rect(panel.x + 12f, panel.y + 10f, 256f, 25f), rename
-                ? T("Name your familiar", "Nome do familiar")
-                : T("Return the familiar to the hut?", "Enviar o familiar ao alojamento?"));
+                ? "Name your familiar"
+                : "Return the familiar to the hut?");
             if (rename)
                 _familiarNameDraft = GUI.TextField(new Rect(panel.x + 12f, panel.y + 38f, 256f, 24f), _familiarNameDraft, 24);
-            if (CrispButton(new Rect(panel.x + 12f, panel.yMax - 36f, 122f, 24f), T("Confirm", "Confirmar")))
+            if (CrispButton(new Rect(panel.x + 12f, panel.yMax - 36f, 122f, 24f), "Confirm"))
                 ConfirmFamiliarInventoryPrompt();
-            if (CrispButton(new Rect(panel.xMax - 134f, panel.yMax - 36f, 122f, 24f), T("Cancel", "Cancelar")))
+            if (CrispButton(new Rect(panel.xMax - 134f, panel.yMax - 36f, 122f, 24f), "Cancel"))
                 _familiarPrompt = null;
         }
     }

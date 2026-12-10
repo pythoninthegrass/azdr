@@ -43,7 +43,7 @@ namespace AzureDreamsReimagined
             if (!_interiorMenu) return;
             GetInteriorCatalog();
             BeginHudPanelMenu("interiors", new Rect(100, 60, 440, 350));
-            HudMenuLabel(T("Interior preview travel (F2) - exterior door locations pending", "Visitar interiores (F2)"), wrap: true);
+            HudMenuLabel("Interior preview travel (F2) - exterior door locations pending", wrap: true);
             string selectedPath = null;
             for (int index = 0; index < SceneManager.sceneCountInBuildSettings; index++)
             {
@@ -70,7 +70,7 @@ namespace AzureDreamsReimagined
             if (id == PoolClosedRoom && PoolRestored) id = PoolOpenRoom;
             string path = "Assets/AzureDreams/Scenes/Interiors/" + id + ".unity";
             if (!Application.CanStreamedLevelBeLoaded(path))
-            { _message = T("Interior scene is not in the build: " + id, $"O interior {id} nao esta disponivel nesta versao."); yield break; }
+            { _message = ("Interior scene is not in the build: " + id); yield break; }
             // Decided before the screen state is reset below: a scene that is already black keeps its timing.
             bool doorFade = !returnedFromTower.HasValue && id != RaceCourse && UsesDoorFade();
             _changingInterior = true;
@@ -111,7 +111,7 @@ namespace AzureDreamsReimagined
                 if (returnedFromTower.HasValue) _cameraZoom = 1f;
                 AdoptInterior(room);
             }
-            else { _message = T("Interior metadata missing.", "Dados do interior ausentes."); yield return SceneManager.UnloadSceneAsync(loaded); }
+            else { _message = "Interior metadata missing."; yield return SceneManager.UnloadSceneAsync(loaded); }
             if (room && previous.IsValid() && previous != loaded) yield return SceneManager.UnloadSceneAsync(previous);
             if (room && returnedFromTower.HasValue && HouseIndex >= 0)
                 yield return PlayWakeUp(returnedFromTower.Value, returnMessage);
@@ -319,7 +319,7 @@ namespace AzureDreamsReimagined
                 if (seated && npc.TryGetComponent<TownHumanoidView>(out var humanoid))
                     humanoid.SetSeated(0.5f);
                 if (placedId is "bar_hunter_1" or "bar_hunter_2" or "bar_hunter_3")
-                    npc.GetComponent<CharacterStats>().displayName = T("Hunter", "Caçador");
+                    npc.GetComponent<CharacterStats>().displayName = "Hunter";
                 if (npc.npcId == "hush") MatchHushVisualToKoh(npc);
                 npc.ConfigureConversation(_townFlow.State);
                 if (!instance.TryGetComponent<TownDialogueProgress>(out var progress))

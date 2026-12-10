@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Globalization;
 using AzureDreams.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -60,7 +59,7 @@ namespace AzureDreamsReimagined
             var species = GetEggCatalog()?.species;
             if (species != null)
                 foreach (var entry in species)
-                    items.Add((MonsterEgg.Kind, (byte)entry.id, english ? $"{entry.name} Egg" : T($"{entry.name} Egg", $"Ovo de {entry.name}")));
+                    items.Add((MonsterEgg.Kind, (byte)entry.id, english ? $"{entry.name} Egg" : $"{entry.name} Egg"));
             return items;
         }
 
@@ -92,8 +91,8 @@ namespace AzureDreamsReimagined
             float listHeight = DebugMonsterListHeight;
             var panel = new Rect((width - 424f) * .5f, (height - listHeight - 128f) * .5f, 424f, listHeight + 128f);
             DrawHudPanel(panel);
-            CrispLabel(new Rect(panel.x + 12f, panel.y + 6f, 310f, 24f), T("Spawn monster [Num 4]", "Gerar monstro [Num 4]"));
-            if (CrispButton(new Rect(panel.xMax - 90f, panel.y + 6f, 78f, 24f), T("Close", "Fechar")))
+            CrispLabel(new Rect(panel.x + 12f, panel.y + 6f, 310f, 24f), "Spawn monster [Num 4]");
+            if (CrispButton(new Rect(panel.xMax - 90f, panel.y + 6f, 78f, 24f), "Close"))
                 _debugMonsterPickerOpen = false;
             var viewport = new Rect(panel.x + 12f, panel.y + 34f, panel.width - 24f, listHeight);
             BeginHudForm(viewport, _debugMonsterScroll.y, _debugMonsters.Count * DebugItemRowHeight);
@@ -106,7 +105,7 @@ namespace AzureDreamsReimagined
             }
             _debugMonsterScroll.y = EndHudForm(out _, DebugItemRowHeight);
             float y = viewport.yMax + 6f;
-            CrispLabel(new Rect(panel.x + 12f, y, 140f, 26f), T("Level (1–99):", "Nível (1–99):"));
+            CrispLabel(new Rect(panel.x + 12f, y, 140f, 26f), "Level (1–99):");
             string draft = GUI.TextField(new Rect(panel.x + 154f, y, 60f, 26f), _debugMonsterLevel, 2);
             // Reject non-digits while allowing an empty field during editing.
             if (draft != _debugMonsterLevel && (draft.Length == 0 ||
@@ -115,9 +114,9 @@ namespace AzureDreamsReimagined
                 _debugMonsterLevel = draft;
                 _debugMonsterFeedback = null;
             }
-            if (CrispButton(new Rect(panel.x + 226f, y, 186f, 26f), T("Spawn / Enter", "Gerar / Enter"))) SpawnDebugMonster();
+            if (CrispButton(new Rect(panel.x + 226f, y, 186f, 26f), "Spawn / Enter")) SpawnDebugMonster();
             CrispLabel(new Rect(panel.x + 12f, y + 30f, panel.width - 24f, 48f), _debugMonsterFeedback ??
-                T("Choose a monster and type its level.", "Escolha o monstro e digite o nível."));
+                "Choose a monster and type its level.");
         }
 
         private bool DebugMonsterCellOpen(Vector2Int cell) => InsideMap(cell) && !_walls.Contains(cell) &&
@@ -164,12 +163,12 @@ namespace AzureDreamsReimagined
             if (_area != Area.Tower || !_player || (uint)_debugMonsterSelection >= (uint)_debugMonsters.Count) return;
             if (!int.TryParse(_debugMonsterLevel, out int level) || level < 1 || level > MaximumActorLevel)
             {
-                _debugMonsterFeedback = T("Enter a level from 1 to 99.", "Digite um nível de 1 a 99.");
+                _debugMonsterFeedback = "Enter a level from 1 to 99.";
                 return;
             }
             if (!TryFindDebugMonsterCell(out var cell))
             {
-                _debugMonsterFeedback = T("No reachable empty tile is available.", "Não há um espaço vazio acessível disponível.");
+                _debugMonsterFeedback = "No reachable empty tile is available.";
                 return;
             }
             SpawnManagedCreature(cell, _debugMonsters[_debugMonsterSelection].species, levelOverride: level, allowSpawnSleep: false);
@@ -217,8 +216,8 @@ namespace AzureDreamsReimagined
             var panel = new Rect((width - panelWidth) * .5f, (height - listHeight - 72f) * .5f, panelWidth, listHeight + 72f);
             DrawHudPanel(panel);
             CrispLabel(new Rect(panel.x + 12f, panel.y + 6f, panel.width - 106f, 24f),
-                T("Spawn inactive trap [Num 2]", "Gerar armadilha desativada [Num 2]"));
-            if (CrispButton(new Rect(panel.xMax - 90f, panel.y + 6f, 78f, 24f), T("Close", "Fechar")))
+                "Spawn inactive trap [Num 2]");
+            if (CrispButton(new Rect(panel.xMax - 90f, panel.y + 6f, 78f, 24f), "Close"))
                 _debugTrapPickerOpen = false;
             var viewport = new Rect(panel.x + 12f, panel.y + 34f, panel.width - 24f, listHeight);
             // Own row list instead of GUI.BeginScrollView, so the labels stay crisp (HudForm.cs).
@@ -232,8 +231,8 @@ namespace AzureDreamsReimagined
             }
             _debugTrapScroll.y = EndHudForm(out _, DebugItemRowHeight);
             CrispLabel(new Rect(panel.x + 12f, viewport.yMax + 4f, panel.width - 24f, 26f),
-                _debugTrapPlacementFailed ? T("Cannot place a trap here.", "Não é possível colocar uma armadilha aqui.") :
-                T("Click a trap or use the arrows and Enter.", "Clique em uma armadilha ou use as setas e Enter."));
+                _debugTrapPlacementFailed ? "Cannot place a trap here." :
+                "Click a trap or use the arrows and Enter.");
             if (clicked >= 0) SpawnDebugTrap(clicked);
         }
 
@@ -279,10 +278,9 @@ namespace AzureDreamsReimagined
                 return false;
             }
 
-            var compare = CultureInfo.GetCultureInfo(GameLanguage.Portuguese ? "pt-BR" : "en").CompareInfo;
             _debugItems.Sort((a, b) =>
             {
-                int byName = compare.Compare(a.label, b.label, CompareOptions.IgnoreCase);
+                int byName = InventoryNameOrder.Compare(a.label, b.label);
                 return byName != 0 ? byName : (a.kind * 256 + a.id).CompareTo(b.kind * 256 + b.id);
             });
             _debugItemScroll = Vector2.zero;
@@ -329,8 +327,8 @@ namespace AzureDreamsReimagined
             var panel = new Rect((width - panelWidth) * 0.5f, (height - panelHeight) * 0.5f, panelWidth, panelHeight);
             DrawHudPanel(panel);
             CrispLabel(new Rect(panel.x + 12f, panel.y + 6f, panel.width - 106f, 24f),
-                T("Spawn item [Numpad 0]", "Gerar item [Num 0]"));
-            if (CrispButton(new Rect(panel.xMax - 90f, panel.y + 6f, 78f, 24f), T("Close", "Fechar")))
+                "Spawn item [Numpad 0]");
+            if (CrispButton(new Rect(panel.xMax - 90f, panel.y + 6f, 78f, 24f), "Close"))
                 _debugItemPickerOpen = false;
             var viewport = new Rect(panel.x + 12f, panel.y + 34f, panel.width - 24f, listHeight);
             // Own row list instead of GUI.BeginScrollView, so the labels stay crisp (HudForm.cs).
@@ -353,8 +351,8 @@ namespace AzureDreamsReimagined
 
             CrispLabel(new Rect(panel.x + 12f, viewport.yMax + 4f, panel.width - 24f, 26f),
                 _debugItemPlacementFailed
-                    ? T("No reachable free tile is available for this item.", "Não há um piso livre acessível para este item.")
-                    : T("Click an item or use the arrow keys and Enter.", "Clique em um item ou use as setas e Enter."));
+                    ? "No reachable free tile is available for this item."
+                    : "Click an item or use the arrow keys and Enter.");
             if (clicked >= 0) SpawnDebugItem(clicked);
         }
 

@@ -150,11 +150,11 @@ namespace AzureDreamsReimagined
         private string DescribeTalents(ActorRecord actor)
         {
             var talents = GetProgression()?.talents;
-            if (talents == null || actor.StatusFlags == 0) return T("None", "Nenhum");
+            if (talents == null || actor.StatusFlags == 0) return "None";
             var names = new System.Collections.Generic.List<string>();
             foreach (var talent in talents)
                 if (HasTalent(actor, talent.talentId)) names.Add(talent.name);
-            return names.Count == 0 ? T("None", "Nenhum") : string.Join(", ", names);
+            return names.Count == 0 ? "None" : string.Join(", ", names);
         }
 
         private static int ClampActorLevel(int level) =>
@@ -354,8 +354,7 @@ namespace AzureDreamsReimagined
                     ConfigureLocomotion(_blueCollarAlly.View);
                 }
             }
-            _message = JoinTowerMessages(_message, T($"{previous} evolved into {definition.DisplayName}!",
-                $"{previous} evoluiu para {definition.DisplayName}!"));
+            _message = JoinTowerMessages(_message, $"{previous} evolved into {definition.DisplayName}!");
         }
 
         private GameObject ReplaceEvolvedFamiliarView(GameObject previous, Vector2Int cell, ActorRecord actor, string name)
@@ -435,7 +434,7 @@ namespace AzureDreamsReimagined
             int index = CreatureIndexOf(finisher);
             int reward = TryGetLevelStats(defeated.Species, defeated.Level, out var stats) ? stats.expGiven : 0;
             if (index < 0 || _creatures[index].Health <= 0 || reward <= 0)
-                return T($"{defeatedName} was defeated.", $"{defeatedName} foi derrotado.");
+                return $"{defeatedName} was defeated.";
             var monster = _creatures[index];
             string killer = TowerCombatName(finisher);
             finisher.Experience = Math.Max(finisher.Experience,
@@ -445,8 +444,7 @@ namespace AzureDreamsReimagined
             monster.Health = health;
             finisher.Hp = StatByte(health);
             _creatures[index] = monster;
-            return T($"{killer} defeats {defeatedName} and gains {reward} XP.",
-                $"{killer} derrota {defeatedName} e ganha {reward} XP.");
+            return $"{killer} defeats {defeatedName} and gains {reward} XP.";
         }
 
         private string DescribeDefeatAndGrantExperience(ActorRecord defeated, ActorRecord finisher)
@@ -475,15 +473,14 @@ namespace AzureDreamsReimagined
             int previousKohXp = _playerActor.Experience;
             if (reward > 0) AddExperience(_playerActor, reward, ref _health);
             int kohXp = _playerActor.Experience - previousKohXp;
-            string message = T($"Your party defeats {name}. Koh gains {kohXp} XP.",
-                $"Seu grupo derrota {name}. Koh ganha {kohXp} XP.");
+            string message = $"Your party defeats {name}. Koh gains {kohXp} XP.";
             if (share)
             {
                 int familiarReward = ExperienceShare(_familiarActor);
                 int previousFamiliarXp = _familiarActor.Experience;
                 if (familiarReward > 0) AddExperience(_familiarActor, familiarReward, ref _familiarHealth);
                 int familiarXp = _familiarActor.Experience - previousFamiliarXp;
-                message += T($" Familiar gains {familiarXp} XP.", $" O familiar ganha {familiarXp} XP.");
+                message += $" Familiar gains {familiarXp} XP.";
             }
             if (shareBlue)
             {
@@ -492,9 +489,9 @@ namespace AzureDreamsReimagined
                 AddExperience(blueActor, ExperienceShare(blueActor), ref hp);
                 int gained = blueActor.Experience - previousXp;
                 string familiarName = _blueCollarFamiliar.Name;
-                message += T($" {familiarName} gains {gained} XP.", $" {familiarName} ganha {gained} XP.");
+                message += $" {familiarName} gains {gained} XP.";
             }
-            _experienceNotice = $"+{kohXp} EXP" + (_playerActor.Level > before ? T($"  Level {_playerActor.Level}!", $"  Nível {_playerActor.Level}!") : "");
+            _experienceNotice = $"+{kohXp} EXP" + (_playerActor.Level > before ? $"  Level {_playerActor.Level}!" : "");
             _experienceNoticeUntil = Time.unscaledTime + 2f;
             return message;
         }

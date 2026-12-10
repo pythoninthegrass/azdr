@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace AzureDreamsReimagined
@@ -90,14 +90,14 @@ namespace AzureDreamsReimagined
         {
             // Scene positions are not decoded yet; these keep the residents on
             // the mat and clear of the barbell line (Y = 14).
-            SpawnStoryResident("monster_shop_hunter", "gym_kim_little", T("Little Bro Kim", "Kim, o irmão mais novo"),
+            SpawnStoryResident("monster_shop_hunter", "gym_kim_little", "Little Bro Kim",
                 default, RetailTownActorPosition(new Vector3(GymThrowerX, 0f, GymLineZ), 0f));
-            SpawnStoryResident("monster_shop_hunter", "gym_kim_big", T("Big Bro Kim", "Kim, o irmão mais velho"), default);
-            SpawnStoryResident("monster_shop_hunter", "gym_hunter", T("Hunter", "Caçador"), default);
+            SpawnStoryResident("monster_shop_hunter", "gym_kim_big", "Big Bro Kim", default);
+            SpawnStoryResident("monster_shop_hunter", "gym_hunter", "Hunter", default);
             SpawnRetailResident("gym_barry", "Barry", "Town/Residents/OriginalSprites/Town_Barry");
-            SpawnRetailResident("gym_woman", T("Woman", "Mulher"), "Title/AuntRain");
-            SpawnRetailResident("gym_legs", T("Old man", "Senhor"), "Title/GrandpaRain");
-            SpawnStoryResident("dar", "gym_developer", T("Man", "Homem"), default);
+            SpawnRetailResident("gym_woman", "Woman", "Title/AuntRain");
+            SpawnRetailResident("gym_legs", "Old man", "Title/GrandpaRain");
+            SpawnStoryResident("dar", "gym_developer", "Man", default);
 
             foreach (var id in new[] { "gym_kim_little", "gym_kim_big" })
             {
@@ -199,70 +199,51 @@ namespace AzureDreamsReimagined
                 case "gym_barry":
                     return StoryAsk(npc,
                         $"Hello, hello.  You’re {HeroName}.\nYou’re a very great person.\nYou made my wish come true.",
-                        $"Olá, olá. Você é o {HeroName}.\nVocê é uma pessoa muito especial.\nVocê realizou o meu desejo.",
-                        (T("No matter, Barry.", "Não foi nada, Barry."), () =>
-                            StoryTalk(npc, "That’s just like you\nto say that.", "É bem típico de você\ndizer isso.")),
-                        (T("You’d better be grateful!", "É bom mesmo que você seja grato!"), () =>
+                        ("No matter, Barry.", () =>
+                            StoryTalk(npc, "That’s just like you\nto say that.")),
+                        ("You’d better be grateful!", () =>
                             TownDialogueSequence(npc, null, null,
-                                ($"I am very grateful.\nThat’s what I like about you,\n{HeroName}.\nBlush...",
-                                    $"Sou muito grato.\nÉ isso que eu gosto em você,\n{HeroName}.\nQue vergonha..."),
-                                ("And although small, you’ve got\nthat well developed body.",
-                                    "E apesar de pequeno, você tem\num corpo bem definido."),
-                                ("Blush... blush...", "Que vergonha... que vergonha..."),
-                                ($"[{HeroName}: Shiver, shiver, brrrrrrrrr...]",
-                                    $"[{HeroName}: Arrepios, arrepios, brrrrrrrrr...]"))));
+                                $"I am very grateful.\nThat’s what I like about you,\n{HeroName}.\nBlush...",
+                                "And although small, you’ve got\nthat well developed body.",
+                                "Blush... blush...",
+                                $"[{HeroName}: Shiver, shiver, brrrrrrrrr...]")));
 
                 // TOWN.BIN 0x4732AE-0x473891 (speaker 0x2D).
                 case "gym_woman":
                     if (again)
-                        return StoryTalk(npc, string.Join("\n", System.Linq.Enumerable.Repeat("Gotta lose weight.", 5)),
-                            string.Join("\n", System.Linq.Enumerable.Repeat("Preciso emagrecer.", 5)));
+                        return StoryTalk(npc, string.Join("\n", System.Linq.Enumerable.Repeat("Gotta lose weight.", 5)));
                     return TownDialogueSequence(npc, null, null,
-                        ("My husband’s rude.\nOnly three months into our\nmarriage, just because",
-                            "Meu marido é grosso.\nCom só três meses de\ncasamento, só porque"),
-                        ("I gained 20 kilos above my\nprevious 40 kilos, he started\ngetting angry",
-                            "engordei 20 quilos além dos\nmeus 40 quilos de antes, ele\ncomeçou a ficar bravo"),
-                        ("and said he wanted a divorce.\nI’ve got to make an effort to\nlose weight.",
-                            "e disse que quer o divórcio.\nPreciso me esforçar para\nemagrecer."),
-                        (string.Join("\n", System.Linq.Enumerable.Repeat("Gotta lose weight.", 6)),
-                            string.Join("\n", System.Linq.Enumerable.Repeat("Preciso emagrecer.", 6))),
-                        ("Pant, pant.\nThat should be good for\n10 kilos.", "Uf, uf.\nIsso deve valer uns\n10 quilos."),
-                        ("Eeeeeek!\nI’ve only lost 5 grams!", "Aaaaaai!\nSó perdi 5 gramas!"));
+                        "My husband’s rude.\nOnly three months into our\nmarriage, just because",
+                        "I gained 20 kilos above my\nprevious 40 kilos, he started\ngetting angry",
+                        "and said he wanted a divorce.\nI’ve got to make an effort to\nlose weight.",
+                        string.Join("\n", System.Linq.Enumerable.Repeat("Gotta lose weight.", 6)),
+                        "Pant, pant.\nThat should be good for\n10 kilos.",
+                        "Eeeeeek!\nI’ve only lost 5 grams!");
 
                 // TOWN.BIN 0x473892-0x473A9B (speaker 0x45).
                 case "gym_developer":
                     return TownDialogueSequence(npc, null, null,
-                        ("I recently went to the\nhospital in Kichijoji",
-                            "Fui há pouco tempo ao\nhospital de Kichijoji"),
-                        ("because I was always feeling\ntired and stressed out.",
-                            "porque vivia cansado\ne estressado."),
-                        ("Following numerous x-rays and\nexaminations, I was told that\nI was [out of shape].",
-                            "Depois de vários raios X e\nexames, me disseram que eu\nestava [fora de forma]."),
-                        ("Do you also work in the game\ndevelopment industry?\nYou’ve got to really\nbe careful.",
-                            "Você também trabalha com\ndesenvolvimento de jogos?\nPrecisa tomar muito\ncuidado."));
+                        "I recently went to the\nhospital in Kichijoji",
+                        "because I was always feeling\ntired and stressed out.",
+                        "Following numerous x-rays and\nexaminations, I was told that\nI was [out of shape].",
+                        "Do you also work in the game\ndevelopment industry?\nYou’ve got to really\nbe careful.");
 
                 // TOWN.BIN 0x473A9E-0x473BDB (speaker 0x3E).
                 case "gym_legs":
                     return TownDialogueSequence(npc, null, null,
-                        ("You could strengthen your legs\nby walking in the desert or on\nrocky areas,",
-                            "Dá para fortalecer as pernas\nandando no deserto ou em\nlugares rochosos,"),
-                        ("but it’s also cool to move your\nbody in a safe and clean indoor\nenvironment like here.",
-                            "mas também é bom mexer o corpo\nnum lugar fechado, seguro e limpo\ncomo este."));
+                        "You could strengthen your legs\nby walking in the desert or on\nrocky areas,",
+                        "but it’s also cool to move your\nbody in a safe and clean indoor\nenvironment like here.");
 
                 // TOWN.BIN 0x473BE0-0x473E2D (speaker 0x34).
                 case "gym_hunter":
                     if (again)
                         return TownDialogueSequence(npc, null, null,
-                            ("Did you come here for\na workout as well?", "Você também veio\nmalhar?"),
-                            ("If you don’t want to be wiped\nout at the tower,\nyou’d better put some muscle\non that skinny body of yours.",
-                                "Se não quiser ser derrotado\nna torre, é melhor ganhar\nalgum músculo nesse corpo\nmagricela."));
+                            "Did you come here for\na workout as well?",
+                            "If you don’t want to be wiped\nout at the tower,\nyou’d better put some muscle\non that skinny body of yours.");
                     return TownDialogueSequence(npc, null, null,
-                        ($"Yo! {HeroName}.\nHave you forgotten?\nWe met at the pub.",
-                            $"E aí, {HeroName}!\nEsqueceu de mim?\nA gente se conheceu no bar."),
-                        ("Oh, forget it.\nI hear you built this gym.\nNice going.",
-                            "Ah, deixa pra lá.\nOuvi dizer que você construiu esta academia.\nMandou bem."),
-                        ("It’s just perfect for doing\na workout before work.",
-                            "É perfeita para malhar\nantes do trabalho."));
+                        $"Yo! {HeroName}.\nHave you forgotten?\nWe met at the pub.",
+                        "Oh, forget it.\nI hear you built this gym.\nNice going.",
+                        "It’s just perfect for doing\na workout before work.");
 
                 case "gym_kim_big":
                 case "gym_kim_little":
@@ -281,35 +262,30 @@ namespace AzureDreamsReimagined
             void Offer()
             {
                 TownDialogueSequence(big, null, () =>
-                    StoryTalk(little, $"Mr. {HeroName}.  Flex.", $"Sr. {HeroName}. Flex.", () =>
-                        StoryAsk(big, "Won’t you join us in pumping\nsome iron?", "Não quer puxar ferro\ncom a gente?",
-                            (T("Let’s work out together.", "Vamos malhar juntos."), () => Instructions()),
-                            (T("No, I don’t think so.", "Não, acho que não."), () =>
-                                StoryTalk(little, "Well, let’s train together\nnext time.\nFlex!",
-                                    "Bom, vamos treinar juntos\nna próxima vez.\nFlex!")))),
-                    ("Flex,\n flex.", "Flex,\n flex."),
-                    ("We work here as trainers.", "Trabalhamos aqui como treinadores."));
+                    StoryTalk(little, $"Mr. {HeroName}.  Flex.", () =>
+                        StoryAsk(big, "Won’t you join us in pumping\nsome iron?",
+                            ("Let’s work out together.", () => Instructions()),
+                            ("No, I don’t think so.", () =>
+                                StoryTalk(little, "Well, let’s train together\nnext time.\nFlex!")))),
+                    "Flex,\n flex.",
+                    "We work here as trainers.");
             }
 
             void Instructions() => TownDialogueSequence(little, null, BeginGymMinigame,
-                ("I’ll throw the barbell.\nWhat you need to do is move to\nwhere the barbell will fall,",
-                    "Eu vou jogar a barra.\nO que você tem que fazer é ir\naté onde a barra vai cair,"),
-                ("catch it and throw it back to\nme.", "pegá-la e jogá-la de volta\npara mim."),
-                ("You can move left or right by\npressing left or right on\nDirectional button.",
-                    "Você se move para a esquerda ou\npara a direita com os direcionais."),
-                ("(By moving to where the\n barbell falls,\n the barbell will automatically\n be caught and thrown back.)",
-                    "(Basta ir até onde a barra\n cai para pegá-la e devolvê-la\n automaticamente.)"),
-                ("If you let even one barbell\nfall to the floor,\nthe game will end.",
-                    "Se deixar uma barra que seja\ncair no chão,\no jogo acaba."),
-                ("Ready? Start.  Flex.", "Pronto? Começar. Flex."));
+                "I’ll throw the barbell.\nWhat you need to do is move to\nwhere the barbell will fall,",
+                "catch it and throw it back to\nme.",
+                "You can move left or right by\npressing left or right on\nDirectional button.",
+                "(By moving to where the\n barbell falls,\n the barbell will automatically\n be caught and thrown back.)",
+                "If you let even one barbell\nfall to the floor,\nthe game will end.",
+                "Ready? Start.  Flex.");
 
             void Names()
             {
                 TownSaveVariables.SetBool(GymKimNamesKey, true);
                 PersistTownProgress();
-                StoryTalk(big, "I’m big brother Kim.", "Eu sou o Kim, o irmão mais velho.", () =>
-                    StoryTalk(little, "And I’m little brother Kim.", "E eu sou o Kim, o irmão mais novo.", () =>
-                        StoryTalk(big, "Together,\nwe’re the Kim Brothers! Flex.", "Juntos,\nsomos os Irmãos Kim! Flex.", Offer)));
+                StoryTalk(big, "I’m big brother Kim.", () =>
+                    StoryTalk(little, "And I’m little brother Kim.", () =>
+                        StoryTalk(big, "Together,\nwe’re the Kim Brothers! Flex.", Offer)));
             }
 
             if (!TownSaveVariables.GetBool(GymKimMetKey))
@@ -317,14 +293,14 @@ namespace AzureDreamsReimagined
                 TownSaveVariables.SetBool(GymKimMetKey, true);
                 PersistTownProgress();
                 return TownDialogueSequence(big, null, () =>
-                    StoryTalk(little, "Flex!  What’s the matter,\nbig bro.", "Flex! O que foi,\nmano?", () =>
-                        StoryTalk(big, "I found a cute kid, flex.", "Achei um garoto fofo, flex.", () =>
+                    StoryTalk(little, "Flex!  What’s the matter,\nbig bro.", () =>
+                        StoryTalk(big, "I found a cute kid, flex.", () =>
                             TownDialogueSequence(little, null, Names,
-                                ($"The kid you’re talking\nabout...\nHe’s {HeroName}.", $"O garoto de quem\nvocê está falando...\nÉ o {HeroName}."),
-                                ("He built this gym.", "Foi ele que construiu esta academia."),
-                                ("But you’re right.\nHe is kinda cute, flex.", "Mas você tem razão.\nEle é bem fofinho, flex.")))),
-                    ("Flex!  Cute kid.  Flex, flex.", "Flex! Que garoto fofo. Flex, flex."),
-                    ("He’s got a small body but well\ntoned muscles.\nFlex!", "Ele é pequeno, mas tem\nmúsculos bem definidos.\nFlex!"));
+                                $"The kid you’re talking\nabout...\nHe’s {HeroName}.",
+                                "He built this gym.",
+                                "But you’re right.\nHe is kinda cute, flex."))),
+                    "Flex!  Cute kid.  Flex, flex.",
+                    "He’s got a small body but well\ntoned muscles.\nFlex!");
             }
             if (!TownSaveVariables.GetBool(GymKimNamesKey)) { Names(); return true; }
             Offer();
@@ -578,7 +554,7 @@ namespace AzureDreamsReimagined
             _townFacing = _gymReturnFacing.sqrMagnitude > 0f ? _gymReturnFacing : Vector2.up;
             if (_kohSprite) _kohSprite.SetFacing(_townFacing);
             UpdateCameraFollow(snap: true);
-            _message = T($"Score {_gymScore}.  Record {_gymRecord}.", $"Pontos: {_gymScore}. Recorde: {_gymRecord}.");
+            _message = $"Score {_gymScore}.  Record {_gymRecord}.";
         }
 
         private bool DrawGym(float width, float height)
@@ -590,16 +566,16 @@ namespace AzureDreamsReimagined
             DrawDialogueFrame(panel);
             float line = (panel.height - 10f) * 0.5f;
             DrawHudText(new Rect(panel.x + 12f, panel.y + 5f, panel.width - 20f, line),
-                T($"RECORD {_gymRecord:0000}", $"RECORDE {_gymRecord:0000}"), _bodyStyle);
+                $"RECORD {_gymRecord:0000}", _bodyStyle);
             DrawHudText(new Rect(panel.x + 12f, panel.y + 5f + line, panel.width - 20f, line),
-                T($"SCORE  {_gymScore:0000}", $"PONTOS {_gymScore:0000}"), _bodyStyle);
+                $"SCORE  {_gymScore:0000}", _bodyStyle);
             if (_gymPhase is GymPhase.Finale or GymPhase.Outro)
             {
                 // Retail box: (120, 114) 80x16.
                 var box = new Rect(120f * sx - 16f, 114f * sy - 8f, 80f * sx + 32f, 16f * sy + 16f);
                 DrawDialogueFrame(box);
                 DrawHudText(new Rect(box.x + 10f, box.y + 4f, box.width - 20f, box.height - 8f),
-                    T("GAME OVER", "FIM DE JOGO"), _bodyStyle);
+                    "GAME OVER", _bodyStyle);
             }
             return false; // the town view keeps drawing underneath
         }

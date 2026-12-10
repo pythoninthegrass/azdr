@@ -60,8 +60,8 @@ namespace AzureDreamsReimagined
             const float width = 470;
             var rect = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.84f, width, 52);
             GUI.Box(rect, _waitingForWebPack
-                ? T("Loading game resources…", "Carregando recursos do jogo…")
-                : T("Download failed. Try again.", "O download falhou. Tente novamente."));
+                ? "Loading game resources…"
+                : "Download failed. Try again.");
         }
     }
 }

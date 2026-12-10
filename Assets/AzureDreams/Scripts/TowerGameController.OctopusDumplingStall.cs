@@ -63,7 +63,7 @@ namespace AzureDreamsReimagined
 
             var interaction = root.AddComponent<TownObject>();
             interaction.objectId = OctopusDumplingStandId;
-            interaction.message = T("Shin's Octopus Dumplings: 100G.", "Bolinhos de polvo do Shin: 100G.");
+            interaction.message = "Shin's Octopus Dumplings: 100G.";
             interaction.interactionRadius = 1.65f;
             interaction.persistInteraction = false;
             _townObjects.Add(interaction);
@@ -92,20 +92,19 @@ namespace AzureDreamsReimagined
                 PersistTownProgress();
                 return true;
             }
-            void Full() => StoryTalk(shin, "(...can't wait any longer)", "(...não aguento mais esperar)");
+            void Full() => StoryTalk(shin, "(...can't wait any longer)");
             if (!flags.IsFlagSet(TakoyakiGiftFlag))
                 return TownDialogueSequence(shin, null, () =>
                     {
                         if (!GiveDumplings()) { Full(); return; }
                         flags.SetBit(TakoyakiGiftFlag);
                         PersistTownProgress();
-                        StoryTalk(shin, "(got octopus ball.)", "(ganhou bolinhos de polvo.)");
+                        StoryTalk(shin, "(got octopus ball.)");
                     },
-                    ("I started an octopus ball\nrestaurant, thanks to you.", "Abri uma barraca de bolinhos\nde polvo, graças a você."),
-                    ("Take some for today's opening\ncelebration.", "Leve alguns para comemorar\na inauguração."));
+                    "I started an octopus ball\nrestaurant, thanks to you.",
+                    "Take some for today's opening\ncelebration.");
             return StoryAsk(shin, $"Hey, {{name}}. Octopus balls are\n{OctopusDumplingPrice}G, do you want to buy some?",
-                $"Ei, {{name}}. Os bolinhos de polvo custam\n{OctopusDumplingPrice}G, quer comprar?",
-                (T("OK, I'll buy some.", "Tá, vou comprar."), () =>
+                ("OK, I'll buy some.", () =>
                 {
                     if (!_townInventory.HasSpace()) { Full(); return; }
                     if (_gold >= OctopusDumplingPrice)
@@ -113,17 +112,15 @@ namespace AzureDreamsReimagined
                         _gold -= OctopusDumplingPrice;
                         GiveDumplings();
                         TownEventBus.Publish(TownEventBus.EventId.ShopPurchased, "octopus_dumplings");
-                        StoryTalk(shin, "Here you go. One order ready\nto go.\n(got octopus ball.)",
-                            "Aqui está. Uma porção\npara viagem.\n(ganhou bolinhos de polvo.)");
+                        StoryTalk(shin, "Here you go. One order ready\nto go.\n(got octopus ball.)");
                         return;
                     }
                     GiveDumplings();
                     StoryTalk(shin, "Don't you have any money?\nWell it's alright, take it,\nyou thief!",
-                        "Você não tem dinheiro?\nTudo bem, pode levar,\nseu ladrãozinho!",
-                        () => StoryTalk(shin, "(got octopus ball.)", "(ganhou bolinhos de polvo.)"));
+                        () => StoryTalk(shin, "(got octopus ball.)"));
                 }),
-                (T("No thank you.", "Não, obrigado."), () =>
-                    StoryTalk(shin, "Is that right?\nWell, next time maybe.", "É mesmo?\nFica pra próxima, então.")));
+                ("No thank you.", () =>
+                    StoryTalk(shin, "Is that right?\nWell, next time maybe.")));
         }
 
         private void OpenOctopusDumplingStall()
@@ -200,12 +197,12 @@ namespace AzureDreamsReimagined
             if (!_octopusDumplingStallOpen || !_octopusDumplingConfirm) return;
             if (_gold < OctopusDumplingPrice)
             {
-                _octopusDumplingFeedback = T("You don't have enough gold.", "Você não tem ouro suficiente.");
+                _octopusDumplingFeedback = "You don't have enough gold.";
                 return;
             }
             if (!_townInventory.HasSpace())
             {
-                _octopusDumplingFeedback = T("Your inventory is full.", "Seu inventário está cheio.");
+                _octopusDumplingFeedback = "Your inventory is full.";
                 return;
             }
 
@@ -213,7 +210,7 @@ namespace AzureDreamsReimagined
             _gold -= OctopusDumplingPrice;
             PersistTownProgress();
             _octopusDumplingConfirm = false;
-            _octopusDumplingFeedback = T("Thank you. Enjoy the dumplings!", "Obrigado. Aproveite os bolinhos!");
+            _octopusDumplingFeedback = "Thank you. Enjoy the dumplings!";
             PlayRetailSound(RetailSfx.Confirm);
             TownEventBus.Publish(TownEventBus.EventId.ShopPurchased, "octopus_dumplings");
         }
@@ -222,12 +219,12 @@ namespace AzureDreamsReimagined
         {
             if (!_octopusDumplingStallOpen) return;
             DrawHudPanel(new Rect(85, 120, 470, 235));
-            CrispLabel(new Rect(103, 136, 320, 24), T("Shin's Octopus Dumplings", "Bolinhos de polvo do Shin"));
+            CrispLabel(new Rect(103, 136, 320, 24), "Shin's Octopus Dumplings");
             if (_octopusDumplingConfirm)
             {
                 CrispLabel(new Rect(103, 180, 432, 46), _octopusDumplingFeedback ??
-                    T("Buy Dumplings for 100G?", "Comprar bolinhos por 100G?"));
-                if (CrispButton(new Rect(103, 252, 215, 26), WithInteractHint("Confirm", "Confirmar"))) BuyOctopusDumplings();
+                    "Buy Dumplings for 100G?");
+                if (CrispButton(new Rect(103, 252, 215, 26), WithInteractHint("Confirm"))) BuyOctopusDumplings();
                 if (ShopBackButton(new Rect(320, 252, 215, 26)))
                 {
                     _octopusDumplingConfirm = false;
@@ -237,9 +234,8 @@ namespace AzureDreamsReimagined
             }
 
             CrispLabel(new Rect(103, 180, 432, 42), _octopusDumplingFeedback ??
-                T("Delicious Octopus Dumplings. They restore HP and MP in the Tower.",
-                    "Deliciosos bolinhos de polvo. Eles recuperam PV e PM na Torre."));
-            if (CrispButton(new Rect(103, 244, 432, 26), T("Dumplings   100G", "Bolinhos de polvo   100G")))
+                "Delicious Octopus Dumplings. They restore HP and MP in the Tower.");
+            if (CrispButton(new Rect(103, 244, 432, 26), "Dumplings   100G"))
             {
                 _octopusDumplingConfirm = true;
                 _octopusDumplingFeedback = null;

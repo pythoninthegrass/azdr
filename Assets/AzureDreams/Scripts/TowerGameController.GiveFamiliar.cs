@@ -31,7 +31,7 @@ namespace AzureDreamsReimagined
             Add(_familiarActor,FamiliarDisplayName);
             if(_blueCollarAlly!=null) Add(_blueCollarAlly.Actor,TowerCombatName(_blueCollarAlly.Actor));
             foreach(var familiar in _bagFamiliars) Add(familiar.Actor,familiar.Name);
-            if(_giveRecipients.Count==0){_message=T("No familiar can receive this item.","Nenhum familiar pode receber este item.");return;}
+            if(_giveRecipients.Count==0){_message="No familiar can receive this item.";return;}
             _giveRecipientIndex=0;_giveRecipientScroll=Vector2.zero;_giveRecipientAction=confirm;
         }
 
@@ -59,7 +59,7 @@ namespace AzureDreamsReimagined
             if(_giveRecipientAction==null) return;
             var panel=new Rect((width-360f)*.5f,(height-230f)*.5f,360f,230f);
             DrawDialogueFrame(panel);
-            DrawInventoryFittedText(new Rect(panel.x+10,panel.y+6,340,28),T("Choose a familiar","Escolha um familiar"),_bodyStyle);
+            DrawInventoryFittedText(new Rect(panel.x+10,panel.y+6,340,28),"Choose a familiar",_bodyStyle);
             // Own row list instead of GUI.BeginScrollView, so the names stay crisp (HudForm.cs).
             BeginHudForm(new Rect(panel.x+10,panel.y+40,340,160),_giveRecipientScroll.y,_giveRecipients.Count*32f);
             int clicked=-1;
@@ -70,7 +70,7 @@ namespace AzureDreamsReimagined
                 if(DrawInventoryFittedButton(row,_giveRecipients[i].Name,i==_giveRecipientIndex)) clicked=i;
             }
             _giveRecipientScroll.y=EndHudForm(out _,32f);
-            if(DrawInventoryFittedButton(new Rect(panel.x+10,panel.y+202,340,24),WithCancelHint("Back","Voltar"))) _giveRecipientAction=null;
+            if(DrawInventoryFittedButton(new Rect(panel.x+10,panel.y+202,340,24),WithCancelHint("Back"))) _giveRecipientAction=null;
             if(clicked>=0) ConfirmGiveRecipient(clicked);
         }
 

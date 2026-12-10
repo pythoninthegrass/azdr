@@ -111,8 +111,8 @@ namespace AzureDreamsReimagined
                 "White" => "branco", "Red" => "vermelho", "Blue" => "azul", "Green" => "verde",
                 "Yellow" => "amarelo", "Purple" => "roxo", "Orange" => "laranja", _ => "rosa"
             };
-            string name = identified ? FindEggSpecies(egg.Subtype)?.name ?? T("Unknown species", "Espécie desconhecida") : color;
-            return T($"{name} Egg", identified ? $"Ovo de {name}" : $"Ovo {translatedColor}") + $" ({MonsterEgg.HeatOf(egg)}%)";
+            string name = identified ? FindEggSpecies(egg.Subtype)?.name ?? "Unknown species" : color;
+            return $"{name} Egg" + $" ({MonsterEgg.HeatOf(egg)}%)";
         }
 
         private GameObject CreateEggView(Vector2Int cell, DungeonItemEntry egg, float height)
@@ -212,7 +212,7 @@ namespace AzureDreamsReimagined
             if (_area != Area.Tower) return;
             if (_carriedView)
             {
-                _message = T("Put down what you are holding before warming an egg.", "Coloque no chão o que está segurando antes de aquecer um ovo.");
+                _message = "Put down what you are holding before warming an egg.";
                 return;
             }
             int index = SelectedRawIndex;
@@ -244,12 +244,12 @@ namespace AzureDreamsReimagined
             _message = DescribeEgg(egg);
             if (heat < 100) return;
             if (FindEggSpecies(egg.Subtype) == null)
-            { _message = T("This egg's species cannot hatch here.", "O ovo desta espécie não pode chocar aqui."); return; }
+            { _message = "This egg's species cannot hatch here."; return; }
             bool redAvailable = !_familiar;
             bool blueAvailable = !redAvailable && HasBlueCollar && !_blueCollarAlly?.View;
             Vector2Int cell = default;
             if ((redAvailable || blueAvailable) && !TryFindHatchCell(out cell))
-            { _message = T("The egg is ready. Warm it again with an empty tile beside Koh.", "O ovo está pronto. Aqueça-o de novo com um espaço livre ao lado de Koh."); return; }
+            { _message = "The egg is ready. Warm it again with an empty tile beside Koh."; return; }
             var definition = EggFamiliarDefinition(egg.Subtype);
             var data = FindEggSpecies(egg.Subtype);
             var actor = new ActorRecord { Species = egg.Subtype };
@@ -274,7 +274,7 @@ namespace AzureDreamsReimagined
                 Animate(_familiarAnimation, false);
             }
             else if (blueAvailable) SpawnBlueCollarFamiliar(hatchling, cell, animateSummon: true);
-            _message = T($"{definition.DisplayName} hatched at level {_floor}!", $"{definition.DisplayName} nasceu no nível {_floor}!");
+            _message = $"{definition.DisplayName} hatched at level {_floor}!";
         }
 
         private bool TryFindHatchCell(out Vector2Int cell)

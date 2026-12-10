@@ -185,7 +185,7 @@ namespace AzureDreamsReimagined
             _floor = _towerRun.Floor;
             BuildTowerFloor();
             _towerRun.CompleteFloorTransition();
-            _message = T($"Harness: {TowerFloorLabel(_floor)}.", $"Harness: {TowerFloorLabel(_floor)}.");
+            _message = $"Harness: {TowerFloorLabel(_floor)}.";
             return null;
         }
 
@@ -364,7 +364,7 @@ namespace AzureDreamsReimagined
         }
 
         private static HarnessTrapInfo HarnessTrap(TowerTrapEffect effect) =>
-            new HarnessTrapInfo { Name = TrapNames(effect).en, Effect = effect.ToString(), Index = (int)effect };
+            new HarnessTrapInfo { Name = TrapName(effect), Effect = effect.ToString(), Index = (int)effect };
 
         string IHarnessGame.FusionTraitInfo(string species, out HarnessFusionTraitInfo info)
         {

@@ -27,7 +27,7 @@ namespace AzureDreamsReimagined
             entrance.transform.position = PoolSlideFoot;
             var action = entrance.AddComponent<TownObject>();
             action.objectId = PoolSlideObjectId;
-            action.message = T("Ride the slide", "Usar o escorregador");
+            action.message = "Ride the slide";
             action.interactionRadius = 1.6f;
             action.persistInteraction = false;
             _townObjects.Add(action);
@@ -84,19 +84,19 @@ namespace AzureDreamsReimagined
             if (!InRestoredPool || _poolSceneAnimating || _poolSlideRoutine != null) return;
             if (!_poolKohWearingSwimsuit)
             {
-                _message = T("Change into swimwear before using the slide.", "Troque para a roupa de banho antes de usar o escorregador.");
+                _message = "Change into swimwear before using the slide.";
                 StartCoroutine(ReleasePoolSlideInputNextFrame());
                 return;
             }
             if (_carriedItem != null || _heldTownPot)
             {
-                _message = T("Put down what you are holding first.", "Coloque no chão o que está segurando primeiro.");
+                _message = "Put down what you are holding first.";
                 StartCoroutine(ReleasePoolSlideInputNextFrame());
                 return;
             }
             if (!TryFindPoolSlideLanding(out var landing))
             {
-                _message = T("The bottom of the slide is blocked.", "A saída do escorregador está bloqueada.");
+                _message = "The bottom of the slide is blocked.";
                 StartCoroutine(ReleasePoolSlideInputNextFrame());
                 return;
             }

@@ -82,11 +82,10 @@ namespace AzureDreamsReimagined
             for (int i = 0; i < rawCount + herbCount; i++) _inventoryOrder.Add(i);
             if (_inventoryAlphabetical)
             {
-                var compare = System.Globalization.CultureInfo.GetCultureInfo(GameLanguage.Portuguese ? "pt-BR" : "en").CompareInfo;
-                string Name(int i) => i < rawCount ? InventoryItemName(_inventoryEntries[i]) : T("Medicinal Herb", "Erva medicinal");
+                string Name(int i) => i < rawCount ? InventoryItemName(_inventoryEntries[i]) : "Medicinal Herb";
                 _inventoryOrder.Sort((left, right) =>
                 {
-                    int order = compare.Compare(Name(left), Name(right), System.Globalization.CompareOptions.IgnoreCase);
+                    int order = InventoryNameOrder.Compare(Name(left), Name(right));
                     return order != 0 ? order : left.CompareTo(right);
                 });
             }
@@ -154,17 +153,17 @@ namespace AzureDreamsReimagined
 
         private static string CommandText(ItemCommand command) => command switch
         {
-            ItemCommand.Use => T("Use", "Usar"),
-            ItemCommand.Equip => T("Equip", "Equipar"),
-            ItemCommand.Unequip => T("Unequip", "Desequipar"),
-            ItemCommand.Drop => T("Discard", "Descartar"),
-            ItemCommand.Hold => T("Hold", "Segurar"),
-            ItemCommand.Give => T("Give to familiar", "Dar para o familiar"),
-            ItemCommand.Select => T("Select", "Selecionar"),
-            ItemCommand.Deselect => T("Deselect", "Desselecionar"),
-            ItemCommand.Return => T("Return", "Enviar ao alojamento"),
-            ItemCommand.Rename => T("Rename", "Renomear"),
-            _ => T("Use (warm)", "Usar (aquecer)")
+            ItemCommand.Use => "Use",
+            ItemCommand.Equip => "Equip",
+            ItemCommand.Unequip => "Unequip",
+            ItemCommand.Drop => "Discard",
+            ItemCommand.Hold => "Hold",
+            ItemCommand.Give => "Give to familiar",
+            ItemCommand.Select => "Select",
+            ItemCommand.Deselect => "Deselect",
+            ItemCommand.Return => "Return",
+            ItemCommand.Rename => "Rename",
+            _ => "Use (warm)"
         };
 
         private void DrawItemCommands(float width, float height)
@@ -177,7 +176,7 @@ namespace AzureDreamsReimagined
             float y=Mathf.Max(16f,(height-panelHeight)*.5f);
             DrawDialogueFrame(new Rect(x,y,panelWidth,panelHeight));
             DrawInventoryFittedText(new Rect(x+10f,y+6f,panelWidth-20f,30f),SelectedRawIndex<=FamiliarInventoryRow ?
-                T("Familiar actions","Ações do familiar") : T("Item actions","Ações do item"),_bodyStyle);
+                "Familiar actions" : "Item actions",_bodyStyle);
             for(int i=0;i<_availableItemCommands.Count;i++)
                 if(DrawInventoryFittedButton(new Rect(x+10f,y+40f+i*(rowHeight+gap),panelWidth-20f,rowHeight),
                     CommandText(_availableItemCommands[i]),i==_itemCommandIndex))
@@ -270,7 +269,7 @@ namespace AzureDreamsReimagined
             if (command is ItemCommand.Equip or ItemCommand.Unequip)
             {
                 if (command == ItemCommand.Equip && IsTrollWeapon(item))
-                { _message = T("Only Troll types can equip this.", "Só monstros do tipo Troll podem equipar isso."); return; }
+                { _message = "Only Troll types can equip this."; return; }
                 byte wearer = command == ItemCommand.Equip ? PlayerEquipped : (byte)0;
                 if (!inventory.CanSetEquipped(index, wearer, inTower))
                 {
@@ -315,8 +314,7 @@ namespace AzureDreamsReimagined
                         bool active = useBlue ? _blueCollarAlly?.Actor == recipient && recipient.Hp > 0 :
                             (_familiar || (!inTower && _familiarDefinition)) && _familiarActor == recipient && recipient.Hp > 0;
                         if (!active || !GiveTrollWeapon(inventory, index, recipient, lockCursed: true)) return;
-                        _message = T($"{TowerCombatName(recipient)} equipped {InventoryItemName(item)}.",
-                            $"{TowerCombatName(recipient)} equipou {InventoryItemName(item)}.");
+                        _message = $"{TowerCombatName(recipient)} equipped {InventoryItemName(item)}.";
                         RefreshInventoryCommands();
                     });
                     return;
@@ -331,7 +329,7 @@ namespace AzureDreamsReimagined
                 Vector2Int cell = giving ? _familiarCell : _playerCell;
                 if (giving ? !CanPlaceInventoryItem(cell) : !TryFindDiscardCell(cell, out _))
                 {
-                    _message = T("There is no room to drop the item.", "Não há espaço para descartar o item.");
+                    _message = "There is no room to drop the item.";
                     return;
                 }
                 ScheduleInventoryAction(() =>
@@ -341,7 +339,7 @@ namespace AzureDreamsReimagined
                     if ((!giving && !TryFindDiscardCell(cell, out destination)) ||
                         !PlaceInventoryItem(destination, OffBody(item)))
                     {
-                        _message = T("There is no room to drop the item.", "Não há espaço para descartar o item.");
+                        _message = "There is no room to drop the item.";
                         return;
                     }
                     if (!Remove())
@@ -351,14 +349,14 @@ namespace AzureDreamsReimagined
                         return;
                     }
                     if (!giving && _area == Area.Tower && destination == _playerCell) _discardedUnderKoh = destination;
-                    _message = T("Item dropped.", "Item descartado.");
+                    _message = "Item dropped.";
                     RefreshInventoryCommands();
                 });
                 return;
             }
             if (command == ItemCommand.Hold)
             {
-                if (_carriedView || _heldTownPot) { _message = T("Your hands are full.", "Suas mãos estão ocupadas."); return; }
+                if (_carriedView || _heldTownPot) { _message = "Your hands are full."; return; }
                 System.Action hold = () =>
                 {
                     if (!Remove()) return;
@@ -375,17 +373,16 @@ namespace AzureDreamsReimagined
             }
             if (_area == Area.Town && item.Kind == MonsterEgg.Kind)
             {
-                _message = T("Place the egg in the monster hut to hatch it.",
-                    "Coloque o ovo no alojamento para chocá-lo.");
+                _message = "Place the egg in the monster hut to hatch it.";
                 return;
             }
             var target = giving ? _familiarActor : _playerActor;
             if (giving && RefusesLevaFruit(item, target)) return;
             if (giving && item.Kind == ItemKind.Ball && MonsterExhausted(target))
-            { _message = T("The familiar is out of MP.", "O familiar está sem PM."); return; }
+            { _message = "The familiar is out of MP."; return; }
             if (!CanUseInventoryEffect(item, giving))
             {
-                _message = T("That item has no supported effect here.", "Esse item não tem um efeito disponível aqui.");
+                _message = "That item has no supported effect here.";
                 return;
             }
             if (IsWhiteSand(item) || IsTruthGlasses(item) || IsRestoreScroll(item))
@@ -419,9 +416,7 @@ namespace AzureDreamsReimagined
             }, familiarCasting: giving && item.Kind == ItemKind.Ball, curesImmobilization: curesImmobilization);
         }
 
-        private void ShowLockedEquipmentMessage() => _message = T(
-            "Cursed equipment is stuck. Use a De-curse Scroll.",
-            "O equipamento amaldiçoado está preso. Use um pergaminho de purificação.");
+        private void ShowLockedEquipmentMessage() => _message = "Cursed equipment is stuck. Use a De-curse Scroll.";
 
         private void RestoreFamiliarFromScroll(Inventory inventory, int row, int sourceIndex, Vector2Int? groundCell)
         {
@@ -451,7 +446,7 @@ namespace AzureDreamsReimagined
                 _familiarInBag = true;
             }
             else reserve.Defeated = false;
-            _message = T($"{name} recovered {actor.Hp} HP.", $"{name} recuperou {actor.Hp} PV.");
+            _message = $"{name} recovered {actor.Hp} HP.";
             RefreshInventoryCommands();
         }
 
@@ -474,7 +469,7 @@ namespace AzureDreamsReimagined
             else inventory.ConsumeDungeonItem(sourceIndex, ItemKind.Glasses);
             PlayRetailSound(RetailSfx.Spell);
             string name = InventoryItemName(identified);
-            _message = T($"Identified: {name}.", $"Item identificado: {name}.");
+            _message = $"Identified: {name}.";
             RefreshInventoryCommands();
         }
 

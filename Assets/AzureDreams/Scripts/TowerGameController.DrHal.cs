@@ -32,28 +32,24 @@ namespace AzureDreamsReimagined
             // thanks Koh (user-requested line, not original text).
             if (StoryBuilding("library"))
                 return TownDialogueSequence(npc, HalPortraitPath, null,
-                    ("A man is as important as the change\nhe brings to the world.", "Um homem é tão importante quanto a\nmudança que ele traz ao mundo."),
-                    ("Thank you very much, {name}.\nNow I need to go to the store to buy\nsome furniture.",
-                        "Muito obrigado, {name}.\nAgora, preciso ir à lojinha comprar\nalguns móveis."));
+                    "A man is as important as the change\nhe brings to the world.",
+                    "Thank you very much, {name}.\nNow I need to go to the store to buy\nsome furniture.");
             if (ConstructionPendingFor("library"))
                 return TownDialogueSequence(npc, HalPortraitPath, null,
-                    ("You really are building a\nLibrary!", "Você está mesmo construindo uma\nbiblioteca!"),
-                    ("{name}, you are truly a special\nperson!", "{name}, você é mesmo uma pessoa\nespecial!"),
-                    ("I'll get my books ready right\naway.", "Vou preparar meus livros agora\nmesmo."));
+                    "You really are building a\nLibrary!",
+                    "{name}, you are truly a special\nperson!",
+                    "I'll get my books ready right\naway.");
             if (flags.IsFlagSet(LibraryPlanFlag))
-                return TownDialogueSequence(npc, HalPortraitPath, () => StoryAsk(npc, "It was too big a burden for\nyou, wasn't it?",
-                        "Foi um fardo grande demais para\nvocê, não foi?", HalPortraitPath,
-                        (T("Wait just a little longer.", "Espere só mais um pouco."), () => HalTalk(npc,
-                            "Just concern yourself with\ngetting the Library built, and\nleave the management of the books and details to me.",
-                            "Só se preocupe em construir a\nbiblioteca e deixe o cuidado com os\nlivros e os detalhes comigo.")),
-                        (T("Give it up.", "Desista."), () => HalTalk(npc,
-                            "Ha ha ha, don't worry.\nI wasn't taking it too\nseriously in the first place.",
-                            "Ha ha ha, não se preocupe.\nEu nem estava levando isso tão\na sério.", () =>
+                return TownDialogueSequence(npc, HalPortraitPath, () => StoryAsk(npc, "It was too big a burden for\nyou, wasn't it?", HalPortraitPath,
+                        ("Wait just a little longer.", () => HalTalk(npc,
+                            "Just concern yourself with\ngetting the Library built, and\nleave the management of the books and details to me.")),
+                        ("Give it up.", () => HalTalk(npc,
+                            "Ha ha ha, don't worry.\nI wasn't taking it too\nseriously in the first place.", () =>
                             {
                                 flags.ClearBit(LibraryPlanFlag);
                                 SetHalStep(3);
                             }))),
-                    ("What happened about the\nLibrary?", "E aquela história da\nbiblioteca?"));
+                    "What happened about the\nLibrary?");
 
             int step = TownSaveVariables.GetInt(HalStepKey);
             bool newDay = StoryDay > TownSaveVariables.GetInt(HalDayKey, -1);
@@ -71,17 +67,14 @@ namespace AzureDreamsReimagined
                     if (step == 2) SetHalStep(3);
                     return HalLibraryWish(npc, ishtaria: false);
                 default:
-                    return TownDialogueSequence(npc, HalPortraitPath, () => StoryAsk(npc, "Well, there's no sense asking\nyou, is there?",
-                            "Bom, não adianta pedir isso\npara você, não é?", HalPortraitPath,
-                            (T("I'll build it for you.", "Eu construo para você."), () => TownDialogueSequence(npc, HalPortraitPath,
+                    return TownDialogueSequence(npc, HalPortraitPath, () => StoryAsk(npc, "Well, there's no sense asking\nyou, is there?", HalPortraitPath,
+                            ("I'll build it for you.", () => TownDialogueSequence(npc, HalPortraitPath,
                                 () => UnlockConstructionPlan(LibraryPlanFlag),
-                                ("Wh... what did you say!?\nYou can never judge anyone from\ntheir looks.",
-                                    "O... o que você disse!?\nNão se pode julgar ninguém pela\naparência."),
-                                ("If it's true, then I express my\nsincere gratitude.", "Se for verdade, expresso minha\nsincera gratidão."),
-                                ("Just concern yourself with\ngetting the Library built, and\nleave the management of the books and details to me.",
-                                    "Só se preocupe em construir a\nbiblioteca e deixe o cuidado com os\nlivros e os detalhes comigo."))),
-                            (T("You're right.", "Tem razão."), null)),
-                        ("If only this city had a\nLibrary...", "Se ao menos esta cidade tivesse\numa biblioteca..."));
+                                "Wh... what did you say!?\nYou can never judge anyone from\ntheir looks.",
+                                "If it's true, then I express my\nsincere gratitude.",
+                                "Just concern yourself with\ngetting the Library built, and\nleave the management of the books and details to me.")),
+                            ("You're right.", null)),
+                        "If only this city had a\nLibrary...");
             }
         }
 
@@ -101,33 +94,27 @@ namespace AzureDreamsReimagined
         {
             string tower = towerVariant ? "The monster tower..." : "The tower of monsters...";
             string towerPt = towerVariant ? "A torre dos monstros..." : "A torre de monstros...";
-            return StoryAsk(npc, "I am (or should be) the Great\nProfessor of Archeology.\nWhy have you come here?",
-                "Eu sou (ou deveria ser) o Grande\nProfessor de Arqueologia.\nPor que veio aqui?", HalPortraitPath,
-                (T("No particular reason.", "Por nada em especial."), () => HalTalk(npc,
-                    "Well, hurry on, would you.\nI'm busy here.", "Então ande logo, está bem?\nEstou ocupado.")),
-                (T("Tell me about the tower.", "Fale sobre a torre."), () => HalTalk(npc, tower, towerPt,
-                    () => HalTalk(npc, "There should be something in\nthat book...", "Deve haver algo\nnaquele livro...",
+            return StoryAsk(npc, "I am (or should be) the Great\nProfessor of Archeology.\nWhy have you come here?", HalPortraitPath,
+                ("No particular reason.", () => HalTalk(npc,
+                    "Well, hurry on, would you.\nI'm busy here.")),
+                ("Tell me about the tower.", () => HalTalk(npc, tower,
+                    () => HalTalk(npc, "There should be something in\nthat book...",
                         () => StartCoroutine(HalShelfCollapse(npc, () =>
                         {
                             if (TownSaveVariables.GetInt(HalStepKey) == 0) SetHalStep(1);
-                            HalTalk(npc, "Uh... sorry but can't it wait\n'til another time?",
-                                "Ahn... desculpe, mas não pode\nficar para outra hora?");
+                            HalTalk(npc, "Uh... sorry but can't it wait\n'til another time?");
                         }))))));
         }
 
         private bool HalLibraryWish(NPCController npc, bool ishtaria) =>
             TownDialogueSequence(npc, HalPortraitPath, null,
-                ("Before I know it, my books have\ntaken over my home.", "Quando vi, meus livros já tinham\ntomado conta da casa."),
-                ("If only this city had a\nLibrary, I would then have a\nplace to donate all these books.",
-                    "Se ao menos esta cidade tivesse\numa biblioteca, eu teria onde\ndoar todos estes livros."),
-                (ishtaria ? "That way I would be able to\nfind the books I wanted, and it\nwould enhance the education level of the people."
+                "Before I know it, my books have\ntaken over my home.",
+                "If only this city had a\nLibrary, I would then have a\nplace to donate all these books.",
+                ishtaria ? "That way I would be able to\nfind the books I wanted, and it\nwould enhance the education level of the people."
                           : "That way I would be able to see\nthe books when I wanted, and it\nwould enhance the education level of the people.",
-                    "Assim eu acharia os livros que\nquisesse, e isso elevaria o nível\nde educação do povo."),
-                ("Don't you think that's a great\nidea?", "Não acha uma ótima\nideia?"),
-                (ishtaria ? "Oh, today, the Record of the\nIshtaria War hits the bookstore\nand I've got to get a copy..."
-                          : "Oh, today, the Castle of Count\nDracula hits the bookstore,\nI've got to get a copy...",
-                    ishtaria ? "Ah, hoje o Registro da Guerra de\nIshtaria chega à livraria\ne eu preciso de um exemplar..."
-                             : "Ah, hoje O Castelo do Conde\nDrácula chega à livraria,\npreciso de um exemplar..."));
+                "Don't you think that's a great\nidea?",
+                ishtaria ? "Oh, today, the Record of the\nIshtaria War hits the bookstore\nand I've got to get a copy..."
+                          : "Oh, today, the Castle of Count\nDracula hits the bookstore,\nI've got to get a copy...");
 
         /// <summary>
         /// Hal reaches into his shelf and the books come down on him (the cutscene between the two lines

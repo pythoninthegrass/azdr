@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using AzureDreams.Core;
 
 namespace AzureDreamsReimagined
@@ -54,9 +54,8 @@ namespace AzureDreamsReimagined
                 bool party = target == _playerActor || target == _familiarActor || target == _blueCollarAlly?.Actor;
                 // Retail D_800E1A88/9D for the party, D_800E1AC2/D0 for other monsters.
                 AddSpeciesMessage(party
-                    ? T($"At the same time, {name}'s attacking power has weakened!",
-                        $"Ao mesmo tempo, o poder de ataque de {name} enfraqueceu!")
-                    : T($"It reduced {name}'s attacking power!", $"O poder de ataque de {name} foi reduzido!"));
+                    ? $"At the same time, {name}'s attacking power has weakened!"
+                    : $"It reduced {name}'s attacking power!");
             }
             _pendingAttackDowns.Clear();
         }

@@ -67,7 +67,7 @@ namespace AzureDreamsReimagined
             if (!WebDeferredResources.Ready(WebDeferredResources.Tower))
             {
                 _townDoorOpening = false;
-                _message = T("Tower resources could not load. Try again.", "Os recursos da torre não carregaram. Tente novamente.");
+                _message = "Tower resources could not load. Try again.";
                 yield break;
             }
             ResetPush();

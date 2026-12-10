@@ -26,7 +26,7 @@ namespace AzureDreamsReimagined
         private void NicoPowWakeUp(NPCController nico)
         {
             _nicoPowWake = false;
-            NicoTalk(nico, NicoPlayful, "Get up!", "Levante!", () => StartCoroutine(NicoMorningPow(nico)));
+            NicoTalk(nico, NicoPlayful, "Get up!", () => StartCoroutine(NicoMorningPow(nico)));
         }
 
         private IEnumerator NicoMorningPow(NPCController nico)
@@ -44,27 +44,26 @@ namespace AzureDreamsReimagined
                 if (view) view.PlayClip("action_08");
             }
             _nicoPunchLanded = true; // also covers a missing Nico view
-            NicoTalk(nico, NicoPlayful, "Pow!", "Paf!", () => WeedyHomeReply("Yup!", "Isso!", () => NicoAsk(nico, NicoNeutral,
-                "{name}!", "{name}!",
-                (T("Good Morning. Nico.", "Bom dia, Nico."), () => NicoHighNoon(nico)),
-                (T("Can’t you be bit more gentle?", "Não dá para ter um pouco mais de cuidado?"), () =>
-                    NicoTalk(nico, NicoPlayful, "I can’t help my tomboy\nattitude, so there!", "É meu jeito de moleca,\ne pronto!",
+            NicoTalk(nico, NicoPlayful, "Pow!", () => WeedyHomeReply("Yup!", () => NicoAsk(nico, NicoNeutral,
+                "{name}!",
+                ("Good Morning. Nico.", () => NicoHighNoon(nico)),
+                ("Can’t you be bit more gentle?", () =>
+                    NicoTalk(nico, NicoPlayful, "I can’t help my tomboy\nattitude, so there!",
                         () => NicoHighNoon(nico))))));
         }
 
         private void NicoHighNoon(NPCController nico) =>
-            NicoPages(nico, NicoNeutral, () => WeedyHomeReply("Get up!", "Levanta!", () =>
+            NicoPages(nico, NicoNeutral, () => WeedyHomeReply("Get up!", () =>
                 {
                     var wreath = _townPeople.Find(person => person && person.npcId == "wreath");
                     void NicoReply() => NicoPages(nico, NicoPlayful, null,
-                        ("Don’t mention it.", "Não precisa agradecer."),
-                        ("He will never get up until I\nget a good kick into him.", "Ele nunca levanta até eu\ndar um bom chute nele."));
+                        "Don’t mention it.",
+                        "He will never get up until I\nget a good kick into him.");
                     if (wreath)
-                        StoryTalk(wreath, "Thanks again for waking him up\nevery morning.",
-                            "Obrigada mais uma vez por acordá-lo\ntodas as manhãs.", WreathPortrait, NicoReply);
+                        StoryTalk(wreath, "Thanks again for waking him up\nevery morning.", WreathPortrait, NicoReply);
                     else NicoReply();
                 }),
-                ("It’s almost high noon!\nHurry up and get up!", "Já é quase meio-dia!\nAnde, levante logo!"),
-                ("Here.", "Tome."));
+                "It’s almost high noon!\nHurry up and get up!",
+                "Here.");
     }
 }

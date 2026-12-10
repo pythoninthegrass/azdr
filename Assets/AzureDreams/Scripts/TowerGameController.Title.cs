@@ -425,7 +425,7 @@ namespace AzureDreamsReimagined
 
             if (_titlePage == TitlePage.Continue)
             {
-                DrawSaveSlotList(width, height, T("Continue", "Continuar"), _titleSlots, _titleSubSelection - 1,
+                DrawSaveSlotList(width, height, "Continue", _titleSlots, _titleSubSelection - 1,
                     loading: true, index => LoadTitleEntry(index + 1), BackFromTitlePage, _titleAutomaticSummary);
                 return;
             }
@@ -439,15 +439,14 @@ namespace AzureDreamsReimagined
             if (_titlePage == TitlePage.NewGame)
             {
                 DrawInventoryText(new Rect(panel.x + 13f, panel.y + 10f, panel.width - 26f, 27f),
-                    T("Start a new game?", "Iniciar um novo jogo?"), _bodyStyle);
+                    "Start a new game?", _bodyStyle);
                 DrawInventoryText(new Rect(panel.x + 13f, panel.y + 42f, panel.width - 26f, 53f),
-                    T("This replaces automatic progress. Numbered saves are kept.",
-                        "O progresso automático será substituído. Os saves numerados serão mantidos."),
+                    "This replaces automatic progress. Numbered saves are kept.",
                     _messageStyle);
                 if (DrawInventoryButton(new Rect(panel.x + 13f, panel.y + 105f, panel.width - 26f, 30f),
-                    T("Start new game", "Iniciar novo jogo"))) BeginNewGame();
+                    "Start new game")) BeginNewGame();
                 if (DrawInventoryButton(new Rect(panel.x + 13f, panel.y + 142f, panel.width - 26f, 30f),
-                    WithCancelHint("Back", "Voltar"))) BackFromTitlePage();
+                    WithCancelHint("Back"))) BackFromTitlePage();
                 return;
             }
             // HUD controls in place of a GUILayout area (its clip kept the text stretched/blurry).
@@ -455,16 +454,16 @@ namespace AzureDreamsReimagined
             var row = new Rect(content.x, content.y, content.width, 27f);
             if (_titlePage == TitlePage.Options)
             {
-                DrawInventoryText(row, T("Menu", "Menu"), _bodyStyle);
+                DrawInventoryText(row, "Menu", _bodyStyle);
                 row.y += row.height + 6f;
                 row.height = 29f;
-                if (DrawTitleSubButton(row, 0, T("Settings", "Configurações"))) SelectTitleSettings(0);
+                if (DrawTitleSubButton(row, 0, "Settings")) SelectTitleSettings(0);
                 row.y += row.height + 6f;
-                if (DrawTitleSubButton(row, 1, T("Manual", "Manual"))) SelectTitleSettings(1);
+                if (DrawTitleSubButton(row, 1, "Manual")) SelectTitleSettings(1);
                 row.y += row.height + 6f;
             }
             row.height = 29f;
-            if (HudFormButton(row, WithCancelHint("Back", "Voltar"), confirmSound: false)) BackFromTitlePage();
+            if (HudFormButton(row, WithCancelHint("Back"), confirmSound: false)) BackFromTitlePage();
         }
 
         private void DrawTitleMenu(Rect screen)
@@ -493,9 +492,9 @@ namespace AzureDreamsReimagined
                     "Azure Dreams", _titleOptionStyle);
 
             DrawDialogueFrame(new Rect(left - 10f, top - 7f, rowWidth + 20f, TitleMainOptionCount * rowHeight + 14f));
-            DrawTitleOption(new Rect(left, top, rowWidth, rowHeight), 0, T("New Game", "Novo jogo"), arrival: arrival);
-            DrawTitleOption(new Rect(left, top + rowHeight, rowWidth, rowHeight), 1, T("Continue", "Continuar"), _titleHasSave, arrival);
-            DrawTitleOption(new Rect(left, top + 2f * rowHeight, rowWidth, rowHeight), 2, T("Menu", "Menu"), arrival: arrival);
+            DrawTitleOption(new Rect(left, top, rowWidth, rowHeight), 0, "New Game", arrival: arrival);
+            DrawTitleOption(new Rect(left, top + rowHeight, rowWidth, rowHeight), 1, "Continue", _titleHasSave, arrival);
+            DrawTitleOption(new Rect(left, top + 2f * rowHeight, rowWidth, rowHeight), 2, "Menu", arrival: arrival);
         }
 
         private void DrawTitleFlare(Rect screen, float ascent) => DrawRetailTitleLens(screen);
@@ -544,11 +543,11 @@ namespace AzureDreamsReimagined
             var content = WindowDesignSystem.Content(panel, footer: true);
             // Header and manual controls are HUD controls outside the GUILayout area, so they are
             // crisp; the Back button is as wide as its label (a fixed 104 px clipped "Voltar [key]").
-            string backLabel = WithCancelHint("Back", "Voltar");
+            string backLabel = WithCancelHint("Back");
             float backWidth = Mathf.Max(104f, CachedTextSize(_bodyStyle, backLabel).x + 28f);
             var header = new Rect(content.x, content.y, content.width, SettingsRowHeight);
             HudFormLabel(new Rect(header.x, header.y, header.width - backWidth - 8f, header.height),
-                manual ? T("Game Manual (English)", "Manual do jogo (em inglês)") : T("Portrait Gallery", "Galeria de retratos"));
+                manual ? "Game Manual (English)" : "Portrait Gallery");
             if (HudFormButton(new Rect(header.xMax - backWidth, header.y, backWidth, header.height), backLabel, confirmSound: false))
             {
                 BackFromTitlePage();
@@ -561,7 +560,7 @@ namespace AzureDreamsReimagined
                 if (HudFormButton(new Rect(controls.x, controls.y, 40f, controls.height), "‹", confirmSound: false)) ChangeManualPage(-1);
                 HudFormLabel(new Rect(controls.x + 48f, controls.y, 84f, controls.height), $"{_manualPage} / {ManualPageCount}");
                 if (HudFormButton(new Rect(controls.x + 136f, controls.y, 40f, controls.height), "›", confirmSound: false)) ChangeManualPage(1);
-                bool zoom = HudFormToggle(new Rect(controls.x + 190f, controls.y, 180f, controls.height), T("Zoom", "Ampliar"), _manualZoom);
+                bool zoom = HudFormToggle(new Rect(controls.x + 190f, controls.y, 180f, controls.height), "Zoom", _manualZoom);
                 if (zoom != _manualZoom) { _manualZoom = zoom; _titleImageScroll = Vector2.zero; }
                 top = controls.yMax + 6f;
             }

@@ -44,26 +44,23 @@ namespace AzureDreamsReimagined
         private static readonly Color SecondTowerLabelTint = new(0.45f, 0.5f, 1f, 1f);
 
         private string TowerFloorLabel(int floor) => floor >= SecondTowerFirstFloor
-            ? T($"Second tower, floor {floor - TowerFloorRules.BeldoFloor}",
-                $"Segunda torre, {floor - TowerFloorRules.BeldoFloor}º andar")
-            : T($"floor {floor}", $"{floor}º andar");
+            ? $"Second tower, floor {floor - TowerFloorRules.BeldoFloor}"
+            : $"floor {floor}";
 
         private string HudFloorText => InSecondTower
-            ? T($"{SecondTowerFloorNumber}F", $"{SecondTowerFloorNumber}º")
-            : T($"{_floor}F", $"{_floor}º");
+            ? $"{SecondTowerFloorNumber}F"
+            : $"{_floor}F";
 
         private static string SaveFloorLocation(int floor)
         {
             if (floor == SecondTowerFirstFloor)
-                return T("Tower 2F  →  Continue at second tower 1F", "Torre 2º andar  →  Retomar na segunda torre, 1º");
+                return "Tower 2F  →  Continue at second tower 1F";
             if (floor > SecondTowerFirstFloor)
             {
                 int n = floor - TowerFloorRules.BeldoFloor;
-                return T($"Second tower {n - 1}F  →  Continue at {n}F",
-                    $"Segunda torre {n - 1}º andar  →  Retomar no {n}º");
+                return $"Second tower {n - 1}F  →  Continue at {n}F";
             }
-            return T($"Tower {Mathf.Max(1, floor - 1)}F  →  Continue at {floor}F",
-                $"Torre {Mathf.Max(1, floor - 1)}º andar  →  Retomar no {floor}º");
+            return $"Tower {Mathf.Max(1, floor - 1)}F  →  Continue at {floor}F";
         }
 
         private void DrawFloorHudText(Rect rect)
@@ -206,6 +203,6 @@ namespace AzureDreamsReimagined
         }
 
         private void ShowNoMoreFloors() =>
-            _message = T("No more floors above you!", "Não há mais andares acima de você!");
+            _message = "No more floors above you!";
     }
 }

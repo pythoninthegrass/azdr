@@ -144,7 +144,7 @@ namespace AzureDreamsReimagined
                 _kewneSkipFade = _kewneSkipHeld = 0f;
                 _kewneSkipTransition = false;
                 _kewneMeeting = KewneMeeting.Introduction;
-                _message = T("Tower resources could not load. Try again.", "Os recursos da torre não carregaram. Tente novamente.");
+                _message = "Tower resources could not load. Try again.";
                 yield break;
             }
             _kewneTutorialChoice = false;
@@ -173,7 +173,7 @@ namespace AzureDreamsReimagined
             if (!_kewneSkipIcon) _kewneSkipIcon = StreamMediaTexture(EntranceResources + "KewneDialogueSkip", FilterMode.Bilinear, TextureWrapMode.Clamp);
 
             string binding = _cancel?.GetBindingDisplayString() ?? "Q";
-            string label = T($"Skip [{binding}]", $"Pular [{binding}]");
+            string label = $"Skip [{binding}]";
             _dialogueSkipStyle ??= new GUIStyle(_messageStyle) { fontSize = 12, wordWrap = false };
             float labelWidth = CachedTextSize(_dialogueSkipStyle, label).x;
             float rightEdge = width - 50f * (width / Screen.width);
@@ -213,7 +213,7 @@ namespace AzureDreamsReimagined
                 if (++_kewneIntroPage < _kewneGateLines.Length)
                 {
                     var line = _kewneGateLines[_kewneIntroPage];
-                    SetKewneMeetingLine(T(line.En, line.Pt));
+                    SetKewneMeetingLine(line);
                 }
                 else _kewneGateNext?.Invoke();
                 return;
@@ -247,7 +247,7 @@ namespace AzureDreamsReimagined
                     fixedHeight = 0f
                 };
                 _kewneNameDraft=GUI.TextField(input,_kewneNameDraft,24,_kewneNameInputStyle);
-                if(DrawInventoryButton(confirm,T("Confirm","Confirmar")))ConfirmKewneName();
+                if(DrawInventoryButton(confirm,"Confirm"))ConfirmKewneName();
                 return;
             }
             if (_kewneMeeting != KewneMeeting.Question) return;
@@ -340,31 +340,24 @@ namespace AzureDreamsReimagined
             if (_tutorialDialogue == 0 || _checkpointMenu != CheckpointMenu.Closed) return;
             string line = _tutorialDialogue switch
             {
-                1 => T("I’m Kewne. I’ll come with you and show you how to explore the Tower.", "Eu sou o Kewne. Vou com você e mostro como explorar a torre."),
-                2 => T("Pick up that sword. Open the inventory with Tab and equip it before you fight.", "Pegue aquela espada. Abra o inventário com Tab e equipe a espada antes de lutar."),
+                1 => "I’m Kewne. I’ll come with you and show you how to explore the Tower.",
+                2 => "Pick up that sword. Open the inventory with Tab and equip it before you fight.",
                 // DUNGEON.BIN 0x7D45B6, with the Unity attack binding.
-                3 => T("Face enemy monsters and attack with F!", "Vire-se para os monstros inimigos e ataque com F!"),
-                4 => T("That’s a monster egg. You can warm it here or hatch it at home.", "É um ovo de monstro. Você pode aquecê-lo aqui ou chocá-lo em casa."),
+                3 => "Face enemy monsters and attack with F!",
+                4 => "That’s a monster egg. You can warm it here or hatch it at home.",
                 // DUNGEON.BIN 0x7D3BE8–0x7D4555, adapted to the Unity controls.
                 6 => _tutorialHintPage switch
                 {
-                    0 => T("You and your familiars recover HP as turns pass. A familiar spends MP even when it walks. At zero MP, it can't move.",
-                        "Você e seus familiares recuperam PV com o passar dos turnos. Um familiar gasta PM até quando anda. Com zero PM, ele não consegue se mover."),
-                    1 => T("Select food in Items, then choose Give to familiar. How much MP it restores depends on the food and the monster.",
-                        "Selecione um alimento em Itens e escolha Dar para o familiar. A recuperação de PM depende do alimento e do monstro."),
-                    2 => T("Hold Run and Lift together to pass turns and recover HP. Watch your familiar's MP while you wait.",
-                        "Segure Correr e Levantar juntos para passar turnos e recuperar PV. Fique de olho nos PM do familiar enquanto espera."),
-                    _ => T("Use Change AI to choose how a familiar helps you. You can also tell it exactly what to do.",
-                        "Use Mudar IA para escolher como um familiar ajuda você. Também dá para dar ordens específicas.")
+                    0 => "You and your familiars recover HP as turns pass. A familiar spends MP even when it walks. At zero MP, it can't move.",
+                    1 => "Select food in Items, then choose Give to familiar. How much MP it restores depends on the food and the monster.",
+                    2 => "Hold Run and Lift together to pass turns and recover HP. Watch your familiar's MP while you wait.",
+                    _ => "Use Change AI to choose how a familiar helps you. You can also tell it exactly what to do."
                 },
                 7 => _tutorialHintPage == 0
-                    ? T("Familiars normally follow their strategy. Use Command to choose their action and direction for the next turn.",
-                        "Os familiares normalmente seguem a estratégia definida. Use Comandar para escolher a ação e a direção deles no próximo turno.")
-                    : T("Your familiar follows the order after you take your own action.",
-                        "Seu familiar executa a ordem depois que você fizer a sua ação."),
-                KewneImportantTopic => T("Hey, I smell something important here! Stay alert!",
-                    "Ei, sinto cheiro de algo importante aqui! Fique atento!"),
-                _ => T("Watch your step. There are hidden traps near the elevator.", "Cuidado onde pisa. Há armadilhas escondidas perto do elevador.")
+                    ? "Familiars normally follow their strategy. Use Command to choose their action and direction for the next turn."
+                    : "Your familiar follows the order after you take your own action.",
+                KewneImportantTopic => "Hey, I smell something important here! Stay alert!",
+                _ => "Watch your step. There are hidden traps near the elevator."
             };
             var panel = new Rect(width * 0.1f, height - 120f, width * 0.8f, 104f);
             DrawDialogueFrame(panel);

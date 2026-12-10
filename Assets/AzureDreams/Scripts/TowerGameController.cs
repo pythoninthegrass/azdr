@@ -421,7 +421,7 @@ namespace AzureDreamsReimagined
             StartCoroutine(WarmUpRendering());
             PrepareLevelUpMusic();
             PreloadCommonSounds();
-            _message = T("Welcome to Monsbaiya. Find the gate to enter the Tower.", "Boas-vindas a Monsbaiya. Encontre o portão para entrar na torre.");
+            _message = "Welcome to Monsbaiya. Find the gate to enter the Tower.";
             if (!_gameCamera)
                 _gameCamera = Camera.main;
             // Load optional FX prefabs from Resources/FX if not assigned.
@@ -600,14 +600,14 @@ namespace AzureDreamsReimagined
             if (DebugKeyboard != null && DebugKeyboard.numpad7Key.wasPressedThisFrame)
             {
                 _testInvulnerable = !_testInvulnerable;
-                _message = _testInvulnerable ? T("Test invulnerability ON", "Invulnerabilidade de teste ativada") : T("Test invulnerability OFF", "Invulnerabilidade de teste desativada");
+                _message = _testInvulnerable ? "Test invulnerability ON" : "Test invulnerability OFF";
             }
             if (DebugKeyboard != null && DebugKeyboard.numpad8Key.wasPressedThisFrame)
             {
                 int amount = Mathf.Min(10000, int.MaxValue - _gold);
                 _gold += amount;
                 PersistTownProgress();
-                _message = T($"+{amount}G (test). Money: {_gold}G.", $"+{amount}G (teste). Dinheiro: {_gold}G.");
+                _message = $"+{amount}G (test). Money: {_gold}G.";
             }
             if (HandleGiveRecipientPicker() || HandleItemTargetPicker()) return;
             if (HandleHomeStorageInput() || HandleCheckpointInput() || HandleGroundItemPrompt() || HandleTrapRearmInput() || HandleTutorialInput() || HandleVisitorEvent()) return;
@@ -680,7 +680,7 @@ namespace AzureDreamsReimagined
                 !_activeTownNpc && !_heldTownPot && _carriedItem == null && TryTownGroundItemCell(out _))
             {
                 if (!TryCollectDroppedTownItem())
-                    _message = T("There is no room in your inventory.", "Não há espaço no inventário.");
+                    _message = "There is no room in your inventory.";
                 return;
             }
             if (_area == Area.Town && _liftAction != null && _liftAction.WasPressedThisFrame())
@@ -694,8 +694,8 @@ namespace AzureDreamsReimagined
             {
                 if (OrdersFor(_familiarActor).Ai == FamiliarAi.Wait) SetFamiliarAi(_familiarActor, FamiliarAi.Follow);
                 else _familiarWaiting = !_familiarWaiting;
-                _message = _familiarWaiting ? T("Your familiar will wait here.", "Seu familiar vai esperar aqui.") :
-                    T("Your familiar will resume its orders.", "Seu familiar vai retomar suas ordens.");
+                _message = _familiarWaiting ? "Your familiar will wait here." :
+                    "Your familiar will resume its orders.";
                 return;
             }
             if (Application.isEditor && _area == Area.Tower && !KohIsAsleep && _returnAction?.WasPressedThisFrame() == true)
@@ -836,7 +836,7 @@ namespace AzureDreamsReimagined
                 if (_runInventory != null && _potionItem != null && _runInventory.HasItem(_potionItem, 1))
                 {
                     if (TryTowerUseItem(_potionItem))
-                        _message = T("You drink a medicinal herb as the tower takes its turn.", "Você usa uma erva medicinal enquanto os monstros agem.");
+                        _message = "You drink a medicinal herb as the tower takes its turn.";
                 }
             }
         }
@@ -1370,8 +1370,8 @@ namespace AzureDreamsReimagined
             }
             if (!nearest || !nearest.TryCollect(_townInventory)) return false;
             _townPickups.Remove(nearest);
-            string itemName = nearest.item == _potionItem ? T("Medicinal Herb", "Erva medicinal") : nearest.item.DisplayName;
-            _message = T($"Collected {nearest.amount}× {itemName}.", $"Você pegou {nearest.amount}× {itemName}.");
+            string itemName = nearest.item == _potionItem ? "Medicinal Herb" : nearest.item.DisplayName;
+            _message = $"Collected {nearest.amount}× {itemName}.";
             PersistTownProgress();
             return true;
         }
@@ -1769,7 +1769,7 @@ namespace AzureDreamsReimagined
             // button bar, matching how the original handled a plain "press to advance" cue.
             bool kewneContinue = KewneMeetingSpeaking && !KewneMeetingHasChoices;
             bool singleContinueChoice = kewneContinue || (storyChoices && _storyChoices.Length == 1 &&
-                _storyChoices[0].Label == T("Continue", "Continuar"));
+                _storyChoices[0].Label == "Continue");
             float choicesHeight = singleContinueChoice
                 ? 0f
                 : storyChoices

@@ -30,57 +30,40 @@ namespace AzureDreamsReimagined
         };
 
         // Adapted reunion dialogue; it does not advance or require any romance quest.
-        private static readonly (string Speaker, string En, string Pt)[] HomecomingWaitingLines =
+        private static readonly (string Speaker, string En)[] HomecomingWaitingLines =
         {
-            ("Wreath", "The rain still hasn't stopped... {name}, please come home safely.",
-                "A chuva ainda não parou... {name}, por favor, volte em segurança."),
-            ("Weedy", "Everyone came to wait for my brother. He'll be back, won't he?",
-                "Todo mundo veio esperar pelo meu irmão. Ele vai voltar, não vai?"),
-            ("Nico", "Of course he will. He promised he'd come back.",
-                "Claro que vai. Ele prometeu que voltaria."),
-            ("Ghosh", "Listen... someone is at the door.", "Escutem... tem alguém na porta.")
+            ("Wreath", "The rain still hasn't stopped... {name}, please come home safely."),
+            ("Weedy", "Everyone came to wait for my brother. He'll be back, won't he?"),
+            ("Nico", "Of course he will. He promised he'd come back."),
+            ("Ghosh", "Listen... someone is at the door.")
         };
 
-        private static readonly (string Speaker, string En, string Pt)[] HomecomingReunionLines =
+        private static readonly (string Speaker, string En)[] HomecomingReunionLines =
         {
-            ("Weedy", "{name}! You're home!", "{name}! Você voltou!"),
-            ("Wreath", "Welcome home, {name}. We've all been waiting for you.",
-                "Bem-vindo a casa, {name}. Estávamos todos esperando por você."),
-            ("{name}", "I'm home. Beldo is defeated... it's finally over.",
-                "Eu voltei. Beldo foi derrotado... finalmente acabou."),
-            ("Nico", "You made us worry! Don't ever disappear like that again.",
-                "Você deixou todo mundo preocupado! Nunca mais suma desse jeito."),
-            ("Fur", "Come inside. You're soaked! We can hear the whole story once you're warm.",
-                "Entre logo. Você está encharcado! Depois de se aquecer, você conta tudo."),
-            ("Selfi", "I knew you'd make it. Still... I'm glad you're here.",
-                "Eu sabia que você conseguiria. Mesmo assim... que bom que você está aqui."),
-            ("Patty", "There's food for everyone. You must be starving!",
-                "Tem comida para todo mundo. Você deve estar morrendo de fome!"),
-            ("Vivian", "Monsbaiya's hero deserves a proper welcome!",
-                "O herói de Monsbaiya merece uma recepção de verdade!"),
-            ("Mia", "There will be time for the Tower's secrets later. Today, just rest.",
-                "Os segredos da Torre podem esperar. Hoje, apenas descanse."),
-            ("Cherrl", "Thank you for coming back to us, {name}.",
-                "Obrigada por voltar para nós, {name}."),
-            ("Ghosh", "Well... you did it. I'll admit it: I'm glad you're safe.",
-                "Bem... você conseguiu. Eu admito: estou feliz que você esteja bem."),
-            ("Jorda", "May this house always shelter those who return to it.",
-                "Que esta casa sempre acolha aqueles que voltam para ela."),
-            ("Aunt", "Let's get you out of those wet clothes before you catch a cold.",
-                "Vamos tirar essa roupa molhada antes que você pegue um resfriado."),
-            ("Grandpa", "Rain in the desert... and everyone together again. What a day.",
-                "Chuva no deserto... e todos reunidos outra vez. Que dia!"),
-            ("Kewne", "We made it home, {name}.", "Conseguimos voltar para casa, {name}."),
-            ("Wreath", "You don't have to say anything else tonight. You're home.",
-                "Não precisa dizer mais nada esta noite. Você está em casa.")
+            ("Weedy", "{name}! You're home!"),
+            ("Wreath", "Welcome home, {name}. We've all been waiting for you."),
+            ("{name}", "I'm home. Beldo is defeated... it's finally over."),
+            ("Nico", "You made us worry! Don't ever disappear like that again."),
+            ("Fur", "Come inside. You're soaked! We can hear the whole story once you're warm."),
+            ("Selfi", "I knew you'd make it. Still... I'm glad you're here."),
+            ("Patty", "There's food for everyone. You must be starving!"),
+            ("Vivian", "Monsbaiya's hero deserves a proper welcome!"),
+            ("Mia", "There will be time for the Tower's secrets later. Today, just rest."),
+            ("Cherrl", "Thank you for coming back to us, {name}."),
+            ("Ghosh", "Well... you did it. I'll admit it: I'm glad you're safe."),
+            ("Jorda", "May this house always shelter those who return to it."),
+            ("Aunt", "Let's get you out of those wet clothes before you catch a cold."),
+            ("Grandpa", "Rain in the desert... and everyone together again. What a day."),
+            ("Kewne", "We made it home, {name}."),
+            ("Wreath", "You don't have to say anything else tonight. You're home.")
         };
 
         // Rejecting Kewne in Beldo's finale removes him from the reunion too.
-        private (string Speaker, string En, string Pt)[] _homecomingReunion;
+        private (string Speaker, string En)[] _homecomingReunion;
 
         private static bool KewneDeparted => TownRetailScriptFlags.CreatePersistent().IsFlagSet(KewneDepartedFlag);
 
-        private (string Speaker, string En, string Pt)[] HomecomingReunion => _homecomingReunion ??= KewneDeparted
+        private (string Speaker, string En)[] HomecomingReunion => _homecomingReunion ??= KewneDeparted
             ? System.Array.FindAll(HomecomingReunionLines, line => line.Speaker != "Kewne")
             : HomecomingReunionLines;
 
@@ -151,7 +134,7 @@ namespace AzureDreamsReimagined
             TownSaveVariables.SetBool(BeldoHomecomingSeenKey, true);
             TownSaveVariables.SetInt(WreathHomecomingKey, (int)WreathHomecoming.Seen);
             PlayAreaMusic("KohHouseTheme.mp3");
-            _message = _homecomingReturnMessage ?? T("Welcome home, {name}.", "Bem-vindo a casa, {name}.");
+            _message = _homecomingReturnMessage ?? "Welcome home, {name}.";
             _message = ResolveHeroName(_message);
             PersistTownProgress();
             yield return FadeHomecoming(0f);
@@ -296,7 +279,7 @@ namespace AzureDreamsReimagined
                 var lines = _homecomingScene == HomecomingScene.Waiting ? HomecomingWaitingLines : HomecomingReunion;
                 var line = lines[Mathf.Clamp(_homecomingLine, 0, lines.Length - 1)];
                 string speaker = ResolveHeroName(line.Speaker);
-                string body = ResolveHeroName(T(line.En, line.Pt));
+                string body = ResolveHeroName(line.En);
                 var box = new Rect(width * .065f, height * .73f, width * .87f, height * .23f);
                 // Koh's own lines show his Redesigned portrait (Koh_variant0; no Classic portrait exists).
                 DrawDialoguePortrait(line.Speaker == "{name}" ? ComedyKohPortrait(0) : FindDialoguePortrait(speaker), box);

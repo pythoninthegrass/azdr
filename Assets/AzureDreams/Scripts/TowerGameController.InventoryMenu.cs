@@ -302,18 +302,18 @@ namespace AzureDreamsReimagined
 
         private string ManualOrderLabel(ManualOrder order) => order switch
         {
-            ManualOrder.Attack => T("Attack", "Atacar"),
-            ManualOrder.Magic => T("Use magic", "Usar magia"),
+            ManualOrder.Attack => "Attack",
+            ManualOrder.Magic => "Use magic",
             ManualOrder.Assist => "Mix Magic",
-            ManualOrder.Move => T("Move", "Andar"),
+            ManualOrder.Move => "Move",
             ManualOrder.Species when InventoryCollarActor(_commandCollar) is { } actor => SpeciesCommandLabel(actor),
-            ManualOrder.Scout => T("Scout (16 MP)", "Explorar (16 MP)"),
-            _ => T("Wait", "Esperar")
+            ManualOrder.Scout => "Scout (16 MP)",
+            _ => "Wait"
         };
 
         private string CommandFamiliarLabel() => _commandCollar == 1
-            ? T($"Red collar: {FamiliarDisplayName}", $"Colar vermelho: {FamiliarDisplayName}")
-            : T($"Blue collar: {_blueCollarFamiliar?.Name}", $"Colar azul: {_blueCollarFamiliar?.Name}");
+            ? $"Red collar: {FamiliarDisplayName}"
+            : $"Blue collar: {_blueCollarFamiliar?.Name}";
 
         private bool DrawInventoryRoot(float width, float height)
         {
@@ -350,20 +350,20 @@ namespace AzureDreamsReimagined
                 if (!choosingCommand)
                     DrawInventoryText(new Rect(status.x + 10f, status.yMax + 3f, status.width - 20f, 22f),
                         _inventoryMenu == InventoryMenu.Main
-                            ? T("Left/Right: character", "Esq./Dir.: personagem")
+                            ? "Left/Right: character"
                             : InventoryCharacterHint, _messageStyle);
             }
             if (count == 0)
                 DrawInventoryText(new Rect(panel.x + 8f, panel.y + 8f, panel.width - 16f, 46f),
-                    T("Nothing to use here.", "Não há nada para usar aqui."), _messageStyle);
+                    "Nothing to use here.", _messageStyle);
             for (int row = 0; row < count; row++)
             {
                 string label = _inventoryMenu switch
                 {
                     InventoryMenu.Main when RootFamiliar != null => FamiliarRootActionLabel(row),
-                    InventoryMenu.Main => row == 0 ? T("Items", "Itens") : row == 1 ? T("Command", "Comandar") : T("Ground", "Chão"),
+                    InventoryMenu.Main => row == 0 ? "Items" : row == 1 ? "Command" : "Ground",
                     InventoryMenu.Commands => SpellCommandLabel(CommandOrderAt(row), CommandSpellAt(row)),
-                    _ => T("Rearm", "Reativar")
+                    _ => "Rearm"
                 };
                 var button = new Rect(panel.x + 8f, panel.y + 8f + headerHeight + row * 30f, panel.width - 16f, 27f);
                 bool enabled = GUI.enabled;
@@ -419,8 +419,8 @@ namespace AzureDreamsReimagined
             DrawInventoryFittedText(new Rect(hint.x + 8f, hint.y + 5f, hint.width - 16f, 24f),
                 CommandFamiliarLabel(), _bodyStyle);
             DrawInventoryFittedText(new Rect(hint.x + 8f, hint.y + 31f, hint.width - 16f, 23f),
-                WithInteractHint(SpellCommandLabel(_selectedManualOrder, _selectedCommandSpell), SpellCommandLabel(_selectedManualOrder, _selectedCommandSpell)) +
-                "   " + WithCancelHint("Back", "Voltar"), _messageStyle);
+                WithInteractHint(SpellCommandLabel(_selectedManualOrder, _selectedCommandSpell)) +
+                "   " + WithCancelHint("Back"), _messageStyle);
         }
 
         private (Vector2Int Step, int Attack) PlanManualFamiliarOrder(ActorRecord actor, GameObject view, Vector2Int from,
@@ -439,7 +439,7 @@ namespace AzureDreamsReimagined
             {
                 if (actor.Species != (byte)MonsterSpecies.U_BOAT || IsSubmerged(actor)) return wait;
                 if (!TryScoutTowerFloor(actor, view, direction))
-                    AddSpeciesMessage(T("Not enough MP to scout.", "MP insuficiente para explorar."));
+                    AddSpeciesMessage("Not enough MP to scout.");
                 return wait;
             }
             if (order == ManualOrder.Species)
@@ -452,12 +452,12 @@ namespace AzureDreamsReimagined
                 else if (actor.Species == (byte)MonsterSpecies.MANOEVA)
                 {
                     if (!RevertManoevaDisguise(actor))
-                        AddSpeciesMessage(T("There is nothing to revert.", "Não há nada para desfazer."));
+                        AddSpeciesMessage("There is nothing to revert.");
                 }
                 else if (actor.Species == (byte)MonsterSpecies.VOLCANO)
                 {
                     if (!TryQueueSpeciesObstacle(actor, view, from, direction))
-                        AddSpeciesMessage(T("The familiar could not place the obstacle.", "O familiar não conseguiu criar o obstáculo."));
+                        AddSpeciesMessage("The familiar could not place the obstacle.");
                 }
                 else TryFamiliarSpeciesAbility(actor, view, from, direction);
                 return wait;

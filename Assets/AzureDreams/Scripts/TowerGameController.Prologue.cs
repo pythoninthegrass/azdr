@@ -69,59 +69,56 @@ namespace AzureDreamsReimagined
         private float _jordaImpactStarted;
         private Texture2D _jordaImpactStar;
 
-        private static readonly (string Speaker, string En, string Pt)[] AngelLines =
+        private static readonly (string Speaker, string En)[] AngelLines =
         {
-            ("Angel", "Oh, you're awake.", "Ah, você acordou."),
-            ("Angel", "You are about to be reborn.", "Você está prestes a renascer."),
-            ("Angel", "All you can decide on is your name.", "Você só pode escolher o seu nome."),
-            ("Angel", "What star you will be born under can only be determined by God.", "Só Deus pode decidir sob qual estrela você vai nascer."),
-            ("Angel", "Please hurry up and decide. I want to finish my job and take a nap.", "Por favor, decida logo. Quero terminar meu trabalho e tirar uma soneca.")
+            ("Angel", "Oh, you're awake."),
+            ("Angel", "You are about to be reborn."),
+            ("Angel", "All you can decide on is your name."),
+            ("Angel", "What star you will be born under can only be determined by God."),
+            ("Angel", "Please hurry up and decide. I want to finish my job and take a nap.")
         };
 
-        private static readonly (string Speaker, string En, string Pt)[] FarewellLines =
+        private static readonly (string Speaker, string En)[] FarewellLines =
         {
-            ("Angel", "All right, {name}! Your new life is about to begin!", "Tudo certo, {name}! Sua nova vida está prestes a começar!"),
-            ("Angel", "Your own life. Your own story.", "Sua própria vida. Sua própria história."),
-            ("Angel", "Make sure you're positive, make every effort, and live life happily and joyfully to the fullest.", "Mantenha o otimismo, dê o seu melhor e aproveite a vida com alegria."),
-            ("Angel", "Or else!", "É bom mesmo!"),
-            ("Angel", "On your way! Enjoy!", "Pode ir! Divirta-se!")
+            ("Angel", "All right, {name}! Your new life is about to begin!"),
+            ("Angel", "Your own life. Your own story."),
+            ("Angel", "Make sure you're positive, make every effort, and live life happily and joyfully to the fullest."),
+            ("Angel", "Or else!"),
+            ("Angel", "On your way! Enjoy!")
         };
 
         private const int BirthDefaultNameSuggestion = 3;
         private const int BirthChosenNameSuggestion = 5;
-        private static readonly (string Speaker, string En, string Pt)[] BirthLines =
+        private static readonly (string Speaker, string En)[] BirthLines =
         {
-            ("", "Whaaaa, whaaaa.", "Uááá, uááá."),
-            ("Guy", "Wreath! You did well! He’s a boy!\nHa ha, he looks just like me.",
-                "Wreath! Você foi muito bem! É um menino!\nHa, ha! Ele é a minha cara."),
-            ("Wreath", "Have you thought of a name?", "Você já pensou em um nome?"),
-            ("Guy", "Let’s see...\nHow does Koh sound?", "Deixe-me pensar...\nQue tal Koh?"),
-            ("Wreath", "Koh... no.\nI feel there is a name that better fits him.", "Koh... não.\nSinto que outro nome combina melhor com ele."),
-            ("Guy", "I’ve got it!\n{name}! How’s that!?", "Já sei!\n{name}! O que acha?!"),
-            ("Wreath", "That’s good! His name is {name}.\nIt’s as if God had already picked that name for him a long time ago!",
-                "Que bom! O nome dele é {name}.\nÉ como se Deus já tivesse escolhido esse nome para ele há muito tempo!")
+            ("", "Whaaaa, whaaaa."),
+            ("Guy", "Wreath! You did well! He’s a boy!\nHa ha, he looks just like me."),
+            ("Wreath", "Have you thought of a name?"),
+            ("Guy", "Let’s see...\nHow does Koh sound?"),
+            ("Wreath", "Koh... no.\nI feel there is a name that better fits him."),
+            ("Guy", "I’ve got it!\n{name}! How’s that!?"),
+            ("Wreath", "That’s good! His name is {name}.\nIt’s as if God had already picked that name for him a long time ago!")
         };
 
-        private static readonly (string Speaker, string En, string Pt)[] ChildhoodLines =
+        private static readonly (string Speaker, string En)[] ChildhoodLines =
         {
-            ("Nico", "{name}'s Dad!", "Pai do {name}!"),
-            ("Guy", "Yeah, what’s the matter Nico?", "Sim, o que foi, Nico?"),
-            ("Nico", "Sob!\n{name} is teasing me.", "Snif!\nO {name} está me provocando."),
-            ("Guy", "Listen, {name}.\nA man must take good care of women.",
-                "Escute, {name}.\nUm homem deve tratar bem as mulheres.")
+            ("Nico", "{name}'s Dad!"),
+            ("Guy", "Yeah, what’s the matter Nico?"),
+            ("Nico", "Sob!\n{name} is teasing me."),
+            ("Guy", "Listen, {name}.\nA man must take good care of women.")
         };
 
         // TOWN.BIN 0x427B17–0x427CA2.
         private const int AuntNoticesNecklace = 5;
-        private static readonly (string Speaker, string En, string Pt)[] RainLines =
+        private static readonly (string Speaker, string En)[] RainLines =
         {
-            ("Aunt", "I wonder if Guy made it to the top level?", "Será que Guy chegou ao último andar?"),
-            ("Wreath", "What?\nOh... yes.", "O quê?\nAh... sim."),
-            ("Aunt", "Guy’s the only one that could possibly make it to the top.", "Guy é o único que conseguiria chegar ao topo."),
-            ("Wreath", "Guy...", "Guy..."),
-            ("Wreath", "Huh!?", "Hã!?"),
-            ("Aunt", "What’s the matter?", "O que houve?"),
-            ("Wreath", "My necklace...\nit broke...", "Meu colar...\nele quebrou...")
+            ("Aunt", "I wonder if Guy made it to the top level?"),
+            ("Wreath", "What?\nOh... yes."),
+            ("Aunt", "Guy’s the only one that could possibly make it to the top."),
+            ("Wreath", "Guy..."),
+            ("Wreath", "Huh!?"),
+            ("Aunt", "What’s the matter?"),
+            ("Wreath", "My necklace...\nit broke...")
         };
 
         // TOWN.BIN 0x427CDC–0x4283EF.
@@ -129,20 +126,20 @@ namespace AzureDreamsReimagined
         private const int RainDoorReaction = 6;
         private const int RainFamiliarArrival = 7;
         private const int AuntAfterGuysReturn = 12;
-        private static readonly (string Speaker, string En, string Pt)[] ReturnInRainLines =
+        private static readonly (string Speaker, string En)[] ReturnInRainLines =
         {
-            ("Grandpa", "It’s been decades since it rained like this\nin this desert city of Monsbaiya", "Faz décadas que não chove assim\nem Monsbaiya, esta cidade no deserto"),
-            ("Grandpa", "......", "......"),
-            ("Grandpa", "Wreath is one tough woman.", "Wreath é uma mulher muito forte."),
-            ("Grandpa", "She must be worried sick about those strange occurrences the day before yesterday,\nat that ancient tower Guy went to.", "Ela deve estar morrendo de preocupação com as coisas estranhas que aconteceram anteontem,\nnaquela torre antiga para onde Guy foi."),
-            ("Aunt", "Don’t be silly, Grandpa.\nWreath is a woman, after all!", "Não diga bobagem, vovô.\nWreath é uma mulher, afinal!"),
-            ("Aunt", "Can’t you see that she is worried out of her mind about her husband, that it’s just enough to keep those tears back!?", "Não vê que ela está tão preocupada com o marido que mal consegue conter as lágrimas!?"),
-            ("Wreath", "A...\nGuy?", "A...\nGuy?"),
-            ("Wreath", "......!", "......!"),
-            ("Aunt", "... you’re...", "... você é..."),
-            ("Grandpa", "It’s Guy’s Familiar!\nHe’s got Guy’s [Monster Tamer’s Collar] on him!", "É o familiar de Guy!\nEle está com o [Colar de Domador de Monstros] de Guy!"),
-            ("Grandpa", "Why is a familiar with Guy’s collar here with no sign of Guy!", "Por que um familiar está aqui com o colar de Guy, sem nenhum sinal dele!"),
-            ("Wreath", "Aaaa, ......\nGuy!", "Aaah, ......\nGuy!")
+            ("Grandpa", "It’s been decades since it rained like this\nin this desert city of Monsbaiya"),
+            ("Grandpa", "......"),
+            ("Grandpa", "Wreath is one tough woman."),
+            ("Grandpa", "She must be worried sick about those strange occurrences the day before yesterday,\nat that ancient tower Guy went to."),
+            ("Aunt", "Don’t be silly, Grandpa.\nWreath is a woman, after all!"),
+            ("Aunt", "Can’t you see that she is worried out of her mind about her husband, that it’s just enough to keep those tears back!?"),
+            ("Wreath", "A...\nGuy?"),
+            ("Wreath", "......!"),
+            ("Aunt", "... you’re..."),
+            ("Grandpa", "It’s Guy’s Familiar!\nHe’s got Guy’s [Monster Tamer’s Collar] on him!"),
+            ("Grandpa", "Why is a familiar with Guy’s collar here with no sign of Guy!"),
+            ("Wreath", "Aaaa, ......\nGuy!")
             // The scene ends on Wreath's cry ("Aaaa, ......" / "Guy!") and her turning away (user request): the original
             // goes on with the Aunt/Wreath exchange (TOWN.BIN, end of 0x427CDC–0x4283EF), left out here.
         };
@@ -150,20 +147,20 @@ namespace AzureDreamsReimagined
         // TOWN.BIN 0x412CE9–0x412F1C.
         private const int WakeGreeting = 4;
         private const int WakeTomboyReply = 5;
-        private static readonly (string Speaker, string En, string Pt)[] WakeLines =
+        private static readonly (string Speaker, string En)[] WakeLines =
         {
-            ("Nico", "Get up!", "Levante!"),
-            ("", "Pow!", "Paf!"),
-            ("Nico", "Today is your fifteenth birthday.", "Hoje é seu aniversário de quinze anos."),
-            ("Nico", "It’s the day you’ve become an adult!", "É o dia em que você vira adulto!"),
-            ("Weedy", "Yup!", "Isso!"),
-            ("Nico", "I can’t help my tomboy attitude, so there!", "É meu jeito de moleca, e pronto!"),
-            ("Nico", "The priest is already here!", "O padre já chegou!"),
-            ("Nico", "Get up and greet him, hurry!", "Levante e vá cumprimentá-lo, depressa!"),
-            ("Weedy", "Yup!", "Isso!")
+            ("Nico", "Get up!"),
+            ("", "Pow!"),
+            ("Nico", "Today is your fifteenth birthday."),
+            ("Nico", "It’s the day you’ve become an adult!"),
+            ("Weedy", "Yup!"),
+            ("Nico", "I can’t help my tomboy attitude, so there!"),
+            ("Nico", "The priest is already here!"),
+            ("Nico", "Get up and greet him, hurry!"),
+            ("Weedy", "Yup!")
         };
 
-        private (string Speaker, string En, string Pt)[] PrologueLines => _prologue switch
+        private (string Speaker, string En)[] PrologueLines => _prologue switch
         {
             Prologue.Angel => AngelLines,
             Prologue.Farewell => FarewellLines,
@@ -364,9 +361,9 @@ namespace AzureDreamsReimagined
 
         private (string First, string Second) PrologueChoices()
         {
-            if (_prologue == Prologue.Confirm) return (T("Yes", "Sim"), T("No", "Não"));
+            if (_prologue == Prologue.Confirm) return ("Yes", "No");
             if (_prologue == Prologue.Wake && _prologueLine == WakeGreeting)
-                return (T("Good Morning. Nico.", "Bom dia, Nico."), T("Can’t you be bit more gentle?", "Não dá para ter um pouco mais de cuidado?"));
+                return ("Good Morning. Nico.", "Can’t you be bit more gentle?");
             if (_prologue == Prologue.Blessing) return BlessingChoices();
             return default;
         }
@@ -868,7 +865,7 @@ namespace AzureDreamsReimagined
             _townInventory.AddDungeonItem(ItemSystem.CreateFloorItem(ItemSystem.Id.PitaFruit, ItemSystem.Kind.Fruit, 40));
             TownSaveVariables.SetBool(WreathFruitAvailable, false);
             PersistTownProgress();
-            _message = showedPitaReceipt ? string.Empty : T("Pita Fruit obtained.", "Fruta Pita obtida.");
+            _message = showedPitaReceipt ? string.Empty : "Pita Fruit obtained.";
             SetPrologue(Prologue.Off);
         }
 
@@ -940,9 +937,9 @@ namespace AzureDreamsReimagined
             float nameRowHeight = editingName ? PrologueNameRowHeight() : 0f;
             var choices = PrologueChoices();
             string name = _prologue <= Prologue.Farewell ? _prologueName : HeroName;
-            string body = line.HasValue ? T(line.Value.En, line.Value.Pt).Replace("{name}", name) :
-                editingName ? T("Have you decided on a name?", "Já escolheu um nome?") :
-                T($"So you will be {_prologueName}. Is that okay?", $"Então seu nome será {_prologueName}. Tudo bem?");
+            string body = line.HasValue ? line.Value.En.Replace("{name}", name) :
+                editingName ? "Have you decided on a name?" :
+                $"So you will be {_prologueName}. Is that okay?";
             float controlsHeight = editingName ? nameRowHeight + 10f : choices.First != null ?
                 2f * DialogueChoiceRowHeight + 5f : DialogueChoiceRowHeight + 4f;
             float boxWidth = width * 0.87f;
@@ -984,7 +981,7 @@ namespace AzureDreamsReimagined
             if (editingName)
             {
                 float y = box.yMax - nameRowHeight - 10f - WindowDesignSystem.Footer;
-                _prologueConfirmContent.text = T("Confirm", "Confirmar");
+                _prologueConfirmContent.text = "Confirm";
                 float buttonWidth = Mathf.Min(box.width * .45f,
                     Mathf.Max(140f, _prologueNameConfirmStyle.CalcSize(_prologueConfirmContent).x + 16f));
                 var confirm = new Rect(box.xMax - 14f - buttonWidth, y, buttonWidth, nameRowHeight);
@@ -1252,7 +1249,7 @@ namespace AzureDreamsReimagined
             DrawDialoguePortrait(portrait, box, scale: portraitScale);
             if (speaker == "Jorda") DrawJordaBlink(portrait, box, _prologueStarted);
             DrawDialogueFrame(box, dialoguePole: true);
-            DrawSpeakerWindow(box, T(speaker, speaker switch { "Angel" => "Anjo", "Aunt" => "Tia", "Grandpa" => "Vovô", _ => speaker }));
+            DrawSpeakerWindow(box, speaker);
             DrawDialogueText(new Rect(box.x + 13f, box.y + 8f, box.width - 26f, box.height - 16f - controlsHeight - WindowDesignSystem.Footer), line, fullLine ?? line);
         }
     }

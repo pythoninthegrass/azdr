@@ -76,7 +76,7 @@ namespace AzureDreamsReimagined
                     npc.npcId = attendant ? "bowling_attendant" : "bowling_gambler";
                     if (npc.TryGetComponent<CharacterStats>(out var stats))
                     {
-                        stats.displayName = attendant ? T("Attendant", "Atendente") : T("Gambler", "Apostador");
+                        stats.displayName = attendant ? "Attendant" : "Gambler";
                         stats.portraitTexture = null;
                     }
                     // The bowling gambler is Bet: her field sprite here, her HD portrait in FindDialoguePortrait.
@@ -84,19 +84,17 @@ namespace AzureDreamsReimagined
                 }
                 npc.dialogueLines = attendant ? new[]
                 {
-                    T("Welcome to the bowling center. Do you want to try Bowling?",
-                        "Bem-vindo ao salão de boliche. Quer jogar?")
+                    "Welcome to the bowling center. Do you want to try Bowling?"
                 } : gambler ? new[]
                 {
-                    T("I've done this game enough to know it inside out.", "Já joguei tanto que conheço o jogo de trás para frente."),
-                    T("I'm pretty good when it comes to placing bets.", "Sou muito bom quando o assunto é apostar.")
+                    "I've done this game enough to know it inside out.",
+                    "I'm pretty good when it comes to placing bets."
                 } : new[]
                 {
-                    T($"{HeroName}, this bowling center is really fun, isn't it?", $"{HeroName}, este boliche é bem divertido, não acha?"),
+                    $"{HeroName}, this bowling center is really fun, isn't it?",
                     npc.npcId == "hush"
-                        ? T($"{HeroName}, I've got no idea that Bet is secretly training, get the hint?",
-                            $"{HeroName}, eu não sei de nada sobre a Bet estar treinando escondida, entendeu?")
-                        : T("Those two seem to really enjoy this bowling center.", "Aqueles dois parecem gostar muito deste boliche.")
+                        ? $"{HeroName}, I've got no idea that Bet is secretly training, get the hint?"
+                        : "Those two seem to really enjoy this bowling center."
                 };
             }
 
@@ -317,11 +315,10 @@ namespace AzureDreamsReimagined
             if (gambler)
             {
                 string reaction = _bowlingScore == BowlingPinCount * BowlingPatterns.Length
-                    ? T("Wow, you're really something. You're not some famous gamer by chance, are you?",
-                        "Uau, você joga muito. Por acaso você é algum jogador famoso?")
+                    ? "Wow, you're really something. You're not some famous gamer by chance, are you?"
                     : _bowlingScore >= 32
-                        ? T($"{_bowlingScore} pins! Not bad at all.", $"{_bowlingScore} pinos! Nada mal.")
-                        : T("Well, good try. But you've got promise.", "Boa tentativa. Você tem potencial.");
+                        ? $"{_bowlingScore} pins! Not bad at all."
+                        : "Well, good try. But you've got promise.";
                 gambler.dialogueLines = new[] { reaction };
             }
             SetBowlingPhase(BowlingPhase.Results);
@@ -447,20 +444,18 @@ namespace AzureDreamsReimagined
                 float panelHeight = _bowlingPhase == BowlingPhase.Rules ? Mathf.Min(height - 24f, 270f) : 230f;
                 var panel = new Rect(width * 0.5f - 205f, (height - panelHeight) * 0.5f, 410f, panelHeight);
                 BeginHudPanelMenu("bowling", panel);
-                HudMenuLabel(T("Bowling Center", "Salão de boliche"), _bodyStyle);
+                HudMenuLabel("Bowling Center", _bodyStyle);
                 if (_bowlingPhase == BowlingPhase.Menu)
                 {
-                    HudMenuLabel(T("Welcome to the bowling center. Do you want to try Bowling?",
-                        "Bem-vindo ao salão de boliche. Quer jogar?"), wrap: true);
-                    DrawBowlingChoice(0, T("Yes, let me try.", "Sim, quero jogar."));
-                    DrawBowlingChoice(1, T("Explain the game.", "Explique as regras."));
-                    DrawBowlingChoice(2, T("No, not today.", "Não, hoje não."));
+                    HudMenuLabel("Welcome to the bowling center. Do you want to try Bowling?", wrap: true);
+                    DrawBowlingChoice(0, "Yes, let me try.");
+                    DrawBowlingChoice(1, "Explain the game.");
+                    DrawBowlingChoice(2, "No, not today.");
                 }
                 else
                 {
-                    HudMenuLabel(T("Pick up the living ball. Move left or right to choose where to bowl. Confirm when the black line points where you want the ball to go, then confirm again to set the spin. Each of the eight layouts gives you one roll.",
-                        "Pegue a bola viva. Mova-se para a esquerda ou direita para escolher de onde jogar. Confirme quando a linha preta apontar para onde quer lançar. Confirme de novo para definir o efeito. Você tem um lançamento em cada uma das oito formações."), wrap: true);
-                    if (HudMenuButton(WithInteractHint("Back", "Voltar"))) AdvanceBowling();
+                    HudMenuLabel("Pick up the living ball. Move left or right to choose where to bowl. Confirm when the black line points where you want the ball to go, then confirm again to set the spin. Each of the eight layouts gives you one roll.", wrap: true);
+                    if (HudMenuButton(WithInteractHint("Back"))) AdvanceBowling();
                 }
                 EndHudPanelMenu();
                 return true;
@@ -469,18 +464,17 @@ namespace AzureDreamsReimagined
             var hud = new Rect(16f, 18f, 350f, 120f);
             DrawDialogueFrame(hud);
             DrawHudText(new Rect(hud.x + 11f, hud.y + 5f, hud.width - 22f, 23f),
-                T($"Frame {Mathf.Min(_bowlingFrame + 1, 8)}/8   ·   Pins: {_bowlingScore}/64",
-                    $"Rodada {Mathf.Min(_bowlingFrame + 1, 8)}/8   ·   Pinos: {_bowlingScore}/64"), _bodyStyle);
+                $"Frame {Mathf.Min(_bowlingFrame + 1, 8)}/8   ·   Pins: {_bowlingScore}/64", _bodyStyle);
             string prompt = _bowlingPhase switch
             {
-                BowlingPhase.Pickup => T("Pick up the ball", "Pegar a bola"),
-                BowlingPhase.Position => T("Move left or right and confirm your position", "Mova-se para os lados e confirme a posição"),
-                BowlingPhase.Aim => T("Lock the aim", "Travar a direção"),
-                BowlingPhase.Spin => T("Set the spin and bowl", "Definir o efeito e lançar"),
-                BowlingPhase.Rolling => T("Ball in play…", "Bola em jogo…"),
-                BowlingPhase.Score when _bowlingKnocked == BowlingPinCount => T("Strike! Next frame", "Strike! Próxima rodada"),
-                BowlingPhase.Score => T($"{_bowlingKnocked} pins. Continue", $"{_bowlingKnocked} pinos. Continuar"),
-                _ => T("Finish game", "Encerrar partida")
+                BowlingPhase.Pickup => "Pick up the ball",
+                BowlingPhase.Position => "Move left or right and confirm your position",
+                BowlingPhase.Aim => "Lock the aim",
+                BowlingPhase.Spin => "Set the spin and bowl",
+                BowlingPhase.Rolling => "Ball in play…",
+                BowlingPhase.Score when _bowlingKnocked == BowlingPinCount => "Strike! Next frame",
+                BowlingPhase.Score => $"{_bowlingKnocked} pins. Continue",
+                _ => "Finish game"
             };
             if (_bowlingPhase == BowlingPhase.Spin)
             {

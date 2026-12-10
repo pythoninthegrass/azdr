@@ -1,0 +1,13 @@
+global rules: 2 local files: 0 sequence helpers: []
+files changed: 87
+deleted {'WithInteractHint': 27, 'WithCancelHint': 19}
+params {'WithCancelHint': 1, 'WithInteractHint': 1}
+kinds {'string_literal': 43, 'interpolated_string_expression': 2, 'invocation_expression': 1}
+tuple_args 0
+tuple_types 0
+t_flattened 732
+en_access 0
+short 0
+named 0
+review (non-literal dropped args): 1
+   TowerGameController.InventoryMenu.cs:422 WithInteractHint drops SpellCommandLabel(_selectedManualOrder, _selectedCommandSpell)

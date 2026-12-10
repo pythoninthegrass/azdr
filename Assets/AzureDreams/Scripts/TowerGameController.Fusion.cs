@@ -18,9 +18,7 @@ namespace AzureDreamsReimagined
         private FusionPreview _fusionPreview;
         private bool _fusionPlaying;
 
-        private static string FrogFusionMessage() => T(
-            "A familiar is a frog. Wait for the effect to wear off before fusing.",
-            "Um familiar está em forma de sapo. Espere o efeito passar para fundir.");
+        private static string FrogFusionMessage() => "A familiar is a frog. Wait for the effect to wear off before fusing.";
 
         private void DrawFusionResultHeader(Rect rect, FusionPreview preview)
         {
@@ -31,10 +29,10 @@ namespace AzureDreamsReimagined
                     FindEggSpecies(result.Species)?.name ?? preview.Name);
             float x = rect.x + portraitSize + 7f;
             DrawInventoryFittedText(new Rect(x, rect.y, rect.xMax - x, 23f),
-                T($"Result: {preview.Name}", $"Resultado: {preview.Name}"), _bodyStyle);
+                $"Result: {preview.Name}", _bodyStyle);
             DrawFamiliarStatusIcon(new Rect(x, rect.y + 25f, 16f, 16f), FamiliarGenusIcon(UnitElement(result)));
             DrawInventoryFittedText(new Rect(x + 21f, rect.y + 23f, rect.xMax - x - 21f, 20f),
-                T($"Lv. {result.Level}", $"Nív. {result.Level}"), _messageStyle);
+                $"Lv. {result.Level}", _messageStyle);
         }
 
         // Fusion previews show the actual record that will be kept, so this
@@ -47,7 +45,7 @@ namespace AzureDreamsReimagined
 
             DrawDialogueFrame(rect);
             DrawInventoryFittedText(new Rect(rect.x + 6f, rect.y + 2f, rect.width - 12f, 18f),
-                T("Resulting stats", "Atributos resultantes"), _messageStyle);
+                "Resulting stats", _messageStyle);
 
             int hp = Mathf.Max(1, result.MaxHp);
             int mp = Mathf.Max(1, result.MaxMp);
@@ -61,7 +59,7 @@ namespace AzureDreamsReimagined
             float valueWidth = 31f;
             DrawFusionStatChartBar(0, "HP", hp, new Color(0.37f, 0.79f, 0.94f));
             DrawFusionStatChartBar(1, "MP", mp, new Color(0.47f, 0.54f, 0.95f));
-            DrawFusionStatChartBar(2, T("ATK", "ATQ"), attack, new Color(0.96f, 0.48f, 0.34f));
+            DrawFusionStatChartBar(2, "ATK", attack, new Color(0.96f, 0.48f, 0.34f));
             DrawFusionStatChartBar(3, "DEF", defense, new Color(0.50f, 0.85f, 0.52f));
 
             void DrawFusionStatChartBar(int row, string label, int value, Color color)
@@ -288,7 +286,7 @@ namespace AzureDreamsReimagined
             _familiarDefeated = _familiarInBag = false;
             MonsterPalettes.Apply(_familiar, winner.Species, FamiliarPalette(winner.Species, winner));
             RefreshInventoryCommands();
-            _message = T($"Fusion complete: {preview.Name}.", $"Fusão concluída: {preview.Name}.");
+            _message = $"Fusion complete: {preview.Name}.";
         }
 
     }

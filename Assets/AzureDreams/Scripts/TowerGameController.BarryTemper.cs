@@ -39,28 +39,27 @@ namespace AzureDreamsReimagined
             var offer=_barryOffers[_barrySelection];
             if(!TryBarryTemper(offer.Index,offer.Item))
             {
-                _barryFeedback=_gold<offer.Price ? T("You don't have enough money.","Você não tem dinheiro suficiente.") :
-                    T("That equipment can no longer be tempered.","Esse equipamento não pode mais ser temperado.");
+                _barryFeedback=_gold<offer.Price ? "You don't have enough money." :
+                    "That equipment can no longer be tempered.";
                 return;
             }
             PlayRetailSound(RetailSfx.Equip);
             int selection=_barrySelection;
             SetBarryShopPage(BarryShopPage.Temper);
             _barrySelection=Mathf.Clamp(selection,0,Mathf.Max(0,_barryOffers.Count-1));
-            _barryFeedback=T("Improved by +1.","Melhorado em +1.");
+            _barryFeedback="Improved by +1.";
         }
 
         private void DrawBarryTemper()
         {
             ShopLabel(new Rect(103,132,432,52),_barryFeedback ?? (_barryOffers.Count==0 ?
-                T("No swords, shields or Trained Wands below +99.","Nenhuma espada, escudo ou Varinha Treinada abaixo de +99.") :
-                T("Temper: +1, up to +99. Cost: resulting level × 100 G.","Temperar: +1, até +99. Preço: nível resultante × 100 G.")));
+                "No swords, shields or Trained Wands below +99." :
+                "Temper: +1, up to +99. Cost: resulting level × 100 G."));
             if(_barryConfirm)
             {
                 var offer=_barryOffers[_barrySelection];
-                ShopLabel(new Rect(103,185,432,50),T($"Temper {InventoryItemName(offer.Item)} to {offer.Item.Param+1:+0;-0;+0} for {offer.Price} G?",
-                    $"Temperar {InventoryItemName(offer.Item)} para {offer.Item.Param+1:+0;-0;+0} por {offer.Price} G?"));
-                if(ShopButton(new Rect(103,244,215,26), WithInteractHint("Temper","Temperar")))TradeWithBarry();
+                ShopLabel(new Rect(103,185,432,50),$"Temper {InventoryItemName(offer.Item)} to {offer.Item.Param+1:+0;-0;+0} for {offer.Price} G?");
+                if(ShopButton(new Rect(103,244,215,26), WithInteractHint("Temper")))TradeWithBarry();
                 if(ShopBackButton(new Rect(320,244,215,26)))BackFromBarryShop();
                 return;
             }

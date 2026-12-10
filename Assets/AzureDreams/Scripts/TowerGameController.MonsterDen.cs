@@ -71,14 +71,14 @@ namespace AzureDreamsReimagined
             int roomIndex = BellRoomAt(_playerCell);
             if (roomIndex < 0)
             {
-                _message = T("Enter a room to spawn a Monster Den.", "Entre em uma sala para gerar um covil de monstros.");
+                _message = "Enter a room to spawn a Monster Den.";
                 return true;
             }
 
             var room = _towerFloorLayout.Dungeon.Rooms[roomIndex];
             StartMonsterDen(roomIndex, MonsterDenAttempts(room.Width * room.Height, RollSpawnRange(8)));
             if (!MonsterDenPlaying)
-                _message = T("No space for a Monster Den in this room.", "Não há espaço para um covil de monstros nesta sala.");
+                _message = "No space for a Monster Den in this room.";
             return true;
         }
 
@@ -110,7 +110,7 @@ namespace AzureDreamsReimagined
             _monsterDenElapsed = 0f;
             _towerShakeStartedAt = Time.time;
             int combatLines = _combatMessageLines;
-            _message = JoinTowerMessages(T("It's a Monster Den!", "É um covil de monstros!"),
+            _message = JoinTowerMessages("It's a Monster Den!",
                 combatLines > 0 ? _message : null);
             if (combatLines > 0) _combatMessageLines = combatLines + 1;
         }

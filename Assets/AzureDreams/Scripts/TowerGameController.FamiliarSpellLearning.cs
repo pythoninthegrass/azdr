@@ -127,13 +127,12 @@ namespace AzureDreamsReimagined
             bool known = probe.Exists(spell => SpellFamily(spell.Spell) == family);
             if (known && probe.Exists(spell => SpellFamily(spell.Spell) == family && spell.Level >= newLevel))
             {
-                _message = T($"{FamiliarDisplayName} already knows {spellName}.", $"{FamiliarDisplayName} já conhece {spellName}.");
+                _message = $"{FamiliarDisplayName} already knows {spellName}.";
                 return true;
             }
             if (!known && probe.Count >= MaxFamiliarSpells)
             {
-                _message = T($"{FamiliarDisplayName} cannot learn more than {MaxFamiliarSpells} spells.",
-                    $"{FamiliarDisplayName} não pode aprender mais de {MaxFamiliarSpells} magias.");
+                _message = $"{FamiliarDisplayName} cannot learn more than {MaxFamiliarSpells} spells.";
                 return true;
             }
 
@@ -146,9 +145,8 @@ namespace AzureDreamsReimagined
                 PlayRetailSound(RetailSfx.Restore);
                 if (_area == Area.Tower && _familiar) SpawnFx(_fxMagic, CellPosition(_familiarCell));
                 _message = result == SpellLearnResult.Improved
-                    ? T($"{FamiliarDisplayName}'s {spellName} rose to LV {newLevel}.",
-                        $"{spellName} de {FamiliarDisplayName} subiu para o NÍV {newLevel}.")
-                    : T($"{FamiliarDisplayName} learned {spellName}!", $"{FamiliarDisplayName} aprendeu {spellName}!");
+                    ? $"{FamiliarDisplayName}'s {spellName} rose to LV {newLevel}."
+                    : $"{FamiliarDisplayName} learned {spellName}!";
                 if(refresh!=null) refresh(); else RefreshInventoryCommands();
             });
             return true;

@@ -39,7 +39,7 @@ namespace AzureDreamsReimagined
                 return false;
 
             _checkpointMenu = CheckpointMenu.Closed;
-            _message = T("The floor is collapsing!", "O andar está desmoronando!");
+            _message = "The floor is collapsing!";
             PlayRetailSound(RetailSfx.TerrainShift);
             if (_gameCamera) _quakeCameraStart = _gameCamera.transform.position - TowerQuakeShake();
             BeginElevatorAscent(fromQuake: true);
@@ -53,7 +53,7 @@ namespace AzureDreamsReimagined
             PlayRetailSound(RetailSfx.Rumble);
             int combatLines = _combatMessageLines;
             _message = JoinTowerMessages(
-                T("The tower is shaking!", "A torre está tremendo!"), combatLines > 0 ? _message : null);
+                "The tower is shaking!", combatLines > 0 ? _message : null);
             if (combatLines > 0) _combatMessageLines = combatLines + 1;
         }
 

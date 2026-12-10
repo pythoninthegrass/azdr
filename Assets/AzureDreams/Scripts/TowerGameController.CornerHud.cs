@@ -51,7 +51,7 @@ namespace AzureDreamsReimagined
 
             // Reused content (was a new GUIContent per OnGUI event); the tooltip follows the language.
             _cornerSettingsContent ??= new GUIContent(string.Empty);
-            _cornerSettingsContent.tooltip = T("Settings [O]","Configurações [O]");
+            _cornerSettingsContent.tooltip = "Settings [O]";
             if (CrispButton(button,_cornerSettingsContent))
             {
                 PlayRetailSound(RetailSfx.Confirm);

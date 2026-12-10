@@ -48,8 +48,8 @@ namespace AzureDreamsReimagined
             _townStorage.IdentifyAllDungeonItems();
             SecondTowerItems.End();
             _message = survived
-                ? T($"You returned with {carried} salvage. You now have {_gold} G.", $"Você voltou com {carried} em tesouros. Agora tem {_gold} G.")
-                : T($"You were rescued from the Tower and kept {reward} G of the {carried} you found.", $"Você foi resgatado da torre e ficou com {reward} G dos {carried} G que encontrou.");
+                ? $"You returned with {carried} salvage. You now have {_gold} G."
+                : $"You were rescued from the Tower and kept {reward} G of the {carried} you found.";
             _towerRun.FinishReturn();
             _familiarOrders.Clear();
             if (_starterJoinedThisRun) TownSaveVariables.SetBool("starter_kewne_received", true);
