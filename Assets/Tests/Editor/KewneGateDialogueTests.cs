@@ -61,10 +61,10 @@ namespace AzureDreamsReimagined.Tests
             AdvanceIntroductionTo("Question");
             Assert.That(State("_kewneGateQuestion"), Is.EqualTo("HeroName"));
             var answers = Invoke("KewneGateAnswers");
-            Assert.That(answers.ToString(), Does.Contain("HeroName"));
+            Assert.That(answers.ToString(), Does.Contain("Koh"));
             Answer(0);
             Assert.That(State("_kewneGateQuestion"), Is.EqualTo("Tutorial"));
-            Assert.That(((string)Get("_dialogueLine")), Does.Contain("HeroName"));
+            Assert.That(((string)Get("_dialogueLine")), Does.Contain("Koh"));
             Answer(0);
             Assert.That(State("_kewneMeeting"), Is.EqualTo("Reply"));
             Assert.That(Get("_kewneTutorialChoice"), Is.EqualTo((bool?)true));
@@ -86,7 +86,7 @@ namespace AzureDreamsReimagined.Tests
             Assert.That((string)Get("_kewneNameDraft"), Is.EqualTo("Kewne"));
             AdvanceIntroductionTo("Question");
             var answers = Invoke("KewneGateAnswers");
-            Assert.That(answers.ToString(), Does.Contain("HeroName"));
+            Assert.That(answers.ToString(), Does.Contain("Koh"));
             Answer(1);
             Answer(1);
             Assert.That(State("_kewneMeeting"), Is.EqualTo("Reply"));

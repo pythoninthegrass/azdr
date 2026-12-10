@@ -166,7 +166,7 @@ namespace AzureDreamsReimagined.Tests
                 Assert.That(swimsuit, Is.Not.Null);
                 Assert.That(swimming, Is.Not.Null);
                 Assert.That(swimsuit.Invoke(view, new object[] { true }), Is.EqualTo(true));
-                swimming.Invoke(view, new object[] { true });
+                swimming.Invoke(view, new object[] { true, 0f });
                 Sprite[] swimFrames = (Sprite[])Get(view, "_swimmingFrames");
                 Sprite[] suitFrames = (Sprite[])Get(view, "_swimsuitFrames");
                 Assert.That(swimFrames, Has.Length.EqualTo(35));
@@ -180,7 +180,7 @@ namespace AzureDreamsReimagined.Tests
                     Assert.That(renderer.sprite, Is.Not.Null);
                     Assert.That(Array.IndexOf(swimFrames, renderer.sprite), Is.GreaterThanOrEqualTo(0), $"Direction {octant}, frame {frame}");
                 }
-                swimming.Invoke(view, new object[] { false });
+                swimming.Invoke(view, new object[] { false, 0f });
                 presentBody.Invoke(view, new object[] { 0, true, false });
                 Assert.That(Array.IndexOf(suitFrames, renderer.sprite), Is.GreaterThanOrEqualTo(0));
             }

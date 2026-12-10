@@ -37,7 +37,7 @@ public sealed class DamageNumberTests
             unit.transform.position = new Vector3(0,.55f,0);
             var visual = new GameObject("Body"); visual.transform.SetParent(unit.transform,false); visual.transform.localPosition = Vector3.down*.55f; visual.transform.rotation = camera.transform.rotation;
             var renderer = visual.AddComponent<SpriteRenderer>(); renderer.sprite = Sprite.Create(texture,new Rect(0,0,16,16),new Vector2(.5f,0),32);
-            Call(c,"ShowDamageNumber",unit,27); Call(c,"ShowDamageNumber",unit,0);
+            Call(c,"ShowDamageNumber",unit,27,false); Call(c,"ShowDamageNumber",unit,0,false);
             var list = (IList)Field("_damageNumbers").GetValue(c); Check(list.Count==1,"Zero damage created a popup");
             var popup = list[0]; const BindingFlags fields=BindingFlags.NonPublic|BindingFlags.Instance;
             var head = (Vector3)popup.GetType().GetField("Head",fields).GetValue(popup);
@@ -46,8 +46,11 @@ public sealed class DamageNumberTests
             Check(label.text=="27","Wrong displayed damage");
             Check(feet==Vector3.zero,"Wrong landing position");
             float top=camera.WorldToScreenPoint(visual.transform.TransformPoint(new Vector3(0,.5f,0))).y;
-            Check(Mathf.Abs(camera.WorldToScreenPoint(head).y-top-5f)<.01f,"Short unit popup did not start at its head");
-            Call(c,"ShowDamageNumber",unit,5); Check(list.Count==2,"A second hit replaced the first number");
+            // The popup starts 60% of the way from the feet to a point 5 px above the sprite's top edge.
+            var feetScreen = camera.WorldToScreenPoint(feet);
+            var expectedHead = Vector3.Lerp(feet, camera.ScreenToWorldPoint(new Vector3(feetScreen.x, top+5f, feetScreen.z)), .6f);
+            Check((head-expectedHead).magnitude<.01f,"Short unit popup did not start at its head");
+            Call(c,"ShowDamageNumber",unit,5,false); Check(list.Count==2,"A second hit replaced the first number");
         }
         finally { UnityEngine.Object.DestroyImmediate(unit); UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(cameraObject); UnityEngine.Object.DestroyImmediate(texture); }
     }

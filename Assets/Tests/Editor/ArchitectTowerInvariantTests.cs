@@ -61,7 +61,10 @@ public class ArchitectTowerInvariantTests
             dungeon.Flags[c.y, c.x] = (ushort)(AzureDreams.Core.DungeonGenerator.TileFlag.Blocked |
                 AzureDreams.Core.DungeonGenerator.TileFlag.HasActor);
         var safe = floor.OpenCells[floor.OpenCells.Count / 2];
-        dungeon.Grid[safe.y, safe.x] = AzureDreams.Core.DungeonGenerator.TileType.Corridor;
+        // Items only land on room floor; traps may also land in corridors.
+        dungeon.Grid[safe.y, safe.x] = traps
+            ? AzureDreams.Core.DungeonGenerator.TileType.Corridor
+            : AzureDreams.Core.DungeonGenerator.TileType.Floor;
         dungeon.Flags[safe.y, safe.x] = 0;
         var manager = new TowerItemTrapManager(floor, 123);
         if (traps)

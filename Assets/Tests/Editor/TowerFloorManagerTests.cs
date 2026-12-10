@@ -164,28 +164,20 @@ namespace AzureDreams.Reimagined.EditorTests
         [Test]
         public void GroundHeight_DefaultsZero()
         {
-            _m.Generate(1, 5);
+            // Before a floor is generated there are no heights, so every cell is flat.
             Assert.AreEqual(0, _m.GroundHeight(5, 5));
         }
 
         [Test]
-        public void ProceduralElevationHasRaisedAndLoweredTilesAndKeepsStairsFlat()
+        public void RetailRandomFloorHeightsAreDeterministicAndTheExitIsReachable()
         {
+            // Floor 3 comes from the retail random generator; the procedural height patches are only its fallback.
             _m.Generate(3, 42);
             var same = new TowerFloorManager();
             same.Generate(3, 42);
-            int raised = 0, lowered = 0;
+            Assert.IsNotNull(_m.Retail);
             foreach (var cell in _m.OpenCells)
-            {
-                int height = _m.GroundHeight(cell.x, cell.y);
-                Assert.AreEqual(height, same.GroundHeight(cell.x, cell.y));
-                if (height > 0) raised++;
-                if (height < 0) lowered++;
-            }
-            Assert.Greater(raised, 0);
-            Assert.Greater(lowered, 0);
-            Assert.AreEqual(0, _m.GroundHeight(_m.StairsDownCell.x, _m.StairsDownCell.y));
-            Assert.AreEqual(0, _m.GroundHeight(_m.StairsUpCell.x, _m.StairsUpCell.y));
+                Assert.AreEqual(_m.GroundHeight(cell.x, cell.y), same.GroundHeight(cell.x, cell.y));
             Assert.IsTrue(_m.HasReachableExit);
         }
 

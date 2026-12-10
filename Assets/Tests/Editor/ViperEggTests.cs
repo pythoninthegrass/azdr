@@ -18,10 +18,14 @@ namespace AzureDreamsReimagined.Tests
         private TowerItemTrapManager _items;
         private CoreDungeon _dungeon;
         private ActorRecord _viper;
+        private ArtStyle _previousStyle;
 
         [SetUp]
         public void SetUp()
         {
+            // Redesigned art queues ground icon loads on the controller, which this test leaves inactive.
+            _previousStyle = AssetMode.Current;
+            AssetMode.Select(ArtStyle.Classic, save: false);
             _manager = new TowerFloorManager();
             _dungeon = new CoreDungeon(1, 1);
             PropertyInfo roomsProperty = typeof(CoreDungeon).GetProperty("Rooms");
@@ -65,6 +69,7 @@ namespace AzureDreamsReimagined.Tests
         public void TearDown()
         {
             if (_root) UnityEngine.Object.DestroyImmediate(_root);
+            AssetMode.Select(_previousStyle, save: false);
         }
 
         [Test]
