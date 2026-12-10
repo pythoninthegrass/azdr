@@ -1,0 +1,10 @@
+task: [test] unity run "$PWD" --log-file "$PWD/Logs/editmode-049-green-profile.log" --no-tail --timeout 600 -- -activeBuildProfile "Assets/Settings/Build Profiles/Web-Dev.asset"
+<claude-code-hint v="1" type="plugin" value="unity@claude-plugins-official" />
+task: [test] rm -f "Logs/editmode-049-green.xml"
+rc=0
+unity test --mode EditMode --output "Logs/editmode-049-green.xml" --timeout 1500  || rc=$?
+python tools/check_test_results.py "Logs/editmode-049-green.xml"  || exit 1
+exit $rc
+
+Error: Tests failed: Unity process exited with code 2.
+task: Failed to run task "test": exit status 8

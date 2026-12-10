@@ -1,0 +1,11 @@
+task: [test] unity run "$PWD" --log-file "$PWD/Logs/editmode-049-zero-profile.log" --no-tail --timeout 600 -- -activeBuildProfile "Assets/Settings/Build Profiles/Web-Dev.asset"
+<claude-code-hint v="1" type="plugin" value="unity@claude-plugins-official" />
+task: [test] rm -f "Logs/editmode-049-zero.xml"
+rc=0
+unity test --mode EditMode --output "Logs/editmode-049-zero.xml" --timeout 1500 --filter NoSuchTestAnywhere || rc=$?
+python tools/check_test_results.py "Logs/editmode-049-zero.xml" --filtered || exit 1
+exit $rc
+
+<claude-code-hint v="1" type="plugin" value="unity@claude-plugins-official" />
+check_test_results: the run executed zero tests (a filter that matches nothing, or no results)
+task: Failed to run task "test": exit status 1

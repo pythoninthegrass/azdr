@@ -1,0 +1,2 @@
+check_test_results: no AzureDreams.Harness.Tests fixtures in the results: the AZDR_HARNESS define was not active, so a smaller suite ran; activate Assets/Settings/Build Profiles/Web-Dev.asset and rerun
+rc=1

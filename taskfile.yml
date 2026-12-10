@@ -61,23 +61,41 @@ tasks:
         exit $rc
 
   test:
-    desc: "Run the EditMode suite in a self-spawned Editor; green is exactly the 13 documented baseline failures of 265, so read the results XML, not just the exit code"
+    desc: "Run the EditMode suite with the Web-Dev profile active (harness tests included) in a self-spawned Editor; green is exactly the 13 documented baseline failures, and a run with zero tests or without the harness fixtures fails"
     summary: |
       Usage: task test
              task test TAG=verify-20261206
              task test -- --filter FamiliarTurnSequenceTests
 
-      `unity test` spawns its own Editor instance and refuses to run while
-      one is open (task editor:close first, or wait for your own to be shut
-      down). The results XML lands in Logs/editmode-<TAG>.xml (Logs/ is
-      gitignored). The CLI exits 2 whenever any test fails, and the baseline
-      on main is exactly 13 failures of 265 (docs/development.md); a run is
-      green when its failures are exactly that set. Everything after -- is
-      passed through to `unity test`.
+      Three steps. First `unity run` activates the Web-Dev build profile
+      (Assets/Settings/Build Profiles/Web-Dev.asset, the only one that
+      defines AZDR_HARNESS) in the local, untracked Editor state, because
+      `unity test` compiles with whichever profile is active and a release
+      `task build` leaves the Web profile active; this costs one extra
+      Editor launch (about 10 seconds), never enters Play mode and modifies
+      no tracked file. `task build` passes --profile explicitly, so the
+      switch does not affect it. Then `unity test` spawns its own Editor
+      and refuses to run while one is open (task editor:close first). The
+      results XML lands in Logs/editmode-<TAG>.xml (Logs/ is gitignored).
+      The CLI exits 2 whenever any test fails, and the baseline on main is
+      exactly 13 failures (docs/development.md, 544 or more tests with the
+      harness fixtures); a run is green when its failures are exactly that
+      set, so read the results XML, not just the exit code. Finally
+      tools/check_test_results.py fails the task when the run executed zero
+      tests or, for an unfiltered run, when the AzureDreams.Harness.Tests
+      fixtures are missing from the results. Everything after -- is passed
+      through to `unity test`; a --filter run skips only the harness
+      fixture check.
     vars:
       TAG: '{{.TAG | default (now | date "20060102-150405")}}'
     cmds:
-      - unity test --mode EditMode --output "Logs/editmode-{{.TAG}}.xml" --timeout 1500 {{.CLI_ARGS}}
+      - unity run "$PWD" --log-file "$PWD/Logs/editmode-{{.TAG}}-profile.log" --no-tail --timeout 600 -- -activeBuildProfile "Assets/Settings/Build Profiles/Web-Dev.asset"
+      - |
+        rm -f "Logs/editmode-{{.TAG}}.xml"
+        rc=0
+        unity test --mode EditMode --output "Logs/editmode-{{.TAG}}.xml" --timeout 1500 {{.CLI_ARGS}} || rc=$?
+        python tools/check_test_results.py "Logs/editmode-{{.TAG}}.xml" {{if contains "--filter" .CLI_ARGS}}--filtered{{end}} || exit 1
+        exit $rc
 
   build:
     desc: "Build the WebGL export with the Web build profile into Build/WebGL-<TAG> (TAG defaults to a timestamp); the build log lands in Logs/webgl-<TAG>.log"
