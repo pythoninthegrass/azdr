@@ -1,0 +1,21 @@
+== T( calls ==
+Assets/AzureDreams/Scripts/TowerGameController.cs:2001:        private static string T(string en, string ptBr) => GameLanguage.Text(en, ptBr);
+Assets/AzureDreams/Scripts/TowerGameController.Settings.cs:396:                int pick = HudFormChoice(row, T("Language", "Idioma"), 180f, _settingsRow == 2,
+== Portuguese letters (non-comment lines) ==
+Assets/AzureDreams/Scripts/TowerGameController.Settings.cs:397:                    new[] { "English", "Português (Brasil)" }, GameLanguage.Portuguese ? 1 : 0);
+== Portuguese letters (comment lines) count ==
+4
+== Portuguese identifiers ==
+Assets/AzureDreams/Scripts/GameLanguage.cs:9:        private const string BrazilianPortuguese = "pt-BR";
+Assets/AzureDreams/Scripts/GameLanguage.cs:15:        private static string Normalize(string code) => code == BrazilianPortuguese ? BrazilianPortuguese : English;
+Assets/AzureDreams/Scripts/GameLanguage.cs:19:        internal static bool Portuguese =>
+Assets/AzureDreams/Scripts/GameLanguage.cs:20:            (_selectedCode ??= Normalize(PlayerPrefs.GetString(Preference, English))) == BrazilianPortuguese;
+Assets/AzureDreams/Scripts/GameLanguage.cs:22:        internal static string Text(string en, string ptBr) => Portuguese && !string.IsNullOrEmpty(ptBr) ? ptBr : en;
+Assets/AzureDreams/Scripts/TowerGameController.ArcadeResidents.cs:9:        // 0x4B4011–0x4B4907. Portuguese is a translation, controls are rebound.
+Assets/AzureDreams/Scripts/TowerGameController.InternalResolution.cs:80:            // Height follows the wrapped text (narrow 4:3 windows / Portuguese need more lines).
+Assets/AzureDreams/Scripts/TowerGameController.cs:2001:        private static string T(string en, string ptBr) => GameLanguage.Text(en, ptBr);
+Assets/AzureDreams/Scripts/TowerGameController.Settings.cs:257:                    GameLanguage.Select(GameLanguage.Portuguese ? "en" : "pt-BR");
+Assets/AzureDreams/Scripts/TowerGameController.Settings.cs:397:                    new[] { "English", "Português (Brasil)" }, GameLanguage.Portuguese ? 1 : 0);
+Assets/AzureDreams/Scripts/TowerGameController.Settings.cs:398:                if (pick >= 0) { _settingsRow = 2; GameLanguage.Select(pick == 0 ? "en" : "pt-BR"); }
+
+== word scan ==

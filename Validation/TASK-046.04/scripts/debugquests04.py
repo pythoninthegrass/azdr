@@ -1,0 +1,11 @@
+import re, pathlib
+p = pathlib.Path("Assets/AzureDreams/Scripts/TowerGameController.DebugQuests.cs")
+s = p.read_text()
+n0 = s.count("new(")
+s, rows = re.subn(r'^(\s+new\((?:[^"\n]|"[^"\n]*")*?"[^"\n]*"), "[^"\n]*"\),$', r'\1),', s, flags=re.M)
+s = s.replace("            public readonly string Portuguese;\n", "")
+s = s.replace(", string english, string portuguese)", ", string english)")
+s = s.replace("                Portuguese = portuguese;\n", "")
+s = s.replace("T(variable.English, variable.Portuguese)", "variable.English")
+p.write_text(s)
+print("rows", rows)

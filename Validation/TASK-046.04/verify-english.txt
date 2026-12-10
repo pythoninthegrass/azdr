@@ -1,0 +1,468 @@
+TowerGameController.AmbientTown.cs: removed 21, added 0
+TowerGameController.Arcade.cs: removed 19, added 0
+TowerGameController.ArcadeResidents.cs: removed 8, added 0
+TowerGameController.AssetMode.cs: removed 2, added 0
+TowerGameController.BarryShop.cs: removed 29, added 0
+TowerGameController.BarryTemper.cs: removed 7, added 0
+TowerGameController.Beldo.cs: removed 2, added 0
+TowerGameController.BeldoHomecoming.cs: removed 21, added 0
+TowerGameController.Bowling.cs: removed 27, added 0
+TowerGameController.Casino.cs: removed 33, added 0
+TowerGameController.Checkpoints.cs: removed 13, added 0
+TowerGameController.CheroConcert.cs: removed 38, added 0
+TowerGameController.CherrlWalk.cs: removed 3, added 0
+TowerGameController.CombatOutcomes.cs: removed 2, added 0
+TowerGameController.CornerHud.cs: removed 1, added 0
+TowerGameController.DebugItems.cs: removed 18, added 0
+TowerGameController.DebugQuests.cs: removed 45, added 1
+TowerGameController.DrHal.cs: removed 6, added 0
+TowerGameController.Eggs.cs: removed 7, added 0
+TowerGameController.Elevator.cs: removed 2, added 0
+TowerGameController.EnemyTheft.cs: removed 2, added 0
+TowerGameController.Entrance.cs: removed 1, added 0
+TowerGameController.EquipmentSets.cs: removed 12, added 0
+TowerGameController.EventFollowups.cs: removed 4, added 0
+TowerGameController.FamiliarEquipment.cs: removed 7, added 0
+TowerGameController.FamiliarInventory.cs: removed 21, added 0
+TowerGameController.FamiliarOrders.cs: removed 21, added 0
+TowerGameController.FamiliarSpellLearning.cs: removed 4, added 0
+TowerGameController.FountainTownspeople.cs: removed 8, added 0
+TowerGameController.Fusion.cs: removed 6, added 0
+TowerGameController.FusionPresentation.cs: removed 3, added 0
+TowerGameController.Gallery.cs: removed 4, added 0
+TowerGameController.GeneralStore.cs: removed 1, added 0
+TowerGameController.GhoshStory.cs: removed 6, added 0
+TowerGameController.GiveFamiliar.cs: removed 3, added 0
+TowerGameController.Graphics.cs: removed 32, added 0
+TowerGameController.GroundItems.cs: removed 21, added 0
+TowerGameController.Gym.cs: removed 14, added 0
+TowerGameController.Harness.cs: removed 1, added 0
+TowerGameController.HeroineGifts.cs: removed 2, added 0
+TowerGameController.HomeBath.cs: removed 8, added 0
+TowerGameController.HomeStorage.cs: removed 18, added 0
+TowerGameController.HudTextCache.cs: removed 1, added 0
+TowerGameController.InternalResolution.cs: removed 6, added 0
+TowerGameController.InventoryMenu.cs: removed 17, added 0
+TowerGameController.ItemEffects.cs: removed 17, added 0
+TowerGameController.KewneReturn.cs: removed 5, added 0
+TowerGameController.KohHome.cs: removed 26, added 0
+TowerGameController.Lift.cs: removed 4, added 0
+TowerGameController.MagicInfusion.cs: removed 8, added 0
+TowerGameController.MonsterDen.cs: removed 3, added 0
+TowerGameController.MonsterShop.cs: removed 5, added 0
+TowerGameController.MonsterSpecials.cs: removed 6, added 0
+TowerGameController.MonsterTraits.cs: removed 2, added 0
+TowerGameController.Movement.cs: removed 8, added 0
+TowerGameController.NicoMorningWake.cs: removed 2, added 0
+TowerGameController.OctopusDumplingStall.cs: removed 11, added 0
+TowerGameController.OkamiBar.cs: removed 4, added 0
+TowerGameController.PicketCommands.cs: removed 2, added 0
+TowerGameController.PoolSlide.cs: removed 4, added 0
+TowerGameController.PriestBlessing.cs: removed 3, added 0
+TowerGameController.Prologue.cs: removed 14, added 0
+TowerGameController.Push.cs: removed 2, added 0
+TowerGameController.Racetrack.cs: removed 28, added 0
+TowerGameController.RacetrackResidents.cs: removed 8, added 0
+TowerGameController.RetailArt.cs: removed 1, added 0
+TowerGameController.ReturnMagic.cs: removed 1, added 0
+TowerGameController.Roost.cs: removed 4, added 0
+TowerGameController.Run.cs: removed 2, added 0
+TowerGameController.SaveSummary.cs: removed 9, added 0
+TowerGameController.SecondTower.cs: removed 8, added 0
+TowerGameController.SecondTowerElevator.cs: removed 1, added 0
+TowerGameController.Settings.cs: removed 55, added 2
+TowerGameController.ShielaCharge.cs: removed 3, added 0
+TowerGameController.SpellPresentation.cs: removed 1, added 0
+TowerGameController.StoryActors.cs: removed 16, added 0
+TowerGameController.Theater.cs: removed 53, added 0
+TowerGameController.TheaterStage.cs: removed 8, added 0
+TowerGameController.TileRelief.cs: removed 1, added 0
+TowerGameController.Title.cs: removed 16, added 0
+TowerGameController.Town.cs: removed 17, added 0
+TowerGameController.TownPots.cs: removed 1, added 0
+TowerGameController.Traps.cs: removed 30, added 0
+TowerGameController.Tutorial.cs: removed 15, added 0
+TowerGameController.VivianPoolDate.cs: removed 2, added 0
+TowerGameController.VivianWalk.cs: removed 2, added 0
+TowerGameController.WebPacks.cs: removed 2, added 0
+TowerGameController.cs: removed 11, added 0
+TOTAL removed 948 added 3
+ADDED literals: 3
+  + TowerGameController.DebugQuests.cs $"{prefix}{state} {variable.English}  [{key}]" 1
+  + TowerGameController.Settings.cs $"{en} [{InteractKey}]" 1
+  + TowerGameController.Settings.cs $"{en} [{CancelKey}]" 1
+REMOVED literals that do not look Portuguese: 374
+  - TowerGameController.AmbientTown.cs "Claro" 1
+  - TowerGameController.AmbientTown.cs "Tia" 1
+  - TowerGameController.AmbientTown.cs "Leitor" 1
+  - TowerGameController.AmbientTown.cs "Leitora" 1
+  - TowerGameController.AmbientTown.cs "Mordomo" 1
+  - TowerGameController.Arcade.cs "Voltar" 1
+  - TowerGameController.Arcade.cs "Jogar novamente" 1
+  - TowerGameController.Arcade.cs $"Pontos: {_arcadeScore}\nErros: {_arcadeMisses}" 1
+  - TowerGameController.Arcade.cs "Resultado" 1
+  - TowerGameController.Arcade.cs "Novo recorde!" 1
+  - TowerGameController.Arcade.cs "Preparar, " 1
+  - TowerGameController.Arcade.cs $"Mover · {attack}: atacar · {_wait?.GetBindingDisplayString()}: pular" 1
+  - TowerGameController.Arcade.cs $"Cima/baixo: mover · {attack}: rebater · {cancel}: parar" 1
+  - TowerGameController.Arcade.cs $"Pontos {_arcadeScore}  ·  Recorde {TownSaveVariables.GetInt(ArcadeScoreKey + ".best")}  ·  {_arcadeSpawned}/30" 1
+  - TowerGameController.Arcade.cs "Acerte a Toupeira" 1
+  - TowerGameController.Arcade.cs "Parar" 1
+  - TowerGameController.Arcade.cs "Continuar jogando" 1
+  - TowerGameController.Arcade.cs "Menina" 1
+  - TowerGameController.Arcade.cs "Menino" 1
+  - TowerGameController.Arcade.cs "Visitante" 1
+  - TowerGameController.Arcade.cs "Atendente" 2
+  - TowerGameController.BarryShop.cs "Temperar" 1
+  - TowerGameController.BarryShop.cs "Vim vender." 1
+  - TowerGameController.BarryShop.cs "Vim comprar." 1
+  - TowerGameController.BarryShop.cs "Voltar" 1
+  - TowerGameController.BarryShop.cs "Confirmar" 1
+  - TowerGameController.BarryShop.cs "Vender" 1
+  - TowerGameController.BarryShop.cs "Comprar" 1
+  - TowerGameController.BarryShop.cs "Continuar" 1
+  - TowerGameController.BarryShop.cs "Ferraria - Barry" 1
+  - TowerGameController.BarryShop.cs "Wreath - Vender Itens" 1
+  - TowerGameController.BarryTemper.cs "Temperar" 1
+  - TowerGameController.BarryTemper.cs "Nenhuma espada, escudo ou Varinha Treinada abaixo de +99." 1
+  - TowerGameController.BarryTemper.cs "Melhorado em +1." 1
+  - TowerGameController.Bowling.cs "Encerrar partida" 1
+  - TowerGameController.Bowling.cs $"{_bowlingKnocked} pinos. Continuar" 1
+  - TowerGameController.Bowling.cs "Bola em jogo…" 1
+  - TowerGameController.Bowling.cs "Pegar a bola" 1
+  - TowerGameController.Bowling.cs $"Rodada {Mathf.Min(_bowlingFrame + 1, 8)}/8   ·   Pinos: {_bowlingScore}/64" 1
+  - TowerGameController.Bowling.cs "Voltar" 1
+  - TowerGameController.Bowling.cs "Explique as regras." 1
+  - TowerGameController.Bowling.cs "Apostador" 1
+  - TowerGameController.Bowling.cs "Atendente" 1
+  - TowerGameController.Casino.cs $"Apostar no x{6 / (pad + 1)}" 1
+  - TowerGameController.Casino.cs $"[{InteractKey}] pular do trampolim" 1
+  - TowerGameController.Casino.cs $"↑↓ aposta · [{InteractKey}] confirmar · cancelar: devolve" 1
+  - TowerGameController.Casino.cs $"[{InteractKey}] parar o rolo {_slotReel + 1}" 1
+  - TowerGameController.Casino.cs $"↑↓ aposta · [{InteractKey}] girar · cancelar: devolve" 1
+  - TowerGameController.Casino.cs "3 fileiras + diagonais" 1
+  - TowerGameController.Casino.cs "3 fileiras" 1
+  - TowerGameController.Casino.cs "do meio" 1
+  - TowerGameController.Casino.cs $"Aposta: {_slotCoins} moeda{(_slotCoins > 1 ? "s" : "")} ({_slotCoins * 100} G)\nLinhas: " 1
+  - TowerGameController.Casino.cs "De jeito nenhum." 1
+  - TowerGameController.Casino.cs "Claro." 1
+  - TowerGameController.Casino.cs "Preciso pagar?" 1
+  - TowerGameController.Casino.cs "Homem" 2
+  - TowerGameController.Casino.cs "Senhor" 1
+  - TowerGameController.Casino.cs "Mulher" 1
+  - TowerGameController.Casino.cs "Apostador" 1
+  - TowerGameController.Casino.cs "Atendente" 2
+  - TowerGameController.Checkpoints.cs "Voltar" 1
+  - TowerGameController.Checkpoints.cs "Substituir" 1
+  - TowerGameController.Checkpoints.cs "Subir sem salvar [E]" 1
+  - TowerGameController.Checkpoints.cs "Salvar [F]" 1
+  - TowerGameController.Checkpoints.cs "Salvar jogo" 1
+  - TowerGameController.CheroConcert.cs "Tema do Ghosh" 1
+  - TowerGameController.CheroConcert.cs "Tema da Fur" 1
+  - TowerGameController.CheroConcert.cs "Tema da Vivian" 1
+  - TowerGameController.CheroConcert.cs "Tema da Patty" 1
+  - TowerGameController.CheroConcert.cs "Tema da Mia" 1
+  - TowerGameController.CheroConcert.cs "Tema da Selfi" 1
+  - TowerGameController.CheroConcert.cs "Tema da Nico" 1
+  - TowerGameController.CheroConcert.cs "Tema da Cherrl" 1
+  - TowerGameController.CheroConcert.cs "Pista de Corrida" 1
+  - TowerGameController.CheroConcert.cs "Corrida de Monstros" 1
+  - TowerGameController.CheroConcert.cs "Piscina" 1
+  - TowerGameController.CheroConcert.cs "Fliperama" 1
+  - TowerGameController.CheroConcert.cs "Teatro" 1
+  - TowerGameController.CheroConcert.cs "Cassino" 1
+  - TowerGameController.CheroConcert.cs "Loja de Monstros" 1
+  - TowerGameController.CheroConcert.cs "Loja de Armas" 1
+  - TowerGameController.CheroConcert.cs "Templo" 1
+  - TowerGameController.CheroConcert.cs "Tema da Cidade" 1
+  - TowerGameController.CherrlWalk.cs "Continuar" 1
+  - TowerGameController.CombatOutcomes.cs $"{name} se esquivou do ataque de {source}!" 1
+  - TowerGameController.DebugItems.cs "Fechar" 3
+  - TowerGameController.DebugItems.cs "Gerar item [Num 0]" 1
+  - TowerGameController.DebugItems.cs "en" 1
+  - TowerGameController.DebugItems.cs "pt-BR" 1
+  - TowerGameController.DebugItems.cs "Gerar armadilha desativada [Num 2]" 1
+  - TowerGameController.DebugItems.cs "Gerar / Enter" 1
+  - TowerGameController.DebugItems.cs "Gerar monstro [Num 4]" 1
+  - TowerGameController.DebugItems.cs $"Ovo de {entry.name}" 1
+  - TowerGameController.DebugQuests.cs $"{prefix}{state} {T(variable.English, variable.Portuguese)}  [{key}]" 1
+  - TowerGameController.DebugQuests.cs "Fechar" 1
+  - TowerGameController.DebugQuests.cs $"{name}: LIGADA" 1
+  - TowerGameController.DebugQuests.cs $"{name}: DESLIGADA" 1
+  - TowerGameController.DebugQuests.cs "Erva do Hush comprada" 1
+  - TowerGameController.DebugQuests.cs "Beldo derrotado" 1
+  - TowerGameController.DebugQuests.cs "Duelo contra Ghosh vencido" 1
+  - TowerGameController.DebugQuests.cs "Cherrl recebeu a Erva Curativa" 1
+  - TowerGameController.DebugQuests.cs "Cena do Beldo no 31º andar vista" 1
+  - TowerGameController.DebugQuests.cs "Moinho reparado" 1
+  - TowerGameController.DebugQuests.cs "Piscina restaurada" 1
+  - TowerGameController.DebugQuests.cs "Agradecimento da fonte da Nico" 1
+  - TowerGameController.DebugQuests.cs "Evento matinal da Nico" 1
+  - TowerGameController.DebugQuests.cs "Conflito entre Nico e Chero" 1
+  - TowerGameController.DebugQuests.cs "Etapa cultural da Nico" 1
+  - TowerGameController.DebugQuests.cs "Selfi entregou o ovo" 1
+  - TowerGameController.DebugQuests.cs "Cherrl se torna enfermeira" 1
+  - TowerGameController.DebugQuests.cs "Ferraria: estoque do andar 25" 1
+  - TowerGameController.DebugQuests.cs "Ferraria: estoque do andar 20" 1
+  - TowerGameController.DebugQuests.cs "Ferraria: estoque do andar 15" 1
+  - TowerGameController.DebugQuests.cs "Ferraria: estoque do andar 10" 1
+  - TowerGameController.DrHal.cs "Desista." 1
+  - TowerGameController.Eggs.cs $"Ovo {translatedColor}" 1
+  - TowerGameController.Eggs.cs $"Ovo de {name}" 1
+  - TowerGameController.EnemyTheft.cs $"{TowerCombatName(thief)} roubou {InventoryItemName(item)}!" 1
+  - TowerGameController.EquipmentSets.cs "Linha da Vida" 1
+  - TowerGameController.EquipmentSets.cs "Penicilina" 1
+  - TowerGameController.EquipmentSets.cs "Punho de Ferro" 1
+  - TowerGameController.EquipmentSets.cs "Terraformar" 1
+  - TowerGameController.EquipmentSets.cs "Seiva de Mana" 1
+  - TowerGameController.EquipmentSets.cs "Pele Ardente" 1
+  - TowerGameController.EventFollowups.cs "Depois" 1
+  - TowerGameController.EventFollowups.cs "Cale a boca." 1
+  - TowerGameController.FamiliarEquipment.cs "O familiar recusa outra Fruta Leva." 1
+  - TowerGameController.FamiliarEquipment.cs "Fundir" 1
+  - TowerGameController.FamiliarEquipment.cs "Mudar IA" 1
+  - TowerGameController.FamiliarEquipment.cs "Comandar" 1
+  - TowerGameController.FamiliarEquipment.cs "Desequipar" 1
+  - TowerGameController.FamiliarInventory.cs "Cancelar" 2
+  - TowerGameController.FamiliarInventory.cs "Confirmar" 1
+  - TowerGameController.FamiliarInventory.cs "Enviar o familiar ao alojamento?" 1
+  - TowerGameController.FamiliarInventory.cs "Nome do familiar" 1
+  - TowerGameController.FamiliarInventory.cs "O familiar voltou ao alojamento." 1
+  - TowerGameController.FamiliarInventory.cs $"Invocar: {_familiarReplacement.Name}" 1
+  - TowerGameController.FamiliarInventory.cs $"Colar vermelho: {FamiliarDisplayName}" 1
+  - TowerGameController.FamiliarInventory.cs $"Colar azul: {_blueCollarFamiliar.Name}" 1
+  - TowerGameController.FamiliarOrders.cs "Mudar IA" 2
+  - TowerGameController.FamiliarOrders.cs "Voltar" 2
+  - TowerGameController.FamiliarOrders.cs "Os dois familiares precisam estar perto de Koh." 1
+  - TowerGameController.FamiliarOrders.cs "Invoque os dois familiares primeiro." 1
+  - TowerGameController.FamiliarOrders.cs "Confirmar" 1
+  - TowerGameController.FamiliarOrders.cs "Atacar agressivamente" 1
+  - TowerGameController.FamiliarOrders.cs "Atacar diretamente" 1
+  - TowerGameController.FamiliarOrders.cs "Preferir magia" 1
+  - TowerGameController.FamiliarOrders.cs "Seguir" 1
+  - TowerGameController.FamiliarOrders.cs "Ficar parado" 1
+  - TowerGameController.FamiliarSpellLearning.cs $"{FamiliarDisplayName} aprendeu {spellName}!" 1
+  - TowerGameController.FountainTownspeople.cs "Moradora" 2
+  - TowerGameController.FountainTownspeople.cs "Tia" 1
+  - TowerGameController.FountainTownspeople.cs "Morador" 1
+  - TowerGameController.FountainTownspeople.cs "Vendedor de camisetas" 1
+  - TowerGameController.FountainTownspeople.cs "Fazendeiro" 1
+  - TowerGameController.Fusion.cs "ATQ" 1
+  - TowerGameController.Fusion.cs "Atributos resultantes" 1
+  - TowerGameController.Fusion.cs $"Resultado: {preview.Name}" 1
+  - TowerGameController.FusionPresentation.cs "Talentos: " 1
+  - TowerGameController.FusionPresentation.cs $"{winnerName} absorveu {loserName}." 1
+  - TowerGameController.Gallery.cs $"Arquivo baixado: {name}" 1
+  - TowerGameController.Gallery.cs "Baixar" 1
+  - TowerGameController.Gallery.cs "Nenhuma imagem nesta pasta." 1
+  - TowerGameController.GeneralStore.cs "Confirmar" 1
+  - TowerGameController.GhoshStory.cs "Vim ver as garotas." 1
+  - TowerGameController.GiveFamiliar.cs "Voltar" 1
+  - TowerGameController.Graphics.cs "Intensidade" 3
+  - TowerGameController.Graphics.cs "Profundidade de campo" 1
+  - TowerGameController.Graphics.cs "Vinheta" 1
+  - TowerGameController.Graphics.cs "Contraste" 1
+  - TowerGameController.Graphics.cs "Matiz" 1
+  - TowerGameController.Graphics.cs "Temperatura" 1
+  - TowerGameController.Graphics.cs "Limiar" 1
+  - TowerGameController.Graphics.cs "Brilho" 1
+  - TowerGameController.Graphics.cs "Linhas CRT" 1
+  - TowerGameController.Graphics.cs "Pontilhado" 1
+  - TowerGameController.Graphics.cs "Altura em pixels" 1
+  - TowerGameController.GroundItems.cs "Reativar" 1
+  - TowerGameController.GroundItems.cs "Levantar" 1
+  - TowerGameController.GroundItems.cs "Pegar" 1
+  - TowerGameController.GroundItems.cs "Recolher ouro" 1
+  - TowerGameController.GroundItems.cs "Usar" 1
+  - TowerGameController.GroundItems.cs "Aquecer" 1
+  - TowerGameController.GroundItems.cs $"{amount} G obtidos" 1
+  - TowerGameController.GroundItems.cs $"{name} — item obtido" 1
+  - TowerGameController.Gym.cs "FIM DE JOGO" 1
+  - TowerGameController.Gym.cs $"PONTOS {_gymScore:0000}" 1
+  - TowerGameController.Gym.cs $"RECORDE {_gymRecord:0000}" 1
+  - TowerGameController.Gym.cs $"Pontos: {_gymScore}. Recorde: {_gymRecord}." 1
+  - TowerGameController.Gym.cs "Vamos malhar juntos." 1
+  - TowerGameController.Gym.cs "Homem" 1
+  - TowerGameController.Gym.cs "Senhor" 1
+  - TowerGameController.Gym.cs "Mulher" 1
+  - TowerGameController.HomeBath.cs "Iiiih! Hi, hi." 1
+  - TowerGameController.HomeBath.cs "Hi, hi." 1
+  - TowerGameController.HomeStorage.cs "Anterior" 1
+  - TowerGameController.HomeStorage.cs "Dar" 1
+  - TowerGameController.HomeStorage.cs "Vazio" 1
+  - TowerGameController.HomeStorage.cs "Sacola" 1
+  - TowerGameController.HomeStorage.cs "Voltar" 1
+  - TowerGameController.HomeStorage.cs "Guardar" 1
+  - TowerGameController.HomeStorage.cs "Retirar" 1
+  - TowerGameController.HomeStorage.cs "Item entregue ao familiar." 1
+  - TowerGameController.HomeStorage.cs $"Guardou {name}." 1
+  - TowerGameController.HomeStorage.cs $"Retirou {name}." 1
+  - TowerGameController.HomeStorage.cs "Os familiares ficam no alojamento de monstros." 1
+  - TowerGameController.HomeStorage.cs "Erva Medicinal" 1
+  - TowerGameController.HudTextCache.cs $"{currentHp:000} / {maxHp:000} M\u00c1X" 1
+  - TowerGameController.InternalResolution.cs "Nativa" 1
+  - TowerGameController.InventoryMenu.cs "Voltar" 1
+  - TowerGameController.InventoryMenu.cs "Reativar" 1
+  - TowerGameController.InventoryMenu.cs "Comandar" 1
+  - TowerGameController.InventoryMenu.cs "Itens" 1
+  - TowerGameController.InventoryMenu.cs "Esq./Dir.: personagem" 1
+  - TowerGameController.InventoryMenu.cs $"Colar azul: {_blueCollarFamiliar?.Name}" 1
+  - TowerGameController.InventoryMenu.cs $"Colar vermelho: {FamiliarDisplayName}" 1
+  - TowerGameController.InventoryMenu.cs "Esperar" 1
+  - TowerGameController.InventoryMenu.cs "Explorar (16 MP)" 1
+  - TowerGameController.InventoryMenu.cs "Andar" 1
+  - TowerGameController.InventoryMenu.cs "Usar magia" 1
+  - TowerGameController.InventoryMenu.cs "Atacar" 1
+  - TowerGameController.ItemEffects.cs $"{monster} se transformou em moedas." 1
+  - TowerGameController.ItemEffects.cs "Vento" 1
+  - TowerGameController.ItemEffects.cs "Fogo" 1
+  - TowerGameController.ItemEffects.cs "Usou " 1
+  - TowerGameController.ItemEffects.cs $"{name} ganhou 1 ponto de ataque." 1
+  - TowerGameController.ItemEffects.cs $"{name} ganhou 1 ponto de defesa." 1
+  - TowerGameController.KewneReturn.cs "Kewne recuperou o MP." 1
+  - TowerGameController.KohHome.cs "Planta do alojamento" 1
+  - TowerGameController.KohHome.cs "Fechar" 1
+  - TowerGameController.KohHome.cs "Retirar" 1
+  - TowerGameController.KohHome.cs "Fundir" 1
+  - TowerGameController.KohHome.cs "Talentos: " 1
+  - TowerGameController.KohHome.cs "Voltar" 1
+  - TowerGameController.KohHome.cs $"Primeiro familiar: {_hutFusionSource.Name}" 1
+  - TowerGameController.KohHome.cs "Colocar " 1
+  - TowerGameController.KohHome.cs "Guardar " 1
+  - TowerGameController.KohHome.cs "Guardar acompanhante" 1
+  - TowerGameController.KohHome.cs "Retirar ovo" 1
+  - TowerGameController.KohHome.cs "Chocar" 1
+  - TowerGameController.KohHome.cs "Sem acompanhante" 1
+  - TowerGameController.KohHome.cs " - vaga " 1
+  - TowerGameController.KohHome.cs "Alojamento de monstros" 1
+  - TowerGameController.KohHome.cs "Koh descansa na cama." 1
+  - TowerGameController.Lift.cs "O monstro resiste." 1
+  - TowerGameController.MonsterShop.cs "Cancelar" 2
+  - TowerGameController.MonsterShop.cs "Aceito." 1
+  - TowerGameController.MonsterShop.cs "Comprar" 1
+  - TowerGameController.MonsterShop.cs "Continuar" 1
+  - TowerGameController.MonsterSpecials.cs $"{name} ficou furioso!" 1
+  - TowerGameController.MonsterSpecials.cs $"{TowerCombatName(actor)} sumiu de vista!" 1
+  - TowerGameController.MonsterTraits.cs $"Ao mesmo tempo, o poder de ataque de {name} enfraqueceu!" 1
+  - TowerGameController.Movement.cs $"{source} atingiu {name} e causou {amount} de dano." 1
+  - TowerGameController.Movement.cs $"{name} sofreu {amount} de dano do choque de {source}." 1
+  - TowerGameController.Movement.cs "Pedra" 1
+  - TowerGameController.Movement.cs "Koh desmaiou!" 1
+  - TowerGameController.OctopusDumplingStall.cs "Bolinhos de polvo   100G" 1
+  - TowerGameController.OctopusDumplingStall.cs "Confirmar" 1
+  - TowerGameController.OctopusDumplingStall.cs "Bolinhos de polvo do Shin" 1
+  - TowerGameController.OctopusDumplingStall.cs "Bolinhos de polvo do Shin: 100G." 1
+  - TowerGameController.OkamiBar.cs "Claro!" 1
+  - TowerGameController.PicketCommands.cs $"{TowerCombatName(actor)} vomitou {InventoryItemName(item)}!" 1
+  - TowerGameController.PoolSlide.cs "Usar o escorregador" 1
+  - TowerGameController.PriestBlessing.cs "Ler o livro sagrado" 1
+  - TowerGameController.Prologue.cs "Tia" 1
+  - TowerGameController.Prologue.cs "Anjo" 1
+  - TowerGameController.Prologue.cs "Confirmar" 1
+  - TowerGameController.Prologue.cs "Fruta Pita obtida." 1
+  - TowerGameController.Racetrack.cs "Bilheteria" 2
+  - TowerGameController.Racetrack.cs "Cima/baixo: cavalo · esquerda/direita: bilhetes" 1
+  - TowerGameController.Racetrack.cs "Sair" 1
+  - TowerGameController.Racetrack.cs "Ouro insuficiente." 1
+  - TowerGameController.Racetrack.cs "Comprar bilhetes" 1
+  - TowerGameController.Racetrack.cs $"Bilhetes: {_raceTickets} · {_raceTickets * RaceTicketPrice} G" 1
+  - TowerGameController.Racetrack.cs "Voltar" 1
+  - TowerGameController.Racetrack.cs "Atendente da pista" 2
+  - TowerGameController.Racetrack.cs $"Bilhete vencedor: +{_racePrize} G" 1
+  - TowerGameController.Racetrack.cs $"Novo recorde de volta: {RaceTime(_race.BestLapTicks)}" 1
+  - TowerGameController.Racetrack.cs "Resultado da corrida" 1
+  - TowerGameController.Racetrack.cs $"Preparar… {seconds}" 1
+  - TowerGameController.Racetrack.cs $"Volta {i + 1}   {time}" 1
+  - TowerGameController.Racetrack.cs $"Recorde   {RaceTime(_race.BestLapTicks)}" 1
+  - TowerGameController.Racetrack.cs $"Volta {lap}/{NyuelRaceSimulation.LapCount}" 1
+  - TowerGameController.Racetrack.cs "Apostador" 1
+  - TowerGameController.RacetrackResidents.cs "...continue tentando." 1
+  - TowerGameController.Roost.cs "Dar Snowman" 1
+  - TowerGameController.Roost.cs "Dar Blume" 1
+  - TowerGameController.Roost.cs "Depois" 1
+  - TowerGameController.SaveSummary.cs $"Obras {buildings}" 1
+  - TowerGameController.SaveSummary.cs $"Salvamentos {saves}  \u00b7  Maior andar {highest}" 1
+  - TowerGameController.SaveSummary.cs $"Tempo {playTime}" 1
+  - TowerGameController.SaveSummary.cs $"Ouro {gold} G" 1
+  - TowerGameController.SaveSummary.cs "Cidade (Monsbaiya)" 1
+  - TowerGameController.SaveSummary.cs "Vazio" 1
+  - TowerGameController.SaveSummary.cs "Voltar" 1
+  - TowerGameController.SecondTower.cs $"{_floor}º" 1
+  - TowerGameController.SecondTower.cs $"{SecondTowerFloorNumber}º" 1
+  - TowerGameController.SecondTower.cs $"{floor}º andar" 1
+  - TowerGameController.Settings.cs "Voltar" 2
+  - TowerGameController.Settings.cs "Fechar" 3
+  - TowerGameController.Settings.cs "Mapeamento de controles" 2
+  - TowerGameController.Settings.cs "Desligado" 1
+  - TowerGameController.Settings.cs "Ligado" 1
+  - TowerGameController.Settings.cs "Estilo do jogo" 1
+  - TowerGameController.Settings.cs "Efeitos sonoros" 1
+  - TowerGameController.Settings.cs $"{T(en, pt)} [{InteractKey}]" 1
+  - TowerGameController.Settings.cs $"{T(en, pt)} [{CancelKey}]" 1
+  - TowerGameController.Settings.cs "Pular turno [T]" 1
+  - TowerGameController.Settings.cs "Virar sem andar" 1
+  - TowerGameController.Settings.cs "Mapa" 1
+  - TowerGameController.Settings.cs "Familiar seguir / esperar" 1
+  - TowerGameController.Settings.cs "Atacar / arremessar" 1
+  - TowerGameController.Settings.cs "Levantar / baixar / ordenar" 1
+  - TowerGameController.Settings.cs "Correr" 1
+  - TowerGameController.Settings.cs "Pular / esperar" 1
+  - TowerGameController.Settings.cs "Voltar / cancelar / pular" 1
+  - TowerGameController.Settings.cs "Interagir / confirmar / virar" 1
+  - TowerGameController.ShielaCharge.cs "Voltar" 2
+  - TowerGameController.ShielaCharge.cs "Carregar — 200 G" 1
+  - TowerGameController.SpellPresentation.cs $"Koh usa {name}." 1
+  - TowerGameController.StoryActors.cs "Proteja a Selfi! Derrote o Pulunpa." 1
+  - TowerGameController.StoryActors.cs "De jeito nenhum." 1
+  - TowerGameController.StoryActors.cs "De jeito nenhum mesmo." 1
+  - TowerGameController.Theater.cs "Retrucar" 1
+  - TowerGameController.Theater.cs "Concordar" 1
+  - TowerGameController.Theater.cs $"Pancadas: {_comedyMistakes}/3" 1
+  - TowerGameController.Theater.cs "Eram batidas." 1
+  - TowerGameController.Theater.cs "Diga alguma coisa!" 1
+  - TowerGameController.Theater.cs "Espectador" 1
+  - TowerGameController.Theater.cs "Sem problema, eu topo" 1
+  - TowerGameController.Theater.cs "Depois" 1
+  - TowerGameController.Theater.cs "[Eu desisto!]" 1
+  - TowerGameController.Theater.cs "Lagarta peluda?" 1
+  - TowerGameController.TheaterStage.cs "Velho" 1
+  - TowerGameController.TheaterStage.cs "Mulher" 1
+  - TowerGameController.TheaterStage.cs "Espectador" 2
+  - TowerGameController.Title.cs "Ampliar" 1
+  - TowerGameController.Title.cs "Galeria de retratos" 1
+  - TowerGameController.Title.cs "Voltar" 3
+  - TowerGameController.Title.cs "Continuar" 2
+  - TowerGameController.Title.cs "Novo jogo" 1
+  - TowerGameController.Title.cs "Iniciar novo jogo" 1
+  - TowerGameController.Town.cs "Compra cancelada." 1
+  - TowerGameController.Town.cs "Boas-vindas." 2
+  - TowerGameController.Town.cs "Aviso" 1
+  - TowerGameController.Town.cs "Placa da guilda" 1
+  - TowerGameController.Traps.cs "Koh desarma a armadilha e ganha 2 XP." 1
+  - TowerGameController.Traps.cs "Koh desarma a armadilha." 1
+  - TowerGameController.Traps.cs "Ferrugem" 1
+  - TowerGameController.Traps.cs "Teleporte" 1
+  - TowerGameController.Traps.cs "Sono" 1
+  - TowerGameController.Traps.cs "Impacto" 1
+  - TowerGameController.Traps.cs "Selo" 1
+  - TowerGameController.Traps.cs "Veneno" 1
+  - TowerGameController.Traps.cs "Descida" 1
+  - TowerGameController.Traps.cs "Subida" 1
+  - TowerGameController.Traps.cs "Sapo" 1
+  - TowerGameController.Traps.cs "Fenda" 1
+  - TowerGameController.Traps.cs "Caos" 1
+  - TowerGameController.Traps.cs "Despertar" 1
+  - TowerGameController.Traps.cs "Bomba" 1
+  - TowerGameController.Traps.cs "Cegueira" 1
+  - TowerGameController.Tutorial.cs "Confirmar" 1
+  - TowerGameController.Tutorial.cs $"Pular [{binding}]" 1
+  - TowerGameController.VivianPoolDate.cs "(Tchibum.)" 1
+  - TowerGameController.VivianPoolDate.cs "Preciso me trocar primeiro." 1
+  - TowerGameController.VivianWalk.cs "[Vamos ao restaurante.]" 1
+  - TowerGameController.WebPacks.cs "O download falhou. Tente novamente." 1
+  - TowerGameController.WebPacks.cs "Carregando recursos do jogo…" 1
+  - TowerGameController.cs "Continuar" 1
+  - TowerGameController.cs "Erva medicinal" 1
+  - TowerGameController.cs $"+{amount}G (teste). Dinheiro: {_gold}G." 1
+  - TowerGameController.cs "Invulnerabilidade de teste desativada" 1
+  - TowerGameController.cs "Invulnerabilidade de teste ativada" 1
