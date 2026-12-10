@@ -29,7 +29,7 @@ English text was decoded from the local NTSC-U `TOWN/TOWN.BIN`:
 | Mole-room residents, invitation and instructions | `0x4B2059–0x4B2712` |
 | Batting-room residents, invitation and instructions | `0x4B4011–0x4B4907` |
 
-Portuguese text is translated. Resident placement and result-dependent branch conditions are reconstructed rather than a confirmed port of the original scene scripts. The attendant is the original speaker 0x2B (person slot 43, retail bank `setumeiin`); Bet uses its retail bank; the visitor reuses an existing visual. The children reuse the original young Koh/Nico directional sheets under separate arcade NPC IDs; they are generic visitors, not additional story appearances. Runtime copies keep the sheets' native dimensions and remove the magenta color key, because the original import settings otherwise resample the sheets and invalidate the directional rectangles. Regenerate them with `tools/build_arcade_children.py` (Pillow). No high-resolution portrait images were changed.
+Resident placement and result-dependent branch conditions are reconstructed rather than a confirmed port of the original scene scripts. The attendant is the original speaker 0x2B (person slot 43, retail bank `setumeiin`); Bet uses its retail bank; the visitor reuses an existing visual. The children reuse the original young Koh/Nico directional sheets under separate arcade NPC IDs; they are generic visitors, not additional story appearances. Runtime copies keep the sheets' native dimensions and remove the magenta color key, because the original import settings otherwise resample the sheets and invalidate the directional rectangles. Regenerate them with `tools/build_arcade_children.py` (Pillow). No high-resolution portrait images were changed.
 
 Gameplay references in `../azure-dreams-decomp/src/town/minigame/`:
 
@@ -82,7 +82,7 @@ English dialogue was decoded from the local NTSC-U `TOWN/TOWN.BIN`:
 | Four Nyuel names | `0x4E2C0B–0x4E2CC6` |
 | New-record response | `0x4E2CF8–0x4E2DB9` |
 
-Portuguese text is translated. Riding instructions follow the original wording and name the player's current bindings. The latest race result selects Bet's response and the personal-best flag selects Silver's record response; these branch conditions are reconstructed rather than a confirmed port of the event script.
+Riding instructions follow the original wording and name the player's current bindings. The latest race result selects Bet's response and the personal-best flag selects Silver's record response; these branch conditions are reconstructed rather than a confirmed port of the event script.
 
 ### Scene geometry and residents
 

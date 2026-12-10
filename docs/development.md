@@ -133,7 +133,7 @@ Central code: `Scripts/AssetMode.cs` (+ `TowerGameController.AssetMode.cs`, whic
 - Builds, zips, logs, `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `.csproj/.slnx` and `.vs/` are not versioned.
 - New code in C# with the project namespace; editable data via ScriptableObject; no Rigidbody physics on the grid.
 - Texts and character/monster/item IDs follow the original game names (e.g. Koh, Kewne, Nico, Cherrl, Selfi, Wreath).
-- Reply to the user in **Portuguese**.
+- Reply to the user in **US English**.
 
 ## Verification
 

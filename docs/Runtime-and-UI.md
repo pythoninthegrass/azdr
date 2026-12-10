@@ -32,7 +32,7 @@ Rules:
 - Keep larger menu panels tall enough for their rows; fitting is a safeguard for localized labels, not a substitute for layout space.
 - When adding a fixed-position panel, reserve `Content(panel, footer: true)` before filling it.
 
-`WindowDesignSystemTests` covers footer separation, speaker placement, font availability, opacity and text states. After changing an individual screen's layout, validate it in Play Mode, including Portuguese text and large inventory values.
+`WindowDesignSystemTests` covers footer separation, speaker placement, font availability, opacity and text states. After changing an individual screen's layout, validate it in Play Mode, including long text and large inventory values.
 
 ## Settings screen and controls
 
