@@ -1,10 +1,10 @@
 ---
 id: TASK-040.06
 title: Add hold-Cancel fast-forward through the floor-40 Beldo scenes
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-08T21:24:53Z'
-updated_date: '2026-12-10T09:29:07Z'
+updated_date: '2026-12-10T10:48:02Z'
 labels:
   - upstream-review
 dependencies: []
@@ -30,7 +30,7 @@ Upstream commit d180f0f9 (tecbravin/azure-dreams-reimagined, GitHub issue #9) le
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Holding Cancel for the configured hold time fast-forwards the floor-40 Beldo introduction, fusion, flashback and ending scenes and a skip prompt shows while the hold is in progress
-- [ ] #2 Skipping leaves the same end state as watching the scenes: the Forgive and Never branch outcomes, the absorbed-Kewne lock and the arena state are unchanged
+- [x] #2 Skipping leaves the same end state as watching the scenes: the Forgive and Never branch outcomes, the absorbed-Kewne lock and the arena state are unchanged
 - [x] #3 A short Cancel press or no input plays the scenes normally and the choice prompt is never skipped
 - [x] #4 EditMode tests cover the skip state logic and the EditMode failures stay at the 13-item main baseline
 - [x] #5 The behavior is captured in a CLI-built WebGL export in Classic and Redesigned art, using the harness key command with a long frames value for the hold, with evidence saved under Validation
@@ -43,7 +43,7 @@ Upstream commit d180f0f9 (tecbravin/azure-dreams-reimagined, GitHub issue #9) le
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -78,6 +78,8 @@ Build and evidence
 - End: `task build` release (no `warning CS`, no harness markers per Validation/TASK-051/release-static-scan.txt), `task test` Editor closed vs the 13 baseline names in Validation/TASK-040.02/editmode-full-final.xml, docs/Story-Events.md line 168 and the Video and cutscene input section, leave Web-Dev active.
 
 Open decision for the owner: approve design A, scope (Introduction, Rescue, Victory) and the held-on-entry guard.
+
+Final (2026-12-10): shipped design A as planned. Additions: sound effects and the seal blink are muted while skipping (owner request); the absorption effect fires once when the absorbed loop is skipped; hold timing is the BeldoSkipHold struct. Evidence in Validation/TASK-040.06/.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -90,4 +92,12 @@ Open decision for the owner: approve design A, scope (Introduction, Rescue, Vict
 2026-12-10: live run on Build/WebGL-dev-beldoskip in Redesigned and Classic (Validation/TASK-040.06/live-run.md). Verified: prompt shows, short press does not skip, 2.5 s hold fast-forwards Introduction and Victory, held-on-entry Cancel does not skip, Rescue skip stops at the choice and the choice survives a held Q, tail needs a fresh hold. Not verified: Forgive branch, watched-vs-skipped end-state comparison, Kewne removal after Never. docs/Story-Events.md updated. Release build and full EditMode run still to do.
 
 2026-12-10: release build (Build/WebGL-20261210-032113): no warning CS, no harness markers, positive control on the dev build (Validation/TASK-040.06/release-static-scan.txt). Full EditMode run: 557 total, 13 failed, same names as Validation/TASK-040.02/editmode-full-final.xml (compared by name, none new, none fixed); the 8 BeldoSkipHold tests pass (Validation/TASK-040.06/editmode-full-final.xml). AC5 used key with ms instead of a frames value, as TASK-051 allows. AC2 left unchecked: the Forgive branch, a watched-vs-skipped end-state comparison and Kewne leaving after Never were not observed; waiting on the owner.
+
+2026-12-10: owner accepted AC2 on the design argument (every script step still runs through the same code; only waits, pages, pictures, voices, sound effects and time loops are shortened). Not observed live: Forgive branch, a watched-vs-skipped end-state comparison, Kewne leaving after Never.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Holding Cancel (Q) for 2 s during the floor 40 Introduction, Rescue or Victory scene now fast-forwards it, with the shared skip prompt filling while the hold progresses. Design is upstream's fast-forward: a `_beldoSkipping` flag makes BeldoWait return at once, pages advance without a press or the voice, picture changes are instant, voices and sound effects are muted, and the time loops (approach, sword strike, Kewne flight and absorption) end on the next frame. Every script step still runs, so seal, absorbed-Kewne lock, music, flags, rewards and the Forgive and Never outcomes use the same code as watching. The choice always waits and clears the skip; the ending after it needs a new hold. A Cancel held when a scene opens must be released first (differs from upstream, which only guards after a skip). Timing lives in the new BeldoSkipHold struct with 8 EditMode tests. docs/Story-Events.md describes the behavior. Verification: full EditMode run has the same 13 failures as the baseline (by name); dev and release builds have no `warning CS`; the release export has no harness markers; live runs in Classic and Redesigned (key with ms) showed the prompt, no skip on a short press, no skip when held on entry, skip of Introduction and Victory, Rescue stopping at the choice, the choice surviving a held Q and the tail needing a fresh hold. Risks: AC2 was accepted on the design argument; the Forgive branch, a watched-vs-skipped comparison and Kewne leaving after Never were not observed live, and the sound muting cannot be heard headless. Evidence: Validation/TASK-040.06/.
+<!-- SECTION:FINAL_SUMMARY:END -->
