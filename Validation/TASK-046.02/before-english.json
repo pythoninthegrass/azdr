@@ -13,6 +13,12 @@
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.BeldoScript.cs",
+  "line": 25,
+  "kind": "BeldoSay-call",
+  "english": "Beldo"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.BeldoScript.cs",
   "line": 28,
   "kind": "Say-call",
   "english": "How do you do. It’s an honor to meet you."
@@ -94,6 +100,12 @@
   "line": 51,
   "kind": "Say-call",
   "english": "I’ll be waiting."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.BeldoScript.cs",
+  "line": 64,
+  "kind": "BeldoSay-call",
+  "english": "Beldo"
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.BeldoScript.cs",
@@ -316,6 +328,18 @@
   "line": 195,
   "kind": "Beldo-call",
   "english": "You are going to be killed by the sword of your own father."
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.BeldoScript.cs",
+  "line": 207,
+  "kind": "BeldoSay-call",
+  "english": "Beldo"
+ },
+ {
+  "file": "Assets/AzureDreams/Scripts/TowerGameController.BeldoScript.cs",
+  "line": 209,
+  "kind": "BeldoSay-call",
+  "english": "Kewne"
  },
  {
   "file": "Assets/AzureDreams/Scripts/TowerGameController.BeldoScript.cs",
