@@ -27,6 +27,10 @@ namespace AzureDreamsReimagined
 
         private enum BeldoScene { None, Vision, Introduction, Rescue, Victory, Reunion }
         private BeldoScene _beldoScene;
+        // Hold Cancel on a floor 40 scene: waits, pages and animations fast-forward to the next choice or the end.
+        private bool _beldoSkipping;
+        private BeldoSkipHold _beldoSkipHold;
+        private bool BeldoSkippableScene => _beldoScene is BeldoScene.Introduction or BeldoScene.Rescue or BeldoScene.Victory;
         private bool _beldoIntroduced;
         private int _beldoGeneration;
         private Coroutine _beldoRoutine;
@@ -87,6 +91,8 @@ namespace AzureDreamsReimagined
         private void ResetBeldoEncounter()
         {
             _beldoKewneAbsorbed = false;
+            _beldoSkipping = false;
+            _beldoSkipHold.Reset();
             _beldoGeneration++;
             if (_beldoRoutine != null) StopCoroutine(_beldoRoutine);
             _beldoRoutine = null;
@@ -141,6 +147,10 @@ namespace AzureDreamsReimagined
         private void StartBeldoScene(BeldoScene scene, IEnumerator script)
         {
             _beldoScene = scene;
+            _beldoSkipping = false;
+            _beldoSkipHold.Reset();
+            // A Cancel already held when the scene opens must be released before it can start a skip.
+            if (_cancel?.IsPressed() == true) _beldoSkipHold.RequireRelease();
             _beldoSpeaker = _beldoPortrait = null;
             _beldoAwaiting = _beldoPressed = _beldoChoosing = false;
             _beldoPicture = _beldoLeavingPicture = null;
@@ -156,6 +166,7 @@ namespace AzureDreamsReimagined
 
         private void HandleBeldoInput()
         {
+            HandleBeldoSkip();
             if (!_beldoAwaiting) return;
             if (_beldoChoosing && (MenuDirectionPressed(1) || MenuDirectionPressed(2) ||
                     MenuDirectionPressed(3) || MenuDirectionPressed(4)))
@@ -166,6 +177,18 @@ namespace AzureDreamsReimagined
             var keys = Keyboard.current;
             bool enter = keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame);
             if (enter || _interact?.WasPressedThisFrame() == true) PressBeldoButton();
+        }
+
+        private void HandleBeldoSkip()
+        {
+            bool pressed = Application.isFocused && _cancel?.IsPressed() == true;
+            bool canSkip = BeldoSkippableScene && !_beldoSkipping && !_beldoChoosing;
+            if (!_beldoSkipHold.Update(pressed, canSkip, Time.unscaledDeltaTime, KewneSkipHoldSeconds)) return;
+            _beldoSkipping = true;
+            if (_beldoVoice) _beldoVoice.Stop();
+            if (_beldoSealAudio) _beldoSealAudio.Stop();
+            _beldoVoiceEnds = 0f;
+            _beldoLeavingPicture = null;
         }
 
         private void PressBeldoButton()
@@ -203,22 +226,32 @@ namespace AzureDreamsReimagined
             if (generation != _beldoGeneration) yield break;
             _beldoPressed = false;
             _beldoAwaiting = true;
+            // A choice always waits for the player: fast-forward stops here.
+            if (_beldoChoosing) _beldoSkipping = false;
+            else if (_beldoSkipping)
+            {
+                _beldoAwaiting = false;
+                yield break;
+            }
             // The press that closes a page never carries over to the next one.
             yield return null;
-            while (generation == _beldoGeneration && (!_beldoPressed || Time.unscaledTime < _beldoVoiceEnds))
+            while (generation == _beldoGeneration && !(_beldoSkipping && !_beldoChoosing) &&
+                   (!_beldoPressed || Time.unscaledTime < _beldoVoiceEnds))
                 yield return null;
             if (generation != _beldoGeneration) yield break;
             _beldoAwaiting = false;
             PlayRetailSound(RetailSfx.Confirm);
         }
 
-        private static IEnumerator BeldoWait(int frames)
+        private IEnumerator BeldoWait(int frames)
         {
-            yield return new WaitForSecondsRealtime(frames / RetailFrameRate);
+            float end = Time.unscaledTime + frames / RetailFrameRate;
+            while (!_beldoSkipping && Time.unscaledTime < end) yield return null;
         }
 
         private void PlayBeldoVoice(int number)
         {
+            if (_beldoSkipping) return;
             var clip = AssetMode.Load<AudioClip>(BeldoResources + "Voice" + number);
             if (!clip) return;
             if (!_beldoVoice)
@@ -241,11 +274,11 @@ namespace AzureDreamsReimagined
 
         private IEnumerator BeldoShowPicture(int generation, int index)
         {
-            while (generation == _beldoGeneration && BeldoPictureMoving) yield return null;
+            while (generation == _beldoGeneration && BeldoPictureMoving && !_beldoSkipping) yield return null;
             if (generation != _beldoGeneration) yield break;
             var next = AssetMode.Load<Texture2D>($"{BeldoResources}Scene{index:00}");
             if (next) next.filterMode = AssetMode.IsReimagined ? FilterMode.Bilinear : FilterMode.Point;
-            _beldoLeavingPicture = _beldoPicture;
+            _beldoLeavingPicture = _beldoSkipping ? null : _beldoPicture;
             _beldoLeavingForGood = false;
             _beldoLeavingStarted = Time.unscaledTime;
             _beldoPicture = next;
@@ -253,7 +286,7 @@ namespace AzureDreamsReimagined
 
         private void BeldoRemovePicture()
         {
-            _beldoLeavingPicture = _beldoPicture;
+            _beldoLeavingPicture = _beldoSkipping ? null : _beldoPicture;
             _beldoLeavingForGood = true;
             _beldoLeavingStarted = Time.unscaledTime;
             _beldoPicture = null;
@@ -274,7 +307,7 @@ namespace AzureDreamsReimagined
             Vector3 direction = approach.sqrMagnitude > 0.001f ? approach.normalized : Vector3.forward;
             Vector3 end = start + direction * Mathf.Max(0f, approach.magnitude - 0.74f);
             float duration = Mathf.Max(0.34f, Vector3.Distance(start, end) / 4f);
-            for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < duration && !_beldoSkipping; elapsed += Time.unscaledDeltaTime)
             {
                 if (generation != _beldoGeneration) yield break;
                 _player.transform.position = Vector3.Lerp(start, end, Mathf.Clamp01(elapsed / duration));
@@ -296,7 +329,7 @@ namespace AzureDreamsReimagined
             PlayRetailSound(RetailSfx.WeaponSwing);
             const float swingDuration = 0.56f;
             bool landed = false;
-            for (float elapsed = 0f; elapsed < swingDuration; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < swingDuration && !_beldoSkipping; elapsed += Time.unscaledDeltaTime)
             {
                 if (generation != _beldoGeneration) yield break;
                 float progress = elapsed / swingDuration;
@@ -410,6 +443,8 @@ namespace AzureDreamsReimagined
         {
             if (_beldoScene == BeldoScene.None) return;
             DrawBeldoPictures(width, height);
+            if (BeldoSkippableScene && !_beldoSkipping && !_beldoChoosing)
+                DrawDialogueSkipPrompt(width, _beldoSkipHold.Progress(KewneSkipHoldSeconds));
             if (_beldoSpeaker == null) return;
             Texture2D portrait = null;
             if (_beldoPortrait != null)

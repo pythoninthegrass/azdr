@@ -303,6 +303,7 @@ namespace AzureDreamsReimagined
         private void BeldoEndScene()
         {
             _beldoScene = BeldoScene.None;
+            _beldoSkipping = false;
             _beldoSpeaker = _beldoPortrait = null;
             _beldoPicture = _beldoLeavingPicture = null;
             _beldoRoutine = null;

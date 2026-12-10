@@ -63,10 +63,10 @@ namespace AzureDreamsReimagined
             _beldoKewnePhase = 5;
         }
 
-        private static IEnumerator BeldoKewneFly(Vector2 from, Vector2 to, int frames, System.Action<Vector2> place)
+        private IEnumerator BeldoKewneFly(Vector2 from, Vector2 to, int frames, System.Action<Vector2> place)
         {
             float duration = frames / RetailFrameRate;
-            for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            for (float elapsed = 0f; elapsed < duration && !_beldoSkipping; elapsed += Time.unscaledDeltaTime)
             {
                 place(Vector2.Lerp(from, to, elapsed / duration));
                 yield return null;
@@ -86,19 +86,22 @@ namespace AzureDreamsReimagined
             // Phase 7: 8 frames, with the absorption effects on Beldo at frame 3.
             float duration = 8f / RetailFrameRate;
             bool effects = false;
-            for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            void SpawnAbsorptionEffects()
+            {
+                effects = true;
+                int beldo = BeldoCreatureIndex();
+                if (beldo >= 0) SpawnFx(_fxMagic, CellPosition(_creatures[beldo].Cell));
+            }
+            for (float elapsed = 0f; elapsed < duration && !_beldoSkipping; elapsed += Time.unscaledDeltaTime)
             {
                 if (generation != _beldoGeneration) yield break;
                 if (_beldoKewne) _beldoKewne.transform.position = Vector3.Lerp(from, to, elapsed / duration);
                 if (view) view.PresentAttack(Vector2.right, elapsed / duration);
-                if (!effects && elapsed >= 3f / RetailFrameRate)
-                {
-                    effects = true;
-                    int beldo = BeldoCreatureIndex();
-                    if (beldo >= 0) SpawnFx(_fxMagic, CellPosition(_creatures[beldo].Cell));
-                }
+                if (!effects && elapsed >= 3f / RetailFrameRate) SpawnAbsorptionEffects();
                 yield return null;
             }
+            if (generation != _beldoGeneration) yield break;
+            if (!effects) SpawnAbsorptionEffects();
             RemoveBeldoKewne();
             AbsorbPartyKewne();
             _beldoKewnePhase = 8;

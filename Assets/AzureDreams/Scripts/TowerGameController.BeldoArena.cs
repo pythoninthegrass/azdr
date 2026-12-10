@@ -116,7 +116,7 @@ namespace AzureDreamsReimagined
         /// <summary>Sound 0x818 restarts with every blink of the sword, as one retail voice does.</summary>
         private void PlayBeldoSealBlink()
         {
-            if (_sfxVolume <= 0f) return;
+            if (_sfxVolume <= 0f || _beldoSkipping) return;
             var clip = AssetMode.Load<AudioClip>($"Sfx/Retail/{(int)RetailSfx.TerrainShift:X3}");
             if (!clip) return;
             if (!_beldoSealAudio)

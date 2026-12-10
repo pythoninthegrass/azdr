@@ -93,7 +93,8 @@ namespace AzureDreamsReimagined
 
         private void PlayRetailSound(RetailSfx sound, float gain = 0.65f)
         {
-            if (!Application.isPlaying || _sfxVolume <= 0f ||
+            // A floor 40 fast-forward is silent.
+            if (!Application.isPlaying || _sfxVolume <= 0f || _beldoSkipping ||
                 (_retailSoundFrames.TryGetValue(sound, out int frame) && frame == Time.frameCount))
                 return;
 
