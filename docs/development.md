@@ -3845,7 +3845,7 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 | Command | Arguments | Result | Example |
 | --- | --- | --- | --- |
 | `ping` | none | `{pong}` | `ping()` |
-| `state` | none | `{harnessVersion, scene, game, build}`; `game` is `{area, floor, hp, mp, position, cell, invulnerable, frozen, coordinates}` or null with no controller | `state()` |
+| `state` | none | `{harnessVersion, scene, game, build}`; `game` is `{area, floor, hp, mp, position, cell, invulnerable, frozen, coordinates, interior}` (`interior` is the loaded interior scene id such as `Interior_14_monster_shop`, null outside an interior) or null with no controller | `state()` |
 | `teleport` | `cell [x, y]` (tower) or `position [x, z]` (town), exactly one | `{teleported, cell or position}` | `command("teleport", {"cell": [5, 5]})` |
 | `invulnerable` / `vulnerable` | none | `{invulnerable}` | `command("invulnerable")` |
 | `freeze` / `resume` | none | `{frozen}` | `command("freeze")` |
@@ -3888,7 +3888,7 @@ Notes:
 
 The shop, book and dialogue screens read the game's keyboard actions, so the `key` command drives them: `E` is Interact and confirm, `Q` is cancel, and the arrow keys move a cursor. Enter does nothing. Take a screenshot after each step, because the headless page runs at a low frame rate and text types out slowly.
 
-Start with `new_game`, then `enter_interior` to load a room (it refuses while Koh holds an item or a room is loading, and an unknown id is an error). A fresh game is on story day 0, when the monster shop master only apologizes, so run `town_progress {"day": 1, "highest_floor": 12}` first and enter the room afterward. These values and `own_goods` are written to the in-memory town variables only; no save is written by the command itself, and the WebGL `PlayerPrefs` stay in the throwaway browser profile.
+Start with `new_game`, then `enter_interior` to load a room (it refuses while Koh holds an item or a room is loading, and an unknown id is an error). The load is asynchronous: poll `state` until `game.interior` equals the `interior` the reply returned (it stays null in the town, or keeps the previous room, until the new room is adopted); leaving a room sets it back to null. A fresh game is on story day 0, when the monster shop master only apologizes, so run `town_progress {"day": 1, "highest_floor": 12}` first and enter the room afterward. These values and `own_goods` are written to the in-memory town variables only; no save is written by the command itself, and the WebGL `PlayerPrefs` stay in the throwaway browser profile.
 
 Walking uses `key` with a direction and a frame count (about 40 frames per 2 units); `teleport {"position": [x, z]}` jumps to open ground and refuses blocked ground.
 

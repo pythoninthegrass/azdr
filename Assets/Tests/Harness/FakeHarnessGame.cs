@@ -14,6 +14,7 @@ namespace AzureDreams.Harness.Tests
         public int StartCalls, EnterCalls;
         public bool? LastEnterGenerated;
         public string LastInterior, LastHold, LastGoods;
+        public string InteriorId;
         public (int? day, int? highestFloor)? LastProgress;
         public (string name, int amount)? LastGive, LastTake;
         public (string species, int level, (int x, int y)? near)? LastSpawn;
@@ -42,6 +43,7 @@ namespace AzureDreams.Harness.Tests
             Area = "Tower", Floor = LastFloor ?? 7, Hp = LastHp ?? 21, MaxHp = 30, Mp = LastMp ?? 4, MaxMp = 9,
             X = 3f, Y = 0.5f, Z = 5f, CellX = 3, CellY = 5,
             Invulnerable = Invulnerable, Frozen = Frozen, Coordinates = Coordinates,
+            Interior = InteriorId,
         };
 
         public void SetInvulnerable(bool on) => Invulnerable = on;

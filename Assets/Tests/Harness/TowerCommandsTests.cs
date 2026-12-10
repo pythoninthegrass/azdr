@@ -348,6 +348,14 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void EnterInteriorReply_TellsTheCallerToPollStateForTheInterior()
+        {
+            var result = Ok(Run("{\"command\":\"enter_interior\",\"id\":\"Interior_14_monster_shop\"}"));
+
+            StringAssert.Contains("game.interior", result.Value<string>("pollState"));
+        }
+
+        [Test]
         public void EnterInteriorRelaysTheGamesRefusal()
         {
             _game.InteriorError = "unknown interior \"nope\"";

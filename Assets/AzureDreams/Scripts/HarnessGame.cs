@@ -115,6 +115,8 @@ namespace AzureDreamsReimagined
         public float X, Y, Z;
         public int CellX, CellY;
         public bool Invulnerable, Frozen, Coordinates;
+        // The adopted interior scene id (for example Interior_14_monster_shop); empty outside an interior.
+        public string Interior;
     }
 
     public static class HarnessRules

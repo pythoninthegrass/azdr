@@ -142,6 +142,40 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void State_InsideAnInterior_ReportsTheInteriorId()
+        {
+            _game.InteriorId = "Interior_14_monster_shop";
+
+            var game = Run("{\"command\":\"state\"}")["result"]["game"];
+
+            Assert.AreEqual("Interior_14_monster_shop", game.Value<string>("interior"));
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void State_OutsideAnInterior_ReportsNullInterior(string id)
+        {
+            _game.InteriorId = id;
+
+            var game = Run("{\"command\":\"state\"}")["result"]["game"];
+
+            Assert.IsTrue(game.Value<JObject>().ContainsKey("interior"));
+            Assert.AreEqual(JTokenType.Null, game["interior"].Type);
+        }
+
+        [Test]
+        public void ConsoleState_ReportsTheInterior()
+        {
+            _game.InteriorId = "Interior_14_monster_shop";
+            var inside = Run("{\"command\":\"console\",\"line\":\"state\"}")["result"]["lines"][0].Value<string>();
+            _game.InteriorId = null;
+            var outside = Run("{\"command\":\"console\",\"line\":\"state\"}")["result"]["lines"][0].Value<string>();
+
+            StringAssert.Contains("interior=Interior_14_monster_shop", inside);
+            StringAssert.Contains("interior=none", outside);
+        }
+
+        [Test]
         public void State_WithoutAGame_StillAnswersWithNullGame()
         {
             HarnessGameLocator.Provider = () => null;

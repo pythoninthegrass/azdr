@@ -122,7 +122,7 @@ namespace AzureDreams.Harness
         {
             var id = HarnessArgs.RequiredString(command, "id");
             HarnessArgs.Refuse(HarnessGameLocator.Require().EnterInterior(id, out var interior));
-            return new JObject { ["requested"] = true, ["interior"] = interior, ["pollState"] = "the room has loaded once state reports a new position" };
+            return new JObject { ["requested"] = true, ["interior"] = interior, ["pollState"] = "the room has loaded once state reports game.interior equal to the returned interior; it keeps the previous value (null from the town) until then" };
         }
 
         // Sets the saved story day (0 is a fresh game; shops open from day 1) and the highest floor reached; re-enter the room to see characters react.

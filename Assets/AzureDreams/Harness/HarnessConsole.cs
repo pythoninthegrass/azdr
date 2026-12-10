@@ -43,7 +43,7 @@ namespace AzureDreams.Harness
             var game = HarnessGameLocator.Provider();
             if (game == null) return "no game";
             var s = game.Snapshot();
-            return $"area={s.Area} floor={s.Floor} hp={s.Hp}/{s.MaxHp} mp={s.Mp}/{s.MaxMp} cell=({s.CellX},{s.CellY}) pos=({s.X:0.00},{s.Y:0.00},{s.Z:0.00}) invulnerable={s.Invulnerable} frozen={s.Frozen} coordinates={s.Coordinates}";
+            return $"area={s.Area} floor={s.Floor} hp={s.Hp}/{s.MaxHp} mp={s.Mp}/{s.MaxMp} cell=({s.CellX},{s.CellY}) pos=({s.X:0.00},{s.Y:0.00},{s.Z:0.00}) invulnerable={s.Invulnerable} frozen={s.Frozen} coordinates={s.Coordinates} interior={(string.IsNullOrEmpty(s.Interior) ? "none" : s.Interior)}";
         }
     }
 }

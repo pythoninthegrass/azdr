@@ -31,6 +31,7 @@ namespace AzureDreamsReimagined
                 Invulnerable = _testInvulnerable,
                 Frozen = _harnessFrozen,
                 Coordinates = _harnessCoordinates,
+                Interior = _interior ? _interior.interiorId : string.Empty,
             };
         }
 

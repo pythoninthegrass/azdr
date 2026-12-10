@@ -38,6 +38,7 @@ namespace AzureDreams.Harness
                 ["invulnerable"] = s.Invulnerable,
                 ["frozen"] = s.Frozen,
                 ["coordinates"] = s.Coordinates,
+                ["interior"] = string.IsNullOrEmpty(s.Interior) ? JValue.CreateNull() : s.Interior,
             };
         }
 
