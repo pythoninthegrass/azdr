@@ -23,7 +23,7 @@ jobs:
       base: ${{ steps.scan.outputs.base }}
       head: ${{ steps.scan.outputs.head }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Detect upstream changes
@@ -34,7 +34,7 @@ jobs:
         run: python3 tools/watch_upstream.py detect "$RUNNER_TEMP/upstream-batch.json"
       - name: Save upstream evidence
         if: steps.scan.outputs.kind != 'unchanged'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: upstream-batch
           path: ${{ runner.temp }}/upstream-batch.json
@@ -61,18 +61,18 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Download upstream evidence
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: upstream-batch
           path: ${{ runner.temp }}/upstream-batch
       - name: Download Copilot draft
         if: needs.analyze.result == 'success'
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: upstream-copilot-${{ needs.detect.outputs.base }}-${{ needs.detect.outputs.head }}
           path: ${{ runner.temp }}/upstream-copilot
