@@ -61,7 +61,7 @@ tasks:
         exit $rc
 
   test:
-    desc: "Run the EditMode suite with the Web-Dev profile active (harness tests included) in a self-spawned Editor; green is exactly the 3 documented baseline failures, and a run with zero tests or without the harness fixtures fails"
+    desc: "Run the EditMode suite with the Web-Dev profile active (harness tests included) in a self-spawned Editor; green is zero failed tests (the two Inconclusive audio-import tests still make the CLI exit 2), and a run with zero tests or without the harness fixtures fails"
     summary: |
       Usage: task test
              task test TAG=verify-20261206
@@ -77,10 +77,10 @@ tasks:
       switch does not affect it. Then `unity test` spawns its own Editor
       and refuses to run while one is open (task editor:close first). The
       results XML lands in Logs/editmode-<TAG>.xml (Logs/ is gitignored).
-      The CLI exits 2 whenever any test fails, and the baseline on main is
-      exactly 3 failures (docs/development.md, 544 or more tests with the
-      harness fixtures); a run is green when its failures are exactly that
-      set, so read the results XML, not just the exit code. Finally
+      The CLI exits 2 whenever any test fails, and the main has no failed
+      tests (docs/development.md, 544 or more tests with the harness
+      fixtures) but two Inconclusive audio-import tests, so a green run
+      still exits 2; read the results XML, not just the exit code. Finally
       tools/check_test_results.py fails the task when the run executed zero
       tests or, for an unfiltered run, when the AzureDreams.Harness.Tests
       fixtures are missing from the results. Everything after -- is passed
