@@ -1,0 +1,6 @@
+== Build/WebGL-20261210-021529 (release, task build, 2026-12-10)
+WebGL-20261210-021529.data.br: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0 HarnessKeyDriver=0 
+WebGL-20261210-021529.framework.js.br: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0 HarnessKeyDriver=0 
+WebGL-20261210-021529.loader.js: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0 HarnessKeyDriver=0 
+WebGL-20261210-021529.wasm.br: DevHarness=0 azdrHarness=0 AzureDreams.Harness=0 HarnessConsole=0 HarnessBridge=0 IHarnessGame=0 AzureHarness=0 HarnessKeyDriver=0 
+positive control: dev build WebGL-dev-051 data.br HarnessKeyDriver=1
