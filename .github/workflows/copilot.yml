@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Prepare evidence
@@ -34,7 +34,7 @@ jobs:
             > "$RUNNER_TEMP/upstream-evidence/review.txt"
       - uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: '26'
           package-manager-cache: false
       - name: Install Copilot CLI
         run: npm install --global @github/copilot@1.0.101
@@ -50,7 +50,7 @@ jobs:
             --available-tools=view,grep,glob --allow-tool=read \
             > "$RUNNER_TEMP/report.md"
           test -s "$RUNNER_TEMP/report.md"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: upstream-copilot-${{ inputs.base }}-${{ inputs.head }}
           path: ${{ runner.temp }}/report.md
