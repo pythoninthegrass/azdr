@@ -34,6 +34,9 @@ namespace AzureDreamsReimagined
 
         string SpawnMonster(string species, int level, (int x, int y)? near, out string spawned, out int cellX, out int cellY);
 
+        // Tower only. Puts a freshly hatched familiar of the species (a monster-egg species, such as Blume or Viper) in the red collar slot beside Koh; the one it replaces goes to the bag.
+        string JoinFamiliar(string species, int level, out string joined);
+
         string KillEnemies(bool all, out int killed);
 
         string SetSeed(int seed);

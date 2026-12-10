@@ -7,7 +7,7 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
@@ -18,6 +18,7 @@ namespace AzureDreams.Harness.Tests
         public (int? day, int? highestFloor)? LastProgress;
         public (string name, int amount)? LastGive, LastTake;
         public (string species, int level, (int x, int y)? near)? LastSpawn;
+        public (string species, int level)? LastFamiliar;
         public bool? LastKillAll;
         public int KilledCount = 1;
         public string[] FloorSpecies = { "NOISE", "TROLL" };
@@ -106,6 +107,13 @@ namespace AzureDreams.Harness.Tests
             cellX = near?.x ?? 6;
             cellY = near?.y ?? 6;
             return SpawnError;
+        }
+
+        public string JoinFamiliar(string species, int level, out string joined)
+        {
+            LastFamiliar = (species, level);
+            joined = species.ToUpperInvariant();
+            return FamiliarError;
         }
 
         public string KillEnemies(bool all, out int killed)

@@ -284,6 +284,35 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.JoinFamiliar(string species, int level, out string joined)
+        {
+            joined = null;
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            var catalog = GetEggCatalog()?.species;
+            if (catalog == null) return "the monster egg catalog is not loaded";
+            var error = HarnessRules.ResolveName(species, catalog.Select(candidate => candidate.name).ToList(), out var name);
+            if (error != null) return "species: " + error;
+            var data = catalog.First(candidate => candidate.name == name);
+            if (level < 1 || level > MaximumActorLevel) return $"level {level} is outside 1..{MaximumActorLevel}";
+            if (_carriedFamiliar) return "put down the carried familiar first";
+            var direction = new[] { Vector2Int.right, Vector2Int.up, Vector2Int.left, Vector2Int.down }
+                .Cast<Vector2Int?>().FirstOrDefault(candidate => CanSummonFamiliarAt(candidate.Value, _familiarActor));
+            if (direction == null) return "no free tile beside Koh";
+            var definition = EggFamiliarDefinition(data.id);
+            var actor = new AzureDreams.Core.ActorRecord { Species = (byte)data.id };
+            if (!TryGetLevelStats(data.id, level, out var stats))
+                stats = new LevelStats { level = level, hp = data.hp, mp = data.mp, atk = data.attack, def = data.defense };
+            ApplyFreshStats(actor, stats);
+            var hatchling = new BagFamiliar { Definition = definition, Actor = actor, Species = data.id, Temporary = true };
+            _bagFamiliars.Add(hatchling);
+            PutFamiliarInBag();
+            ActivateBagFamiliar(hatchling);
+            SummonFromBag(direction.Value);
+            joined = data.name;
+            return null;
+        }
+
         string IHarnessGame.KillEnemies(bool all, out int killed)
         {
             killed = 0;

@@ -21,6 +21,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("give", command => Item(command, (IHarnessGame game, string name, int amount, out string item) => game.GiveItem(name, amount, out item)));
             DevHarness.Register("take", command => Item(command, (IHarnessGame game, string name, int amount, out string item) => game.TakeItem(name, amount, out item)));
             DevHarness.Register("spawn", Spawn);
+            DevHarness.Register("familiar", Familiar);
             DevHarness.Register("kill", Kill);
             DevHarness.Register("seed", Seed);
             DevHarness.Register("key", Key);
@@ -78,6 +79,15 @@ namespace AzureDreams.Harness
 
             HarnessArgs.Refuse(HarnessGameLocator.Require().SpawnMonster(species, level, near, out var spawned, out var cellX, out var cellY));
             return new JObject { ["species"] = spawned, ["level"] = level, ["cell"] = new JArray(cellX, cellY) };
+        }
+
+        private static JObject Familiar(HarnessCommand command)
+        {
+            var species = HarnessArgs.RequiredString(command, "species");
+            var level = HarnessArgs.OptionalInt(command, "level") ?? 1;
+            HarnessArgs.Refuse(HarnessRules.CheckRange("level", level, 1, MaxLevel));
+            HarnessArgs.Refuse(HarnessGameLocator.Require().JoinFamiliar(species, level, out var joined));
+            return new JObject { ["species"] = joined, ["level"] = level };
         }
 
         private static JObject Kill(HarnessCommand command)

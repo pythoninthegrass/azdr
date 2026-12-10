@@ -3856,6 +3856,7 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 | `mp` | `value` (0 to max) | `{before, after, max}` | `command("mp", {"value": 0})` |
 | `give` / `take` | `item` (name), `amount` (1 to 20, default 1) | `{item, amount}` | `command("give", {"item": "gold sword"})` |
 | `spawn` | `species`, `level` (1 to 99, default 1), `cell [x, y]` (optional; else nearest free tile) | `{species, level, cell}` | `command("spawn", {"species": "kewne", "level": 5})` |
+| `familiar` | `species` (a monster-egg species such as blume or viper), `level` (1 to 99, default 1) | `{species, level}` | `command("familiar", {"species": "blume", "level": 3})` |
 | `kill` | `all` (bool, optional; default the nearest enemy) | `{killed}` | `command("kill", {"all": true})` |
 | `seed` | `seed` (1 or higher) | `{seed, appliesTo}` | `command("seed", {"seed": 173})` |
 | `key` | `key` (a `Key` name such as `Enter`, `Q`, `Space`, `Up`), `frames` (1..600, default 3) | `{key, frames}` | `command("key", {"key": "Q", "frames": 130})` |

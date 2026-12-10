@@ -210,6 +210,42 @@ namespace AzureDreams.Harness.Tests
             StringAssert.Contains("unknown species", Error(Run("{\"command\":\"spawn\",\"species\":\"nope\"}")));
         }
 
+        [Test]
+        public void Familiar_DefaultsToLevelOne()
+        {
+            var result = Ok(Run("{\"command\":\"familiar\",\"species\":\"blume\"}"));
+
+            Assert.AreEqual(("blume", 1), _game.LastFamiliar);
+            Assert.AreEqual("BLUME", result.Value<string>("species"));
+            Assert.AreEqual(1, result.Value<int>("level"));
+        }
+
+        [Test]
+        public void Familiar_PassesLevel()
+        {
+            Ok(Run("{\"command\":\"familiar\",\"species\":\"viper\",\"level\":7}"));
+
+            Assert.AreEqual(("viper", 7), _game.LastFamiliar);
+        }
+
+        [Test]
+        public void Familiar_GameRejection_BecomesAnError()
+        {
+            _game.FamiliarError = "no free tile beside Koh";
+
+            StringAssert.Contains("no free tile", Error(Run("{\"command\":\"familiar\",\"species\":\"blume\"}")));
+        }
+
+        [TestCase("{\"command\":\"familiar\"}")]
+        [TestCase("{\"command\":\"familiar\",\"species\":\"\"}")]
+        [TestCase("{\"command\":\"familiar\",\"species\":\"blume\",\"level\":0}")]
+        [TestCase("{\"command\":\"familiar\",\"species\":\"blume\",\"level\":100}")]
+        public void Familiar_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastFamiliar);
+        }
+
         [TestCase("{\"command\":\"spawn\"}")]
         [TestCase("{\"command\":\"spawn\",\"species\":\"\"}")]
         [TestCase("{\"command\":\"spawn\",\"species\":\"kewne\",\"level\":0}")]
