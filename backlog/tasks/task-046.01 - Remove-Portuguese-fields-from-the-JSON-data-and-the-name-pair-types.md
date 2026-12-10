@@ -1,10 +1,10 @@
 ---
 id: TASK-046.01
 title: Remove Portuguese fields from the JSON data and the name-pair types
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-09T18:40:55Z'
-updated_date: '2026-12-09T20:21:49Z'
+updated_date: '2026-12-10T09:06:45Z'
 labels:
   - i18n
   - cleanup
@@ -80,4 +80,6 @@ Committed as ef35e0e1 (no attribution trailer, nothing pushed). Task left In Pro
 Owner approved updating the extractors. tools/extract_heroine_gifts.py and tools/extract_koh_home_goods.py no longer emit Portuguese (py_compile only, not run: they need the disc image). tools/heroine_gifts_pt.json (tracked, Portuguese gift translations) is now unreferenced except in docs/Story-Events.md; left in place pending an owner decision to delete it.
 
 Owner decisions 2026-12-09: removed the tools/heroine_gifts_pt.json mention from docs/Story-Events.md (the file itself is still in the repo, undeleted); filed TASK-047 (harness commands to open an interior and drive shop and menu screens) and made it a dependency of this task. DoD3 stays open until TASK-047 is done and the monster shop, general store, Weedy book, home goods, restaurant, gift dialogue and inventory text screens are checked in a WebGL export.
+
+2026-12-10 owner closed the task. AC1 accepted as local-only data (the Resources JSON is gitignored, so git cannot prove it) and DoD3 accepted without a further WebGL pass over the remaining screens. tools/heroine_gifts_pt.json deleted; the remaining Portuguese sentences in docs/Story-Events.md removed. Owner chose a single worktree for the rest of TASK-046 (.02 to .07, serial).
 <!-- SECTION:NOTES:END -->
