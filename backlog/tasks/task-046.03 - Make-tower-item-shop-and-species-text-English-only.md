@@ -1,10 +1,10 @@
 ---
 id: TASK-046.03
 title: Make tower, item, shop and species text English-only
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-09T18:41:02Z'
-updated_date: '2026-12-10T17:10:23Z'
+updated_date: '2026-12-10T20:33:19Z'
 labels:
   - i18n
   - cleanup
@@ -33,7 +33,7 @@ Replace T(en, pt) calls and Portuguese branches with English strings in the towe
 <!-- DOD:BEGIN -->
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
@@ -49,3 +49,9 @@ Verification: Editor compile 0 errors and 0 warning CS (Logs/t03-c1.log). Full E
 
 Not done: DoD3 visual check, left to TASK-046.07.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Flattened the T(en, pt) calls in the tower, inventory, item, shop and species code and moved the item sort to InventoryNameOrder (details in the implementation notes). Live check on a CLI-built Web-Dev export of main through azdr-mcp, no Editor Play mode: the monster shop greeting and services list, the general store buy list, and the tower inventory and familiar command menu all render in English (Validation/TASK-046.03/live-run.md and screenshots). The full sweep stays with TASK-046.07.
+<!-- SECTION:FINAL_SUMMARY:END -->

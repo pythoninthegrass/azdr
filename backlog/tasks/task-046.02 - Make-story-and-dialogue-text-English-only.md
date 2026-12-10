@@ -1,10 +1,10 @@
 ---
 id: TASK-046.02
 title: Make story and dialogue text English-only
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-09T18:40:59Z'
-updated_date: '2026-12-10T16:59:10Z'
+updated_date: '2026-12-10T20:33:18Z'
 labels:
   - i18n
   - cleanup
@@ -32,7 +32,7 @@ Replace the English/Portuguese pair types and T(en, pt) calls in the town, story
 <!-- DOD:BEGIN -->
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
@@ -50,3 +50,9 @@ Not done: DoD3 visual check, left to TASK-046.07. Remaining Portuguese in the 13
 
 Correction: the Portuguese parameter was removed from 65 declarations (53 helper and constructor names plus 8 local functions), not 54.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Removed the Portuguese parameter, pair types and T(en, pt) calls from the story, dialogue and cutscene code (details in the implementation notes). Live check on a CLI-built Web-Dev export of main through azdr-mcp, no Editor Play mode: Patty's restaurant greeting and the heroine gift offer and reply render in English (Validation/TASK-046.02/live-run.md and screenshots). The full sweep of every story scene stays with TASK-046.07.
+<!-- SECTION:FINAL_SUMMARY:END -->
