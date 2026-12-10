@@ -12,7 +12,7 @@ Date: 2026-12-10. Scope: tests, harness tooling, docs, one tool docstring and tw
 
 - `docs/Town-Locations.md:237`, `docs/Town-Minigames.md:32,85`, `docs/Runtime-and-UI.md:35`: Portuguese clauses removed.
 - `docs/development.md:136`: standing rule "Reply to the user in Portuguese" changed to US English (owner-approved: fix this line only).
-- `tools/extend_dialogue_font.py`: docstring says "accented Latin glyphs" (owner-approved: docstring only; the script is otherwise unchanged).
+- `tools/extend_dialogue_font.py`: first reworded to "accented Latin glyphs", then deleted at the owner's request (nothing referenced it except task records). The font asset it edited is untouched.
 - `Assets/AzureDreams/Scripts/TowerGameController.ArcadeResidents.cs:9` and `TowerGameController.InternalResolution.cs:80`: comments only.
 - No test edited. No test class was affected, so there is no before/after class run; the full suite below covers it.
 
