@@ -47,14 +47,14 @@ namespace AzureDreamsReimagined
                 if (IsSubmerged(actor)) return false;
                 if (!IsLiftable(actor.Species))
                 {
-                    _message = T("That monster is too heavy to lift.", "Esse monstro é pesado demais para levantar.");
+                    _message = "That monster is too heavy to lift.";
                     return false;
                 }
                 // Use the run RNG. Awake hostile monsters resist one attempt in four.
                 if (!familiar && !MonsterExhausted(actor) && !Combat.HasStatus(actor, StatusId.SLEEP) && _towerRun.Rng.Next() % 4 == 0)
                 {
                     PlayRetailSound(RetailSfx.LiftFail);
-                    _message = T("The monster resists your lift.", "O monstro resiste.");
+                    _message = "The monster resists your lift.";
                     return TryTowerAction(Vector2Int.zero);
                 }
                 if (familiar)
@@ -299,7 +299,7 @@ namespace AzureDreamsReimagined
 
             if (landing == _playerCell && (isMonster || !throwing || !CanLandObject(landing)))
             {
-                _message = T("There is no free tile to put it down.", "Não há espaço livre para colocá-lo no chão.");
+                _message = "There is no free tile to put it down.";
                 return false;
             }
 
@@ -367,7 +367,7 @@ namespace AzureDreamsReimagined
                     RecordTowerHit(_playerActor, _familiarActor, damage, needsActiveFamiliar: true);
                 }
             }
-            if (!throwing) _message = T("You set the object down.", "Você coloca o objeto no chão.");
+            if (!throwing) _message = "You set the object down.";
             return true;
         }
 

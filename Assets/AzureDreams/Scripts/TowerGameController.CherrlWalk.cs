@@ -202,7 +202,7 @@ namespace AzureDreamsReimagined
             void Assessment(){ if(hush)CherrlWalkAssessment(hush); else AdvanceTownStory("cherrl",CherrlHerbAvailable); }
             if(!cherrl){ Assessment(); return; }
             CherrlTalkSequence(cherrl,()=>StoryAsk(cherrl,"Phew...\nI think I'm getting tired.",
-                    (T("Get some sleep.","Durma um pouco."),Goodnight),(T("All right, see you later.","Tudo bem, até mais tarde."),Goodnight)),
+                    ("Get some sleep.",Goodnight),("All right, see you later.",Goodnight)),
                 new CherrlStoryLine(0,"I'm really sorry, {name}.\nI'm always causing trouble for\nyou."),
                 new CherrlStoryLine(0,"But I'm still very happy.\n... even if it was for a short\nwhile, my dream did come true."));
             void Goodnight()=>StoryTalk(cherrl,"Okay.\nSee you again, {name}.",()=>
@@ -219,7 +219,7 @@ namespace AzureDreamsReimagined
         private bool CherrlWalkApology(NPCController cherrl) =>
             CherrlTalkSequence(cherrl,()=>CherrlRestConversation(cherrl,()=>NadiaAsk(cherrl,
                 "It is not unusual for Cherrl to faint.\nDo not feel guilty about it.",
-                (T("Continue","Continuar"),()=>
+                ("Continue",()=>
                 { TownSaveVariables.SetBool(CherrlWalkApologyKey,true); PersistTownProgress(); }))),
                 new CherrlStoryLine(0,"... don't worry about it."),
                 new CherrlStoryLine(0,"I'm really sorry, {name}.\nI'm always causing trouble for you."),

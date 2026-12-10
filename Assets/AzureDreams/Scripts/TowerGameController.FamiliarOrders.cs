@@ -219,12 +219,12 @@ namespace AzureDreamsReimagined
 
         private static string FamiliarAiLabel(FamiliarAi ai) => ai switch
         {
-            FamiliarAi.Wait => T("Stay still", "Ficar parado"),
-            FamiliarAi.Follow => T("Follow", "Seguir"),
-            FamiliarAi.Support => T("Prefer magic", "Preferir magia"),
-            FamiliarAi.Direct => T("Attack directly", "Atacar diretamente"),
+            FamiliarAi.Wait => "Stay still",
+            FamiliarAi.Follow => "Follow",
+            FamiliarAi.Support => "Prefer magic",
+            FamiliarAi.Direct => "Attack directly",
             FamiliarAi.MixMagic => "Mix Magic",
-            _ => T("Attack aggressively", "Atacar agressivamente")
+            _ => "Attack aggressively"
         };
 
         private bool IsFamiliarLost(ActorRecord actor)
@@ -320,21 +320,21 @@ namespace AzureDreamsReimagined
             DrawInventoryText(new Rect(stats.x + 10f, stats.yMax + 6f, stats.width - 20f, 23f),
                 _familiarOrderPicker == FamiliarOrderPicker.None
                     ? InventoryCharacterHint
-                    : WithInteractHint("Confirm", "Confirmar") + "   " + WithCancelHint("Back", "Voltar"), _messageStyle);
+                    : WithInteractHint("Confirm") + "   " + WithCancelHint("Back"), _messageStyle);
 
             var orders = OrdersFor(actor);
             if (_familiarOrderPicker == FamiliarOrderPicker.Fusion)
             {
                 DrawInventoryText(new Rect(panel.x + 10f, panel.y + 7f, panel.width - 20f, 23f),
-                    T("Fusion", "Fusão"), _bodyStyle);
+                    "Fusion", _bodyStyle);
                 bool bothActive = _familiar && _blueCollarAlly?.View;
-                string details = !bothActive ? T("Summon both familiars first.", "Invoque os dois familiares primeiro.") :
+                string details = !bothActive ? "Summon both familiars first." :
                     IsFrog(_familiarActor) || IsFrog(_blueCollarAlly.Actor) ? FrogFusionMessage() :
                     IsFamiliarLost(_familiarActor) || IsFamiliarLost(_blueCollarAlly.Actor)
-                        ? T("Both familiars must be near Koh.", "Os dois familiares precisam estar perto de Koh.") :
-                    preview == null ? T("These familiars cannot fuse.", "Esses familiares não podem se fundir.") :
+                        ? "Both familiars must be near Koh." :
+                    preview == null ? "These familiars cannot fuse." :
                         preview.RedName + " + " + preview.BlueName + "\n" +
-                        T("The other familiar will be absorbed.", "O outro familiar será absorvido.");
+                        "The other familiar will be absorbed.";
                 DrawInventoryParagraph(new Rect(panel.x + 10f, panel.y + 38f, panel.width - 20f, 70f), details);
                 if (preview != null)
                 {
@@ -344,10 +344,10 @@ namespace AzureDreamsReimagined
                     DrawInventoryParagraph(new Rect(stats.x + 10f, stats.y + 163f, stats.width - 20f, 51f),
                         DescribeTalents(result), 3);
                     if (DrawInventoryFittedButton(new Rect(panel.x + 10f, panel.yMax - 69f, panel.width - 20f, 26f),
-                        T("Confirm fusion", "Confirmar fusão")))
+                        "Confirm fusion"))
                         ConfirmFamiliarFusion();
                 }
-                if (DrawInventoryButton(new Rect(panel.x + 10f, panel.yMax - 38f, panel.width - 20f, 26f), T("Back", "Voltar")))
+                if (DrawInventoryButton(new Rect(panel.x + 10f, panel.yMax - 38f, panel.width - 20f, 26f), "Back"))
                 {
                     _fusionPreview = null;
                     _familiarOrderPicker = FamiliarOrderPicker.None;
@@ -357,7 +357,7 @@ namespace AzureDreamsReimagined
             if (_familiarOrderPicker == FamiliarOrderPicker.Formation)
             {
                 DrawInventoryText(new Rect(panel.x + 10f, panel.y + 7f, panel.width - 20f, 23f),
-                    T("Position", "Posição"), _bodyStyle);
+                    "Position", _bodyStyle);
                 for (int y = 1; y >= -1; y--)
                     for (int x = -1; x <= 1; x++)
                     {
@@ -390,7 +390,7 @@ namespace AzureDreamsReimagined
             if (_familiarOrderPicker == FamiliarOrderPicker.Ai)
             {
                 DrawInventoryText(new Rect(panel.x + 10f, panel.y + 7f, panel.width - 20f, 23f),
-                    T("Change AI", "Mudar IA"), _bodyStyle);
+                    "Change AI", _bodyStyle);
                 for (int i = 1; i <= FamiliarAiCount; i++)
                 {
                     var ai = (FamiliarAi)i;
@@ -403,7 +403,7 @@ namespace AzureDreamsReimagined
             }
 
             DrawInventoryText(new Rect(panel.x + 10f, panel.y + 7f, panel.width - 46f, 23f),
-                blue ? T("Familiar 2", "Familiar 2") : T("Familiar 1", "Familiar 1"), _bodyStyle);
+                blue ? "Familiar 2" : "Familiar 1", _bodyStyle);
             if (Event.current.type == EventType.Repaint)
             {
                 int slot = blue ? BlueCollarIconSlot : RedCollarIconSlot;
@@ -416,9 +416,9 @@ namespace AzureDreamsReimagined
             {
                 string label = i switch
                 {
-                    0 => T("Position", "Posição"),
-                    1 => T("Change AI", "Mudar IA"),
-                    _ => T("Fusion", "Fusão")
+                    0 => "Position",
+                    1 => "Change AI",
+                    _ => "Fusion"
                 };
                 if (DrawInventoryButton(new Rect(panel.x + 10f, panel.y + 37f + i * 30f, panel.width - 20f, 26f), label,
                     i == _familiarOrderChoice))

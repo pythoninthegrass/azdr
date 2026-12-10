@@ -430,10 +430,8 @@ namespace AzureDreamsReimagined
             _towerRun.Victory();
             ReturnToTown(true);
             _message = sentHome
-                ? T("Beldo was defeated. Rewards that did not fit are in your item storage.",
-                    "Beldo foi derrotado. As recompensas que não couberam estão no depósito da casa.")
-                : T("Beldo was defeated. You obtained Seraphim and the Ultimate Egg.",
-                    "Beldo foi derrotado. Você recebeu a Seraphim e o Ovo Supremo.");
+                ? "Beldo was defeated. Rewards that did not fit are in your item storage."
+                : "Beldo was defeated. You obtained Seraphim and the Ultimate Egg.";
         }
 
         // ------------------------------------------------------------------ drawing

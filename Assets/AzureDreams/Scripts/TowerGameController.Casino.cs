@@ -240,13 +240,13 @@ namespace AzureDreamsReimagined
             foreach (var person in _townPeople)
             {
                 if (!person || person.npcId == "vivian") continue;
-                (string id, string en, string pt) role = (AtCasinoSlots, person.npcId) switch
+                (string id, string en) role = (AtCasinoSlots, person.npcId) switch
                 {
-                    (true, "fur") => ("slot_attendant", "Attendant", "Atendente"),
-                    (false, "fur") => ("roulette_attendant", "Attendant", "Atendente"),
-                    (false, "monster_shop_hunter") => ("casino_gambler", "Gambler", "Apostador"),
-                    (false, "dar") => ("casino_loser", "Man", "Homem"),
-                    _ => (null, null, null)
+                    (true, "fur") => ("slot_attendant", "Attendant"),
+                    (false, "fur") => ("roulette_attendant", "Attendant"),
+                    (false, "monster_shop_hunter") => ("casino_gambler", "Gambler"),
+                    (false, "dar") => ("casino_loser", "Man"),
+                    _ => (null, null)
                 };
                 if (role.id == null)
                 {
@@ -263,16 +263,16 @@ namespace AzureDreamsReimagined
                 person.dialogueLines = System.Array.Empty<string>();
                 if (person.TryGetComponent<CharacterStats>(out var stats))
                 {
-                    stats.displayName = T(role.en, role.pt);
+                    stats.displayName = role.en;
                     stats.portraitTexture = null;
                 }
             }
             if (AtCasinoSlots)
             {
-                SpawnRetailResident("slot_lucky_woman", T("Woman", "Mulher"), "Title/AuntRain");
-                SpawnRetailResident("slot_old_man", T("Old man", "Senhor"), "Title/GrandpaRain");
+                SpawnRetailResident("slot_lucky_woman", "Woman", "Title/AuntRain");
+                SpawnRetailResident("slot_old_man", "Old man", "Title/GrandpaRain");
             }
-            else SpawnRetailResident("casino_broke", T("Man", "Homem"), "Title/GrandpaRain");
+            else SpawnRetailResident("casino_broke", "Man", "Title/GrandpaRain");
             if (AtCasinoSlots)
             {
                 ApplyNativeMinigameResident("slot_attendant", "SlotAttendant");
@@ -336,10 +336,10 @@ namespace AzureDreamsReimagined
                         "If you match three of the same\nimage, money will be paid out.",
                         "Make sure you remember to\ncollect this money.");
                     void Offer() => StoryAsk(npc, "Won’t you play a little now\nyou’re here?",
-                        (T("I’ll play.", "Vou jogar."), () => Explain("Thank you.")),
-                        (T("Do I have to pay?", "Preciso pagar?"), () =>
+                        ("I’ll play.", () => Explain("Thank you.")),
+                        ("Do I have to pay?", () =>
                             Explain("Of course.  It wouldn’t be any\nfun otherwise, would it?")),
-                        (T("Not today.", "Hoje não."), () => StoryTalk(npc, "Please come to play next time.")));
+                        ("Not today.", () => StoryTalk(npc, "Please come to play next time.")));
                     if (TownSaveVariables.GetBool(CasinoGreetedKey))
                         return StoryTalk(npc, "Welcome.\nOh, Mr. Owner.", Offer);
                     TownSaveVariables.SetBool(CasinoGreetedKey, true);
@@ -367,14 +367,14 @@ namespace AzureDreamsReimagined
                 case "roulette_attendant":
                     return StoryTalk(npc, "Welcome to the casino.", () =>
                         StoryAsk(npc, "Would you like an explanation\non the game?",
-                            (T("Yes, I’m listening.", "Sim, estou ouvindo."), () => TownDialogueSequence(npc, null, null,
+                            ("Yes, I’m listening.", () => TownDialogueSequence(npc, null, null,
                                 "Press × button for the\nswitch you want to bet on.",
                                 "Adjust the amount you want to\nbet by pressing up or down on\nDirectional button.",
                                 "Press × button\nwhen the betting amount\nhas been determined.",
                                 "Press × button when moving\non to the diving board.",
                                 "If you win a bet, the roulette\nwill spit out money. Make sure\nto collect this money.",
                                 "Good luck.")),
-                            (T("I don’t need an explanation.", "Não preciso de explicação."), () =>
+                            ("I don’t need an explanation.", () =>
                                 StoryTalk(npc, "Good luck."))));
                 // TOWN.BIN 0x46403C (speaker 0x31).
                 case "casino_gambler":
@@ -384,13 +384,13 @@ namespace AzureDreamsReimagined
                     PersistTownProgress();
                     return StoryTalk(npc, "I’m a gambler.", () =>
                         StoryAsk(npc, "Yo, brother.\nYou wanna bet all your assets\nwith me?",
-                            (T("Sure.", "Claro."), () => TownDialogueSequence(npc, null, null,
+                            ("Sure.", () => TownDialogueSequence(npc, null, null,
                                 $"What!?  You’ve got\n{_gold} G",
                                 "Hmmm.",
                                 "I was going to place a bet\nwith you, but I haven’t got\nthat kinda money today.",
                                 "I’m gonna do you a favor and\npostpone my bet until the next\ntime we meet.",
                                 "Consider yourself lucky,\nbrother.")),
-                            (T("No way.", "De jeito nenhum."), () => StoryTalk(npc, "What a coward."))));
+                            ("No way.", () => StoryTalk(npc, "What a coward."))));
                 // TOWN.BIN 0x4643B4 (speaker 0x2C).
                 case "casino_loser":
                     return TownDialogueSequence(npc, null, null,
@@ -444,7 +444,7 @@ namespace AzureDreamsReimagined
             if (AtCasinoSlots && _slotMode == SlotMode.Idle && Flat(_player.transform.position - SlotSwitch) < 0.9f)
             {
                 // process_slot_machine_state mode 1: hitting the switch costs the first 100 G.
-                if (_gold < 100) { _message = T("You need 100 G to play.", "Você precisa de 100 G para jogar."); return true; }
+                if (_gold < 100) { _message = "You need 100 G to play."; return true; }
                 _gold -= 100;
                 _slotCoins = 1;
                 _slotMode = SlotMode.Bet;
@@ -457,7 +457,7 @@ namespace AzureDreamsReimagined
                 for (int pad = 0; pad < 3; pad++)
                     if (pad == NearestRoulettePad(1.5f))
                     {
-                        if (_gold < 100) { _message = T("You need 100 G to play.", "Você precisa de 100 G para jogar."); return true; }
+                        if (_gold < 100) { _message = "You need 100 G to play."; return true; }
                         _roulettePad = pad;
                         _rouletteBet = 0;
                         _rouletteMode = RouletteMode.Bet;
@@ -963,40 +963,38 @@ namespace AzureDreamsReimagined
                 var prize = new Rect(184f * sx, 20f * sy, 124f * sx, 24f * sy + 8f);
                 DrawDialogueFrame(prize);
                 DrawHudText(new Rect(prize.x + 10f, prize.y + 4f, prize.width - 20f, prize.height - 8f),
-                    T($"Prize {_casinoPrizeTotal:000000}G", $"Prêmio {_casinoPrizeTotal:000000}G"), _bodyStyle);
+                    $"Prize {_casinoPrizeTotal:000000}G", _bodyStyle);
             }
 
             string panelText = null, hint = null;
             if (_slotMode == SlotMode.Bet)
             {
-                panelText = T($"Bet: {_slotCoins} coin{(_slotCoins > 1 ? "s" : "")} ({_slotCoins * 100} G)\nLines: " +
-                              (_slotCoins == 1 ? "middle" : _slotCoins == 2 ? "3 rows" : "3 rows + diagonals"),
-                    $"Aposta: {_slotCoins} moeda{(_slotCoins > 1 ? "s" : "")} ({_slotCoins * 100} G)\nLinhas: " +
-                    (_slotCoins == 1 ? "do meio" : _slotCoins == 2 ? "3 fileiras" : "3 fileiras + diagonais"));
-                hint = T($"↑↓ bet · [{InteractKey}] start · cancel: refund", $"↑↓ aposta · [{InteractKey}] girar · cancelar: devolve");
+                panelText = ($"Bet: {_slotCoins} coin{(_slotCoins > 1 ? "s" : "")} ({_slotCoins * 100} G)\nLines: " +
+                              (_slotCoins == 1 ? "middle" : _slotCoins == 2 ? "3 rows" : "3 rows + diagonals"));
+                hint = $"↑↓ bet · [{InteractKey}] start · cancel: refund";
             }
             else if (_slotMode == SlotMode.Spinning && _slotReel < 3)
-                hint = T($"[{InteractKey}] stop reel {_slotReel + 1}", $"[{InteractKey}] parar o rolo {_slotReel + 1}");
+                hint = $"[{InteractKey}] stop reel {_slotReel + 1}";
             else if (_slotMode == SlotMode.Paying)
-                panelText = T($"You won {_slotWinnings} G! Collect the coins.", $"Você ganhou {_slotWinnings} G! Pegue as moedas.");
+                panelText = $"You won {_slotWinnings} G! Collect the coins.";
             else if (_rouletteMode == RouletteMode.Bet)
             {
-                panelText = T($"Switch x{6 / (_roulettePad + 1)} · Bet {_rouletteBet} G", $"Botão x{6 / (_roulettePad + 1)} · Aposta {_rouletteBet} G");
-                hint = T($"↑↓ bet · [{InteractKey}] decide · cancel: refund", $"↑↓ aposta · [{InteractKey}] confirmar · cancelar: devolve");
+                panelText = $"Switch x{6 / (_roulettePad + 1)} · Bet {_rouletteBet} G";
+                hint = $"↑↓ bet · [{InteractKey}] decide · cancel: refund";
             }
             else if (_rouletteMode == RouletteMode.Ready)
-                hint = _wheelPhase == 2 ? T($"[{InteractKey}] jump from the diving board", $"[{InteractKey}] pular do trampolim")
-                    : T("The roulette is speeding up…", "A roleta está acelerando…");
+                hint = _wheelPhase == 2 ? $"[{InteractKey}] jump from the diving board"
+                    : "The roulette is speeding up…";
             else if (_rouletteMode == RouletteMode.Paying)
-                panelText = T("You won! Collect the money.", "Você ganhou! Pegue o dinheiro.");
+                panelText = "You won! Collect the money.";
             else if (_player && !_activeTownNpc)
             {
                 if (AtCasinoSlots && Flat(_player.transform.position - SlotSwitch) < 0.9f && _slotMode == SlotMode.Idle)
-                    hint = WithInteractHint("Hit the switch (100 G)", "Apertar o botão (100 G)");
+                    hint = WithInteractHint("Hit the switch (100 G)");
                 if (AtCasinoRoulette && _rouletteMode == RouletteMode.Idle)
                     for (int pad = 0; pad < 3; pad++)
                         if (pad == NearestRoulettePad(1.5f))
-                            hint = WithInteractHint($"Bet on x{6 / (pad + 1)}", $"Apostar no x{6 / (pad + 1)}");
+                            hint = WithInteractHint($"Bet on x{6 / (pad + 1)}");
             }
 
             if (panelText != null)

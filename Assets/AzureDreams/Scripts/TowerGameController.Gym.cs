@@ -90,14 +90,14 @@ namespace AzureDreamsReimagined
         {
             // Scene positions are not decoded yet; these keep the residents on
             // the mat and clear of the barbell line (Y = 14).
-            SpawnStoryResident("monster_shop_hunter", "gym_kim_little", T("Little Bro Kim", "Kim, o irmão mais novo"),
+            SpawnStoryResident("monster_shop_hunter", "gym_kim_little", "Little Bro Kim",
                 default, RetailTownActorPosition(new Vector3(GymThrowerX, 0f, GymLineZ), 0f));
-            SpawnStoryResident("monster_shop_hunter", "gym_kim_big", T("Big Bro Kim", "Kim, o irmão mais velho"), default);
-            SpawnStoryResident("monster_shop_hunter", "gym_hunter", T("Hunter", "Caçador"), default);
+            SpawnStoryResident("monster_shop_hunter", "gym_kim_big", "Big Bro Kim", default);
+            SpawnStoryResident("monster_shop_hunter", "gym_hunter", "Hunter", default);
             SpawnRetailResident("gym_barry", "Barry", "Town/Residents/OriginalSprites/Town_Barry");
-            SpawnRetailResident("gym_woman", T("Woman", "Mulher"), "Title/AuntRain");
-            SpawnRetailResident("gym_legs", T("Old man", "Senhor"), "Title/GrandpaRain");
-            SpawnStoryResident("dar", "gym_developer", T("Man", "Homem"), default);
+            SpawnRetailResident("gym_woman", "Woman", "Title/AuntRain");
+            SpawnRetailResident("gym_legs", "Old man", "Title/GrandpaRain");
+            SpawnStoryResident("dar", "gym_developer", "Man", default);
 
             foreach (var id in new[] { "gym_kim_little", "gym_kim_big" })
             {
@@ -199,9 +199,9 @@ namespace AzureDreamsReimagined
                 case "gym_barry":
                     return StoryAsk(npc,
                         $"Hello, hello.  You’re {HeroName}.\nYou’re a very great person.\nYou made my wish come true.",
-                        (T("No matter, Barry.", "Não foi nada, Barry."), () =>
+                        ("No matter, Barry.", () =>
                             StoryTalk(npc, "That’s just like you\nto say that.")),
-                        (T("You’d better be grateful!", "É bom mesmo que você seja grato!"), () =>
+                        ("You’d better be grateful!", () =>
                             TownDialogueSequence(npc, null, null,
                                 $"I am very grateful.\nThat’s what I like about you,\n{HeroName}.\nBlush...",
                                 "And although small, you’ve got\nthat well developed body.",
@@ -264,8 +264,8 @@ namespace AzureDreamsReimagined
                 TownDialogueSequence(big, null, () =>
                     StoryTalk(little, $"Mr. {HeroName}.  Flex.", () =>
                         StoryAsk(big, "Won’t you join us in pumping\nsome iron?",
-                            (T("Let’s work out together.", "Vamos malhar juntos."), () => Instructions()),
-                            (T("No, I don’t think so.", "Não, acho que não."), () =>
+                            ("Let’s work out together.", () => Instructions()),
+                            ("No, I don’t think so.", () =>
                                 StoryTalk(little, "Well, let’s train together\nnext time.\nFlex!")))),
                     "Flex,\n flex.",
                     "We work here as trainers.");
@@ -554,7 +554,7 @@ namespace AzureDreamsReimagined
             _townFacing = _gymReturnFacing.sqrMagnitude > 0f ? _gymReturnFacing : Vector2.up;
             if (_kohSprite) _kohSprite.SetFacing(_townFacing);
             UpdateCameraFollow(snap: true);
-            _message = T($"Score {_gymScore}.  Record {_gymRecord}.", $"Pontos: {_gymScore}. Recorde: {_gymRecord}.");
+            _message = $"Score {_gymScore}.  Record {_gymRecord}.";
         }
 
         private bool DrawGym(float width, float height)
@@ -566,16 +566,16 @@ namespace AzureDreamsReimagined
             DrawDialogueFrame(panel);
             float line = (panel.height - 10f) * 0.5f;
             DrawHudText(new Rect(panel.x + 12f, panel.y + 5f, panel.width - 20f, line),
-                T($"RECORD {_gymRecord:0000}", $"RECORDE {_gymRecord:0000}"), _bodyStyle);
+                $"RECORD {_gymRecord:0000}", _bodyStyle);
             DrawHudText(new Rect(panel.x + 12f, panel.y + 5f + line, panel.width - 20f, line),
-                T($"SCORE  {_gymScore:0000}", $"PONTOS {_gymScore:0000}"), _bodyStyle);
+                $"SCORE  {_gymScore:0000}", _bodyStyle);
             if (_gymPhase is GymPhase.Finale or GymPhase.Outro)
             {
                 // Retail box: (120, 114) 80x16.
                 var box = new Rect(120f * sx - 16f, 114f * sy - 8f, 80f * sx + 32f, 16f * sy + 16f);
                 DrawDialogueFrame(box);
                 DrawHudText(new Rect(box.x + 10f, box.y + 4f, box.width - 20f, box.height - 8f),
-                    T("GAME OVER", "FIM DE JOGO"), _bodyStyle);
+                    "GAME OVER", _bodyStyle);
             }
             return false; // the town view keeps drawing underneath
         }

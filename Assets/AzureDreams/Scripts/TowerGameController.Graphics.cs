@@ -29,41 +29,41 @@ namespace AzureDreamsReimagined
             if (!effects)
             {
                 if (HudFormRow(SettingsRowHeight, out var missing))
-                    HudFormLabel(missing, T("Graphics effects are unavailable.", "Os efeitos gráficos estão indisponíveis."));
+                    HudFormLabel(missing, "Graphics effects are unavailable.");
                 _graphicsScroll.y = EndHudForm(out _graphicsContentHeight);
                 return;
             }
             if (!effects.EffectSupported && HudFormRow(SettingsRowHeight, out var unsupported))
-                HudFormLabel(unsupported, T("The post-processing shader is unavailable.", "O shader de pós-processamento está indisponível."));
+                HudFormLabel(unsupported, "The post-processing shader is unavailable.");
 
-            effects.enablePostProcessing = GraphicsToggle(T("Post-processing", "Pós-processamento"), effects.enablePostProcessing);
+            effects.enablePostProcessing = GraphicsToggle("Post-processing", effects.enablePostProcessing);
             bool previouslyEnabled = GUI.enabled;
             GUI.enabled = previouslyEnabled && effects.RetroSupported;
-            if (HudFormRow(SettingsRowHeight, out var preset) && HudFormButton(preset, T("Pixel Art Preset", "Predefinição Pixel Art")))
+            if (HudFormRow(SettingsRowHeight, out var preset) && HudFormButton(preset, "Pixel Art Preset"))
                 effects.ApplyPixelArtPreset();
             GUI.enabled = GUI.enabled && effects.enablePostProcessing;
-            effects.lowResolution = GraphicsToggle(T("Low resolution (point filter)", "Baixa resolução (pixels nítidos)"), effects.lowResolution);
+            effects.lowResolution = GraphicsToggle("Low resolution (point filter)", effects.lowResolution);
             if (effects.lowResolution)
-                effects.pixelHeight = Mathf.RoundToInt(GraphicsSlider(T("Pixel height", "Altura em pixels"), effects.pixelHeight, 120, 480, true));
-            effects.colorQuantization = GraphicsToggle(T("PS1 color quantization", "Quantização de cores PS1"), effects.colorQuantization);
+                effects.pixelHeight = Mathf.RoundToInt(GraphicsSlider("Pixel height", effects.pixelHeight, 120, 480, true));
+            effects.colorQuantization = GraphicsToggle("PS1 color quantization", effects.colorQuantization);
             if (effects.colorQuantization)
             {
-                effects.colorBits = Mathf.RoundToInt(GraphicsSlider(T("Bits per channel", "Bits por canal"), effects.colorBits, 3, 8, true));
-                effects.ditherStrength = GraphicsSlider(T("Dithering", "Pontilhado"), effects.ditherStrength, 0, 1);
+                effects.colorBits = Mathf.RoundToInt(GraphicsSlider("Bits per channel", effects.colorBits, 3, 8, true));
+                effects.ditherStrength = GraphicsSlider("Dithering", effects.ditherStrength, 0, 1);
             }
-            effects.crtScanlines = GraphicsToggle(T("CRT scanlines", "Linhas CRT"), effects.crtScanlines);
+            effects.crtScanlines = GraphicsToggle("CRT scanlines", effects.crtScanlines);
             if (effects.crtScanlines)
-                effects.scanlineStrength = GraphicsSlider(T("Intensity", "Intensidade"), effects.scanlineStrength, 0, 0.6f);
+                effects.scanlineStrength = GraphicsSlider("Intensity", effects.scanlineStrength, 0, 0.6f);
             // These two don't need enablePostProcessing: they're vertex/fragment effects baked
             // into the scene's own PsxVertexLit/PsxIndexed materials, not a screen-space pass.
             GUI.enabled = previouslyEnabled && effects.RetroSupported;
-            effects.psxVertexSnap = GraphicsToggle(T("PS1 vertex snapping", "Encaixe de vértices PS1"), effects.psxVertexSnap);
+            effects.psxVertexSnap = GraphicsToggle("PS1 vertex snapping", effects.psxVertexSnap);
             if (effects.psxVertexSnap)
                 effects.vertexSnapResolution = Mathf.RoundToInt(GraphicsSlider(
-                    T("Snap resolution", "Resolução do encaixe"), effects.vertexSnapResolution, 60, 480, true));
-            effects.psxAffineWarp = GraphicsToggle(T("PS1 affine texture warp", "Deformação de textura afim (PS1)"), effects.psxAffineWarp);
+                    "Snap resolution", effects.vertexSnapResolution, 60, 480, true));
+            effects.psxAffineWarp = GraphicsToggle("PS1 affine texture warp", effects.psxAffineWarp);
             if (effects.psxAffineWarp)
-                effects.affineWarpStrength = GraphicsSlider(T("Warp strength", "Força da deformação"), effects.affineWarpStrength, 0, 1);
+                effects.affineWarpStrength = GraphicsSlider("Warp strength", effects.affineWarpStrength, 0, 1);
 
             GUI.enabled = previouslyEnabled && effects.enablePostProcessing;
             // FXAA only runs without supersampling (Native internal resolution): the 240p/480p modes
@@ -73,35 +73,35 @@ namespace AzureDreamsReimagined
                 lowRes.isActiveAndEnabled && !lowRes.nativeResolution;
             bool fxaaEnabled = GUI.enabled;
             GUI.enabled = fxaaEnabled && !supersampled;
-            effects.fxaa = GraphicsToggle(supersampled ? T("FXAA (Native resolution only)", "FXAA (só na resolução Nativa)") : "FXAA", effects.fxaa);
+            effects.fxaa = GraphicsToggle(supersampled ? "FXAA (Native resolution only)" : "FXAA", effects.fxaa);
             GUI.enabled = fxaaEnabled;
             effects.smaa = false;
-            effects.bloom = GraphicsToggle(T("Bloom", "Brilho"), effects.bloom);
+            effects.bloom = GraphicsToggle("Bloom", effects.bloom);
             if (effects.bloom)
             {
-                effects.bloomIntensity = GraphicsSlider(T("Intensity", "Intensidade"), effects.bloomIntensity, 0, 10);
-                effects.bloomThreshold = GraphicsSlider(T("Threshold", "Limiar"), effects.bloomThreshold, 0, 1);
+                effects.bloomIntensity = GraphicsSlider("Intensity", effects.bloomIntensity, 0, 10);
+                effects.bloomThreshold = GraphicsSlider("Threshold", effects.bloomThreshold, 0, 1);
             }
-            effects.colorGrading = GraphicsToggle(T("Color grading", "Correção de cor"), effects.colorGrading);
+            effects.colorGrading = GraphicsToggle("Color grading", effects.colorGrading);
             if (effects.colorGrading)
             {
-                effects.temperature = GraphicsSlider(T("Temperature", "Temperatura"), effects.temperature, -100, 100);
-                effects.tint = GraphicsSlider(T("Tint", "Matiz"), effects.tint, -100, 100);
-                effects.saturation = GraphicsSlider(T("Saturation", "Saturação"), effects.saturation, 0, 2);
-                effects.contrast = GraphicsSlider(T("Contrast", "Contraste"), effects.contrast, 0, 2);
+                effects.temperature = GraphicsSlider("Temperature", effects.temperature, -100, 100);
+                effects.tint = GraphicsSlider("Tint", effects.tint, -100, 100);
+                effects.saturation = GraphicsSlider("Saturation", effects.saturation, 0, 2);
+                effects.contrast = GraphicsSlider("Contrast", effects.contrast, 0, 2);
             }
-            effects.vignette = GraphicsEffect(T("Vignette", "Vinheta"), effects.vignette, ref effects.vignetteIntensity);
-            effects.ambientOcclusion = GraphicsEffect(T("Ambient occlusion", "Oclusão de ambiente"),
+            effects.vignette = GraphicsEffect("Vignette", effects.vignette, ref effects.vignetteIntensity);
+            effects.ambientOcclusion = GraphicsEffect("Ambient occlusion",
                 effects.ambientOcclusion, ref effects.aoIntensity);
-            effects.depthOfField = GraphicsToggle(T("Depth of field", "Profundidade de campo"), effects.depthOfField);
+            effects.depthOfField = GraphicsToggle("Depth of field", effects.depthOfField);
             if (effects.depthOfField)
-                effects.focalDistance = GraphicsSlider(T("Focal distance", "Distância focal"), effects.focalDistance, 0.1f, 100);
-            effects.chromaticAberration = GraphicsEffect(T("Chromatic aberration", "Aberração cromática"),
+                effects.focalDistance = GraphicsSlider("Focal distance", effects.focalDistance, 0.1f, 100);
+            effects.chromaticAberration = GraphicsEffect("Chromatic aberration",
                 effects.chromaticAberration, ref effects.chromaticIntensity);
-            effects.filmGrain = GraphicsEffect(T("Film grain", "Granulação"), effects.filmGrain, ref effects.grainIntensity);
+            effects.filmGrain = GraphicsEffect("Film grain", effects.filmGrain, ref effects.grainIntensity);
             GUI.enabled = previouslyEnabled;
             effects.msaa = false;
-            if (HudFormRow(SettingsRowHeight, out var reset) && HudFormButton(reset, T("Reset to preset", "Restaurar padrão")))
+            if (HudFormRow(SettingsRowHeight, out var reset) && HudFormButton(reset, "Reset to preset"))
                 effects.ApplyPrefabPreset(_postProcessPrefab);
             _graphicsScroll.y = EndHudForm(out _graphicsContentHeight);
             effects.ApplyPsxVertexGlobals();
@@ -113,7 +113,7 @@ namespace AzureDreamsReimagined
         private bool GraphicsEffect(string label, bool enabled, ref float intensity)
         {
             enabled = GraphicsToggle(label, enabled);
-            if (enabled) intensity = GraphicsSlider(T("Intensity", "Intensidade"), intensity, 0, 1);
+            if (enabled) intensity = GraphicsSlider("Intensity", intensity, 0, 1);
             return enabled;
         }
 

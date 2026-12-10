@@ -120,9 +120,9 @@ namespace AzureDreamsReimagined
             GhoshTalk(ghosh, "Magnificent, Nico. A beautiful place like this really suits you.", () =>
                     NicoTalk(nico, NicoFlustered, "Heh heh heh.", () =>
                         StoryAsk(ghosh, "It’s {name} who’s not a good match for this beautiful place or for you.", GhoshPortrait,
-                            (T("Neither do you.", "Você também não combina."), () =>
+                            ("Neither do you.", () =>
                                 GhoshIrritatedTalk(ghosh, "A barbarian wouldn’t understand elegance.", Invite)),
-                            (T("We make a good couple.", "Nós formamos um belo casal."), () =>
+                            ("We make a good couple.", () =>
                                 NicoTalk(nico, NicoWorried, "Who’s the couple you’re talking about, {name}?", Invite))))));
         }
 
@@ -138,9 +138,9 @@ namespace AzureDreamsReimagined
                 return PoolTalk(ghosh, GhoshSwimsuitPortrait, "Hi!  {name}!", () =>
                     PoolAsk(ghosh, GhoshSwimsuitPortrait,
                         "I wouldn’t want to see any accidents at this pool due to the lack of staff looking over it. So I’ve decided to come here from time to time.",
-                        (T("You’ve got a tiresome life.", "Que vida cansativa a sua."), () =>
+                        ("You’ve got a tiresome life.", () =>
                             GhoshTalk(ghosh, "What do you mean by that!? How rude can you get! Good-bye!")),
-                        (T("I’ve come to see the girls.", "Vim ver as garotas."), () =>
+                        ("I’ve come to see the girls.", () =>
                             GhoshSequence(ghosh, null,
                                 "That’s right. I mean, what a beautiful sight this is.",
                                 "It’s just natural for any man to want to come here to see the girls...",
@@ -156,11 +156,11 @@ namespace AzureDreamsReimagined
                     PoolTalk(ghosh, GhoshSwimsuitPortrait,
                         "Otherwise the city probably would not acknowledge this as a building for the city.", () =>
                             PoolAsk(ghosh, GhoshSwimsuitPortrait, "I would think the least you could do is thank me for coming here.",
-                                (T("Which girl do you like?", "De qual garota você gosta?"), () => GhoshSequence(ghosh, Finish,
+                                ("Which girl do you like?", () => GhoshSequence(ghosh, Finish,
                                     "Let’s see, I’d say the one that girl’s wearing over... wait a minute!",
                                     "How shameless. Are you implying I came here just to gaze at the girls’ swimsuits?",
                                     "How rude. I never came here for... Umm... Good bye!")),
-                                (T("I am honored to have you come", "É uma honra receber você."), () => GhoshSequence(ghosh, Finish,
+                                ("I am honored to have you come", () => GhoshSequence(ghosh, Finish,
                                     "You’re obedience is appreciated. Don’t forget that feeling.",
                                     "In that case, I support the presence of this pool. Ha, ha, ha...")))));
         }

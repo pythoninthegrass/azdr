@@ -112,7 +112,7 @@ namespace AzureDreamsReimagined
             _floor = _towerRun.Floor;
             BuildTowerFloor();
             _towerRun.CompleteFloorTransition();
-            _message = T($"You fall through to {TowerFloorLabel(_floor)}.", $"Você cai para o {TowerFloorLabel(_floor)}.");
+            _message = $"You fall through to {TowerFloorLabel(_floor)}.";
             AddKewneFloorHint();
         }
         private float _trapAnimationSpeed = TowerAnimationSpeed;
@@ -292,12 +292,12 @@ namespace AzureDreamsReimagined
             RefreshTrapMarker(cell);
             if (!awardExperience)
             {
-                _message = T("Koh reveals a trap.", "Koh revela uma armadilha.");
+                _message = "Koh reveals a trap.";
                 return;
             }
             AddExperience(_playerActor, 2, ref _health);
             _towerRun?.SetHealth(_health);
-            _message = T("Koh reveals a trap and gains 2 XP.", "Koh revela uma armadilha e ganha 2 XP.");
+            _message = "Koh reveals a trap and gains 2 XP.";
         }
 
         private void TriggerTrapFor(Vector2Int cell, ActorRecord actor, bool enemy = false)
@@ -371,36 +371,35 @@ namespace AzureDreamsReimagined
             if (actor == _playerActor && effect != TowerTrapEffect.Rust)
             {
                 var name = TrapDisplayName(effect);
-                _message = T($"Koh steps on a trap ({name}).", $"Koh pisa em uma armadilha ({name}).");
+                _message = $"Koh steps on a trap ({name}).";
             }
         }
 
-        private static (string en, string pt) TrapNames(TowerTrapEffect effect) => effect switch
+        private static string TrapName(TowerTrapEffect effect) => effect switch
         {
-            TowerTrapEffect.Blind => ("Blinder", "Cegueira"),
-            TowerTrapEffect.Bomb => ("Bomb", "Bomba"),
-            TowerTrapEffect.Bump => ("Bump", "Despertar"),
-            TowerTrapEffect.Chaos => ("Chaos", "Caos"),
-            TowerTrapEffect.Crack => ("Crack", "Fenda"),
-            TowerTrapEffect.Frog => ("Frog", "Sapo"),
-            TowerTrapEffect.GoUp => ("Go up", "Subida"),
-            TowerTrapEffect.GoDown => ("Go down", "Descida"),
-            TowerTrapEffect.Poison => ("Poison", "Veneno"),
-            TowerTrapEffect.Prison => ("Prison", "Prisão"),
-            TowerTrapEffect.Reversal => ("Reversal", "Inversão"),
-            TowerTrapEffect.Seal => ("Seal", "Selo"),
-            TowerTrapEffect.Slam => ("Slam", "Impacto"),
-            TowerTrapEffect.Sleep => ("Sleep", "Sono"),
-            TowerTrapEffect.Slow => ("Slow", "Lentidão"),
-            TowerTrapEffect.Upheaval => ("Upheaval", "Elevação"),
-            TowerTrapEffect.Warp => ("Warp", "Teleporte"),
-            _ => ("Rust", "Ferrugem")
+            TowerTrapEffect.Blind => "Blinder",
+            TowerTrapEffect.Bomb => "Bomb",
+            TowerTrapEffect.Bump => "Bump",
+            TowerTrapEffect.Chaos => "Chaos",
+            TowerTrapEffect.Crack => "Crack",
+            TowerTrapEffect.Frog => "Frog",
+            TowerTrapEffect.GoUp => "Go up",
+            TowerTrapEffect.GoDown => "Go down",
+            TowerTrapEffect.Poison => "Poison",
+            TowerTrapEffect.Prison => "Prison",
+            TowerTrapEffect.Reversal => "Reversal",
+            TowerTrapEffect.Seal => "Seal",
+            TowerTrapEffect.Slam => "Slam",
+            TowerTrapEffect.Sleep => "Sleep",
+            TowerTrapEffect.Slow => "Slow",
+            TowerTrapEffect.Upheaval => "Upheaval",
+            TowerTrapEffect.Warp => "Warp",
+            _ => "Rust"
         };
 
         private string TrapDisplayName(TowerTrapEffect effect)
         {
-            var names = TrapNames(effect);
-            return T(names.en, names.pt);
+            return TrapName(effect);
         }
 
         // 0x50D as the weight appears, 0x701 while it falls, the 0x601 damage hit when it lands.
@@ -628,12 +627,12 @@ namespace AzureDreamsReimagined
                 RefreshTrapMarker(cell);
                 if (!awardExperience)
                 {
-                    _message = T("Koh disarms the trap.", "Koh desarma a armadilha.");
+                    _message = "Koh disarms the trap.";
                     return;
                 }
                 AddExperience(_playerActor, 2, ref _health);
                 _towerRun?.SetHealth(_health);
-                _message = T("Koh disarms the trap and gains 2 XP.", "Koh desarma a armadilha e ganha 2 XP.");
+                _message = "Koh disarms the trap and gains 2 XP.";
             });
         }
 
@@ -656,17 +655,17 @@ namespace AzureDreamsReimagined
             if (_trapDisarmCell.HasValue)
             {
                 BeginHudPanelMenu("trap_disarm", new Rect(width * 0.5f - 145f, height * 0.5f - 90f, 290f, 180f));
-                HudMenuLabel(T("Disarm this trap?", "Desarmar esta armadilha?"), _bodyStyle);
-                if (HudMenuButton(WithInteractHint("Yes", "Sim"))) ConfirmTrapDisarm();
-                else if (HudMenuButton(WithCancelHint("No", "Não"))) _trapDisarmCell = null;
+                HudMenuLabel("Disarm this trap?", _bodyStyle);
+                if (HudMenuButton(WithInteractHint("Yes"))) ConfirmTrapDisarm();
+                else if (HudMenuButton(WithCancelHint("No"))) _trapDisarmCell = null;
                 EndHudPanelMenu();
                 return;
             }
             if (!_trapRearmCell.HasValue) return;
             BeginHudPanelMenu("trap_rearm", new Rect(width * 0.5f - 145f, height * 0.5f - 90f, 290f, 180f));
-            HudMenuLabel(T("Rearm this trap?", "Reativar esta armadilha?"), _bodyStyle);
-            if (HudMenuButton(WithInteractHint("Yes", "Sim"))) ConfirmTrapRearm();
-            else if (HudMenuButton(WithCancelHint("No", "Não"))) _trapRearmCell = null;
+            HudMenuLabel("Rearm this trap?", _bodyStyle);
+            if (HudMenuButton(WithInteractHint("Yes"))) ConfirmTrapRearm();
+            else if (HudMenuButton(WithCancelHint("No"))) _trapRearmCell = null;
             EndHudPanelMenu();
         }
     }

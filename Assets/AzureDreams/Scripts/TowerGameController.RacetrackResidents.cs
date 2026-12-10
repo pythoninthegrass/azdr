@@ -17,13 +17,13 @@ namespace AzureDreamsReimagined
                     }
                     // TOWN.BIN 0x4E2284–0x4E2740.
                     return StoryAsk(npc, "Would you like to buy some betting tickets?",
-                        (T("Yes I’m buying some.", "Sim, vou comprar."), () =>
+                        ("Yes I’m buying some.", () =>
                         {
                             if (_gold < RaceTicketPrice)
                                 StoryTalk(npc, "To buy horse race betting tickets, you would need a minimum of 100 G.");
                             else _raceScreen = RaceScreen.Tickets;
                         }),
-                        (T("I’m only joking", "Só estou brincando."), () =>
+                        ("I’m only joking", () =>
                             StoryTalk(npc, "Please buy some next time, okay?")));
                 case "race_host":
                     if (TownSaveVariables.GetBool(RaceRecord))
@@ -46,11 +46,11 @@ namespace AzureDreamsReimagined
 
         private bool RaceAttendantMenu(NPCController npc) =>
             StoryAsk(npc, "Welcome, {name}. What would you like to do at the track?",
-                (T("I’m going to race.", "Vou correr."), () =>
+                ("I’m going to race.", () =>
                     StoryTalk(npc, "Good luck!", () => BeginNyuelRace(false))),
-                (T("I’ll just watch.", "Só vou assistir."), () => BeginNyuelRace(true)),
-                (T("Show me how to ride a horse.", "Ensine-me a montar um cavalo."), () => ShowNyuelInstructions(npc)),
-                (T("Not today.", "Hoje não."), () => StoryTalk(npc,
+                ("I’ll just watch.", () => BeginNyuelRace(true)),
+                ("Show me how to ride a horse.", () => ShowNyuelInstructions(npc)),
+                ("Not today.", () => StoryTalk(npc,
                     "I see. Well, if you need me for anything, let me know.")));
 
         // TOWN.BIN 0x4E29A6–0x4E2BD6, with the keys bound to circle, cross and triangle.
@@ -93,9 +93,9 @@ namespace AzureDreamsReimagined
         private bool RaceHusbandDialogue(NPCController npc) =>
             TownDialogueSequence(npc, null, () => StoryAsk(npc,
                 "Oh, it’s only you, {name}, don’t scare me like that!\nI thought you were my wife.",
-                (T("...keep trying", "...continue tentando."), () => StoryTalk(npc,
+                ("...keep trying", () => StoryTalk(npc,
                     "Of course!")),
-                (T("Why don’t quit if scared?", "Por que não desiste, se está com medo?"), () =>
+                ("Why don’t quit if scared?", () =>
                     TownDialogueSequence(npc, null, null,
                         "What did you say!?\nI’m a man, and a man’s got to do what a man’s got to do!",
                         "You keep trying."))),

@@ -109,8 +109,8 @@ namespace AzureDreamsReimagined
                 rect.height -= 4f;
                 int index = row - (automatic != null ? 1 : 0);
                 var data = index < 0 ? automatic : slots[index];
-                string label = index < 0 ? T("Automatic progress", "Progresso automático") :
-                    T($"Slot {index + 1}", $"Espaço {index + 1}");
+                string label = index < 0 ? "Automatic progress" :
+                    $"Slot {index + 1}";
                 DrawSaveSlotCard(rect, label, data, selection == index);
                 if ((!loading || data != null) && CrispButton(rect, GUIContent.none, GUIStyle.none)) clicked = index;
             }
@@ -118,7 +118,7 @@ namespace AzureDreamsReimagined
 
             if (clicked != int.MinValue) select(clicked);
             else if (DrawInventoryButton(new Rect(panel.x + 10f, panel.yMax - 25f, panel.width - 20f, 20f),
-                WithCancelHint("Back", "Voltar"))) cancel();
+                WithCancelHint("Back"))) cancel();
         }
 
         private void DrawSaveSlotCard(Rect card, string label, SaveSystem.Checkpoint data, bool selected)
@@ -130,7 +130,7 @@ namespace AzureDreamsReimagined
             if (data == null)
             {
                 DrawHudText(new Rect(card.x + 10f, card.y + 8f, card.width - 20f, 21f),
-                    marker + label + "   " + T("Empty", "Vazio"), _saveSlotHeading, dialogue: true);
+                    marker + label + "   " + "Empty", _saveSlotHeading, dialogue: true);
                 DrawSaveProgressIcons(card, 0);
                 return;
             }
@@ -161,20 +161,20 @@ namespace AzureDreamsReimagined
                 playTime = $"{(int)elapsed.TotalHours}:{elapsed.Minutes:00}:{elapsed.Seconds:00}";
             }
             string highest = reached > 0 ? $"{reached}" : data.ProgressValue(TownReputation.HighestFloorKey).HasValue ? "0" : "\u2014";
-            string location = data.floor == 0 ? T("Town (Monsbaiya)", "Cidade (Monsbaiya)") :
+            string location = data.floor == 0 ? "Town (Monsbaiya)" :
                 SaveFloorLocation(data.floor);
 
             float half = (card.width - 22f) * 0.5f;
             DrawHudText(new Rect(card.x + 10f, card.y + 3f, half, 18f),
-                marker + label + " " + hero + "  \u00b7  " + T($"Gold {gold} G", $"Ouro {gold} G"),
+                marker + label + " " + hero + "  \u00b7  " + $"Gold {gold} G",
                 _saveSlotHeading, dialogue: true);
             DrawHudText(new Rect(card.x + half + 10f, card.y + 3f, half, 18f),
-                T($"Time {playTime}", $"Tempo {playTime}"), _saveSlotLabel, dialogue: true);
+                $"Time {playTime}", _saveSlotLabel, dialogue: true);
             DrawHudText(new Rect(card.x + 10f, card.y + 19f, half, 18f),
-                T($"Saves {saves}  \u00b7  Top floor {highest}", $"Salvamentos {saves}  \u00b7  Maior andar {highest}"),
+                $"Saves {saves}  \u00b7  Top floor {highest}",
                 _saveSlotLabel, dialogue: true);
             DrawHudText(new Rect(card.x + half + 10f, card.y + 19f, half, 18f),
-                T($"Buildings {buildings}", $"Obras {buildings}"), _saveSlotLabel, dialogue: true);
+                $"Buildings {buildings}", _saveSlotLabel, dialogue: true);
             DrawSaveProgressIcons(card, milestones);
             DrawHudText(new Rect(card.x + 10f, card.y + 63f, card.width - 20f, 19f), location,
                 _saveSlotLabel, dialogue: true);

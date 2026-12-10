@@ -71,10 +71,10 @@ namespace AzureDreamsReimagined
 
         private bool JordaTempleShop(NPCController npc, string idleEn) =>
             JordaAsk(npc, "Welcome to the temple. Do you need anything?",
-                (T($"Buy a Restore Scroll ({TempleScrollPrice}G)", $"Comprar Pergaminho de ressurreição ({TempleScrollPrice}G)"),
+                ($"Buy a Restore Scroll ({TempleScrollPrice}G)",
                     () => BuyTempleScroll(npc)),
-                (T("Read the sacred book", "Ler o livro sagrado"), OpenJordaManual),
-                (T("Just visiting.", "Só estou visitando."), () => JordaTalk(npc, idleEn)));
+                ("Read the sacred book", OpenJordaManual),
+                ("Just visiting.", () => JordaTalk(npc, idleEn)));
 
         private void BuyTempleScroll(NPCController npc)
         {

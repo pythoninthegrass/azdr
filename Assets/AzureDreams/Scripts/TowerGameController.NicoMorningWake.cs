@@ -46,8 +46,8 @@ namespace AzureDreamsReimagined
             _nicoPunchLanded = true; // also covers a missing Nico view
             NicoTalk(nico, NicoPlayful, "Pow!", () => WeedyHomeReply("Yup!", () => NicoAsk(nico, NicoNeutral,
                 "{name}!",
-                (T("Good Morning. Nico.", "Bom dia, Nico."), () => NicoHighNoon(nico)),
-                (T("Can’t you be bit more gentle?", "Não dá para ter um pouco mais de cuidado?"), () =>
+                ("Good Morning. Nico.", () => NicoHighNoon(nico)),
+                ("Can’t you be bit more gentle?", () =>
                     NicoTalk(nico, NicoPlayful, "I can’t help my tomboy\nattitude, so there!",
                         () => NicoHighNoon(nico))))));
         }

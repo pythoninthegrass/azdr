@@ -61,8 +61,8 @@ namespace AzureDreamsReimagined
                 if (_kohSprite) _kohSprite.PresentPush(step, HeldPushPose);
                 bool moved = canPush && target.TileX == destination.x && target.TileY == destination.y;
                 _message = moved
-                    ? T("You push the unit back.", "Você empurra a unidade para trás.")
-                    : T("The unit won't budge.", "A unidade não sai do lugar.");
+                    ? "You push the unit back."
+                    : "The unit won't budge.";
             }
         }
 

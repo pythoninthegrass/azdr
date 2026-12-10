@@ -183,7 +183,7 @@ namespace AzureDreamsReimagined
 
             _kohMixingThisTurn = true;
             string name = MixtureName(type, element, weapon != null);
-            _message = T($"Koh uses {name}.", $"Koh usa {name}.");
+            _message = $"Koh uses {name}.";
             QueueMonsterSpriteAction(view, origin - from, casting: true);
             RevertManoevaDisguise(actor);
 

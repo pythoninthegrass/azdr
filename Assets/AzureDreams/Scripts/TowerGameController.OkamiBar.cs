@@ -52,11 +52,11 @@ namespace AzureDreamsReimagined
         private bool OkamiSadConversation(NPCController npc) =>
             TownDialogueSequence(npc,null,()=>StoryAsk(npc,
                 "You look kind of lonely.",
-                (T("It's cause there's no bar.","É porque o bar está fechado."),()=>
+                ("It's cause there's no bar.",()=>
                     TownDialogueSequence(npc,null,()=>OkamiSadRealization(npc),
                         "Does that make you lonely...?",
                         "Well whose fault was that!")),
-                (T("It's cause you're depressed.","É porque você está deprimida."),()=>OkamiSadRealization(npc))),
+                ("It's cause you're depressed.",()=>OkamiSadRealization(npc))),
                 "Hm?\nLooking good.",
                 "You've got the look of an adventurer filled with curiosity.",
                 "But...\nYour eyes lack that look you've had, {name}.");
@@ -64,8 +64,8 @@ namespace AzureDreamsReimagined
         private bool OkamiSadRealization(NPCController npc) =>
             StoryTalk(npc,".....!?\n!!!!\n......",()=>StoryAsk(npc,
                 "I wonder if everyone is feeling that way?",
-                (T("Of course!","Claro!"),()=>OkamiSadFinale(npc)),
-                (T("I think so.","Acho que sim."),()=>OkamiSadFinale(npc))));
+                ("Of course!",()=>OkamiSadFinale(npc)),
+                ("I think so.",()=>OkamiSadFinale(npc))));
 
         private bool OkamiSadFinale(NPCController npc) =>
             StoryTalk(npc,"!!!!\nGet out of my bar!",OpenVivianBar);

@@ -63,8 +63,8 @@ namespace AzureDreamsReimagined
             yield return VivianWalkTogether(vivian, forward * 2f, 1.6f);
             _vivianWalkAnimating = false;
             StoryAsk(vivian, "", null,
-                (T("[Let's go to the Restaurant.]", "[Vamos ao restaurante.]"), () => VivianWalkFreshAir(vivian, forward)),
-                (T("[Let me introduce U to my Mom!]", "[Quero te apresentar à minha mãe!]"), () => VivianWalkFreshAir(vivian, forward)));
+                ("[Let's go to the Restaurant.]", () => VivianWalkFreshAir(vivian, forward)),
+                ("[Let me introduce U to my Mom!]", () => VivianWalkFreshAir(vivian, forward)));
         }
 
         private void VivianWalkFreshAir(NPCController vivian, Vector3 forward) =>

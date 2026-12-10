@@ -52,8 +52,7 @@ namespace AzureDreamsReimagined
             if (!CanEnemyStealItem(item) || !_runInventory.ConsumeDungeonItem(index, item.Kind)) return false;
             _enemyStolenItems.Add(thief, item);
             PlayRetailSound(RetailSfx.Pickup);
-            AddSpeciesMessage(T($"{TowerCombatName(thief)} stole {InventoryItemName(item)}!",
-                $"{TowerCombatName(thief)} roubou {InventoryItemName(item)}!"));
+            AddSpeciesMessage($"{TowerCombatName(thief)} stole {InventoryItemName(item)}!");
             return true;
         }
 
@@ -66,8 +65,7 @@ namespace AzureDreamsReimagined
                 var cell = _creatures[index].Cell;
                 if (SpeciesDistance(cell, _playerCell) != 1 || !CanTowerStep(cell, _playerCell - cell)) continue;
                 if (!TryStealPlayerItem(thief))
-                    AddSpeciesMessage(T($"{TowerCombatName(thief)} could not steal an item.",
-                        $"{TowerCombatName(thief)} não conseguiu roubar um item."));
+                    AddSpeciesMessage($"{TowerCombatName(thief)} could not steal an item.");
             }
             _pendingEnemyThefts.Clear();
         }

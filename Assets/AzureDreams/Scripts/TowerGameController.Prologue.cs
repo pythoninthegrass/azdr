@@ -361,9 +361,9 @@ namespace AzureDreamsReimagined
 
         private (string First, string Second) PrologueChoices()
         {
-            if (_prologue == Prologue.Confirm) return (T("Yes", "Sim"), T("No", "Não"));
+            if (_prologue == Prologue.Confirm) return ("Yes", "No");
             if (_prologue == Prologue.Wake && _prologueLine == WakeGreeting)
-                return (T("Good Morning. Nico.", "Bom dia, Nico."), T("Can’t you be bit more gentle?", "Não dá para ter um pouco mais de cuidado?"));
+                return ("Good Morning. Nico.", "Can’t you be bit more gentle?");
             if (_prologue == Prologue.Blessing) return BlessingChoices();
             return default;
         }
@@ -865,7 +865,7 @@ namespace AzureDreamsReimagined
             _townInventory.AddDungeonItem(ItemSystem.CreateFloorItem(ItemSystem.Id.PitaFruit, ItemSystem.Kind.Fruit, 40));
             TownSaveVariables.SetBool(WreathFruitAvailable, false);
             PersistTownProgress();
-            _message = showedPitaReceipt ? string.Empty : T("Pita Fruit obtained.", "Fruta Pita obtida.");
+            _message = showedPitaReceipt ? string.Empty : "Pita Fruit obtained.";
             SetPrologue(Prologue.Off);
         }
 
@@ -938,8 +938,8 @@ namespace AzureDreamsReimagined
             var choices = PrologueChoices();
             string name = _prologue <= Prologue.Farewell ? _prologueName : HeroName;
             string body = line.HasValue ? line.Value.En.Replace("{name}", name) :
-                editingName ? T("Have you decided on a name?", "Já escolheu um nome?") :
-                T($"So you will be {_prologueName}. Is that okay?", $"Então seu nome será {_prologueName}. Tudo bem?");
+                editingName ? "Have you decided on a name?" :
+                $"So you will be {_prologueName}. Is that okay?";
             float controlsHeight = editingName ? nameRowHeight + 10f : choices.First != null ?
                 2f * DialogueChoiceRowHeight + 5f : DialogueChoiceRowHeight + 4f;
             float boxWidth = width * 0.87f;
@@ -981,7 +981,7 @@ namespace AzureDreamsReimagined
             if (editingName)
             {
                 float y = box.yMax - nameRowHeight - 10f - WindowDesignSystem.Footer;
-                _prologueConfirmContent.text = T("Confirm", "Confirmar");
+                _prologueConfirmContent.text = "Confirm";
                 float buttonWidth = Mathf.Min(box.width * .45f,
                     Mathf.Max(140f, _prologueNameConfirmStyle.CalcSize(_prologueConfirmContent).x + 16f));
                 var confirm = new Rect(box.xMax - 14f - buttonWidth, y, buttonWidth, nameRowHeight);
@@ -1249,7 +1249,7 @@ namespace AzureDreamsReimagined
             DrawDialoguePortrait(portrait, box, scale: portraitScale);
             if (speaker == "Jorda") DrawJordaBlink(portrait, box, _prologueStarted);
             DrawDialogueFrame(box, dialoguePole: true);
-            DrawSpeakerWindow(box, T(speaker, speaker switch { "Angel" => "Anjo", "Aunt" => "Tia", "Grandpa" => "Vovô", _ => speaker }));
+            DrawSpeakerWindow(box, speaker);
             DrawDialogueText(new Rect(box.x + 13f, box.y + 8f, box.width - 26f, box.height - 16f - controlsHeight - WindowDesignSystem.Footer), line, fullLine ?? line);
         }
     }

@@ -19,13 +19,13 @@ namespace AzureDreamsReimagined
                 case RhodesHouse:
                     if(!FindStoryActor("rhodes_butler"))
                     {
-                        SpawnStoryResident("dar","rhodes_butler",T("Butler","Mordomo"),default);
+                        SpawnStoryResident("dar","rhodes_butler","Butler",default);
                         var butler=FindStoryActor("rhodes_butler");
                         if(butler){butler.dialogueLines=System.Array.Empty<string>();butler.transform.rotation=Quaternion.LookRotation(Vector3.forward);}
                     }
                     break;
                 case LibraryRoom:
-                    foreach(var resident in new[]{("library_keeper",T("Librarian","Bibliotecário")),("library_reader_woman",T("Reader","Leitora")),("library_reader_man",T("Reader","Leitor"))})
+                    foreach(var resident in new[]{("library_keeper","Librarian"),("library_reader_woman","Reader"),("library_reader_man","Reader")})
                     {
                         if(FindStoryActor(resident.Item1)) continue;
                         SpawnStoryResident("dar",resident.Item1,resident.Item2,default);
@@ -55,8 +55,8 @@ namespace AzureDreamsReimagined
                     SpawnGymResidents();
                     break;
                 case FamilyHouse:
-                    SpawnRetailResident("aunt", T("Aunt", "Tia"), "Title/AuntRain");
-                    SpawnRetailResident("grandpa", T("Grandpa", "Vovô"), "Title/GrandpaRain");
+                    SpawnRetailResident("aunt", "Aunt", "Title/AuntRain");
+                    SpawnRetailResident("grandpa", "Grandpa", "Title/GrandpaRain");
                     break;
             }
         }
@@ -118,9 +118,9 @@ namespace AzureDreamsReimagined
         // TOWN.BIN 0x6A177D–0x6A1D8B.
         private bool BartenDrinks(NPCController npc) =>
             StoryAsk(npc, "Welcome Mr. {name}.\nWhat would you like today?",
-                (T("I’ll have milk.", "Quero leite."), () => BartenServeDrink(npc, milk: true)),
-                (T("I’ll have juice.", "Quero suco."), () => BartenServeDrink(npc, milk: false)),
-                (T("I don’t want anything.", "Não quero nada."), () =>
+                ("I’ll have milk.", () => BartenServeDrink(npc, milk: true)),
+                ("I’ll have juice.", () => BartenServeDrink(npc, milk: false)),
+                ("I don’t want anything.", () =>
                     StoryTalk(npc, "It couldn’t hurt to order something once in a while, could it?")));
 
         private void BartenServeDrink(NPCController npc, bool milk)
@@ -144,7 +144,6 @@ namespace AzureDreamsReimagined
             }
 
             string english = milk ? $"(Glug, glug)\nHere you go.\nThat will be {price} G." : $"(Squirt, squirt)\nThat will be {price} G.";
-            string portuguese = milk ? $"(Glug, glug)\nAqui está.\nSão {price} G." : $"(Espremer, espremer)\nSão {price} G.";
             StoryTalk(npc, english, () =>
                 {
                     if (_gold < price)
@@ -265,13 +264,13 @@ namespace AzureDreamsReimagined
             if (StoryStage("vivian") >= StoryComplete && !TownSaveVariables.GetBool(OkamiReopenedThanksKey))
                 return StoryTalk(npc, "Welcome, {name}.");
             return StoryAsk(npc, "Welcome, {name}.\nLooking cute, as always.",
-                (T("Would you cut that out.", "Dá pra parar com isso."), () =>
+                ("Would you cut that out.", () =>
                     StoryAsk(npc, "Then what are you?",
-                        (T("Tell me I’m awesome.", "Diga que eu sou incrível."), () =>
+                        ("Tell me I’m awesome.", () =>
                             StoryTalk(npc, "he, he, now that’s cute.")),
-                        (T("Tell me I’m handsome.", "Diga que eu sou bonito."), () =>
+                        ("Tell me I’m handsome.", () =>
                             StoryTalk(npc, "he, he, now that’s cute.")))),
-                (T("Thanks.", "Obrigado."), () => StoryTalk(npc, "he, he, now that’s cute.")));
+                ("Thanks.", () => StoryTalk(npc, "he, he, now that’s cute.")));
         }
 
         // TOWN.BIN 0x66880C and 0x669C41–0x669E10.
@@ -281,9 +280,9 @@ namespace AzureDreamsReimagined
                 return StoryTalk(npc, "Well hello!  {name}!");
             return StoryTalk(npc, "Nico has been acting a little strange lately.", () =>
                 StoryAsk(npc, "Nico isn’t feeling well... did you guys have a fight or something?",
-                    (T("Yes, we had a fight.", "Sim, brigamos."), () =>
+                    ("Yes, we had a fight.", () =>
                         StoryTalk(npc, "That’s what I suspected.\nHope you guys would make up soon.")),
-                    (T("We did not have a fight.", "Nós não brigamos."), () =>
+                    ("We did not have a fight.", () =>
                         StoryTalk(npc, "Then I wonder what it could be...  It’s unusual for her to be under the weather like this."))));
         }
 
@@ -326,8 +325,8 @@ namespace AzureDreamsReimagined
 
             return TownDialogueSequence(npc, AuntPortrait, () =>
                     StoryAsk(npc, "By the way, do you know anything about the Dungeon?", AuntPortrait,
-                        (T("Yes.", "Sim."), Finish),
-                        (T("Not at all.", "Nada."), () => TownDialogueSequence(npc, AuntPortrait, Finish,
+                        ("Yes.", Finish),
+                        ("Not at all.", () => TownDialogueSequence(npc, AuntPortrait, Finish,
                             "You should talk to the treasure hunters for details on traps and things.",
                             "They hang out at the local bar, try them there.",
                             "You can be certain to always find them at either the bar or the market."))),
@@ -341,8 +340,8 @@ namespace AzureDreamsReimagined
             "I lived in the west as a child, but these days I wouldn't live anywhere else. Monsbaya's true treasure is its people.",
             AuntPortrait, () => StoryAsk(npc,
                 "This town brings back so many good memories. I have photos of everyone. Would you like to see them?", AuntPortrait,
-                (T("Of course", "Claro"), OpenAuntGallery),
-                (T("Maybe later", "Talvez mais Tarde"), null)));
+                ("Of course", OpenAuntGallery),
+                ("Maybe later", null)));
 
         private void OpenAuntGallery() => OpenTownCollection(TitlePage.Gallery);
 

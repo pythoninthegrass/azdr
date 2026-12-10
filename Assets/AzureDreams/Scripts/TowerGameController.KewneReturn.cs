@@ -108,7 +108,7 @@ namespace AzureDreamsReimagined
         private void AddFallenKewneHint()
         {
             if (_fallenKewne && !_fallenKewneRevived)
-                _message = T("Kewne lies on the floor, out of MP.", "Kewne está caído no chão, sem MP.");
+                _message = "Kewne lies on the floor, out of MP.";
         }
 
         /// <summary>
@@ -142,8 +142,7 @@ namespace AzureDreamsReimagined
             if (reaches)
             {
                 if (!FamiliarBagHasRoom && FreeHutSlot() < 0)
-                    _message = T("There is no room for Kewne in your bag or in the monster hut.",
-                        "Não há espaço para o Kewne na bolsa nem na Monster Hut.");
+                    _message = "There is no room for Kewne in your bag or in the monster hut.";
                 else
                     thrown = ThrowInventoryItem(_fallenKewneActor, _fallenKewneCell, _fallenKewneCell, end);
             }
@@ -163,7 +162,7 @@ namespace AzureDreamsReimagined
             }
             PlayRetailSound(RetailSfx.Eat);
             SpawnFx(_fxMagic, CellPosition(_fallenKewneCell));
-            _message = T("Kewne recovered his MP.", "Kewne recuperou o MP.");
+            _message = "Kewne recovered his MP.";
         }
 
         /// <summary>Keeps him lying down and opens his thanks once the throwing turn has finished.</summary>
@@ -224,15 +223,14 @@ namespace AzureDreamsReimagined
             {
                 _bagFamiliars.Add(new BagFamiliar
                     { Definition = definition, Species = hatched, Actor = actor, Nickname = nickname });
-                _message = T("Kewne joined your bag.", "Kewne entrou na sua bolsa.");
+                _message = "Kewne joined your bag.";
             }
             else
             {
                 var roster = ReadHutRoster();
                 roster[hutSlot] = EncodeFamiliar(definition, hatched, actor, nickname);
                 TownSaveVariables.SetString(HutRosterKey, string.Join("|", roster));
-                _message = T("Your bag is full. Kewne went to the monster hut.",
-                    "Sua bolsa está cheia. Kewne foi para a Monster Hut.");
+                _message = "Your bag is full. Kewne went to the monster hut.";
             }
 
             TownRetailScriptFlags.CreatePersistent().ClearBit(KewneDepartedFlag);

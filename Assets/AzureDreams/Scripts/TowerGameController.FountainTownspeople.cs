@@ -12,14 +12,14 @@ namespace AzureDreamsReimagined
             if(_interior || !StoryBuilding("fountain")) return;
             var residents=new (string Id,string Name,Vector2Int Cell)[]
             {
-                ("center_nada",T("Townswoman","Moradora"),new(62,65)),
-                ("center_hear",T("Child","Criança"),new(67,65)),
-                ("center_miru",T("Child","Criança"),new(61,65)),
-                ("center_jacof",T("Farmer","Fazendeiro"),new(72,69)),
-                ("center_pop",T("T-shirt seller","Vendedor de camisetas"),new(72,75)),
-                ("center_uncle",T("Townsman","Morador"),new(67,79)),
-                ("center_aunt",T("Aunt","Tia"),new(60,79)),
-                ("center_aunt_2",T("Townswoman","Moradora"),new(55,73)),
+                ("center_nada","Townswoman",new(62,65)),
+                ("center_hear","Child",new(67,65)),
+                ("center_miru","Child",new(61,65)),
+                ("center_jacof","Farmer",new(72,69)),
+                ("center_pop","T-shirt seller",new(72,75)),
+                ("center_uncle","Townsman",new(67,79)),
+                ("center_aunt","Aunt",new(60,79)),
+                ("center_aunt_2","Townswoman",new(55,73)),
             };
             foreach(var resident in residents)
             {

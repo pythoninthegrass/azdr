@@ -39,7 +39,7 @@ namespace AzureDreamsReimagined
             var files = _galleryFiles[tab];
             if (files.Length == 0)
             {
-                DrawInventoryText(new Rect(area.x, y, area.width, rowHeight), T("No images in this folder.", "Nenhuma imagem nesta pasta."), _bodyStyle);
+                DrawInventoryText(new Rect(area.x, y, area.width, rowHeight), "No images in this folder.", _bodyStyle);
                 return;
             }
 
@@ -53,7 +53,7 @@ namespace AzureDreamsReimagined
             const float downloadWidth = 120f;
             DrawInventoryText(new Rect(area.x + 184f, y, area.width - 184f - downloadWidth - 8f, rowHeight), Path.GetFileName(path), _bodyStyle);
             using (new GalleryButtonState(_galleryDownloading))
-                if (HudFormButton(new Rect(area.xMax - downloadWidth, y, downloadWidth, rowHeight), T("Download", "Baixar"), confirmSound: false))
+                if (HudFormButton(new Rect(area.xMax - downloadWidth, y, downloadWidth, rowHeight), "Download", confirmSound: false))
                     StartCoroutine(DownloadGalleryFile(path));
             y += rowHeight + gap;
             if (!string.IsNullOrEmpty(_galleryDownloadStatus))
@@ -123,12 +123,12 @@ namespace AzureDreamsReimagined
                     output = Path.Combine(folder, $"{Path.GetFileNameWithoutExtension(name)} ({i}){Path.GetExtension(name)}");
                 File.WriteAllBytes(output, bytes);
 #endif
-                _galleryDownloadStatus = T($"Downloaded {name}", $"Arquivo baixado: {name}");
+                _galleryDownloadStatus = $"Downloaded {name}";
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 Debug.LogWarning($"Gallery download failed: {ex.Message}", this);
-                _galleryDownloadStatus = T("Download failed.", "Não foi possível baixar o arquivo.");
+                _galleryDownloadStatus = "Download failed.";
             }
             finally { _galleryDownloading = false; }
         }

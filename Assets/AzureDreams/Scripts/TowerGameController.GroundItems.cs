@@ -99,13 +99,13 @@ namespace AzureDreamsReimagined
                     break;
                 case GroundItemAction.Use:
                     if (item.Kind == MonsterEgg.Kind && _carriedView)
-                        _message = T("Put down what you are holding before warming an egg.", "Coloque no chão o que está segurando antes de aquecer um ovo.");
+                        _message = "Put down what you are holding before warming an egg.";
                     else if (item.Kind == MonsterEgg.Kind)
                         BeginEggWarming(-1, cell);
                     else if (IsPitaFruit(item))
-                        _message = T("Koh cannot eat Pita Fruit.", "Koh não pode comer fruta Pita.");
+                        _message = "Koh cannot eat Pita Fruit.";
                     else if (item.Kind != MonsterEgg.Kind && !CanUseInventoryEffect(item, false))
-                        _message = T("That item has no supported effect here.", "Esse item não tem um efeito disponível aqui.");
+                        _message = "That item has no supported effect here.";
                     else if (IsWhiteSand(item) || IsTruthGlasses(item) || IsRestoreScroll(item))
                         OpenItemTargetPicker(-1, cell, IsRestoreScroll(item) ? ItemTargetMode.Restore :
                             IsTruthGlasses(item) ? ItemTargetMode.Identify : ItemTargetMode.Recharge);
@@ -113,7 +113,7 @@ namespace AzureDreamsReimagined
                         ScheduleInventoryAction(() => UseGroundItem(cell));
                     break;
                 case GroundItemAction.Lift:
-                    if (_carriedView) _message = T("Your hands are full.", "Suas mãos estão ocupadas.");
+                    if (_carriedView) _message = "Your hands are full.";
                     else if (TakeFloorObject(cell)) PresentCarry(0f);
                     break;
             }
@@ -124,7 +124,7 @@ namespace AzureDreamsReimagined
             var item = ItemUnderKoh(cell);
             if (!IsGiveableToFamiliar(item))
             {
-                _message = T("That item cannot be given to a familiar.", "Esse item não pode ser dado a um familiar.");
+                _message = "That item cannot be given to a familiar.";
                 return;
             }
             var area = _area;
@@ -152,14 +152,14 @@ namespace AzureDreamsReimagined
             if (!_townDroppedItems.TryGetValue(cell, out var drop)) return;
             if (action == GroundItemAction.PutIntoBag)
             {
-                if (!TryCollectDroppedTownItem()) _message = T("Too many belongings in the bag", "Há itens demais na bolsa");
+                if (!TryCollectDroppedTownItem()) _message = "Too many belongings in the bag";
                 return;
             }
             if (action == GroundItemAction.Lift)
             {
                 if (_carriedView || _heldTownPot)
                 {
-                    _message = T("Your hands are full.", "Suas mãos estão ocupadas.");
+                    _message = "Your hands are full.";
                     return;
                 }
                 RemoveTownGroundItem(cell, out _);
@@ -171,7 +171,7 @@ namespace AzureDreamsReimagined
             else if (action == GroundItemAction.Use)
             {
                 if (drop.item.Kind == MonsterEgg.Kind)
-                    _message = T("Place the egg in the monster hut to hatch it.", "Coloque o ovo no alojamento para chocá-lo.");
+                    _message = "Place the egg in the monster hut to hatch it.";
                 else if (CanUseInventoryEffect(drop.item, false) && drop.item.Kind != ItemKind.Sand)
                 {
                     RemoveTownGroundItem(cell, out _);
@@ -179,14 +179,14 @@ namespace AzureDreamsReimagined
                     ApplyInventoryEffect(drop.item, _playerActor);
                     PersistTownProgress();
                 }
-                else _message = T("That item has no supported effect here.", "Esse item não tem um efeito disponível aqui.");
+                else _message = "That item has no supported effect here.";
             }
         }
 
         private bool CheckGroundItemBagSpace(DungeonItemEntry item)
         {
             if (IsBlueCollar(item) || item.Kind == ItemKind.Coin || _runInventory == null || _runInventory.HasSpace()) return true;
-            _message = T($"{InventoryItemName(item)}, but there is no room in the inventory", $"{InventoryItemName(item)}, mas não há espaço no inventário");
+            _message = $"{InventoryItemName(item)}, but there is no room in the inventory";
             return false;
         }
 
@@ -201,15 +201,14 @@ namespace AzureDreamsReimagined
             {
                 TownSaveVariables.SetBool(BlueCollarKey, true);
                 TownSaveVariables.Save();
-                _message = T("Blue Collar obtained. You can now summon two familiars.",
-                    "Colar Azul obtido. Agora você pode invocar dois familiares.");
+                _message = "Blue Collar obtained. You can now summon two familiars.";
             }
             else if (!CreditCoinPickup(item))
             {
                 _runInventory ??= new Inventory();
                 _runInventory.AddDungeonItem(item);
                 var name = InventoryItemName(item);
-                _message = T($"{name} obtained", $"{name} — item obtido");
+                _message = $"{name} obtained";
             }
             if (!_itemMarkers.Remove(cell, out _pickupView) || !_pickupView)
                 _pickupView = CreateGroundItemView(cell, item);
@@ -246,7 +245,7 @@ namespace AzureDreamsReimagined
                 amount = System.Math.Min(amount, int.MaxValue - _gold);
                 _gold += amount;
             }
-            _message = T($"{amount} G obtained", $"{amount} G obtidos");
+            _message = $"{amount} G obtained";
             return true;
         }
 
@@ -320,16 +319,16 @@ namespace AzureDreamsReimagined
             DrawHudText(title, InventoryItemName(item), InventoryNameStyle(item));
             if (!_groundItemActionsOpen)
             {
-                if (CrispButton(new Rect(panel.x + 10f, panel.y + 31f, panel.width - 20f, 24f), WithInteractHint("Actions", "Ações")))
+                if (CrispButton(new Rect(panel.x + 10f, panel.y + 31f, panel.width - 20f, 24f), WithInteractHint("Actions")))
                     _groundItemActionsOpen = true;
                 return;
             }
-            DrawGroundItemAction(panel, GroundItemAction.Use, _area == Area.Tower && item.Kind == MonsterEgg.Kind ? T("Warm", "Aquecer") : T("Use", "Usar"));
+            DrawGroundItemAction(panel, GroundItemAction.Use, _area == Area.Tower && item.Kind == MonsterEgg.Kind ? "Warm" : "Use");
             DrawGroundItemAction(panel, GroundItemAction.PutIntoBag, item.Kind == ItemKind.Coin
-                ? T("Collect gold", "Recolher ouro") : T("Pick up", "Pegar"));
-            DrawGroundItemAction(panel, GroundItemAction.Lift, T("Lift", "Levantar"));
-            DrawGroundItemAction(panel, GroundItemAction.Give, T("Give to familiar", "Dar para o familiar"));
-            if (CanRearmUnderKoh) DrawGroundItemAction(panel, GroundItemAction.Rearm, T("Rearm", "Reativar"));
+                ? "Collect gold" : "Pick up");
+            DrawGroundItemAction(panel, GroundItemAction.Lift, "Lift");
+            DrawGroundItemAction(panel, GroundItemAction.Give, "Give to familiar");
+            if (CanRearmUnderKoh) DrawGroundItemAction(panel, GroundItemAction.Rearm, "Rearm");
         }
 
         private void DrawGroundItemAction(Rect panel, GroundItemAction action, string label)

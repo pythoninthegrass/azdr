@@ -57,7 +57,7 @@ namespace AzureDreamsReimagined
             if (!InArcade) return;
             _message = string.Empty;
             if (!FindStoryActor("arcade_attendant"))
-                SpawnStoryResident("dar", "arcade_attendant", T("Attendant", "Atendente"), default);
+                SpawnStoryResident("dar", "arcade_attendant", "Attendant", default);
             if (StoryRoom is "Interior_2a_arcade_2" or "Interior_09_arcade_1")
             {
                 var attendant = FindStoryActor("arcade_attendant");
@@ -89,10 +89,10 @@ namespace AzureDreamsReimagined
                     if (npc.TryGetComponent<CharacterStats>(out var stats))
                         stats.displayName = npc.npcId switch
                         {
-                            "arcade_attendant" => T("Attendant", "Atendente"),
-                            "arcade_visitor" => T("Visitor", "Visitante"),
-                            "arcade_boy" => T("Boy", "Menino"),
-                            "arcade_girl" => T("Girl", "Menina"),
+                            "arcade_attendant" => "Attendant",
+                            "arcade_visitor" => "Visitor",
+                            "arcade_boy" => "Boy",
+                            "arcade_girl" => "Girl",
                             _ => "Bet"
                         };
                 }
@@ -176,8 +176,8 @@ namespace AzureDreamsReimagined
             {
                 if (_arcadePhase == ArcadePhase.Results) EndArcadeGame();
                 else StoryAsk(FindStoryActor("arcade_attendant"), "Stop playing?",
-                    (T("Keep playing", "Continuar jogando"), () => { }),
-                    (T("Stop", "Parar"), EndArcadeGame));
+                    ("Keep playing", () => { }),
+                    ("Stop", EndArcadeGame));
                 return true;
             }
             if (_arcadePhase == ArcadePhase.Results)
@@ -465,31 +465,31 @@ namespace AzureDreamsReimagined
         private bool DrawArcade(float width, float height)
         {
             if (_arcadePhase == ArcadePhase.Closed || _storyChoices != null) return false;
-            string title = ArcadeBatting ? T("Takopoo batting center", "Rebatidas dos Takopoos") : T("Hit the Mole", "Acerte a Toupeira");
+            string title = ArcadeBatting ? "Takopoo batting center" : "Hit the Mole";
             var hud = new Rect(12, height - 72, Mathf.Min(390, width - 24), 60);
             DrawDialogueFrame(hud);
             DrawHudText(new Rect(hud.x + 12, hud.y + 4, hud.width - 24, 22), title, _bodyStyle);
             DrawHudText(new Rect(hud.x + 12, hud.y + 28, hud.width - 24, 24),
-                T($"Score {_arcadeScore}  ·  Best {TownSaveVariables.GetInt(ArcadeScoreKey + ".best")}  ·  {_arcadeSpawned}/30", $"Pontos {_arcadeScore}  ·  Recorde {TownSaveVariables.GetInt(ArcadeScoreKey + ".best")}  ·  {_arcadeSpawned}/30"), _messageStyle);
+                $"Score {_arcadeScore}  ·  Best {TownSaveVariables.GetInt(ArcadeScoreKey + ".best")}  ·  {_arcadeSpawned}/30", _messageStyle);
             string attack = _attackAction?.GetBindingDisplayString() ?? "Attack";
             string cancel = _cancel?.GetBindingDisplayString() ?? "Q";
-            string controls = ArcadeBatting ? T($"Up/down: move · {attack}: hit · {cancel}: stop", $"Cima/baixo: mover · {attack}: rebater · {cancel}: parar") :
-                T($"Move · {attack}: attack · {_wait?.GetBindingDisplayString()}: jump", $"Mover · {attack}: atacar · {_wait?.GetBindingDisplayString()}: pular");
+            string controls = ArcadeBatting ? $"Up/down: move · {attack}: hit · {cancel}: stop" :
+                $"Move · {attack}: attack · {_wait?.GetBindingDisplayString()}: jump";
             // Controls are explained before the match; keep the active HUD off the arena.
             if (_arcadePhase == ArcadePhase.Countdown)
             {
                 var countdown = new Rect((width - 160) / 2, height * .35f, 160, 56);
                 DrawDialogueFrame(countdown);
-                DrawHudText(new Rect(countdown.x + 10, countdown.y + 12, 140, 35), T("Ready, set, ", "Preparar, ") + Mathf.Max(1, Mathf.CeilToInt(3 - _arcadeClock)), _bodyStyle);
+                DrawHudText(new Rect(countdown.x + 10, countdown.y + 12, 140, 35), "Ready, set, " + Mathf.Max(1, Mathf.CeilToInt(3 - _arcadeClock)), _bodyStyle);
             }
             if (_arcadePhase == ArcadePhase.Results)
             {
                 var box = new Rect((width - 380) / 2, (height - 230) / 2, 380, 230);
                 DrawDialogueFrame(box);
-                DrawHudText(new Rect(box.x + 16, box.y + 16, 348, 28), _arcadeNewRecord ? T("New record!", "Novo recorde!") : T("Results", "Resultado"), _bodyStyle);
-                DrawHudText(new Rect(box.x + 16, box.y + 52, 348, 65), T($"Score: {_arcadeScore}\nMissed: {_arcadeMisses}", $"Pontos: {_arcadeScore}\nErros: {_arcadeMisses}"), _messageStyle);
-                if (CrispButton(new Rect(box.x + 16, box.y + 128, 348, 32), (_arcadeMenuChoice == 0 ? "› " : "") + T("Play again", "Jogar novamente"))) { _arcadeMenuChoice = 0; SelectArcadeResult(); }
-                if (CrispButton(new Rect(box.x + 16, box.y + 168, 348, 32), (_arcadeMenuChoice == 1 ? "› " : "") + T("Return", "Voltar"))) EndArcadeGame();
+                DrawHudText(new Rect(box.x + 16, box.y + 16, 348, 28), _arcadeNewRecord ? "New record!" : "Results", _bodyStyle);
+                DrawHudText(new Rect(box.x + 16, box.y + 52, 348, 65), $"Score: {_arcadeScore}\nMissed: {_arcadeMisses}", _messageStyle);
+                if (CrispButton(new Rect(box.x + 16, box.y + 128, 348, 32), (_arcadeMenuChoice == 0 ? "› " : "") + "Play again")) { _arcadeMenuChoice = 0; SelectArcadeResult(); }
+                if (CrispButton(new Rect(box.x + 16, box.y + 168, 348, 32), (_arcadeMenuChoice == 1 ? "› " : "") + "Return")) EndArcadeGame();
             }
             return true;
         }

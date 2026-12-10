@@ -26,7 +26,7 @@ namespace AzureDreamsReimagined
                 StoryTalk(npc,"You have no balls that can receive another charge.",()=>ShielaTopics(npc));
                 return;
             }
-            choices.Add((T("Back","Voltar"),()=>ShielaTopics(npc)));
+            choices.Add(("Back",()=>ShielaTopics(npc)));
             StoryAsk(npc,"Choose a ball. Each charge costs 200 G.",choices.ToArray());
         }
 
@@ -34,7 +34,7 @@ namespace AzureDreamsReimagined
         {
             _shielaChargeOpen = true;
             StoryAsk(npc,$"Add one charge to {InventoryItemName(ball)} for 200 G?",
-                (T("Charge — 200 G","Carregar — 200 G"),()=>
+                ("Charge — 200 G",()=>
                 {
                     _shielaChargeOpen = true;
                     if (!TryShielaChargeBall(index,ball))
@@ -45,7 +45,7 @@ namespace AzureDreamsReimagined
                     PlayRetailSound(RetailSfx.Restore);
                     StoryTalk(npc,"One charge added.",()=>ShielaChargeMenu(npc));
                 }),
-                (T("Back","Voltar"),()=>ShielaChargeMenu(npc)));
+                ("Back",()=>ShielaChargeMenu(npc)));
         }
 
         private bool TryShielaChargeBall(int index,DungeonItemEntry expected)

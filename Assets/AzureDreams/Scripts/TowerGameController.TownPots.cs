@@ -37,7 +37,7 @@ namespace AzureDreamsReimagined
                     float objectTop = TownStackTop(target, potRadius, _heldTownPot.transform);
                     if (float.IsNegativeInfinity(objectTop) ||
                         !TownPositionOpen(target, objectTop, _heldTownPot.transform, potRadius))
-                    { _message = T("There is no room to put the pot down.", "Não há espaço para colocar o vaso no chão."); return true; }
+                    { _message = "There is no room to put the pot down."; return true; }
                     placed = new Vector3(target.x, objectTop, target.z);
                 }
                 _heldTownPot.transform.position = placed;

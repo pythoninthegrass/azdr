@@ -90,7 +90,7 @@ namespace AzureDreamsReimagined
             do { third = (byte)random.Next(1, 8); } while (third == first || third == second);
             return StoryAsk(npc, "Pick one herb from today's harvest.",
                 RoostHerbChoice(npc, first), RoostHerbChoice(npc, second), RoostHerbChoice(npc, third),
-                (T("Later", "Depois"), null));
+                ("Later", null));
         }
 
         private bool HasRoostFamiliar(MonsterSpecies species) =>
@@ -103,9 +103,9 @@ namespace AzureDreamsReimagined
             return StoryAsk(npc,
                 blume ? "Is that a Blume? Would you leave it here to help me grow herbs?" :
                     "A Snowman could keep my herbs cool. Would you let it stay here?",
-                (blume ? T("Give Blume", "Dar Blume") : T("Give Snowman", "Dar Snowman"),
+                (blume ? "Give Blume" : "Give Snowman",
                     () => CompleteRoostTrade(npc, species)),
-                (T("Keep my familiar", "Ficar com meu familiar"), () =>
+                ("Keep my familiar", () =>
                 {
                     if (!blume) ShowRoostExistingReward(npc);
                 }));

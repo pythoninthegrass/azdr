@@ -113,8 +113,7 @@ namespace AzureDreamsReimagined
             if (!OnSecondTowerElevator || _carriedView) return false;
             if (!SecondTowerElevatorUnsealed)
             {
-                _message = T("Something seems to be keeping the elevator from working.",
-                    "Algo parece estar impedindo que o elevador funcione.");
+                _message = "Something seems to be keeping the elevator from working.";
                 return true;
             }
             if (!fromInteract && _elevatorDeclined) return false;

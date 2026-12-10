@@ -23,9 +23,9 @@ namespace AzureDreamsReimagined
         private bool CanEnterWithLoadout()
         {
             if (_carriedItem != null)
-            { _message = T("Put down the item you are holding.", "Coloque no chão o item que está segurando."); return false; }
+            { _message = "Put down the item you are holding."; return false; }
             if (!UsingRetailTown || _townInventory.TotalItems <= TowerItemCapacity) return true;
-            _message = T("You can take five items and familiars in total. Leave extras in the storage at home.", "Você pode levar até cinco itens e familiares no total. Deixe o excedente no depósito de casa.");
+            _message = "You can take five items and familiars in total. Leave extras in the storage at home.";
             return false;
         }
 
@@ -219,7 +219,7 @@ namespace AzureDreamsReimagined
                     return;
                 }
                 _townObjectDialogueOpen = true;
-                ShowTownDialogue(e.ObjectId == "guild_sign" ? T("Guild sign", "Placa da guilda") : T("Notice", "Aviso"),
+                ShowTownDialogue(e.ObjectId == "guild_sign" ? "Guild sign" : "Notice",
                     e.Message, null);
                 _rowanOfferPending = false;
                 if (_townFlow) _townFlow.State.TrySet(TownGameState.State.TownDialogue);
@@ -303,8 +303,8 @@ namespace AzureDreamsReimagined
             if (!sign) sign = signObject.AddComponent<TownObject>();
             sign.objectId = "guild_sign";
             sign.message = UsingRetailTown
-                ? T("The Monster Tower lies beyond this gate.", "A Torre dos Monstros fica além deste portão.")
-                : T("Tower gate: east. Return safely to bank your salvage.", "Portão da torre: leste. Volte em segurança para guardar seus itens.");
+                ? "The Monster Tower lies beyond this gate."
+                : "Tower gate: east. Return safely to bank your salvage.";
             _townObjects.Add(sign);
             _townBuildings.Add(new Rect(signObject.transform.position.x - 0.36f, signObject.transform.position.z - 0.055f, 0.72f, 0.11f));
             if (!UsingRetailTown)
@@ -348,7 +348,7 @@ namespace AzureDreamsReimagined
                 if (!instance.GetComponent<ActorLocomotionView>()) instance.AddComponent<ActorLocomotionView>();
                 npc.npcId = stats.characterId;
                 if (!npc.dialogue && (npc.dialogueLines == null || npc.dialogueLines.Length == 0))
-                    npc.dialogueLines = new[] { T("Welcome.", "Boas-vindas."), T("What are you looking for.", "O que está procurando?") };
+                    npc.dialogueLines = new[] { "Welcome.", "What are you looking for." };
                 npc.loopDialogue = false;
                 npc.ConfigureConversation(_townFlow.State);
                 var route = new TownRoute();
@@ -426,8 +426,7 @@ namespace AzureDreamsReimagined
             int gateBearingAngle = ToRetailAngle12(toGate);
             if (!RetailDoorAngleAccepts(gateBearingAngle, actorAngle))
             {
-                _message = T($"Face the tower gate and press {InteractKey} to enter.",
-                    $"Vire-se para o portão da torre e pressione {InteractKey} para entrar.");
+                _message = $"Face the tower gate and press {InteractKey} to enter.";
                 return true;
             }
             if (!CanEnterWithLoadout()) return true;
@@ -482,7 +481,7 @@ namespace AzureDreamsReimagined
                 }
                 if (!speaker) return false;
                 if (speaker.npcId == "rowan")
-                    speaker.dialogueLines = new[] { T("Welcome.", "Boas-vindas."), T("What are you looking for.", "O que está procurando?") };
+                    speaker.dialogueLines = new[] { "Welcome.", "What are you looking for." };
                 MoveInTown(Vector2.zero, Time.deltaTime);
                 Vector3 facing = _player.transform.position - speaker.transform.position;
                 facing.y = 0f;
@@ -530,8 +529,8 @@ namespace AzureDreamsReimagined
                 if (_townFlow) _townFlow.State.TrySet(TownGameState.State.TownShop);
                 int price = _potionItem ? _potionItem.Price : 20;
                 _message = _gold >= price
-                    ? WithInteractHint($"Rowan: That’ll be {price} G.", $"Rowan: São {price} G.")
-                    : WithInteractHint("Rowan: You don’t have enough money.", "Rowan: Você não tem dinheiro suficiente.");
+                    ? WithInteractHint($"Rowan: That’ll be {price} G.")
+                    : WithInteractHint("Rowan: You don’t have enough money.");
             }
             return true;
         }
@@ -548,13 +547,13 @@ namespace AzureDreamsReimagined
             int price = _potionItem.Price;
             if (!_townInventory.HasSpace())
             {
-                _message = T("Your inventory is full.", "Seu inventário está cheio.");
+                _message = "Your inventory is full.";
                 if (_townFlow) _townFlow.State.TrySet(TownGameState.State.TownIdle);
                 return;
             }
             if (_gold < price)
             {
-                _message = T("Rowan: You don’t have enough money.", "Rowan: Você não tem dinheiro suficiente.");
+                _message = "Rowan: You don’t have enough money.";
                 if (_townFlow) _townFlow.State.TrySet(TownGameState.State.TownIdle);
                 return;
             }
@@ -562,7 +561,7 @@ namespace AzureDreamsReimagined
             _townInventory.AddItem(_potionItem, 1);
             TownEventBus.Publish(TownEventBus.EventId.GoldChanged, _gold);
             TownEventBus.Publish(TownEventBus.EventId.ShopPurchased, _potionItem);
-            _message = T("Rowan: Thanks very much. You’ve made the right decision.", "Rowan: Muito obrigado. Você fez a escolha certa.");
+            _message = "Rowan: Thanks very much. You’ve made the right decision.";
             PersistTownProgress();
             if (_townFlow) _townFlow.State.TrySet(TownGameState.State.TownIdle);
         }
@@ -570,7 +569,7 @@ namespace AzureDreamsReimagined
         private void CancelRowanPurchase()
         {
             _rowanOfferPending = false;
-            _message = T("Purchase cancelled.", "Compra cancelada.");
+            _message = "Purchase cancelled.";
             if (_townFlow) _townFlow.State.TrySet(TownGameState.State.TownIdle);
         }
 

@@ -51,9 +51,9 @@ namespace AzureDreamsReimagined
 
         private static string InternalResolutionLabel(InternalResolution mode) => mode switch
         {
-            InternalResolution.Original240 => T("240p (original)", "240p (original)"),
+            InternalResolution.Original240 => "240p (original)",
             InternalResolution.High480 => "480p",
-            _ => T("Native", "Nativa"),
+            _ => "Native",
         };
 
         /// <summary>Rows of the graphics form (HudForm): label + three choices, then a description.</summary>
@@ -62,7 +62,7 @@ namespace AzureDreamsReimagined
             var current = CurrentInternalResolution;
             if (HudFormRow(SettingsRowHeight, out var row))
             {
-                int pick = HudFormChoice(row, T("Internal resolution", "Resolução interna"), 200f, false,
+                int pick = HudFormChoice(row, "Internal resolution", 200f, false,
                     new[]
                     {
                         InternalResolutionLabel(InternalResolution.Original240),
@@ -73,12 +73,9 @@ namespace AzureDreamsReimagined
             }
             string text = current switch
             {
-                InternalResolution.Original240 => T("Original PS1 pixels, smoothed with 8x8 supersampling.",
-                    "Pixels originais do PS1, suavizados com supersamplagem 8x8."),
-                InternalResolution.High480 => T("Finer pixel grid fitted to the screen (all pixels the same size): no shimmer.",
-                    "Grade de pixels mais fina, ajustada à tela (todos os pixels do mesmo tamanho): sem cintilação."),
-                _ => T("Full screen resolution with 2x2 supersampling (no pixel look).",
-                    "Resolução da tela com supersamplagem 2x2 (sem visual pixelado)."),
+                InternalResolution.Original240 => "Original PS1 pixels, smoothed with 8x8 supersampling.",
+                InternalResolution.High480 => "Finer pixel grid fitted to the screen (all pixels the same size): no shimmer.",
+                _ => "Full screen resolution with 2x2 supersampling (no pixel look).",
             };
             // Height follows the wrapped text (narrow 4:3 windows / Portuguese need more lines).
             float height = Mathf.Max(SettingsRowHeight,

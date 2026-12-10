@@ -36,15 +36,15 @@ namespace AzureDreamsReimagined
             AddTheaterEntranceWall();
             var seats = new List<(string Id, string Name, Vector3 Seat)>
             {
-                ("theater_aniki", T("Spectator", "Espectador"), new Vector3(24.5f, 1f, 24.5f)),
-                ("theater_otouto", T("Spectator", "Espectador"), new Vector3(25.5f, 1f, 24.5f)),
-                ("theater_hunter", T("Hunter", "Caçador"), new Vector3(32.5f, 1f, 24.5f)),
+                ("theater_aniki", "Spectator", new Vector3(24.5f, 1f, 24.5f)),
+                ("theater_otouto", "Spectator", new Vector3(25.5f, 1f, 24.5f)),
+                ("theater_hunter", "Hunter", new Vector3(32.5f, 1f, 24.5f)),
                 // Mother and kids (added by request; not in the original theater).
-                ("theater_mother", T("Woman", "Mulher"), new Vector3(28.5f, 1f, 24.5f)),
-                ("theater_kid_1", T("Kid", "Criança"), new Vector3(29.5f, 1f, 24.5f)),
-                ("theater_kid_2", T("Kid", "Criança"), new Vector3(29.5f, 1.5f, 25.5f)),
+                ("theater_mother", "Woman", new Vector3(28.5f, 1f, 24.5f)),
+                ("theater_kid_1", "Kid", new Vector3(29.5f, 1f, 24.5f)),
+                ("theater_kid_2", "Kid", new Vector3(29.5f, 1.5f, 25.5f)),
             };
-            if (TheaterAudienceSet == 0) seats.Add(("theater_romi", T("Old man", "Velho"), new Vector3(21.5f, 1f, 24.5f)));
+            if (TheaterAudienceSet == 0) seats.Add(("theater_romi", "Old man", new Vector3(21.5f, 1f, 24.5f)));
             foreach (var (id, name, position) in seats)
             {
                 if (FindStoryActor(id)) continue;
@@ -185,7 +185,7 @@ namespace AzureDreamsReimagined
             {
                 string id = "theater_dancer_" + (i + 1);
                 var position = _theaterStage + offsets[i];
-                SpawnStoryResident("monster_shop_hunter", id, T("Dancer", "Dançarina"), default, position);
+                SpawnStoryResident("monster_shop_hunter", id, "Dancer", default, position);
                 var dancer = FindStoryActor(id);
                 if (!dancer) continue;
                 dancer.transform.position = position;

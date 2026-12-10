@@ -58,7 +58,7 @@ namespace AzureDreamsReimagined
                 bool clerk = npc.npcId == "race_clerk";
                 if (npc.TryGetComponent<CharacterStats>(out var stats))
                 {
-                    stats.displayName = host ? T("Race attendant", "Atendente da pista") : clerk ? T("Ticket Clerk", "Bilheteria") : npc.npcId == "race_bet" ? "Bet" : T("Gambler", "Apostador");
+                    stats.displayName = host ? "Race attendant" : clerk ? "Ticket Clerk" : npc.npcId == "race_bet" ? "Bet" : "Gambler";
                     stats.portraitTexture = null;
                 }
                 npc.dialogueLines = System.Array.Empty<string>();
@@ -196,7 +196,7 @@ namespace AzureDreamsReimagined
             if (!nyuel)
             {
                 _raceScreen = RaceScreen.Closed;
-                _message = T("The Nyuel racing model is unavailable.", "O modelo de corrida do Nyuel está indisponível.");
+                _message = "The Nyuel racing model is unavailable.";
                 yield break;
             }
             var race = new NyuelRaceSimulation(!_raceSpectating,
@@ -424,21 +424,20 @@ namespace AzureDreamsReimagined
             }
             if (_raceSpectating)
             {
-                Row(T("Watching the race", "Assistindo à corrida"), _bodyStyle);
-                Row(T($"Lap {lap}/{NyuelRaceSimulation.LapCount}", $"Volta {lap}/{NyuelRaceSimulation.LapCount}"), _messageStyle);
-                Row(T($"Leader: #{focus + 1} {RaceNames[focus]}", $"Líder: #{focus + 1} {RaceNames[focus]}"), _messageStyle);
+                Row("Watching the race", _bodyStyle);
+                Row($"Lap {lap}/{NyuelRaceSimulation.LapCount}", _messageStyle);
+                Row($"Leader: #{focus + 1} {RaceNames[focus]}", _messageStyle);
             }
             else
             {
                 int standing = _race.Standing(0);
-                Row(T($"Lap {lap}/{NyuelRaceSimulation.LapCount} · Place {standing}/4",
-                    $"Volta {lap}/{NyuelRaceSimulation.LapCount} · Posição {standing}/4"), _bodyStyle);
+                Row($"Lap {lap}/{NyuelRaceSimulation.LapCount} · Place {standing}/4", _bodyStyle);
                 // The retail board: best lap on record, then one time per lap.
-                Row(T($"Best lap   {RaceTime(_race.BestLapTicks)}", $"Recorde   {RaceTime(_race.BestLapTicks)}"), _messageStyle);
+                Row($"Best lap   {RaceTime(_race.BestLapTicks)}", _messageStyle);
                 for (int i = 0; i < NyuelRaceSimulation.LapCount; i++)
                 {
                     string time = horse.LapTimes[i] > 0 ? RaceTime(horse.LapTimes[i]) : "--.--";
-                    Row(T($"Lap {i + 1}   {time}", $"Volta {i + 1}   {time}"), _messageStyle);
+                    Row($"Lap {i + 1}   {time}", _messageStyle);
                 }
             }
 
@@ -447,14 +446,13 @@ namespace AzureDreamsReimagined
                 int seconds = Mathf.Max(1, Mathf.CeilToInt(_race.CountdownTicks / (float)NyuelRaceSimulation.TicksPerSecond));
                 var count = new Rect((width - 180f) * 0.5f, height * 0.18f, 180f, 44f);
                 DrawDialogueFrame(count);
-                DrawHudText(WindowDesignSystem.Content(count), T($"Ready… {seconds}", $"Preparar… {seconds}"), _bodyStyle);
+                DrawHudText(WindowDesignSystem.Content(count), $"Ready… {seconds}", _bodyStyle);
             }
             if (_raceSpectating || (_raceScreen == RaceScreen.Racing && Time.unscaledTime >= _raceHintUntil)) return;
             string left = _move?.GetBindingDisplayString(3) ?? "A";
             string right = _move?.GetBindingDisplayString(4) ?? "D";
             string jump = _wait?.GetBindingDisplayString() ?? "Space";
-            string hint = T($"[{InteractKey}] forward (tap to trot faster) · [{CancelKey}] back · [{jump}] jump · [{left}/{right}] steer",
-                $"[{InteractKey}] avançar (toque repetido: mais rápido) · [{CancelKey}] recuar · [{jump}] pular · [{left}/{right}] virar");
+            string hint = $"[{InteractKey}] forward (tap to trot faster) · [{CancelKey}] back · [{jump}] jump · [{left}/{right}] steer";
             float boxWidth = Mathf.Min(width - 24f, 520f);
             float textHeight = CachedTextHeight(_messageStyle, hint, boxWidth - padding * 2f);
             var box = new Rect((width - boxWidth) * 0.5f, height - textHeight - padding * 2f - 18f,
@@ -470,7 +468,7 @@ namespace AzureDreamsReimagined
             float boxHeight = Mathf.Min(height - 80f, 360f);
             var panel = new Rect((width - w) * 0.5f, (height - boxHeight) * 0.5f + 20f, w, boxHeight);
             BeginHudPanelMenu("race-results", panel);
-            HudMenuLabel(T("Race results", "Resultado da corrida"), _bodyStyle);
+            HudMenuLabel("Race results", _bodyStyle);
             for (int place = 0; place < _race.FinishedCount; place++)
             {
                 int rider = _race.Places[place];
@@ -481,18 +479,17 @@ namespace AzureDreamsReimagined
             {
                 var koh = _race.Horses[0];
                 if (koh.Laps >= NyuelRaceSimulation.LapCount)
-                    HudMenuLabel(T($"Your time: {RaceTime(koh.TotalTicks)}", $"Seu tempo: {RaceTime(koh.TotalTicks)}"));
+                    HudMenuLabel($"Your time: {RaceTime(koh.TotalTicks)}");
                 if (_race.NewRecord)
-                    HudMenuLabel(T($"New lap record: {RaceTime(_race.BestLapTicks)}",
-                        $"Novo recorde de volta: {RaceTime(_race.BestLapTicks)}"));
+                    HudMenuLabel($"New lap record: {RaceTime(_race.BestLapTicks)}");
             }
-            HudMenuLabel(_racePrize > 0 ? T($"Winning ticket: +{_racePrize} G", $"Bilhete vencedor: +{_racePrize} G") :
-                T("No prize.", "Sem prêmio."));
-            if (HudMenuButton(WithInteractHint("Return to the lobby", "Voltar à bilheteria")) &&
+            HudMenuLabel(_racePrize > 0 ? $"Winning ticket: +{_racePrize} G" :
+                "No prize.");
+            if (HudMenuButton(WithInteractHint("Return to the lobby")) &&
                 Time.unscaledTime >= _raceResultsReadyAt) ReturnFromRace();
             EndHudPanelMenu();
             DrawWindowPageCorner(panel);
-            DrawSpeakerWindow(panel, T("Race attendant", "Atendente da pista"));
+            DrawSpeakerWindow(panel, "Race attendant");
         }
 
         private void DrawRaceTickets(float width, float height)
@@ -511,14 +508,12 @@ namespace AzureDreamsReimagined
                     var bought = RacePairs[Mathf.Clamp(TownSaveVariables.GetInt(RaceTicketPair), 0, RacePairs.Length - 1)];
                     selection = $"{bought.A + 1}–{bought.B + 1}";
                 }
-                HudMenuLabel(T($"{BoughtRaceTickets} ticket(s) on {selection}. Payout: ×{TownSaveVariables.GetInt(RaceTicketOdds)}.",
-                    $"{BoughtRaceTickets} bilhete(s) em {selection}. Prêmio: ×{TownSaveVariables.GetInt(RaceTicketOdds)}."), wrap: true);
-                if (HudMenuButton(WithInteractHint("Back", "Voltar"), selected: true)) ConfirmRaceMenu();
+                HudMenuLabel($"{BoughtRaceTickets} ticket(s) on {selection}. Payout: ×{TownSaveVariables.GetInt(RaceTicketOdds)}.", wrap: true);
+                if (HudMenuButton(WithInteractHint("Back"), selected: true)) ConfirmRaceMenu();
             }
             else
             {
-                HudMenuLabel(T($"{HeroName}, you're jockey number one. A ticket costs 100 G. Choose the winner.",
-                    $"{HeroName}, você é o jóquei número um. Cada bilhete custa 100 G. Escolha o vencedor."), wrap: true);
+                HudMenuLabel($"{HeroName}, you're jockey number one. A ticket costs 100 G. Choose the winner.", wrap: true);
                 for (int i = 0; i < RaceNames.Length; i++)
                 {
                     if (HudMenuButton($"#{i + 1} {RaceNames[i]}    ×{_raceOdds[i]}", _raceHorse == i, 28f))
@@ -532,17 +527,16 @@ namespace AzureDreamsReimagined
                     if (HudFormButton(new Rect(count.x, count.y, 40f, count.height), "−", confirmSound: false))
                         _raceTickets = Mathf.Max(1, _raceTickets - 1);
                     DrawInventoryText(new Rect(count.x + 48f, count.y, count.width - 96f, count.height),
-                        T($"Tickets: {_raceTickets} · {_raceTickets * RaceTicketPrice} G",
-                            $"Bilhetes: {_raceTickets} · {_raceTickets * RaceTicketPrice} G"), _messageStyle);
+                        $"Tickets: {_raceTickets} · {_raceTickets * RaceTicketPrice} G", _messageStyle);
                     if (HudFormButton(new Rect(count.xMax - 40f, count.y, 40f, count.height), "+", confirmSound: false))
                         _raceTickets = Mathf.Min(RaceTicketLimit, _raceTickets + 1);
                 }
                 if (_gold >= _raceTickets * RaceTicketPrice)
                 {
-                    if (HudMenuButton(WithInteractHint("Buy tickets", "Comprar bilhetes"))) ConfirmRaceMenu();
+                    if (HudMenuButton(WithInteractHint("Buy tickets"))) ConfirmRaceMenu();
                 }
-                else HudMenuLabel(T("Not enough gold.", "Ouro insuficiente."));
-                if (HudMenuButton(WithCancelHint("Leave", "Sair"))) _raceScreen = RaceScreen.Closed;
+                else HudMenuLabel("Not enough gold.");
+                if (HudMenuButton(WithCancelHint("Leave"))) _raceScreen = RaceScreen.Closed;
             }
             EndHudPanelMenu();
             if (BoughtRaceTickets == 0)
@@ -550,10 +544,10 @@ namespace AzureDreamsReimagined
                         panel.yMax - WindowDesignSystem.Padding - WindowDesignSystem.Footer,
                         panel.width - WindowDesignSystem.Padding * 2f - WindowDesignSystem.PageSize,
                         WindowDesignSystem.Footer),
-                    T("Up/down: horse · left/right: tickets", "Cima/baixo: cavalo · esquerda/direita: bilhetes"),
+                    "Up/down: horse · left/right: tickets",
                     _messageStyle);
             DrawWindowPageCorner(panel);
-            DrawSpeakerWindow(panel, T("Ticket Clerk", "Bilheteria"));
+            DrawSpeakerWindow(panel, "Ticket Clerk");
         }
     }
 }

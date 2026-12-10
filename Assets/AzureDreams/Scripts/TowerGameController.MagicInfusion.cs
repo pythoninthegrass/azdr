@@ -51,7 +51,7 @@ namespace AzureDreamsReimagined
             int cap = Mathf.Max(1, (int)_infusionTarget.Level);
             string name = InfusionSpellName(spell.Spell);
             return spell.Level >= cap
-                ? $"{name}   LV {spell.Level}   " + T("(max)", "(máx.)")
+                ? $"{name}   LV {spell.Level}   " + "(max)"
                 : $"{name}   LV {spell.Level} → {spell.Level + 1}   {MagicInfusionCost}G";
         }
 
@@ -64,13 +64,12 @@ namespace AzureDreamsReimagined
             int cap = Mathf.Max(1, (int)_infusionTarget.Level);
             if (level >= cap)
             {
-                _shopPurchaseMessage = T($"{name} can't go above {_infusionTargetName}'s level (LV {cap}).",
-                    $"{name} não pode passar do nível de {_infusionTargetName} (NÍV {cap}).");
+                _shopPurchaseMessage = $"{name} can't go above {_infusionTargetName}'s level (LV {cap}).";
                 return;
             }
             if (_gold < MagicInfusionCost)
             {
-                _shopPurchaseMessage = T("You don't have enough gold.", "Você não tem ouro suficiente.");
+                _shopPurchaseMessage = "You don't have enough gold.";
                 return;
             }
 
@@ -90,21 +89,18 @@ namespace AzureDreamsReimagined
             _gold -= MagicInfusionCost;
             PersistTownProgress();
             PlayRetailSound(RetailSfx.Restore);
-            _shopPurchaseMessage = T($"{_infusionTargetName}'s {name} rose to LV {level + 1}. (Paid {MagicInfusionCost}G.)",
-                $"{name} de {_infusionTargetName} subiu para o NÍV {level + 1}. (Pagou {MagicInfusionCost}G.)");
+            _shopPurchaseMessage = $"{_infusionTargetName}'s {name} rose to LV {level + 1}. (Paid {MagicInfusionCost}G.)";
             _message = _shopPurchaseMessage;
             _monsterShopSelection = index;
         }
 
         private string MagicInfusionDialogue() => _monsterShopPage == MonsterShopPage.InfusionFamiliar
             ? _shopPurchaseMessage ?? (_infusionFamiliars.Count == 0
-                ? T("You don't have any familiars.", "Você não tem nenhum familiar.")
-                : T($"Magic Infusion: I'll strengthen one spell by a level for {MagicInfusionCost}G.\nA spell can't exceed the familiar's level. Which familiar?",
-                    $"Infusão Mágica: fortaleço uma magia em um nível por {MagicInfusionCost}G.\nA magia não pode passar do nível do familiar. Qual familiar?"))
+                ? "You don't have any familiars."
+                : $"Magic Infusion: I'll strengthen one spell by a level for {MagicInfusionCost}G.\nA spell can't exceed the familiar's level. Which familiar?")
             : _shopPurchaseMessage ?? (InfusionSpells.Count == 0
-                ? T($"{_infusionTargetName} doesn't know any spells.", $"{_infusionTargetName} não conhece nenhuma magia.")
-                : T($"{_infusionTargetName} (LV {(int)_infusionTarget.Level}). Which spell?",
-                    $"{_infusionTargetName} (NÍV {(int)_infusionTarget.Level}). Qual magia?"));
+                ? $"{_infusionTargetName} doesn't know any spells."
+                : $"{_infusionTargetName} (LV {(int)_infusionTarget.Level}). Which spell?");
 
         private void DrawMagicInfusionOptions()
         {

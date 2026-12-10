@@ -13,11 +13,11 @@ namespace AzureDreamsReimagined
         {
             if (TrollCanUnequip(RootFamiliar))
             {
-                if (row == 0) return T("Unequip", "Desequipar");
+                if (row == 0) return "Unequip";
                 row--;
             }
-            return row == 0 ? T("Command", "Comandar") : row == 1 ? T("Change AI", "Mudar IA") :
-                row == 2 ? T("Fuse", "Fundir") : T("Position", "Posição");
+            return row == 0 ? "Command" : row == 1 ? "Change AI" :
+                row == 2 ? "Fuse" : "Position";
         }
 
         private void UnequipActiveTroll(ActorRecord actor)
@@ -27,8 +27,7 @@ namespace AzureDreamsReimagined
             var item = OffBody(actor.Weapon);
             if (!PlaceInventoryItem(cell, item))
             {
-                _message = T("There is no room beneath the Troll to drop its equipment.",
-                    "Não há espaço no chão sob o Troll para largar o equipamento.");
+                _message = "There is no room beneath the Troll to drop its equipment.";
                 return;
             }
             actor.Weapon = null;
@@ -44,7 +43,7 @@ namespace AzureDreamsReimagined
             // Every give path asks here, so the Anorexia refusal shares this gate.
             if (RefusesByAnorexia(item, actor)) return true;
             if (item?.Kind != ItemKind.Fruit || item.Subtype != 4 || !HasLevaFruit(actor)) return false;
-            _message = T("The familiar refuses another Leva Fruit.", "O familiar recusa outra Fruta Leva.");
+            _message = "The familiar refuses another Leva Fruit.";
             return true;
         }
 

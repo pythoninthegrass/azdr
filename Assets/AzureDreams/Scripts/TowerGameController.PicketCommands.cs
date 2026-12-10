@@ -24,13 +24,12 @@ namespace AzureDreamsReimagined
             if (!SpendMonsterMp(actor, PicketCommandMpRaw)) return false;
             if (!DropTowerReward(cell, item))
             {
-                AddSpeciesMessage(T("There is no room for the thrown item.", "Não há espaço para o item."));
+                AddSpeciesMessage("There is no room for the thrown item.");
                 return true;
             }
             _picketCarriedItems.Remove(actor);
             PlayRetailSound(RetailSfx.PicketDash);
-            AddSpeciesMessage(T($"{TowerCombatName(actor)} threw up {InventoryItemName(item)}!",
-                $"{TowerCombatName(actor)} vomitou {InventoryItemName(item)}!"));
+            AddSpeciesMessage($"{TowerCombatName(actor)} threw up {InventoryItemName(item)}!");
             return true;
         }
     }

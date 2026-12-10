@@ -281,7 +281,7 @@ namespace AzureDreamsReimagined
                 string description = GeneralStoreDescription(item.Id);
                 if (!string.IsNullOrEmpty(description))
                     ShopLabel(new Rect(145, 184, 390, 93), description, _messageStyle);
-                if (ShopButton(new Rect(103, 284, 215, 26), WithInteractHint("Confirm", "Confirmar"))) BuyGeneralStoreItem();
+                if (ShopButton(new Rect(103, 284, 215, 26), WithInteractHint("Confirm"))) BuyGeneralStoreItem();
                 if (ShopBackButton(new Rect(320, 284, 215, 26))) BackFromGeneralStore();
                 return;
             }

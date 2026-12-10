@@ -18,14 +18,14 @@ namespace AzureDreamsReimagined
                     return StoryAsk(npc, ArcadeBatting
                             ? "Welcome to the entertainment center.\nDo you want to play at the batting center?"
                             : "Welcome to the amusement center.\nDo you want to play ”Hit the Mole”?",
-                        (T("Yes, let me try.", "Sim, quero tentar."), () => AskArcadeInstructions(npc)),
-                        (ArcadeBatting ? T("Go to Hit the Mole", "Ir para Acerte a Toupeira") :
-                            T("Go to the batting center", "Ir para o centro de rebatidas"), () =>
+                        ("Yes, let me try.", () => AskArcadeInstructions(npc)),
+                        (ArcadeBatting ? "Go to Hit the Mole" :
+                            "Go to the batting center", () =>
                             {
                                 if (!_changingInterior && _arcadePhase == ArcadePhase.Closed)
                                     StartCoroutine(LoadInterior(ArcadeBatting ? ArcadeMoleRoom : ArcadeBattingRoom));
                             }),
-                        (T("No, not today.", "Hoje não."), () => StoryTalk(npc,
+                        ("No, not today.", () => StoryTalk(npc,
                             "We’ll see you again next time.")));
                 case "arcade_bet": return ArcadeBetDialogue(npc);
                 case "arcade_boy":
@@ -34,8 +34,8 @@ namespace AzureDreamsReimagined
                 case "arcade_visitor":
                     if (!ArcadeBatting) return StoryTalk(npc, "Those two seem to really enjoy this place!");
                     return StoryAsk(npc, "Do you want to know the secret of Bet?",
-                        (T("Yes.", "Sim."), () => StoryTalk(npc, "He practices for hours after you leave.")),
-                        (T("No.", "Não."), () => StoryTalk(npc, "I’m not telling you.")));
+                        ("Yes.", () => StoryTalk(npc, "He practices for hours after you leave.")),
+                        ("No.", () => StoryTalk(npc, "I’m not telling you.")));
                 default: return false;
             }
         }
@@ -43,8 +43,8 @@ namespace AzureDreamsReimagined
         private void AskArcadeInstructions(NPCController npc)
         {
             StoryAsk(npc, "Would you like an explanation on the game?",
-                (T("I don’t need it.", "Não preciso."), () => ReadyArcadeGame(npc)),
-                (T("Let me hear it.", "Quero ouvir."), () =>
+                ("I don’t need it.", () => ReadyArcadeGame(npc)),
+                ("Let me hear it.", () =>
                 {
                     string attack = _attackAction?.GetBindingDisplayString() ?? "Attack";
                     string jump = _wait?.GetBindingDisplayString() ?? "Jump";

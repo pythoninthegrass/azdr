@@ -22,7 +22,7 @@ namespace AzureDreamsReimagined
 
         private void DrawTileReliefSetting()
         {
-            bool value = GraphicsToggle(T("Tower tile relief and soft edges", "Relevo e bordas suaves nos tiles da torre"), _tileRelief);
+            bool value = GraphicsToggle("Tower tile relief and soft edges", _tileRelief);
             if (value == _tileRelief) return;
             _tileRelief = value;
             PlayerPrefs.SetInt(TileReliefPreference, value ? 1 : 0);

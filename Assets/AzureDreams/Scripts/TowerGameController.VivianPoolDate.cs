@@ -31,7 +31,7 @@ namespace AzureDreamsReimagined
                     TownDialogueSequence(wotta, null, null,
                         "Wookieeee!?\nYou going out to town in that?",
                         "Use the changing room to get\nchanged.");
-                else _message = T("I need to change first.", "Preciso me trocar primeiro.");
+                else _message = "I need to change first.";
                 return true;
             }
             if (!wotta) return false;
@@ -73,7 +73,7 @@ namespace AzureDreamsReimagined
                 UpdateKohPoolSwimming(actor.transform.position);
                 PlayRetailSound(RetailSfx.Jump);
                 StartCoroutine(PlayPoolSlideSplash(_poolSlideVersion, water));
-                _message = T("(Splash.)", "(Tchibum.)");
+                _message = "(Splash.)";
                 yield return new WaitForSecondsRealtime(1.4f);
             }
             finally { _poolSceneAnimating = false; }

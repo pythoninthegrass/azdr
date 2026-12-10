@@ -409,7 +409,7 @@ namespace AzureDreamsReimagined
                     break;
                 case MonsterShopPage.CustomerIntro:
                 case MonsterShopPage.Farewell:
-                    DrawShopOptions(WithInteractHint("Continue", "Continuar"));
+                    DrawShopOptions(WithInteractHint("Continue"));
                     break;
                 case MonsterShopPage.Services:
                     DrawShopOptions("I’ve come to sell.", "I’ve come to buy.",
@@ -433,8 +433,8 @@ namespace AzureDreamsReimagined
                     if (ShopBackButton(new Rect(416, 350, 119, 26))) SetMonsterShopPage(MonsterShopPage.Services);
                     break;
                 case MonsterShopPage.ConfirmBuy:
-                    if (ShopButton(new Rect(103, 249, 215, 30), WithInteractHint("Buy", "Comprar"))) BuySelectedEgg();
-                    if (CrispButton(new Rect(320, 249, 215, 30), WithCancelHint("Cancel", "Cancelar")))
+                    if (ShopButton(new Rect(103, 249, 215, 30), WithInteractHint("Buy"))) BuySelectedEgg();
+                    if (CrispButton(new Rect(320, 249, 215, 30), WithCancelHint("Cancel")))
                     { _monsterShopPage = MonsterShopPage.Buy; _shopPurchaseMessage = null; }
                     break;
                 case MonsterShopPage.Sell:
@@ -448,8 +448,8 @@ namespace AzureDreamsReimagined
                     if (ShopBackButton(new Rect(416, 350, 119, 26))) SetMonsterShopPage(MonsterShopPage.Services);
                     break;
                 case MonsterShopPage.Confirm:
-                    if (ShopButton(new Rect(103, 249, 215, 30), WithInteractHint("I'll sell.", "Aceito."))) SellSelectedEgg();
-                    if (CrispButton(new Rect(320, 249, 215, 30), WithCancelHint("My mistake.", "Cancelar"))) DeclineEggSale();
+                    if (ShopButton(new Rect(103, 249, 215, 30), WithInteractHint("I'll sell."))) SellSelectedEgg();
+                    if (CrispButton(new Rect(320, 249, 215, 30), WithCancelHint("My mistake."))) DeclineEggSale();
                     break;
             }
         }

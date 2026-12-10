@@ -90,8 +90,8 @@ namespace AzureDreamsReimagined
             return StoryAsk(npc, firstDumplings
                     ? "Welcome. What is it? I smell something delicious. You've got octopus dumplings, don't you?" : "",
                 firstDumplings ? portrait : null,
-                (T("[This is for you.]", "[Isto é para você.]"), Give),
-                (T("[Well... Nothing.]", "[Bem... Nada.]"), null));
+                ("[This is for you.]", Give),
+                ("[Well... Nothing.]", null));
         }
 
         private void CompleteHeldGift(AzureDreams.Core.DungeonItemEntry item, TownHeroineGifts.Hero hero,

@@ -14,36 +14,32 @@ namespace AzureDreamsReimagined
             public readonly string SaveKey;
             public readonly string Route;
             public readonly string English;
-            public readonly string Portuguese;
 
-            public DebugQuestVariable(int flagId, string english, string portuguese)
+            public DebugQuestVariable(int flagId, string english)
             {
                 Kind = DebugQuestValueKind.RetailFlag;
                 FlagId = flagId;
                 SaveKey = null;
                 Route = null;
                 English = english;
-                Portuguese = portuguese;
             }
 
-            public DebugQuestVariable(string saveKey, string english, string portuguese)
+            public DebugQuestVariable(string saveKey, string english)
             {
                 Kind = DebugQuestValueKind.TownBoolean;
                 FlagId = 0;
                 SaveKey = saveKey;
                 Route = null;
                 English = english;
-                Portuguese = portuguese;
             }
 
-            public DebugQuestVariable(string route, int completionFlag, string english, string portuguese)
+            public DebugQuestVariable(string route, int completionFlag, string english)
             {
                 Kind = DebugQuestValueKind.StoryRoute;
                 FlagId = completionFlag;
                 SaveKey = null;
                 Route = route;
                 English = english;
-                Portuguese = portuguese;
             }
         }
 
@@ -53,45 +49,45 @@ namespace AzureDreamsReimagined
         // map rebuild, while these switches are safe to apply at runtime.
         private static readonly DebugQuestVariable[] DebugQuestVariables =
         {
-            new(BarryFloor10Stock, "Blacksmith: floor 10 stock", "Ferraria: estoque do andar 10"),
-            new(BarryFloor15Stock, "Blacksmith: floor 15 stock", "Ferraria: estoque do andar 15"),
-            new(BarryFloor20Stock, "Blacksmith: floor 20 stock", "Ferraria: estoque do andar 20"),
-            new(BarryFloor25Stock, "Blacksmith: floor 25 stock", "Ferraria: estoque do andar 25"),
-            new("nico", 5230, "Nico route complete", "Rota da Nico concluída"),
-            new("selfi", 5234, "Selfi route complete", "Rota da Selfi concluída"),
-            new("fur", 5232, "Fur route complete", "Rota da Fur concluída"),
-            new("vivian", 5238, "Vivian route complete", "Rota da Vivian concluída"),
-            new("cherrl", 5240, "Cherrl route complete", "Rota da Cherrl concluída"),
-            new("patty", 5242, "Patty route complete", "Rota da Patty concluída"),
-            new("mia", 5236, "Mia route complete", "Rota da Mia concluída"),
-            new(4605, "Cherrl becomes a nurse", "Cherrl se torna enfermeira"),
-            new(5211, "Selfi gave the egg", "Selfi entregou o ovo"),
-            new(5202, "Nico culture step", "Etapa cultural da Nico"),
-            new(4602, "Nico and Chero dispute", "Conflito entre Nico e Chero"),
-            new(5213, "Chero event complete", "Evento do Chero concluído"),
-            new(5205, "Nico morning event", "Evento matinal da Nico"),
-            new(147, "Nico fountain thanks", "Agradecimento da fonte da Nico"),
-            new(160, "Wreath home talk", "Conversa da Wreath em casa"),
-            new(150, "Pool restored", "Piscina restaurada"),
-            new(4806, "Tavern quest complete", "Quest da taverna concluída"),
-            new(5216, "Windmill repaired", "Moinho reparado"),
-            new(5001, "Beldo 31F scene seen", "Cena do Beldo no 31º andar vista"),
-            new(4003, "Hospital construction requested", "Construção do hospital solicitada"),
-            new(4800, "Library construction requested", "Construção da biblioteca solicitada"),
-            new(4802, "Theater construction requested", "Construção do teatro solicitada"),
-            new(4807, "Casino construction requested", "Construção do cassino solicitada"),
-            new(4808, "Gym construction requested", "Construção da academia solicitada"),
-            new(4809, "Arcade construction requested", "Construção do fliperama solicitada"),
-            new(4810, "Bowling construction requested", "Construção do boliche solicitada"),
-            new(2865, "Race track construction requested", "Construção da pista solicitada"),
-            new("quest.cherrl.healing_herb_delivered", "Cherrl received Healing Herb", "Cherrl recebeu a Erva Curativa"),
-            new("pool.request_seen", "Pool medal requested", "Medalhão da piscina solicitado"),
-            new("tower.ghosh_duel_won", "Ghosh duel won", "Duelo contra Ghosh vencido"),
-            new("tower.beldo_defeated", "Beldo defeated", "Beldo derrotado"),
-            new("town.hush_bought_herb", "Hush herb purchased", "Erva do Hush comprada"),
-            new("home.wreath_pita_available", "Wreath's Pita Fruit available", "Fruta Pita da Wreath disponível"),
-            new("home.weedy_fruit_given", "Weedy's fruit already given this run", "Fruta do Weedy já entregue nesta ida"),
-            new("temple.priest_blessing", "Jorda's blessing received", "Bênção do Jorda recebida")
+            new(BarryFloor10Stock, "Blacksmith: floor 10 stock"),
+            new(BarryFloor15Stock, "Blacksmith: floor 15 stock"),
+            new(BarryFloor20Stock, "Blacksmith: floor 20 stock"),
+            new(BarryFloor25Stock, "Blacksmith: floor 25 stock"),
+            new("nico", 5230, "Nico route complete"),
+            new("selfi", 5234, "Selfi route complete"),
+            new("fur", 5232, "Fur route complete"),
+            new("vivian", 5238, "Vivian route complete"),
+            new("cherrl", 5240, "Cherrl route complete"),
+            new("patty", 5242, "Patty route complete"),
+            new("mia", 5236, "Mia route complete"),
+            new(4605, "Cherrl becomes a nurse"),
+            new(5211, "Selfi gave the egg"),
+            new(5202, "Nico culture step"),
+            new(4602, "Nico and Chero dispute"),
+            new(5213, "Chero event complete"),
+            new(5205, "Nico morning event"),
+            new(147, "Nico fountain thanks"),
+            new(160, "Wreath home talk"),
+            new(150, "Pool restored"),
+            new(4806, "Tavern quest complete"),
+            new(5216, "Windmill repaired"),
+            new(5001, "Beldo 31F scene seen"),
+            new(4003, "Hospital construction requested"),
+            new(4800, "Library construction requested"),
+            new(4802, "Theater construction requested"),
+            new(4807, "Casino construction requested"),
+            new(4808, "Gym construction requested"),
+            new(4809, "Arcade construction requested"),
+            new(4810, "Bowling construction requested"),
+            new(2865, "Race track construction requested"),
+            new("quest.cherrl.healing_herb_delivered", "Cherrl received Healing Herb"),
+            new("pool.request_seen", "Pool medal requested"),
+            new("tower.ghosh_duel_won", "Ghosh duel won"),
+            new("tower.beldo_defeated", "Beldo defeated"),
+            new("town.hush_bought_herb", "Hush herb purchased"),
+            new("home.wreath_pita_available", "Wreath's Pita Fruit available"),
+            new("home.weedy_fruit_given", "Weedy's fruit already given this run"),
+            new("temple.priest_blessing", "Jorda's blessing received")
         };
 
         private const float DebugQuestRowHeight = 26f;
@@ -180,8 +176,8 @@ namespace AzureDreamsReimagined
 
             PersistTownProgress();
             PlayRetailSound(RetailSfx.Confirm);
-            string name = T(variable.English, variable.Portuguese);
-            _message = enabled ? T($"{name}: OFF", $"{name}: DESLIGADA") : T($"{name}: ON", $"{name}: LIGADA");
+            string name = variable.English;
+            _message = enabled ? $"{name}: OFF" : $"{name}: ON";
         }
 
         private void DrawDebugQuestPicker(float width, float height)
@@ -192,8 +188,8 @@ namespace AzureDreamsReimagined
             var panel = new Rect((width - panelWidth) * 0.5f, (height - panelHeight) * 0.5f, panelWidth, panelHeight);
             DrawHudPanel(panel);
             CrispLabel(new Rect(panel.x + 12f, panel.y + 6f, panel.width - 106f, 24f),
-                T("Quest variables [Numpad 6]", "Variáveis de quest [Num 6]"));
-            if (CrispButton(new Rect(panel.xMax - 90f, panel.y + 6f, 78f, 24f), T("Close", "Fechar")))
+                "Quest variables [Numpad 6]");
+            if (CrispButton(new Rect(panel.xMax - 90f, panel.y + 6f, 78f, 24f), "Close"))
                 _debugQuestPickerOpen = false;
 
             var viewport = new Rect(panel.x + 12f, panel.y + 34f, panel.width - 24f, listHeight);
@@ -216,13 +212,12 @@ namespace AzureDreamsReimagined
                     DebugQuestValueKind.StoryRoute => variable.Route + "/" + variable.FlagId,
                     _ => variable.SaveKey
                 };
-                if (CrispButton(row, $"{prefix}{state} {T(variable.English, variable.Portuguese)}  [{key}]")) clicked = i;
+                if (CrispButton(row, $"{prefix}{state} {variable.English}  [{key}]")) clicked = i;
             }
             HudFormSkip((DebugQuestVariables.Length - last) * DebugQuestRowHeight);
             _debugQuestScroll.y = EndHudForm(out _, DebugQuestRowHeight);
             CrispLabel(new Rect(panel.x + 12f, viewport.yMax + 4f, panel.width - 24f, 26f),
-                T("Click a quest or use the arrow keys and Enter. Changes are saved immediately.",
-                    "Clique em uma quest ou use as setas e Enter. As mudanças são salvas imediatamente."));
+                "Click a quest or use the arrow keys and Enter. Changes are saved immediately.");
             if (clicked >= 0) ToggleDebugQuestVariable(clicked);
         }
     }

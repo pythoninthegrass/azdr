@@ -41,9 +41,9 @@ namespace AzureDreamsReimagined
                     "I'll get my books ready right\naway.");
             if (flags.IsFlagSet(LibraryPlanFlag))
                 return TownDialogueSequence(npc, HalPortraitPath, () => StoryAsk(npc, "It was too big a burden for\nyou, wasn't it?", HalPortraitPath,
-                        (T("Wait just a little longer.", "Espere só mais um pouco."), () => HalTalk(npc,
+                        ("Wait just a little longer.", () => HalTalk(npc,
                             "Just concern yourself with\ngetting the Library built, and\nleave the management of the books and details to me.")),
-                        (T("Give it up.", "Desista."), () => HalTalk(npc,
+                        ("Give it up.", () => HalTalk(npc,
                             "Ha ha ha, don't worry.\nI wasn't taking it too\nseriously in the first place.", () =>
                             {
                                 flags.ClearBit(LibraryPlanFlag);
@@ -68,12 +68,12 @@ namespace AzureDreamsReimagined
                     return HalLibraryWish(npc, ishtaria: false);
                 default:
                     return TownDialogueSequence(npc, HalPortraitPath, () => StoryAsk(npc, "Well, there's no sense asking\nyou, is there?", HalPortraitPath,
-                            (T("I'll build it for you.", "Eu construo para você."), () => TownDialogueSequence(npc, HalPortraitPath,
+                            ("I'll build it for you.", () => TownDialogueSequence(npc, HalPortraitPath,
                                 () => UnlockConstructionPlan(LibraryPlanFlag),
                                 "Wh... what did you say!?\nYou can never judge anyone from\ntheir looks.",
                                 "If it's true, then I express my\nsincere gratitude.",
                                 "Just concern yourself with\ngetting the Library built, and\nleave the management of the books and details to me.")),
-                            (T("You're right.", "Tem razão."), null)),
+                            ("You're right.", null)),
                         "If only this city had a\nLibrary...");
             }
         }
@@ -95,9 +95,9 @@ namespace AzureDreamsReimagined
             string tower = towerVariant ? "The monster tower..." : "The tower of monsters...";
             string towerPt = towerVariant ? "A torre dos monstros..." : "A torre de monstros...";
             return StoryAsk(npc, "I am (or should be) the Great\nProfessor of Archeology.\nWhy have you come here?", HalPortraitPath,
-                (T("No particular reason.", "Por nada em especial."), () => HalTalk(npc,
+                ("No particular reason.", () => HalTalk(npc,
                     "Well, hurry on, would you.\nI'm busy here.")),
-                (T("Tell me about the tower.", "Fale sobre a torre."), () => HalTalk(npc, tower,
+                ("Tell me about the tower.", () => HalTalk(npc, tower,
                     () => HalTalk(npc, "There should be something in\nthat book...",
                         () => StartCoroutine(HalShelfCollapse(npc, () =>
                         {

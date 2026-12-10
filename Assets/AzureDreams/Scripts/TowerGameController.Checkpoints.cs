@@ -124,7 +124,7 @@ namespace AzureDreamsReimagined
             if (_carriedItem != null)
             {
                 _checkpointMenu = CheckpointMenu.Closed;
-                _message = T("Put down what you are holding before saving.", "Coloque no chão o que está segurando antes de salvar.");
+                _message = "Put down what you are holding before saving.";
                 return;
             }
             var parked = _parkedFamiliarActor != null;
@@ -162,7 +162,7 @@ namespace AzureDreamsReimagined
             });
             if (_saveAtElevator) AscendFromElevator();
             else _checkpointMenu = CheckpointMenu.Closed;
-            _message = T($"Saved in slot {slot + 1}.", $"Jogo salvo no espaço {slot + 1}.");
+            _message = $"Saved in slot {slot + 1}.";
             // Success chime on every completed save (new slot or overwrite). No save sound was found in the
             // decomp's memory-card code; 0x702 is the retail success jingle used for records and prizes.
             PlayRetailSound(RetailSfx.Restore);
@@ -289,7 +289,7 @@ namespace AzureDreamsReimagined
             _floor = _towerRun.Floor;
             BuildTowerFloor();
             _towerRun.CompleteFloorTransition();
-            _message = T($"You reach {TowerFloorLabel(_floor)}.", $"Você chega ao {TowerFloorLabel(_floor)}.");
+            _message = $"You reach {TowerFloorLabel(_floor)}.";
             AddKewneFloorHint();
             AddFallenKewneHint();
         }
@@ -299,7 +299,7 @@ namespace AzureDreamsReimagined
             if (_checkpointMenu == CheckpointMenu.Closed) return;
             if (_checkpointMenu == CheckpointMenu.SaveSlots)
             {
-                DrawSaveSlotList(width, height, T("Save game", "Salvar jogo"),
+                DrawSaveSlotList(width, height, "Save game",
                     _checkpointSlots, _checkpointSelection, false, SelectCheckpoint, CancelCheckpointMenu);
                 return;
             }
@@ -316,9 +316,9 @@ namespace AzureDreamsReimagined
             }
             string question = _checkpointMenu switch
             {
-                CheckpointMenu.Ascend => T("Do you want to go up?", "Quer subir?"),
-                CheckpointMenu.SaveBeforeAscend => T("Save before going up?", "Quer salvar antes de subir?"),
-                _ => T("Overwrite this saved game?", "Quer substituir este jogo salvo?"),
+                CheckpointMenu.Ascend => "Do you want to go up?",
+                CheckpointMenu.SaveBeforeAscend => "Save before going up?",
+                _ => "Overwrite this saved game?",
             };
             DrawInventoryText(row, question, _bodyStyle);
             row.y += row.height + 6f;
@@ -326,19 +326,19 @@ namespace AzureDreamsReimagined
             switch (_checkpointMenu)
             {
                 case CheckpointMenu.Ascend:
-                    if (Button(WithInteractHint("Yes", "Sim"))) _checkpointMenu = CheckpointMenu.SaveBeforeAscend;
+                    if (Button(WithInteractHint("Yes"))) _checkpointMenu = CheckpointMenu.SaveBeforeAscend;
                     break;
                 case CheckpointMenu.SaveBeforeAscend:
-                    if (Button(T("Save [F]", "Salvar [F]"))) { PlayRetailSound(RetailSfx.Restore); OpenSaveSlots(true); }
-                    else if (Button(T("Go up without saving [E]", "Subir sem salvar [E]"))) AscendFromElevator();
+                    if (Button("Save [F]")) { PlayRetailSound(RetailSfx.Restore); OpenSaveSlots(true); }
+                    else if (Button("Go up without saving [E]")) AscendFromElevator();
                     break;
                 case CheckpointMenu.Overwrite:
-                    if (Button(WithInteractHint("Overwrite", "Substituir"))) WriteCheckpoint(_checkpointSelection);
+                    if (Button(WithInteractHint("Overwrite"))) WriteCheckpoint(_checkpointSelection);
                     break;
             }
             if (_checkpointMenu is CheckpointMenu.Ascend or CheckpointMenu.SaveBeforeAscend or CheckpointMenu.Overwrite)
             {
-                string cancel = _checkpointMenu == CheckpointMenu.Ascend ? WithCancelHint("No", "Não") : WithCancelHint("Back", "Voltar");
+                string cancel = _checkpointMenu == CheckpointMenu.Ascend ? WithCancelHint("No") : WithCancelHint("Back");
                 if (Button(cancel)) CancelCheckpointMenu();
             }
         }

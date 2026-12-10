@@ -87,7 +87,7 @@ namespace AzureDreamsReimagined
                     progress = instance.AddComponent<TownDialogueProgress>();
                 progress.Prepare(npc);
             }
-            else npc.dialogueLines = new[] { T("Come back another day.", "Volte outro dia.") };
+            else npc.dialogueLines = new[] { "Come back another day." };
             _townPeople.Add(npc);
             _npcCells.Add(cell);
         }
@@ -208,7 +208,7 @@ namespace AzureDreamsReimagined
                 case NicoHouse:
                 {
                     int nicoStage = StoryStage("nico");
-                    SpawnRetailResident("nico_dad", T("NcsDad", "Pai da Nico"), "Town/Residents/NicoDad");
+                    SpawnRetailResident("nico_dad", "NcsDad", "Town/Residents/NicoDad");
                     if (nicoStage == 0)
                     {
                         var nico = _townPeople.Find(candidate => candidate && candidate.npcId == "nico");
@@ -465,14 +465,14 @@ namespace AzureDreamsReimagined
         private (string Left, string Right) SelfiVisitorChoices() => _selfiVisitorStory switch
         {
             SelfiPulunpaRescue when !_selfiPulunpaDeclined => _selfiPulunpaSecondPlea
-                ? (T("Alright!", "Tudo bem!"), T("Absolutely no way.", "De jeito nenhum mesmo."))
-                : (T("I’m coming!", "Estou indo!"), T("No way.", "De jeito nenhum.")),
-            SelfiOasis => (T("Not too bad.", "Nada mal."), T("You? An oasis!?", "Você? Um oásis!?")),
-            SelfiNailRumor or SelfiPantsRumor or SelfiNoseRumor => (T("That’s not true.", "Não é verdade."),
-                T("That’s right.", "É verdade.")),
-            SelfiMainInterest => (T("I don’t have any mystery.", "Não tenho mistério nenhum."),
-                T("That’s impossible.", "Isso é impossível.")),
-            SelfiUBoatRescue => (T("How about you? Selfi", "E você, Selfi?"), T("I’m alright.", "Estou bem.")),
+                ? ("Alright!", "Absolutely no way.")
+                : ("I’m coming!", "No way."),
+            SelfiOasis => ("Not too bad.", "You? An oasis!?"),
+            SelfiNailRumor or SelfiPantsRumor or SelfiNoseRumor => ("That’s not true.",
+                "That’s right."),
+            SelfiMainInterest => ("I don’t have any mystery.",
+                "That’s impossible."),
+            SelfiUBoatRescue => ("How about you? Selfi", "I’m alright."),
             _ => default
         };
 
@@ -541,7 +541,7 @@ namespace AzureDreamsReimagined
             if (_selfiVisitorStory == SelfiPulunpaRescue)
             {
                 if (_selfiPulunpaAccepted && SpawnSelfiEncounterMonster(MonsterSpecies.PULUNPA))
-                    _message = T("Protect Selfi! Defeat the Pulunpa.", "Proteja a Selfi! Derrote o Pulunpa.");
+                    _message = "Protect Selfi! Defeat the Pulunpa.";
                 else if (!_selfiPulunpaAccepted)
                 {
                     TownRetailScriptFlags.CreatePersistent().SetBit(SelfiLeftInTowerFlag);
@@ -608,7 +608,7 @@ namespace AzureDreamsReimagined
                 ShowVisitorLine();
                 return;
             }
-            _message = T("Selfi made it out safely.", "Selfi conseguiu escapar em segurança.");
+            _message = "Selfi made it out safely.";
         }
 
         private static void SetSelfiTowerStage(int stage)

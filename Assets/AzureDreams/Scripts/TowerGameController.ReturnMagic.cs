@@ -36,7 +36,7 @@ namespace AzureDreamsReimagined
                     CrystalElement(_blueCollarAlly?.Actor)),
             };
 
-            _message = T("The return magic is activated.", "A magia de retorno foi ativada.");
+            _message = "The return magic is activated.";
             _returnMagicShow = new ReturnMagicShow(ground, _player, familiars);
             PlayRetailSound(RetailSfx.ReturnCircle);
 
