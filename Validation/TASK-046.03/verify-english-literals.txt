@@ -1,0 +1,151 @@
+TowerGameController.Experience.cs: removed 9, added 0
+TowerGameController.GeneralStore.cs: removed 53, added 0
+TowerGameController.Interiors.cs: removed 4, added 0
+TowerGameController.Inventory.cs: removed 44, added 0
+TowerGameController.ItemCommands.cs: removed 28, added 0
+TowerGameController.MonsterShop.cs: removed 27, added 0
+TowerGameController.Pool.cs: removed 14, added 0
+TowerGameController.PoolResidents.cs: removed 17, added 0
+TowerGameController.SpeciesAbilities.cs: removed 27, added 0
+TowerGameController.SpeciesActions.cs: removed 34, added 0
+TOTAL removed 257 added 0
+ADDED literals: 0
+REMOVED literals that do not look Portuguese: 138
+  - TowerGameController.Experience.cs $" {familiarName} ganha {gained} XP." 1
+  - TowerGameController.Experience.cs $" O familiar ganha {familiarXp} XP." 1
+  - TowerGameController.Experience.cs $"{killer} derrota {defeatedName} e ganha {reward} XP." 1
+  - TowerGameController.Experience.cs "Nenhum" 2
+  - TowerGameController.GeneralStore.cs "Sair" 1
+  - TowerGameController.GeneralStore.cs "Compras" 1
+  - TowerGameController.GeneralStore.cs "Comprar" 1
+  - TowerGameController.GeneralStore.cs "Suas compras" 1
+  - TowerGameController.GeneralStore.cs "Loja Geral · Fur" 1
+  - TowerGameController.GeneralStore.cs "Anel" 1
+  - TowerGameController.GeneralStore.cs "Bolsa" 1
+  - TowerGameController.GeneralStore.cs "Rosas" 1
+  - TowerGameController.GeneralStore.cs "Creme" 1
+  - TowerGameController.GeneralStore.cs "Propulsor" 1
+  - TowerGameController.GeneralStore.cs "Moto de aura" 1
+  - TowerGameController.GeneralStore.cs "Sapatos" 1
+  - TowerGameController.GeneralStore.cs "Jaqueta" 1
+  - TowerGameController.GeneralStore.cs "Colete" 1
+  - TowerGameController.GeneralStore.cs "Telefone" 1
+  - TowerGameController.GeneralStore.cs "Geladeira" 1
+  - TowerGameController.GeneralStore.cs "Alguma coisa" 1
+  - TowerGameController.GeneralStore.cs "Escultura" 1
+  - TowerGameController.GeneralStore.cs "Papel de parede 3" 1
+  - TowerGameController.GeneralStore.cs "Papel de parede 2" 1
+  - TowerGameController.GeneralStore.cs "Papel de parede 1" 1
+  - TowerGameController.GeneralStore.cs "Pergaminhos decorativos" 1
+  - TowerGameController.GeneralStore.cs "Quadro" 1
+  - TowerGameController.GeneralStore.cs "Cervo empalhado" 1
+  - TowerGameController.GeneralStore.cs "Pele de tigre" 1
+  - TowerGameController.GeneralStore.cs "Tapete 3" 1
+  - TowerGameController.GeneralStore.cs "Tapete 2" 1
+  - TowerGameController.GeneralStore.cs "Tapete 1" 1
+  - TowerGameController.GeneralStore.cs "Planta" 1
+  - TowerGameController.GeneralStore.cs "Mesa" 1
+  - TowerGameController.GeneralStore.cs "Dossel" 1
+  - TowerGameController.GeneralStore.cs "Cama" 1
+  - TowerGameController.Interiors.cs "Dados do interior ausentes." 1
+  - TowerGameController.Interiors.cs "Visitar interiores (F2)" 1
+  - TowerGameController.Inventory.cs $"Item desconhecido ({item.Kind:X2}:{item.Subtype:X2})" 1
+  - TowerGameController.Inventory.cs "Cargas: " 1
+  - TowerGameController.Inventory.cs "ATQ" 2
+  - TowerGameController.Inventory.cs "Sem magias" 1
+  - TowerGameController.Inventory.cs "Fruta Leva" 1
+  - TowerGameController.Inventory.cs "PM " 1
+  - TowerGameController.Inventory.cs "PV " 2
+  - TowerGameController.Inventory.cs "VIDA" 2
+  - TowerGameController.Inventory.cs "DOMADOR" 1
+  - TowerGameController.Inventory.cs "Familiares" 2
+  - TowerGameController.Inventory.cs "Talentos: " 1
+  - TowerGameController.Inventory.cs $"Esq./Dir.: abas · {InventoryCharacterKeys}: personagem" 1
+  - TowerGameController.Inventory.cs "Familiares [F]" 1
+  - TowerGameController.Inventory.cs "Itens [F]" 1
+  - TowerGameController.Inventory.cs "Erva medicinal" 1
+  - TowerGameController.Inventory.cs "Ordenar" 1
+  - TowerGameController.Inventory.cs "Itens" 1
+  - TowerGameController.Inventory.cs $"{InventoryCharacterKeys}: personagem" 1
+  - TowerGameController.Inventory.cs "Cancelar" 1
+  - TowerGameController.ItemCommands.cs $"Item identificado: {name}." 1
+  - TowerGameController.ItemCommands.cs $"{name} recuperou {actor.Hp} PV." 1
+  - TowerGameController.ItemCommands.cs "Item descartado." 1
+  - TowerGameController.ItemCommands.cs $"{TowerCombatName(recipient)} equipou {InventoryItemName(item)}." 1
+  - TowerGameController.ItemCommands.cs "Usar (aquecer)" 1
+  - TowerGameController.ItemCommands.cs "Renomear" 1
+  - TowerGameController.ItemCommands.cs "Enviar ao alojamento" 1
+  - TowerGameController.ItemCommands.cs "Desselecionar" 1
+  - TowerGameController.ItemCommands.cs "Selecionar" 1
+  - TowerGameController.ItemCommands.cs "Segurar" 1
+  - TowerGameController.ItemCommands.cs "Descartar" 1
+  - TowerGameController.ItemCommands.cs "Desequipar" 1
+  - TowerGameController.ItemCommands.cs "Equipar" 1
+  - TowerGameController.ItemCommands.cs "Usar" 1
+  - TowerGameController.ItemCommands.cs "Erva medicinal" 1
+  - TowerGameController.ItemCommands.cs "en" 1
+  - TowerGameController.ItemCommands.cs "pt-BR" 1
+  - TowerGameController.MonsterShop.cs "Vim comprar." 1
+  - TowerGameController.MonsterShop.cs "Vim vender." 1
+  - TowerGameController.MonsterShop.cs "Loja de Monstros - Master" 1
+  - TowerGameController.MonsterShop.cs $"(Recebe {offer.Price.sell}G.)" 1
+  - TowerGameController.MonsterShop.cs "Acabei de ouvir falar" 1
+  - TowerGameController.MonsterShop.cs "Boas-vindas.\nComo posso ajudar hoje?" 1
+  - TowerGameController.Pool.cs "Depois" 1
+  - TowerGameController.Pool.cs "Koh voltou a usar suas roupas normais." 1
+  - TowerGameController.Pool.cs "Continuar usando" 1
+  - TowerGameController.Pool.cs "Trocar de volta" 1
+  - TowerGameController.Pool.cs "Preciso me trocar primeiro." 1
+  - TowerGameController.PoolResidents.cs "Homem" 1
+  - TowerGameController.PoolResidents.cs "Tia" 1
+  - TowerGameController.PoolResidents.cs "Mulher" 1
+  - TowerGameController.PoolResidents.cs "Garoto" 1
+  - TowerGameController.PoolResidents.cs "Menina" 1
+  - TowerGameController.PoolResidents.cs "Banhista" 2
+  - TowerGameController.SpeciesAbilities.cs $"{TowerCombatName(actor)} comeu a carne." 1
+  - TowerGameController.SpeciesAbilities.cs $"{TowerCombatName(actor)} se curou." 1
+  - TowerGameController.SpeciesAbilities.cs $"{TowerCombatName(caster)} saiu voando." 1
+  - TowerGameController.SpeciesAbilities.cs $"{name} resistiu." 1
+  - TowerGameController.SpeciesAbilities.cs $"{name} {portuguese}!" 1
+  - TowerGameController.SpeciesAbilities.cs $"{TowerCombatName(target)} sofreu lavagem cerebral!" 1
+  - TowerGameController.SpeciesAbilities.cs $"{TowerCombatName(target)} resistiu." 1
+  - TowerGameController.SpeciesAbilities.cs $"{TowerCombatName(target)} recuperou o apetite." 1
+  - TowerGameController.SpeciesAbilities.cs "perdeu o apetite" 1
+  - TowerGameController.SpeciesAbilities.cs "teve a magia selada" 1
+  - TowerGameController.SpeciesAbilities.cs "ficou confuso" 1
+  - TowerGameController.SpeciesAbilities.cs $"{name} fez {TowerCombatName(target.Actor)} girar." 1
+  - TowerGameController.SpeciesAbilities.cs "ficou paralisado" 1
+  - TowerGameController.SpeciesAbilities.cs $"O comportamento de {victim} mudou!" 1
+  - TowerGameController.SpeciesAbilities.cs $"{name} latiu alto." 1
+  - TowerGameController.SpeciesAbilities.cs "adormeceu" 1
+  - TowerGameController.SpeciesAbilities.cs $"{name} usou hipnose." 1
+  - TowerGameController.SpeciesAbilities.cs "ficou furioso!" 1
+  - TowerGameController.SpeciesActions.cs $"{name} cuspiu {itemName}." 1
+  - TowerGameController.SpeciesActions.cs $"{name} explorou o andar." 1
+  - TowerGameController.SpeciesActions.cs $"{name} emergiu." 1
+  - TowerGameController.SpeciesActions.cs $"{name} cochilou." 1
+  - TowerGameController.SpeciesActions.cs $"{TowerCombatName(target)} se multiplicou!" 1
+  - TowerGameController.SpeciesActions.cs $"{TowerCombatName(actor)} pegou o ovo!" 1
+  - TowerGameController.SpeciesActions.cs $"{name} voltou a forma verdadeira!" 1
+  - TowerGameController.SpeciesActions.cs $"{TowerCombatName(actor)} se disfarcou do item!" 1
+  - TowerGameController.SpeciesActions.cs $"{TowerCombatName(actor)} copiou {copiedName}!" 1
+  - TowerGameController.SpeciesActions.cs $"{name} levou {familiarName} pelos ares!" 1
+  - TowerGameController.SpeciesActions.cs "Vomitar" 1
+  - TowerGameController.SpeciesActions.cs "Sumir" 1
+  - TowerGameController.SpeciesActions.cs "Aparecer" 1
+  - TowerGameController.SpeciesActions.cs "Lavagem cerebral" 1
+  - TowerGameController.SpeciesActions.cs "Mordida" 1
+  - TowerGameController.SpeciesActions.cs "Golpe poderoso" 1
+  - TowerGameController.SpeciesActions.cs "Forma Original" 1
+  - TowerGameController.SpeciesActions.cs "Voar" 1
+  - TowerGameController.SpeciesActions.cs "Jogar carne" 1
+  - TowerGameController.SpeciesActions.cs "Golpe forte" 1
+  - TowerGameController.SpeciesActions.cs "Curar apetite" 1
+  - TowerGameController.SpeciesActions.cs "Selar magia" 1
+  - TowerGameController.SpeciesActions.cs "Girar alvo" 1
+  - TowerGameController.SpeciesActions.cs "Latir" 1
+  - TowerGameController.SpeciesActions.cs "Hipnose" 1
+  - TowerGameController.SpeciesActions.cs "Bloco de gelo" 1
+  - TowerGameController.SpeciesActions.cs "Criar pedra" 1
+  - TowerGameController.SpeciesActions.cs "Mergulhar" 1
+  - TowerGameController.SpeciesActions.cs "Emergir" 1
