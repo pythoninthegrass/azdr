@@ -11,6 +11,10 @@
   ],
   "mcp": {
     "servers": {
+      "azdr-mcp": {
+        "type": "local",
+        "command": ["uv", "run", "--script", "tools/azdr_mcp.py"]
+      },
       "backlog": {
         "type": "local",
         "command": ["backlog", "mcp", "start"]

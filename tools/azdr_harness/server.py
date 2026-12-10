@@ -14,7 +14,7 @@ from .session import HarnessError, Session
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE_DIR = ROOT / "Logs" / "harness" / "screenshots"
 
-mcp = MCPServer("azdr-harness")
+mcp = MCPServer("azdr-mcp")
 _session: Session | None = None
 _walkthrough: oracle.Walkthrough | None = None
 

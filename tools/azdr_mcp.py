@@ -2,7 +2,7 @@
 # requires-python = ">=3.13"
 # dependencies = ["mcp>=2.3,<3"]
 # ///
-"""Launcher for the azdr dev-harness MCP server: uv run --script tools/azdr_harness_mcp.py"""
+"""Launcher for the azdr dev-harness MCP server: uv run --script tools/azdr_mcp.py"""
 
 import sys
 from pathlib import Path
