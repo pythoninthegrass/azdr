@@ -1998,8 +1998,6 @@ namespace AzureDreamsReimagined
             return tex;
         }
 
-        private static string T(string en, string ptBr) => GameLanguage.Text(en, ptBr);
-
         private static void DrawHudPanel(Rect rect) => DrawDialogueFrame(rect);
 
         private static void DrawFlatHudPanel(Rect rect)

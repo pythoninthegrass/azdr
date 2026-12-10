@@ -25,6 +25,15 @@ namespace AzureDreamsReimagined
         private InputAction[] _settingsOwnedActions;
         private (InputAction action, int index, string en)[] _mappingRows;
 
+        private const int SettingsRowBgm = 0, SettingsRowSfx = 1, SettingsRowGameStyle = 2, SettingsRowAutorun = 3,
+            SettingsRowGraphics = 4, SettingsRowInputMapping = 5, SettingsRowReturnToTitle = 6, SettingsRowClose = 7;
+
+        // Labels of the main Settings rows, indexed by the SettingsRow* constants.
+        internal static string[] MainSettingsRowLabels { get; } =
+        {
+            "BGM", "SFX", "Game style", "Autorun", "Graphics Effects", "Input Mapping", "Return to title screen", "Close",
+        };
+
         private bool MenuDirectionPressed(int binding)
         {
             var keyboard = Keyboard.current;
@@ -234,53 +243,48 @@ namespace AzureDreamsReimagined
             else
             {
                 int previous = _settingsRow;
-                _settingsRow = Mathf.Clamp(_settingsRow + vertical, 0, 8);
+                _settingsRow = Mathf.Clamp(_settingsRow + vertical, 0, MainSettingsRowLabels.Length - 1);
                 if (_settingsRow != previous)
                 {
                     _settingsScroll.y = Mathf.Max(0f, (_settingsRow - 3) * 35f);
                     PlayRetailSound(RetailSfx.Cursor);
                 }
                 int horizontal = MenuDirectionPressed(3) ? -1 : MenuDirectionPressed(4) ? 1 : 0;
-                if (_settingsRow == 0 && horizontal != 0)
+                if (_settingsRow == SettingsRowBgm && horizontal != 0)
                 {
                     SetAudioSettings(Mathf.Clamp01(_bgmVolume + horizontal * 0.05f), _sfxVolume);
                     PlayRetailSound(RetailSfx.Cursor);
                 }
-                if (_settingsRow == 1 && horizontal != 0)
+                if (_settingsRow == SettingsRowSfx && horizontal != 0)
                 {
                     SetAudioSettings(_bgmVolume, Mathf.Clamp01(_sfxVolume + horizontal * 0.05f));
                     PlayRetailSound(RetailSfx.Cursor);
                 }
-                if (_settingsRow == 2 && (horizontal != 0 || confirm))
-                {
-                    PlayRetailSound(RetailSfx.Confirm);
-                    GameLanguage.Select(GameLanguage.Portuguese ? "en" : "pt-BR");
-                }
-                if (_settingsRow == 3 && (horizontal != 0 || confirm))
+                if (_settingsRow == SettingsRowGameStyle && (horizontal != 0 || confirm))
                 {
                     PlayRetailSound(RetailSfx.Confirm);
                     AssetMode.Toggle();
                 }
-                if (_settingsRow == 4 && (horizontal != 0 || confirm)) SetAutorun(!_autorun);
-                if (confirm && _settingsRow >= 5) PlayRetailSound(RetailSfx.Confirm);
-                if (_settingsRow == 5 && confirm) OpenGraphicsSettings();
-                if (_settingsRow == 6 && confirm) OpenInputMapping();
-                if (_settingsRow == 7 && confirm) OpenReturnTitleConfirmation();
-                if (_settingsRow == 8 && confirm) CloseSettings();
+                if (_settingsRow == SettingsRowAutorun && (horizontal != 0 || confirm)) SetAutorun(!_autorun);
+                if (confirm && _settingsRow >= SettingsRowGraphics) PlayRetailSound(RetailSfx.Confirm);
+                if (_settingsRow == SettingsRowGraphics && confirm) OpenGraphicsSettings();
+                if (_settingsRow == SettingsRowInputMapping && confirm) OpenInputMapping();
+                if (_settingsRow == SettingsRowReturnToTitle && confirm) OpenReturnTitleConfirmation();
+                if (_settingsRow == SettingsRowClose && confirm) CloseSettings();
             }
             return true;
         }
 
         private void OpenGraphicsSettings()
         {
-            _settingsRow = 5;
+            _settingsRow = SettingsRowGraphics;
             _graphicsScroll = Vector2.zero;
             _graphicsSettingsOpen = true;
         }
 
         private void OpenInputMapping()
         {
-            _settingsRow = 6;
+            _settingsRow = SettingsRowInputMapping;
             _mappingOpen = true;
             _mappingRow = 0;
             _mappingScroll = Vector2.zero;
@@ -388,41 +392,39 @@ namespace AzureDreamsReimagined
         {
             BeginHudForm(viewport, _settingsScroll.y, _settingsContentHeight);
             if (HudFormRow(SettingsRowHeight, out var row))
-                SetAudioSettings(DrawVolumeSlider(row, 0, "BGM", _bgmVolume), _sfxVolume);
+                SetAudioSettings(DrawVolumeSlider(row, SettingsRowBgm, MainSettingsRowLabels[SettingsRowBgm], _bgmVolume), _sfxVolume);
             if (HudFormRow(SettingsRowHeight, out row))
-                SetAudioSettings(_bgmVolume, DrawVolumeSlider(row, 1, "SFX", _sfxVolume));
-            if (HudFormRow(SettingsRowHeight, out row))
-            {
-                int pick = HudFormChoice(row, T("Language", "Idioma"), 180f, _settingsRow == 2,
-                    new[] { "English", "Português (Brasil)" }, GameLanguage.Portuguese ? 1 : 0);
-                if (pick >= 0) { _settingsRow = 2; GameLanguage.Select(pick == 0 ? "en" : "pt-BR"); }
-            }
+                SetAudioSettings(_bgmVolume, DrawVolumeSlider(row, SettingsRowSfx, MainSettingsRowLabels[SettingsRowSfx], _sfxVolume));
             if (HudFormRow(SettingsRowHeight, out row))
             {
-                int pick = HudFormChoice(row, "Game style", 180f, _settingsRow == 3,
+                int pick = HudFormChoice(row, MainSettingsRowLabels[SettingsRowGameStyle], 180f, _settingsRow == SettingsRowGameStyle,
                     new[] { AssetModeLabel(ArtStyle.Reimagined), AssetModeLabel(ArtStyle.Classic) },
                     AssetMode.Current == ArtStyle.Reimagined ? 0 : 1);
                 HudFormTooltip(row, SettingsArtTooltip);
-                if (pick >= 0) { _settingsRow = 3; AssetMode.Select(pick == 0 ? ArtStyle.Reimagined : ArtStyle.Classic); }
+                if (pick >= 0) { _settingsRow = SettingsRowGameStyle; AssetMode.Select(pick == 0 ? ArtStyle.Reimagined : ArtStyle.Classic); }
             }
             if (HudFormRow(SettingsRowHeight, out row))
             {
-                int pick = HudFormChoice(row, "Autorun", 180f, _settingsRow == 4,
+                int pick = HudFormChoice(row, MainSettingsRowLabels[SettingsRowAutorun], 180f, _settingsRow == SettingsRowAutorun,
                     new[] { "On", "Off" }, _autorun ? 0 : 1);
                 HudFormTooltip(row, SettingsAutorunTooltip);
-                if (pick >= 0 && (pick == 0) != _autorun) { _settingsRow = 4; SetAutorun(pick == 0); }
+                if (pick >= 0 && (pick == 0) != _autorun) { _settingsRow = SettingsRowAutorun; SetAutorun(pick == 0); }
             }
             if (HudFormRow(SettingsRowHeight, out row) &&
-                HudFormButton(row, (_settingsRow == 5 ? "› " : "") + "Graphics Effects", _settingsRow == 5))
+                HudFormButton(row, (_settingsRow == SettingsRowGraphics ? "› " : "") + MainSettingsRowLabels[SettingsRowGraphics],
+                    _settingsRow == SettingsRowGraphics))
                 OpenGraphicsSettings();
             if (HudFormRow(SettingsRowHeight, out row) &&
-                HudFormButton(row, (_settingsRow == 6 ? "› " : "") + "Input Mapping", _settingsRow == 6))
+                HudFormButton(row, (_settingsRow == SettingsRowInputMapping ? "› " : "") + MainSettingsRowLabels[SettingsRowInputMapping],
+                    _settingsRow == SettingsRowInputMapping))
                 OpenInputMapping();
             if (HudFormRow(SettingsRowHeight, out row) && HudFormButton(row,
-                (_settingsRow == 7 ? "› " : "") + "Return to title screen", _settingsRow == 7))
+                (_settingsRow == SettingsRowReturnToTitle ? "› " : "") + MainSettingsRowLabels[SettingsRowReturnToTitle],
+                _settingsRow == SettingsRowReturnToTitle))
                 OpenReturnTitleConfirmation();
             if (HudFormRow(SettingsRowHeight, out row) && HudFormButton(row,
-                (_settingsRow == 8 ? "› " : "") + WithCancelHint("Close"), _settingsRow == 8, confirmSound: false))
+                (_settingsRow == SettingsRowClose ? "› " : "") + WithCancelHint(MainSettingsRowLabels[SettingsRowClose]),
+                _settingsRow == SettingsRowClose, confirmSound: false))
             {
                 PlayRetailSound(RetailSfx.Cancel);
                 CloseSettings();
@@ -432,7 +434,7 @@ namespace AzureDreamsReimagined
 
         private void OpenReturnTitleConfirmation()
         {
-            _settingsRow = 7;
+            _settingsRow = SettingsRowReturnToTitle;
             _returnTitleChoice = 1;
             _returnTitleConfirmation = true;
         }
