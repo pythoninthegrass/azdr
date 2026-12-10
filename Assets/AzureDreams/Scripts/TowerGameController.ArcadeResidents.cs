@@ -6,7 +6,7 @@ namespace AzureDreamsReimagined
     public sealed partial class TowerGameController
     {
         // English text decoded from TOWN.BIN 0x4B2059–0x4B2712 and
-        // 0x4B4011–0x4B4907. Portuguese is a translation, controls are rebound.
+        // 0x4B4011–0x4B4907. Controls are rebound.
         private bool ArcadeResidentDialogue(NPCController npc)
         {
             if (!InArcade || !npc || !npc.npcId.StartsWith("arcade_", System.StringComparison.Ordinal)) return false;

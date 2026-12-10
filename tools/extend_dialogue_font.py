@@ -1,4 +1,4 @@
-"""Add Portuguese glyphs to the game's ASCII-only dialogue font.
+"""Add accented Latin glyphs to the game's ASCII-only dialogue font.
 
 Run after replacing azure_dreams_dialogue.ttf with a fresh source copy.
 """

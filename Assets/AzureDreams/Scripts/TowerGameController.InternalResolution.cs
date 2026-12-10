@@ -77,7 +77,7 @@ namespace AzureDreamsReimagined
                 InternalResolution.High480 => "Finer pixel grid fitted to the screen (all pixels the same size): no shimmer.",
                 _ => "Full screen resolution with 2x2 supersampling (no pixel look).",
             };
-            // Height follows the wrapped text (narrow 4:3 windows / Portuguese need more lines).
+            // Height follows the wrapped text (narrow 4:3 windows need more lines).
             float height = Mathf.Max(SettingsRowHeight,
                 CachedTextHeight(HudFormWrapStyle, text, HudFormWidth - GraphicsIndent) + 6f);
             if (HudFormRow(height, out var description, GraphicsIndent))
