@@ -99,12 +99,12 @@ namespace AzureDreams.Reimagined.EditorTests
             var classic = AssetMode.Load<Texture2D>("Tower/Familiar_genus_fire");
             AssetMode.Select(ArtStyle.Reimagined, save: false);
             var reimagined = AssetMode.Load<Texture2D>("Tower/Familiar_genus_fire");
-            var fallback = AssetMode.Load<Texture2D>("Tower/Familiar_hp");
+            var fallback = AssetMode.Load<Texture2D>("Tower/Dumplings");
 
             Assert.That(classic, Is.Not.Null);
             Assert.That(reimagined, Is.Not.Null);
             Assert.That(reimagined, Is.Not.SameAs(classic));
-            Assert.That(fallback, Is.SameAs(Resources.Load<Texture2D>("Tower/Familiar_hp")));
+            Assert.That(fallback, Is.SameAs(Resources.Load<Texture2D>("Tower/Dumplings")));
         }
 
         [Test]

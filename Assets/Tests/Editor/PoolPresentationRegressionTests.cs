@@ -8,6 +8,18 @@ namespace AzureDreamsReimagined.Tests
     public class PoolPresentationRegressionTests
     {
         private static BindingFlags InstanceFlags => BindingFlags.Instance | BindingFlags.NonPublic;
+        private ArtStyle _previousStyle;
+
+        // The swim and swimsuit frame arrays asserted here are the Classic atlas.
+        [SetUp]
+        public void SetUp()
+        {
+            _previousStyle = AssetMode.Current;
+            AssetMode.Select(ArtStyle.Classic, save: false);
+        }
+
+        [TearDown]
+        public void TearDown() => AssetMode.Select(_previousStyle, save: false);
 
         [Test]
         public void PoolEntryWarningIsIssuedOnceUntilKohStepsAwayFromWater()

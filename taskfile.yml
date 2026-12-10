@@ -61,7 +61,7 @@ tasks:
         exit $rc
 
   test:
-    desc: "Run the EditMode suite with the Web-Dev profile active (harness tests included) in a self-spawned Editor; green is exactly the 5 documented baseline failures, and a run with zero tests or without the harness fixtures fails"
+    desc: "Run the EditMode suite with the Web-Dev profile active (harness tests included) in a self-spawned Editor; green is exactly the 3 documented baseline failures, and a run with zero tests or without the harness fixtures fails"
     summary: |
       Usage: task test
              task test TAG=verify-20261206
@@ -78,7 +78,7 @@ tasks:
       and refuses to run while one is open (task editor:close first). The
       results XML lands in Logs/editmode-<TAG>.xml (Logs/ is gitignored).
       The CLI exits 2 whenever any test fails, and the baseline on main is
-      exactly 5 failures (docs/development.md, 544 or more tests with the
+      exactly 3 failures (docs/development.md, 544 or more tests with the
       harness fixtures); a run is green when its failures are exactly that
       set, so read the results XML, not just the exit code. Finally
       tools/check_test_results.py fails the task when the run executed zero

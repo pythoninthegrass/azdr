@@ -12,6 +12,19 @@ public sealed class PoolChangingRoomTests
     static object SpriteCall(KohSpriteView view,string name,params object[] args)=>typeof(KohSpriteView).GetMethod(name,F).Invoke(view,args);
     static void Check(bool condition,string message){if(!condition)throw new InvalidOperationException(message);}
 
+    ArtStyle _previousStyle;
+
+    // The original swimsuit frames are the Classic atlas; Redesigned loads its own locomotion atlas.
+    [SetUp]
+    public void SetUp()
+    {
+        _previousStyle=AssetMode.Current;
+        AssetMode.Select(ArtStyle.Classic,save:false);
+    }
+
+    [TearDown]
+    public void TearDown()=>AssetMode.Select(_previousStyle,save:false);
+
     [Test]
     public void ChangingAndCancellingReleaseInputAndUseOriginalDirectionalFrames()
     {
