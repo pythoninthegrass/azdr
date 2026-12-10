@@ -4,6 +4,7 @@ title: Verify the English-only game in WebGL and sweep for leftovers
 status: To Do
 assignee: []
 created_date: '2026-12-09T18:41:19Z'
+updated_date: '2026-12-10T17:10:26Z'
 labels:
   - i18n
   - webgl
@@ -36,3 +37,9 @@ Final proof for TASK-046. Build a dev WebGL export, seed ad_language=pt-BR in th
 - [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-10 owner decision (from TASK-046.02 review): translate the Portuguese code comments to English in this sweep (for example StoryActors.cs lines 8-9); `rg` for Portuguese letters in comments too, not only string literals.
+<!-- SECTION:NOTES:END -->
