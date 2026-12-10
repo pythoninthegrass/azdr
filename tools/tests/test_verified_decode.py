@@ -9,8 +9,11 @@ from verified_decode.extract_verified_sprites import color, detile_4bpp, parse_m
 from regenerate_verified_decode import write_reports
 from verified_decode.verify_container_reports import decode_lz
 
+DECOMP_LZ = Path(__file__).resolve().parents[3] / "azure-dreams-decomp/tools/decoded/lz.py"
+
 
 class VerifiedDecodeTests(unittest.TestCase):
+    @unittest.skipUnless(DECOMP_LZ.is_file(), f"needs the sibling decomp checkout: {DECOMP_LZ}")
     def test_lz_returns_payload_and_consumed_size(self):
         # Literal A, short reference of length two at distance one, then terminator.
         stream = b"\x26A\x01\x00\x00padding"
