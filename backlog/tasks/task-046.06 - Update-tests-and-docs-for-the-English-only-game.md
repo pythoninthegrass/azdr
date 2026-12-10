@@ -4,7 +4,7 @@ title: Update tests and docs for the English-only game
 status: Done
 assignee: []
 created_date: '2026-12-09T18:41:15Z'
-updated_date: '2026-12-10T22:06:18Z'
+updated_date: '2026-12-10T23:02:46Z'
 labels:
   - i18n
   - cleanup
@@ -63,6 +63,8 @@ Owner-approved leftovers (decision: fix development.md:136 only, leave the dated
 DoD #3 left unchecked: only tests, docs, a tool docstring and two comments changed, nothing renders, so no WebGL build was made.
 
 Evidence: Validation/TASK-046.06/ (inventory-before.txt, inventory-after.txt, editmode-t04606.xml, task-test.log, recompile.log, markdownlint-*.txt, live-run.md).
+
+Follow-up at the owner's request: tools/extend_dialogue_font.py was deleted (it only added accented Latin glyphs for Portuguese). A repo-wide rg found no references other than backlog and Validation records; the earlier note about its docstring describes an intermediate state. The font asset itself (Assets/AzureDreams/Fonts/Community/ADStateDisplay/azure_dreams_dialogue.ttf) was not touched.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
