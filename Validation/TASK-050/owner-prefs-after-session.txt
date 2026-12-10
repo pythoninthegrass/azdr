@@ -1,0 +1,6 @@
+mtime 2026-12-10 01:13:13 size 131
+6f4e1d4584789d38184b314ba1bc98b555c505e7bbaecfd95e0c34824930a559  /Users/lance/Library/Preferences/unity.Bravini Games.Azure Dreams.plist
+{
+  "UnityGraphicsQuality": 5,
+  "unity.cloud_userid": "4b6ff9063226a4de4abdddde8bd5f608"
+}
