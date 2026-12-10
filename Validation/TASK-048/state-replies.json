@@ -1,0 +1,9 @@
+{
+  "build": "Build/WebGL-dev-048 (task build:dev TAG=048), headless via azdr-harness MCP",
+  "sequence": [
+    {"step": "new_game, then state", "game.area": "Town", "game.position": [64, 0.55, 43], "game.interior": null},
+    {"step": "enter_interior {\"id\": \"monster_shop\"}", "reply": {"requested": true, "interior": "Interior_14_monster_shop", "pollState": "the room has loaded once state reports game.interior equal to the returned interior; it keeps the previous value (null from the town) until then"}},
+    {"step": "state", "game.area": "Town", "game.position": [16, 0.55, 15], "game.interior": "Interior_14_monster_shop"},
+    {"step": "key Down, 60 frames (walks onto the exit marker at cell 16,17), then state", "game.area": "Town", "game.position": [64, 0.55, 46.93598], "game.interior": null}
+  ]
+}
