@@ -1370,7 +1370,7 @@ namespace AzureDreamsReimagined
                     ? weaponElement : UnitElement(attacker)), damage, shock));
         }
 
-        private void RecordTowerHazard(CoreActor target, int damage, string sourceEn, string sourcePt)
+        private void RecordTowerHazard(CoreActor target, int damage, string sourceEn)
         {
             if (damage <= 0) return;
             string name = TowerCombatName(target);

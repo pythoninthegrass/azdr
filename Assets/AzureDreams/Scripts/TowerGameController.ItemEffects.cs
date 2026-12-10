@@ -1311,7 +1311,7 @@ namespace AzureDreamsReimagined
                 AdjustItemHealth(actor, -damage);
                 actor.Hp = StatByte(remaining);
                 if (actor == _playerActor) _towerRun?.SetHealth(_health);
-                RecordTowerHazard(actor, damage, "poison", "envenenamento");
+                RecordTowerHazard(actor, damage, "poison");
             }
             _pendingPoison.Clear();
         }

@@ -365,7 +365,7 @@ namespace AzureDreamsReimagined
                 case TowerTrapEffect.Bomb: ExplodeTrap(cell); break;
                 case TowerTrapEffect.Slam:
                     StartCoroutine(PresentSlamTrap(cell,
-                        DamageFromTrap(actor, 10, "a Slam trap", "uma armadilha de impacto")));
+                        DamageFromTrap(actor, 10, "a Slam trap")));
                     break;
             }
             if (actor == _playerActor && effect != TowerTrapEffect.Rust)
@@ -430,7 +430,7 @@ namespace AzureDreamsReimagined
             RemoveGenerated(rock);
         }
 
-        private bool DamageFromTrap(ActorRecord actor, int power, string source, string sourcePt)
+        private bool DamageFromTrap(ActorRecord actor, int power, string source)
         {
             if (actor.Hp == 0 || (actor == _playerActor && _testInvulnerable)) return false;
             int damage = Mathf.Min(actor.Hp, SpellOrImpactDamage(actor, power, actor.Level));
@@ -439,7 +439,7 @@ namespace AzureDreamsReimagined
             AdjustItemHealth(actor, -damage);
             actor.Hp = StatByte(remaining);
             if (actor == _playerActor) _towerRun?.SetHealth(_health);
-            RecordTowerHazard(actor, damage, source, sourcePt);
+            RecordTowerHazard(actor, damage, source);
             return true;
         }
 
@@ -459,14 +459,14 @@ namespace AzureDreamsReimagined
                     if (_salvageMarker) RemoveGenerated(_salvageMarker);
                     _salvageMarker = null;
                 }
-                if (cell == _playerCell) hit |= DamageFromTrap(_playerActor, 10, "a Bomb trap", "uma armadilha de bomba");
+                if (cell == _playerCell) hit |= DamageFromTrap(_playerActor, 10, "a Bomb trap");
                 if (_familiar && cell == _familiarCell)
-                    hit |= DamageFromTrap(_familiarActor, 10, "a Bomb trap", "uma armadilha de bomba");
+                    hit |= DamageFromTrap(_familiarActor, 10, "a Bomb trap");
                 int enemy = CreatureAt(cell);
-                if (enemy >= 0) hit |= DamageFromTrap(_creatures[enemy].Actor, 10, "a Bomb trap", "uma armadilha de bomba");
+                if (enemy >= 0) hit |= DamageFromTrap(_creatures[enemy].Actor, 10, "a Bomb trap");
                 foreach (var ally in _thrownEggs)
                     if (ally.View && ally.Cell == cell)
-                        hit |= DamageFromTrap(ally.Actor, 10, "a Bomb trap", "uma armadilha de bomba");
+                        hit |= DamageFromTrap(ally.Actor, 10, "a Bomb trap");
             }
             if (hit) PlayTrapSound("601"); // the retail damage routine's hit, together with the blast
         }
