@@ -154,6 +154,7 @@ Upstream commit d180f0f9 added `TowerGameController.VideoInput.cs`: a double tap
 | Title opening clip | Enter, Interact (E) or Cancel (Q) skips the clip; a second Enter or Interact skips the ascent | none: Interact and Cancel are keyboard-only bindings | not applicable |
 | Prologue films | hold Cancel (Q) 2 s skips the whole prologue (`SkipPrologue`, which releases the film); other keys are ignored | none | not applicable |
 | Credits | hold Cancel (Q) 2 s or click **Skip credits**; a Cancel held on entry must be released first | none | the button takes a mouse click or a tap |
+| Floor 40 Beldo scenes (Introduction, Rescue, Victory) | hold Cancel (Q) 2 s fast-forwards to the next choice or the end; the choice is never skipped; a Cancel held on entry must be released first | none | not applicable |
 
 Dispositions: touch double-tap and the mobile-overlay hit test are not applicable because AZDR has no touch layer (TASK-040.01, TASK-041). Mouse double-click skip and per-film skip are not ported: they would add a second skip model next to the hold-Cancel one. Controller input does not exist in AZDR, so there is nothing to reconcile.
 
@@ -165,7 +166,9 @@ Kewne's approach (`TowerGameController.BeldoKewneApproach.cs`) follows the retai
 
 Once absorbed, Kewne cannot be summoned, stored or sent home until the fight ends; a summoned Kewne goes into the bag. The planted sword uses `Resources/Reimagined/Tower/Retail/Beldo/SwordPlanted.png` in Redesigned mode (retail pose 647 in Classic), at the retail world height and buried pivot. Koh's lines after the duel and in the homecoming show the Redesigned `Koh_variant0` portrait; Classic has none. The floor egg binds the same ground icon as every floor egg.
 
-Origin: ported from upstream d180f0f9 (GitHub issue #9, TASK-040.02). The hold-Cancel fast-forward in that commit is not ported.
+Origin: ported from upstream d180f0f9 (GitHub issue #9, TASK-040.02), including its hold-Cancel fast-forward (TASK-040.06).
+
+Hold-Cancel fast-forward: holding Cancel (Q by default) for 2 s (`KewneSkipHoldSeconds`) during the Introduction, Rescue or Victory scene sets `_beldoSkipping`. The floor 31 apparition and the Kewne reunion are not skippable. While it is set, `BeldoWait` returns at once, pages advance without a press or the voice finishing, picture changes are instant, voices and sound effects are muted, and the time-based loops (player approach, sword strike, Kewne flight and absorption) end on the next frame. Every script step still runs, so the seal, the absorbed-Kewne lock, music, flags, the rewards and the Forgive and Never outcomes go through the same code as watching. The choice always waits: reaching it clears the skip, and a Cancel held when the choice opens does nothing; the ending after the choice needs a new hold. A Cancel already held when a scene opens must be released first (`BeldoSkipHold`, `Assets/AzureDreams/Scripts/BeldoSkipHold.cs`). The shared skip prompt shows during skippable scenes and fills as the hold progresses.
 
 ### Beldo portraits
 
