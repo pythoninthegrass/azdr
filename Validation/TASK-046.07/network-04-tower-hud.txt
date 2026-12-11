@@ -1,0 +1,366 @@
+network:
+## Network requests
+Showing 1-8 of 144 (Page 1 of 18).
+Next page: 1
+reqid=1 GET http://127.0.0.1:61941/index.html?pref=ad_language%3Dpt-BR [200]
+reqid=2 GET http://127.0.0.1:61941/TemplateData/style.css [200]
+reqid=3 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.loader.js [200]
+reqid=4 GET http://127.0.0.1:61941/manifest.webmanifest [200]
+reqid=5 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.framework.js.br [200]
+reqid=6 GET http://127.0.0.1:61941/TemplateData/unity-logo-dark.png [200]
+reqid=7 GET http://127.0.0.1:61941/TemplateData/progress-bar-empty-dark.png [200]
+reqid=8 GET http://127.0.0.1:61941/TemplateData/progress-bar-full-dark.png [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 9-16 of 144 (Page 2 of 18).
+Next page: 2
+Previous page: 0
+reqid=9 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.wasm.br [200]
+reqid=10 GET http://127.0.0.1:61941/TemplateData/favicon.ico [200]
+reqid=11 GET http://127.0.0.1:61941/TemplateData/icons/unity-logo-dark.png [200]
+reqid=12 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.data.br [200]
+reqid=13 GET http://127.0.0.1:61941/StreamingAssets/Title/KONAMI.mp4 [206]
+reqid=14 GET http://127.0.0.1:61941/StreamingAssets/Title/KONAMI.mp4 [206]
+reqid=15 GET http://127.0.0.1:61941/TemplateData/favicon.ico [200]
+reqid=16 GET http://127.0.0.1:61941/StreamingAssets/Title/title_screen.jpg [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 17-24 of 144 (Page 3 of 18).
+Next page: 3
+Previous page: 1
+reqid=17 GET http://127.0.0.1:61941/StreamingAssets/HdArt/aliases.txt [200]
+reqid=18 GET http://127.0.0.1:61941/StreamingAssets/Media/Reimagined/Music/Town.ogg [206]
+reqid=19 GET http://127.0.0.1:61941/StreamingAssets/Media/Reimagined/Music/Town.ogg [206]
+reqid=20 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/Residents/CasinoLoser.dxt5z [200]
+reqid=21 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/Residents/Retail/selfy_equipped.dxt5z [200]
+reqid=22 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/Residents/Retail/aniki.dxt5z [200]
+reqid=23 GET http://127.0.0.1:61941/StreamingAssets/HdArt/brotli-worker.js [200]
+reqid=24 GET blob:http://127.0.0.1:61941/e0f0c09c-c556-4383-8bae-010d4b645e05 [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 25-32 of 144 (Page 4 of 18).
+Next page: 4
+Previous page: 2
+reqid=25 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Monsters/HD/Nyuel.dxt5z [200]
+reqid=26 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/46b466c71c9515239a7e17b0772ffc0693add2d59d13d27588fb1d090dcb24b1.dxt5z [200]
+reqid=27 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/f4ac9c973e296f280f29a1aeaefe7c815f6a6da9bf9f68ccb8311cf9fabb83d0.dxt5z [200]
+reqid=28 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/2f0a3a7150feafcc2e513d31c13b2f4ac07283fa816a9c75bb18bb72a9d634f4.dxt5z [200]
+reqid=29 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/8bf77b8599e30995382769329e3ce1abc26110fac554e4545ccfc1613edb2ed1.dxt5z [200]
+reqid=30 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/d67980b9f1ff4c4f582643a96d2425f05aa367b493481a0c62e6dd4ddbd5bdcd.dxt5z [200]
+reqid=31 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/900f1109793c3f79e509441f868a7a9ed3fe2c08ac0d6cc3ce9b79f5867c3464.dxt5z [200]
+reqid=32 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/282cee95b77f42f923b5317a63a8402dc9519e7d6a830c947db9af936e7234e0.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 33-40 of 144 (Page 5 of 18).
+Next page: 5
+Previous page: 3
+reqid=33 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/e36d3e8ed564879c7e3b95a18ca499263bfb3a2881e82386d665bdf54dcb6167.dxt5z [200]
+reqid=34 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/68be4a1164b12bdacc7cb888144278453df702f8a473af875f64dd4d91d937c5.dxt5z [200]
+reqid=35 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/70dc47de79a991405c7b78417be2f42d65c84df6b23ad4c11aca1984f16410d0.dxt5z [200]
+reqid=36 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/083605b949bd2628d0846f0381657d8cbe3a3aaaab8cb839fc32a39b6dfc2df6.dxt5z [200]
+reqid=37 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/93d14687b383c5ce08315890921fd24cfc079f561c1652b0df441fd597f5c030.dxt5z [200]
+reqid=38 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/58b83ed58d66b3eb14899b508be653f1d53e7b79b37e994aceaa4cc492fa4fed.dxt5z [200]
+reqid=39 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/dbb8ede312e503986f08d3238d0ce540632b4d24cc18252fb61d6af88b68283e.dxt5z [200]
+reqid=40 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/caf98593f34eadf998f66d8515f7f35fabcdf3b94228d3ba9b68fa298a970bd9.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 41-48 of 144 (Page 6 of 18).
+Next page: 6
+Previous page: 4
+reqid=41 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/22b083ae4410da70a8f4bef0f426c1eace15b404521f46dc8f4e5209d69aef38.dxt5z [200]
+reqid=42 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/ecb98ebf0d9460b3a45460a55023c5484106f7b94dbba7dc8252159176f2ee01.dxt5z [200]
+reqid=43 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/f1e30eb347e2f064cbadef74b3448113e11f5fda37b349c532397ef2e02ff71b.dxt5z [200]
+reqid=44 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/8a635397dfa16a914575967c531f970a61c9479c89850f9421a14b2689ade326.dxt5z [200]
+reqid=45 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/a80ebad9e762962d6502031223f64b2ab67b3b53d014efea2ea29dea6dbbe952.dxt5z [200]
+reqid=46 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/9472581a645f3e008a9414107d10a550c640d46f73a3b83e2e843c0b2fbfae46.dxt5z [200]
+reqid=47 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/90ea3b586dcd6bad31cf8b5dbd4755fc596c64f6cc91eeb7e1754b95093b4229.dxt5z [200]
+reqid=48 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/9fa964c1a83fcccbb2cde86689ed4c292462632a4599de13089e84208f23593b.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 49-56 of 144 (Page 7 of 18).
+Next page: 7
+Previous page: 5
+reqid=49 GET http://127.0.0.1:61941/StreamingAssets/Media/Tower/Entrance/KewneDialogueSkip.png [200]
+reqid=50 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/0d8348f21e24bde33c6d116f66543ff372afccfdca8dab1cfe8e4ffffbc9f989.dxt5z [200]
+reqid=51 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/eac3e0ffa9083961ebda2ef2cb6bebbbb64955a3d0d051e8f0d0206bdfd8e8ec.dxt5z [200]
+reqid=52 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/34c3a7d432f10c360c2a1806f290b9f89c4239a38a5dd63d78e595b942ea1ecb.dxt5z [200]
+reqid=53 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/f5220e357ee350d35285ca89febcdb2c21b4e3b2faed147aabe687c467f2c577.dxt5z [200]
+reqid=54 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/b0490b8e98902fb291990e1b78b8d2357ffc07fd3e1c12747d0a995f7aa85c03.dxt5z [200]
+reqid=55 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/019d66becc789c76b753d6227103ad01571e4af371c0bbff77fb7016b91b8731.dxt5z [200]
+reqid=56 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Monsters/HD/Nyuel_VariantMask.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 57-64 of 144 (Page 8 of 18).
+Next page: 8
+Previous page: 6
+reqid=57 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/6720da23e1926f65d8aa868ae4ac7488e16a9eb71f3379814a3831a1a55c6897.dxt5z [200]
+reqid=58 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/6e01b61731183868cdfc3be339546186f88efea5a1b55868ddd154a1e1b8ec9d.dxt5z [200]
+reqid=59 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/0a7cf6cec2704aca8bc9e5e7acb52da0f74c3194b08177f424a5b7fd8b124064.dxt5z [200]
+reqid=60 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/f1ae74a0fa087b97d06060cdb8c0572a42a475ae207930751ab45fd0f026678f.dxt5z [200]
+reqid=61 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/66cf6b28344ce9f04137963651210c698b1c1790189abdc0a451deec999d2268.dxt5z [200]
+reqid=62 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/ffcde472c3afbf35794a2b4eda4b039c88ca8b52b025593466eab3df19202039.dxt5z [200]
+reqid=63 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/9ca57f849e314ac8976228ec6196e69ddbb4e7687ff52d3ef4c63ffe8692485c.dxt5z [200]
+reqid=64 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/865df2eed13e7864a4c463ec82a42d5cbe3ef7830530f063b3a9cbd3a16d89fa.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 65-72 of 144 (Page 9 of 18).
+Next page: 9
+Previous page: 7
+reqid=65 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/7e43be5d514a305c02eb62d2e96b184ac6b9fb3e859fad8e94bac733347fabc5.dxt5z [200]
+reqid=66 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/b14e44d310bb07fe61f97902fe7b84ba194cc4d416deaa325882cd2bd12adcb0.dxt5z [200]
+reqid=67 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/de78806eccbc521719e820fd4cdaf9f8f3eaa5af4715996d73c072b5b10d13ec.dxt5z [200]
+reqid=68 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/382faae208c9c5720fc7092fe63f7b43102f56ed889c2d4211cce72fed466a08.dxt5z [200]
+reqid=69 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/598495598c768165688869fcedcabdb49ad94ae69bf5bc3b57b1c2df87089008.dxt5z [200]
+reqid=70 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/bbae095bca807a0d180969a1978a51e771662c05442cc6a5eaaaf9834e0e5d42.dxt5z [200]
+reqid=71 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/93f50f5ce76890cea7575fdf864cc692b70142a458c99d3d8b9cad045ff17186.dxt5z [200]
+reqid=72 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/97832cbc2f833d065bd8c7c23183832b523d120daa8c1102c3b4905e01dbf722.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 73-80 of 144 (Page 10 of 18).
+Next page: 10
+Previous page: 8
+reqid=73 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/e185b96cd45e2c2fc97cc048465e832bce5e4f547eee477f2b0394bcfff33b40.dxt5z [200]
+reqid=74 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/b5ff559778786d59faa1672554d9a1fe4506b9031d2192ace30813812df61284.dxt5z [200]
+reqid=75 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/f78f3e04fb370a9d8b9a8ba4591fbe85fb7e13ef480f0fae6a3b50bbc0750d4f.dxt5z [200]
+reqid=76 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/6db8a82cb375a274a84d63bcaa5428ec7f5fbd4843efef34c0548c18109b15dc.dxt5z [200]
+reqid=77 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/06cc1d22c63ee69461fd117929fe81f09b0952008bb727f94907282e4c4ec297.dxt5z [200]
+reqid=78 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/c625093b75dd9a59fb46797f8b782cbf7f0d7846b3266c5bd97e8ca2072fedd7.dxt5z [200]
+reqid=79 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/899f70fd426a90ad100b7dbeeb0547f2d535fde6decba0225b8472f7cef2ea4e.dxt5z [200]
+reqid=80 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/3962e4e8e0116dc3d7c469dfe027ab185469378305e7a0b3e8eb8f10e56b1cde.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 81-88 of 144 (Page 11 of 18).
+Next page: 11
+Previous page: 9
+reqid=81 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/0dfcfd08743e05dba1b24633b6e73c0c074d51a70ada13fc704c9cf419b9b482.dxt5z [200]
+reqid=82 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/411e676b0b59b09f1d5a8b62cc99884ea6f2195708b828e1b5be684859948d68.dxt5z [200]
+reqid=83 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/ab15dec0bcc9e80475c256159729dff808a737f94011123c5f6fe13a9a7fb052.dxt5z [200]
+reqid=84 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/82ac87b2e138b65bebda66871c28676918c1e3f15e53565dd3fde2a0a068b428.dxt5z [200]
+reqid=85 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/b1ce0e5acb812dd6c863c6775d5a15fd9d9a664b8b6e20e4b28e845d0c2842d5.dxt5z [200]
+reqid=86 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/67f07224c3f1b2406e70a58e36db55981202736d31dde9da8e6cebfa95335f29.dxt5z [200]
+reqid=87 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/3c144d23a0a3400c52a7db8de745af8302602cbf00dbc49292fe77df49dd2bdf.dxt5z [200]
+reqid=88 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/c68e255f29b0fe50fc36dbb150700754849414e2afdbecb0599e720dab88fe97.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 89-96 of 144 (Page 12 of 18).
+Next page: 12
+Previous page: 10
+reqid=89 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/b6437ec195af1104f8a04ce6525806f6f5c8ea0091728e7d01c0955e1e1f2a2f.dxt5z [200]
+reqid=90 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/fa6c238c9dbba7acffabe52603de3916b9888424a8841c464c062cc4c1c35b2f.dxt5z [200]
+reqid=91 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/54a5b2fda7dc6ba786fc4e63a9f9e67b141562effbbe522b5df05fd94c3fbcd6.dxt5z [200]
+reqid=92 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/d412fe1d1a0bc29895c89780288288ec0ac4f4a3fa6479a3737ad62c0608db17.dxt5z [200]
+reqid=93 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/56adf65650bd93a9937f3c40fd0677e4ff2da7768a01f950667ddb2d1afd4719.dxt5z [200]
+reqid=94 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/6dcb4b8ff6580c29a2d6e157b58090ce7c985b2e8265d588fd4d0e741b2a7ecc.dxt5z [200]
+reqid=95 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/d14beb7712d0c899a9b219cb381e21660b1f089c54a69560e2f6f24b0c2ef430.dxt5z [200]
+reqid=96 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/10d67deaf067910edc9f76d61c6836a62f9d1979e3d490a75167e86ebb4d050d.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 97-104 of 144 (Page 13 of 18).
+Next page: 13
+Previous page: 11
+reqid=97 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/3556457c15a07118ffaa3df5dc86cf567b478cef386a92f2970c713ccad58e0b.dxt5z [200]
+reqid=98 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/266c1ec9655a9ef3337045da123a059b7a9109e096bcc1197259c5566a32f08d.dxt5z [200]
+reqid=99 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/d5945d638e742b8f156cf6252815d4c8d56267ffffa060de5fc9105100fd2c35.dxt5z [200]
+reqid=100 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/e93080716f624312fae526bb1134c6d63dba557eaf28ddb6ba43de5083d253a0.dxt5z [200]
+reqid=101 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/879272dbab82e20c47dd577bad002d816613ed75293f304e35e9dfb88d20082e.dxt5z [200]
+reqid=102 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/cdd3828c2147815b4c7f32d808f988a866eba14aec93da6e5231e4e6f551435a.dxt5z [200]
+reqid=103 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/79cf76042abf6ba3f0b5a0183e950f5aaa388e5b6eed5efcb49fd0fa6ee00feb.dxt5z [200]
+reqid=104 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/5eac36eebfae52efcc75481cf48e1d828d02b59e9ab493d824837f501ab9904e.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 105-112 of 144 (Page 14 of 18).
+Next page: 14
+Previous page: 12
+reqid=105 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/58280637689dc2fdd6d836da1ae0b1fe84cef9675cf75ad2035dcffe4376b40b.dxt5z [200]
+reqid=106 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/73657a8a90c0fa8be2eaf7a1277132df578b4728e5b845854402c3f423e84025.dxt5z [200]
+reqid=107 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/3602e3172360b3b7cc50aced6df4d31f36c2cd5ac22c223f64c8ce91eefc18e1.dxt5z [200]
+reqid=108 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/7e57d14967a80a667017198345045ca5ca3ecaf791f3138569010893f98a0942.dxt5z [200]
+reqid=109 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/018135512d50e5869816db4be3e0f579504a67599d21721186885a46d44a016a.dxt5z [200]
+reqid=110 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/522d06ac4544f5f0bf83d3ed20e2896bffa727aeee5cf37cfd04f2d9eabbd0d3.dxt5z [200]
+reqid=111 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/15447c767f70c4076c78f9e3564ed8b38012f117243f5ac7454b08479d7ea8e0.dxt5z [200]
+reqid=112 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/40b3665bbfa7b3f75ebccdea948ea4d61f7486a37ba01cdf741b6435bf0bca36.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 113-120 of 144 (Page 15 of 18).
+Next page: 15
+Previous page: 13
+reqid=113 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/1507a15e6bf768833a479e9361dc90ff45601ab3fdf9073b59bb8ff0b124187a.dxt5z [200]
+reqid=114 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/41643a3ec3a59b37939c675d824699c2a706038d92630853054ed5c7a098d731.dxt5z [200]
+reqid=115 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/ee3293c9884bbe13ecd8a7290cd11fc3eb478b39d692e81167a38c0a5324a308.dxt5z [200]
+reqid=116 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/f3f80e4fa4a99a36f23b180ad67fb8fba9bf69252f5ae11e2f06cf7b5856678e.dxt5z [200]
+reqid=117 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/4bbc662c864707fac4a63379c080794f618f674e03f34e7007478cb3e7ba6837.dxt5z [200]
+reqid=118 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/236880b46595b2d550ca661064fceaae9f45f9830dae1478240306503ecefa01.dxt5z [200]
+reqid=119 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/9202fde4bafdfd71bc1bda649d53dbd175172037ffa6733be0023a878b0aa557.dxt5z [200]
+reqid=120 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/51bda6bf25c3754661bb8ed9c944d2b932f97a2eab34248f31b61c741769e138.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 121-128 of 144 (Page 16 of 18).
+Next page: 16
+Previous page: 14
+reqid=121 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/0985cc088a43f0ed4e43051a8334b674c10548500262a26fd56478ab1ffe3dc4.dxt5z [200]
+reqid=122 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/fc01af224ab2adc657c56b21ff7aca977c53b2a89599d669c21365db9f57e924.dxt5z [200]
+reqid=123 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/5ea4775f3c00179e8871f217d3c984c2f3ee1d3ad0d8094e4791381514fde11e.dxt5z [200]
+reqid=124 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/21b25dba7b83a40dec02307d68c9f4ce7bff93b48dfb842f4a19d63a0132b397.dxt5z [200]
+reqid=125 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/6cee9300bbf4462ccb4400b9e4de4ec83814cc76c9e12cae0e240d77e1ec43fd.dxt5z [200]
+reqid=126 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/6a85a098fdcd6516c0bd47be447e22c167dc044a9363a66dbe3e3985f610a454.dxt5z [200]
+reqid=127 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/71c288ecf9281b1ee576fa90df1fee1631c14c475551ec2d8dac3059c1c19db6.dxt5z [200]
+reqid=128 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/dc938bd44d8d7bdb22c30f7a8e5b3d46dc56a1e75e5850b795e0c53b4763d5df.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 129-136 of 144 (Page 17 of 18).
+Next page: 17
+Previous page: 15
+reqid=129 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/005e4c22f9b4e3bfed907d523dfa00415df8186e98bf553afdec94ae4aace6b4.dxt5z [200]
+reqid=130 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/88c6d869ebbee587cf1355e8c1afa59ec33f00cb935466ade5236989f65fd328.dxt5z [200]
+reqid=131 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/673b1b21acb3c1c8a26782d1b70360d03b2559383ff33fa01a52b2167c89dfe2.dxt5z [200]
+reqid=132 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/b0feda84e51f2d544d7e3f8ee6b7801f0a52269616b44ca9a16b29bad98294d2.dxt5z [200]
+reqid=133 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/f758c5b6e91679a90814c99df3cfe7b82d51cab4ed4dc9c49c92829b88ca74ce.dxt5z [200]
+reqid=134 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/BuildingExteriors/9ef8c348392ea13f8003da3b13391cfb20eab4e49448c6686b1d57389d563e9d.dxt5z [200]
+reqid=135 GET http://127.0.0.1:61941/StreamingAssets/torre/elevator.png [404]
+reqid=136 GET http://127.0.0.1:61941/StreamingAssets/Media/Reimagined/Music/Tower1.ogg [206]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Showing 137-144 of 144 (Page 18 of 18).
+Previous page: 16
+reqid=137 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Monsters/HD/Noise.dxt5z [200]
+reqid=138 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Monsters/HD/TrollHammer.dxt5z [200]
+reqid=139 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Monsters/HD/TrollUnarmed.dxt5z [200]
+reqid=140 GET http://127.0.0.1:61941/StreamingAssets/Media/Reimagined/Music/Tower1.ogg [206]
+reqid=141 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Town/Residents/Retail/gosh.dxt5z [200]
+reqid=142 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Monsters/HD/Kewne.dxt5z [200]
+reqid=143 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Monsters/HD/TrollHammer_VariantMask.dxt5z [200]
+reqid=144 GET http://127.0.0.1:61941/StreamingAssets/HdArt/Monsters/HD/Noise_VariantMask.dxt5z [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Invalid page number provided. Showing first page.
+Showing 1-8 of 144 (Page 1 of 18).
+Next page: 1
+reqid=1 GET http://127.0.0.1:61941/index.html?pref=ad_language%3Dpt-BR [200]
+reqid=2 GET http://127.0.0.1:61941/TemplateData/style.css [200]
+reqid=3 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.loader.js [200]
+reqid=4 GET http://127.0.0.1:61941/manifest.webmanifest [200]
+reqid=5 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.framework.js.br [200]
+reqid=6 GET http://127.0.0.1:61941/TemplateData/unity-logo-dark.png [200]
+reqid=7 GET http://127.0.0.1:61941/TemplateData/progress-bar-empty-dark.png [200]
+reqid=8 GET http://127.0.0.1:61941/TemplateData/progress-bar-full-dark.png [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Invalid page number provided. Showing first page.
+Showing 1-8 of 145 (Page 1 of 19).
+Next page: 1
+reqid=1 GET http://127.0.0.1:61941/index.html?pref=ad_language%3Dpt-BR [200]
+reqid=2 GET http://127.0.0.1:61941/TemplateData/style.css [200]
+reqid=3 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.loader.js [200]
+reqid=4 GET http://127.0.0.1:61941/manifest.webmanifest [200]
+reqid=5 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.framework.js.br [200]
+reqid=6 GET http://127.0.0.1:61941/TemplateData/unity-logo-dark.png [200]
+reqid=7 GET http://127.0.0.1:61941/TemplateData/progress-bar-empty-dark.png [200]
+reqid=8 GET http://127.0.0.1:61941/TemplateData/progress-bar-full-dark.png [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Invalid page number provided. Showing first page.
+Showing 1-8 of 145 (Page 1 of 19).
+Next page: 1
+reqid=1 GET http://127.0.0.1:61941/index.html?pref=ad_language%3Dpt-BR [200]
+reqid=2 GET http://127.0.0.1:61941/TemplateData/style.css [200]
+reqid=3 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.loader.js [200]
+reqid=4 GET http://127.0.0.1:61941/manifest.webmanifest [200]
+reqid=5 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.framework.js.br [200]
+reqid=6 GET http://127.0.0.1:61941/TemplateData/unity-logo-dark.png [200]
+reqid=7 GET http://127.0.0.1:61941/TemplateData/progress-bar-empty-dark.png [200]
+reqid=8 GET http://127.0.0.1:61941/TemplateData/progress-bar-full-dark.png [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Invalid page number provided. Showing first page.
+Showing 1-8 of 145 (Page 1 of 19).
+Next page: 1
+reqid=1 GET http://127.0.0.1:61941/index.html?pref=ad_language%3Dpt-BR [200]
+reqid=2 GET http://127.0.0.1:61941/TemplateData/style.css [200]
+reqid=3 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.loader.js [200]
+reqid=4 GET http://127.0.0.1:61941/manifest.webmanifest [200]
+reqid=5 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.framework.js.br [200]
+reqid=6 GET http://127.0.0.1:61941/TemplateData/unity-logo-dark.png [200]
+reqid=7 GET http://127.0.0.1:61941/TemplateData/progress-bar-empty-dark.png [200]
+reqid=8 GET http://127.0.0.1:61941/TemplateData/progress-bar-full-dark.png [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type
+network:
+## Network requests
+Invalid page number provided. Showing first page.
+Showing 1-8 of 145 (Page 1 of 19).
+Next page: 1
+reqid=1 GET http://127.0.0.1:61941/index.html?pref=ad_language%3Dpt-BR [200]
+reqid=2 GET http://127.0.0.1:61941/TemplateData/style.css [200]
+reqid=3 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.loader.js [200]
+reqid=4 GET http://127.0.0.1:61941/manifest.webmanifest [200]
+reqid=5 GET http://127.0.0.1:61941/Build/WebGL-dev-t04607.framework.js.br [200]
+reqid=6 GET http://127.0.0.1:61941/TemplateData/unity-logo-dark.png [200]
+reqid=7 GET http://127.0.0.1:61941/TemplateData/progress-bar-empty-dark.png [200]
+reqid=8 GET http://127.0.0.1:61941/TemplateData/progress-bar-full-dark.png [200]
+help[2]:
+  Run `chrome-devtools-axi network-get <id>` to see request details
+  Run `chrome-devtools-axi network --type fetch` to filter by type

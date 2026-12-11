@@ -1,0 +1,464 @@
+console:
+## Console messages
+Showing 1-10 of 131 (Page 1 of 14).
+Next page: 1
+msgid=1 [log] [UnityMemory] Configuration Parameters - Can be set up in boot.config
+ (1 args)
+msgid=2 [log]     "memorysetup-bucket-allocator-granularity=16"
+ (1 args)
+msgid=3 [log]     "memorysetup-bucket-allocator-bucket-count=8"
+ (1 args)
+msgid=4 [log]     "memorysetup-bucket-allocator-block-size=4194304"
+ (1 args)
+msgid=5 [log]     "memorysetup-bucket-allocator-block-count=1"
+ (1 args)
+msgid=6 [log]     "memorysetup-main-allocator-block-size=16777216"
+ (1 args)
+msgid=7 [log]     "memorysetup-thread-allocator-block-size=16777216"
+ (1 args)
+msgid=8 [log]     "memorysetup-main-allocator-mimalloc-enabled=1"
+ (1 args)
+msgid=9 [log]     "memorysetup-gfx-main-allocator-block-size=16777216"
+ (1 args)
+msgid=10 [log]     "memorysetup-gfx-thread-allocator-block-size=16777216"
+ (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 11-20 of 131 (Page 2 of 14).
+Next page: 2
+Previous page: 0
+msgid=11 [log]     "memorysetup-cache-allocator-block-size=4194304"
+ (1 args)
+msgid=12 [log]     "memorysetup-typetree-allocator-block-size=2097152"
+ (1 args)
+msgid=13 [log]     "memorysetup-profiler-bucket-allocator-granularity=16"
+ (1 args)
+msgid=14 [log]     "memorysetup-profiler-bucket-allocator-bucket-count=8"
+ (1 args)
+msgid=15 [log]     "memorysetup-profiler-bucket-allocator-block-size=4194304"
+ (1 args)
+msgid=16 [log]     "memorysetup-profiler-bucket-allocator-block-count=1"
+ (1 args)
+msgid=17 [log]     "memorysetup-profiler-allocator-block-size=16777216"
+ (1 args)
+msgid=18 [log]     "memorysetup-profiler-editor-allocator-block-size=1048576"
+ (1 args)
+msgid=19 [log]     "memorysetup-temp-allocator-size-main=4194304"
+ (1 args)
+msgid=20 [log]     "memorysetup-job-temp-allocator-block-size=2097152"
+ (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 21-30 of 131 (Page 3 of 14).
+Next page: 3
+Previous page: 1
+msgid=21 [log]     "memorysetup-job-temp-allocator-block-size-background=1048576"
+ (1 args)
+msgid=22 [log]     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+ (1 args)
+msgid=23 [log]     "memorysetup-temp-allocator-size-background-worker=32768"
+ (1 args)
+msgid=24 [log]     "memorysetup-allocator-temp-initial-block-size-main=262144"
+ (1 args)
+msgid=25 [log]     "memorysetup-allocator-temp-initial-block-size-worker=262144"
+ (1 args)
+msgid=26 [log]     "memorysetup-temp-allocator-size-audio-worker=65536"
+ (1 args)
+msgid=27 [log]     "memorysetup-remapper-allocator-initial-capacity=32768"
+ (1 args)
+msgid=28 [log] CodeReloadManager initialized
+ (1 args)
+msgid=29 [log] Input System module state changed to: Initialized.
+ (1 args)
+msgid=30 [log] [Physics::Module] Initialized fallback backend.
+ (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 31-40 of 131 (Page 4 of 14).
+Next page: 4
+Previous page: 2
+msgid=31 [log] [Physics::Module] Id: 0xdecafbad
+ (1 args)
+msgid=32 [log] Loading player data from data.unity3d
+ (1 args)
+msgid=33 [log] Initialize engine version: 6000.6.7f1 (b22767f04f04)
+ (1 args)
+msgid=34 [log] [EntityIdStore] init: page-table path, blockCount=262144, entitiesPerBlock=1024, top-level=2097152 bytes, sizeof(Block)=16512 (lazily allocated per committed block)
+ (1 args)
+msgid=35 [log] [Subsystems] Discovering subsystems at path UnitySubsystems
+ (1 args)
+msgid=36 [log] Creating WebGL 2.0 context. (1 args)
+msgid=37 [log] Renderer: WebKit WebGL
+ (1 args)
+msgid=38 [log] Vendor:   WebKit
+ (1 args)
+msgid=39 [log] Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))
+ (1 args)
+msgid=40 [log] GLES:     3
+ (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 41-50 of 131 (Page 5 of 14).
+Next page: 5
+Previous page: 3
+msgid=41 [log]  EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic EXT_texture_norm16 KHR_parallel_shader_compile NV_shader_noperspective_interpolation OES_texture_float_linear WEBGL_blend_func_extended WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_EXT_texture_norm16 GL_KHR_parall
+ (1 args)
+msgid=42 [log] el_shader_compile GL_NV_shader_noperspective_interpolation GL_OES_texture_float_linear GL_WEBGL_blend_func_extended GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode
+ (1 args)
+msgid=43 [log] OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1
+ (1 args)
+msgid=44 [log] [Physics::Module] Selected backend (deferred post-plugins).
+ (1 args)
+msgid=45 [log] [Physics::Module] Name: PhysX
+ (1 args)
+msgid=46 [log] [Physics::Module] Id: 0xf2b8ea05
+ (1 args)
+msgid=47 [log] [Physics::Module] SDK Version: 4.1.2
+ (1 args)
+    ... (truncated, 2174 chars total)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 51-60 of 131 (Page 6 of 14).
+Next page: 6
+Previous page: 4
+msgid=51 [log] UnloadTime: 1.670000 ms
+ (1 args)
+msgid=52 [warn] Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior. (1 args)
+msgid=53 [log] [harness] seeded 1 PlayerPrefs key(s) from the page URL
+ (1 args)
+msgid=54 [log] Audio context resumed after 0.197 seconds. (1 args)
+msgid=55 [log] [UnityCache] 'http://127.0.0.1:63206/Build/WebGL-dev-t04607.data.br' successfully downloaded and stored in the browser cache (1 args)
+msgid=56 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=57 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=58 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=59 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=60 [log] Trying to get length of sound which is not loaded yet. (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 61-70 of 131 (Page 7 of 14).
+Next page: 7
+Previous page: 5
+msgid=61 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=62 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=63 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=64 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=65 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=66 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=67 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=68 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=69 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=70 [log] Trying to get length of sound which is not loaded yet. (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 71-80 of 131 (Page 8 of 14).
+Next page: 8
+Previous page: 6
+msgid=71 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=72 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=73 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=74 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=75 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=76 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=77 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=78 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=79 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=80 [log] Trying to get length of sound which is not loaded yet. (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 81-90 of 131 (Page 9 of 14).
+Next page: 9
+Previous page: 7
+msgid=81 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=82 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=83 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=84 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=85 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=86 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=87 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=88 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=89 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=90 [log] Trying to get length of sound which is not loaded yet. (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 91-100 of 131 (Page 10 of 14).
+Next page: 10
+Previous page: 8
+msgid=91 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=92 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=93 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=94 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=95 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=96 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=97 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=98 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=99 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=100 [log] Trying to get length of sound which is not loaded yet. (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 101-110 of 131 (Page 11 of 14).
+Next page: 11
+Previous page: 9
+msgid=101 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=102 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=103 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=104 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=105 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=106 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=107 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=108 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=109 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=110 [log] Trying to get length of sound which is not loaded yet. (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 111-120 of 131 (Page 12 of 14).
+Next page: 12
+Previous page: 10
+msgid=111 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=112 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=113 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=114 [log] [HalWell] removed 120 well/base triangles and restored grass.
+ (1 args)
+msgid=115 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=116 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=117 [error] Can't add component because class 'SphereCollider' doesn't exist!
+ (1 args) [3 times]
+msgid=120 [error] Failed to load resource: the server responded with a status of 404 (File not found) (0 args)
+msgid=121 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=122 [log] Trying to get metadata of sound which is not loaded. (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 121-130 of 131 (Page 13 of 14).
+Next page: 13
+Previous page: 11
+msgid=123 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=124 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=125 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=126 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=127 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=128 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=129 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=130 [log] Trying to get metadata of sound which is not loaded. (1 args)
+msgid=131 [log] Trying to get length of sound which is not loaded yet. (1 args)
+msgid=132 [log] Trying to get metadata of sound which is not loaded. (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+console:
+## Console messages
+Showing 131-131 of 131 (Page 14 of 14).
+Previous page: 12
+msgid=133 [log] [HalWell] removed 120 well/base triangles and restored grass.
+ (1 args)
+help[2]:
+  Run `chrome-devtools-axi console-get <id>` to see a specific message
+  Run `chrome-devtools-axi console --type error` to filter by type
+## console-get 48 (page output truncated)
+message:
+ID: 48
+Message: log> [Physics::Module] Integration Version: 1.0.0
+
+### Arguments
+Arg #0: [Physics::Module] Integration Version: 1.0.0
+
+### Stack trace
+at _JS_Log_Dump (WebGL-dev-t04607.framework.js.br:2:38590)
+at $func17479 (WebGL-dev-t04607.wasm.br:0x4aa02f)
+at $func17497 (WebGL-dev-t04607.wasm.br:0x4ab4b3)
+at $func653 (WebGL-dev-t04607.wasm.br:0x66998)
+at $func94271 (WebGL-dev-t04607.wasm.br:0x17f524d)
+at $func26231 (WebGL-dev-t04607.wasm.br:0x761ab1)
+at $func51555 (WebGL-dev-t04607.wasm.br:0x1043cb0)
+at $func94255 (WebGL-dev-t04607.wasm.br:0x17f314b)
+at $func47998 (WebGL-dev-t04607.wasm.br:0xd0cd43)
+at $func24980 (WebGL-dev-t04607.wasm.br:0x6a6d36)
+at $func47654 (WebGL-dev-t04607.wasm.br:0xceeaa2)
+at $func16075 (WebGL-dev-t04607.wasm.br:0x3ffdd4)
+at $func522 (WebGL-dev-t04607.wasm.br:0x60d20)
+at $func47668 (WebGL-dev-t04607.wasm.br:0xcef90d)
+at $func24769 (WebGL-dev-t04607.wasm.br:0x6927cd)
+at $func83741 (WebGL-dev-t04607.wasm.br:0x14e155d)
+at $Uh (WebGL-dev-t04607.wasm.br:0x14d5834)
+at callMain (WebGL-dev-t04607.framework.js.br:2:354235)
+at doRun (WebGL-dev-t04607.framework.js.br:2:354684)
+at run (WebGL-dev-t04607.framework.js.br:2:354842)
+at removeRunDependency (WebGL-dev-t04607.framework.js.br:2:131988)
+at  (WebGL-dev-t04607.loader.js:1:24503)
+Note: line and column numbers use 1-based indexing
+## console-get 49 (page output truncated)
+message:
+ID: 49
+Message: log> [Physics::Module] Threading Mode: Single-Threaded
+
+### Arguments
+Arg #0: [Physics::Module] Threading Mode: Single-Threaded
+
+### Stack trace
+at _JS_Log_Dump (WebGL-dev-t04607.framework.js.br:2:38590)
+at $func17479 (WebGL-dev-t04607.wasm.br:0x4aa02f)
+at $func17497 (WebGL-dev-t04607.wasm.br:0x4ab4b3)
+at $func653 (WebGL-dev-t04607.wasm.br:0x66998)
+at $func94271 (WebGL-dev-t04607.wasm.br:0x17f5262)
+at $func26231 (WebGL-dev-t04607.wasm.br:0x761ab1)
+at $func51555 (WebGL-dev-t04607.wasm.br:0x1043cb0)
+at $func94255 (WebGL-dev-t04607.wasm.br:0x17f314b)
+at $func47998 (WebGL-dev-t04607.wasm.br:0xd0cd43)
+at $func24980 (WebGL-dev-t04607.wasm.br:0x6a6d36)
+at $func47654 (WebGL-dev-t04607.wasm.br:0xceeaa2)
+at $func16075 (WebGL-dev-t04607.wasm.br:0x3ffdd4)
+at $func522 (WebGL-dev-t04607.wasm.br:0x60d20)
+at $func47668 (WebGL-dev-t04607.wasm.br:0xcef90d)
+at $func24769 (WebGL-dev-t04607.wasm.br:0x6927cd)
+at $func83741 (WebGL-dev-t04607.wasm.br:0x14e155d)
+at $Uh (WebGL-dev-t04607.wasm.br:0x14d5834)
+at callMain (WebGL-dev-t04607.framework.js.br:2:354235)
+at doRun (WebGL-dev-t04607.framework.js.br:2:354684)
+at run (WebGL-dev-t04607.framework.js.br:2:354842)
+at removeRunDependency (WebGL-dev-t04607.framework.js.br:2:131988)
+at  (WebGL-dev-t04607.loader.js:1:24503)
+Note: line and column numbers use 1-based indexing
+## console-get 50 (page output truncated)
+message:
+ID: 50
+Message: log> Input System initialize...
+
+### Arguments
+Arg #0: Input System initialize...
+
+### Stack trace
+at _JS_Log_Dump (WebGL-dev-t04607.framework.js.br:2:38590)
+at $func17479 (WebGL-dev-t04607.wasm.br:0x4aa02f)
+at $func17497 (WebGL-dev-t04607.wasm.br:0x4ab4b3)
+at $func653 (WebGL-dev-t04607.wasm.br:0x66998)
+at $func24769 (WebGL-dev-t04607.wasm.br:0x692bdc)
+at $func83741 (WebGL-dev-t04607.wasm.br:0x14e155d)
+at $Uh (WebGL-dev-t04607.wasm.br:0x14d5834)
+at callMain (WebGL-dev-t04607.framework.js.br:2:354235)
+at doRun (WebGL-dev-t04607.framework.js.br:2:354684)
+at run (WebGL-dev-t04607.framework.js.br:2:354842)
+at removeRunDependency (WebGL-dev-t04607.framework.js.br:2:131988)
+at  (WebGL-dev-t04607.loader.js:1:24503)
+Note: line and column numbers use 1-based indexing
+## console-get 118 (page output truncated)
+message:
+ID: 118
+Message: error> Can't add component because class 'SphereCollider' doesn't exist!
+
+### Arguments
+Arg #0: Can't add component because class 'SphereCollider' doesn't exist!
+
+### Stack trace
+at _JS_Log_Dump (WebGL-dev-t04607.framework.js.br:2:38518)
+at $func17479 (WebGL-dev-t04607.wasm.br:0x4aa02f)
+at $func17497 (WebGL-dev-t04607.wasm.br:0x4ab4b3)
+at $func12650 (WebGL-dev-t04607.wasm.br:0x32d37d)
+at $func12621 (WebGL-dev-t04607.wasm.br:0x32ba31)
+at $func492 (WebGL-dev-t04607.wasm.br:0x5ebea)
+at $func25217 (WebGL-dev-t04607.wasm.br:0x6bc5d4)
+at $func5995 (WebGL-dev-t04607.wasm.br:0x15b2f7)
+at $func9190 (WebGL-dev-t04607.wasm.br:0x2303e7)
+at $func86191 (WebGL-dev-t04607.wasm.br:0x157a80f)
+at $func43317 (WebGL-dev-t04607.wasm.br:0xc03763)
+at $func5160 (WebGL-dev-t04607.wasm.br:0x12dce5)
+at $func3598 (WebGL-dev-t04607.wasm.br:0xe4475)
+at $func8352 (WebGL-dev-t04607.wasm.br:0x1f90e0)
+at $func12978 (WebGL-dev-t04607.wasm.br:0x3447e1)
+at $func8299 (WebGL-dev-t04607.wasm.br:0x1f4be5)
+at $func12737 (WebGL-dev-t04607.wasm.br:0x333501)
+at $func59365 (WebGL-dev-t04607.wasm.br:0x1196f5a)
+at $func7034 (WebGL-dev-t04607.wasm.br:0x1a944d)
+at $func59584 (WebGL-dev-t04607.wasm.br:0x11a283d)
+at $func56218 (WebGL-dev-t04607.wasm.br:0x1120ded)
+at $func3589 (WebGL-dev-t04607.wasm.br:0xe3dd1)
+at $func967 (WebGL-dev-t04607.wasm.br:0x748e3)
+at $func17391 (WebGL-dev-t04607.wasm.br:0x4a26c6)
+at $func56219 (WebGL-dev-t04607.wasm.br:0x1120e63)
+at $func3589 (WebGL-dev-t04607.wasm.br:0xe3dd1)
+at $func967 (WebGL-dev-t04607.wasm.br:0x748e3)
+at $func28084 (WebGL-dev-t04607.wasm.br:0x7e9afc)
+at $func28085 (WebGL-dev-t04607.wasm.br:0x7e9cd5)
+at $func28087 (WebGL-dev-t04607.wasm.br:0x7e9fff)
+at $func28081 (WebGL-dev-t04607.wasm.br:0x7e9798)
+at $func28082 (WebGL-dev-t04607.wasm.br:0x7e98ce)
+at $func56279 (WebGL-dev-t04607.wasm.br:0x11237b8)
+at window.azdrHarness (WebGL-dev-t04607.framework.js.br:2:16015)
+    ... (truncated, 2179 chars total)
+## console-get 119 (page output truncated)
+message:
+ID: 119
+Message: error> Can't add component because class 'SphereCollider' doesn't exist!
+
+### Arguments
+Arg #0: Can't add component because class 'SphereCollider' doesn't exist!
+
+### Stack trace
+at _JS_Log_Dump (WebGL-dev-t04607.framework.js.br:2:38518)
+at $func17479 (WebGL-dev-t04607.wasm.br:0x4aa02f)
+at $func17497 (WebGL-dev-t04607.wasm.br:0x4ab4b3)
+at $func12650 (WebGL-dev-t04607.wasm.br:0x32d37d)
+at $func12621 (WebGL-dev-t04607.wasm.br:0x32ba31)
+at $func492 (WebGL-dev-t04607.wasm.br:0x5ebea)
+at $func25217 (WebGL-dev-t04607.wasm.br:0x6bc5d4)
+at $func5995 (WebGL-dev-t04607.wasm.br:0x15b2f7)
+at $func9190 (WebGL-dev-t04607.wasm.br:0x2303e7)
+at $func86191 (WebGL-dev-t04607.wasm.br:0x157a80f)
+at $func43317 (WebGL-dev-t04607.wasm.br:0xc03763)
+at $func5160 (WebGL-dev-t04607.wasm.br:0x12dce5)
+at $func3598 (WebGL-dev-t04607.wasm.br:0xe4475)
+at $func8352 (WebGL-dev-t04607.wasm.br:0x1f90e0)
+at $func12978 (WebGL-dev-t04607.wasm.br:0x3447e1)
+at $func8299 (WebGL-dev-t04607.wasm.br:0x1f4be5)
+at $func12737 (WebGL-dev-t04607.wasm.br:0x333501)
+at $func59365 (WebGL-dev-t04607.wasm.br:0x1196f5a)
+at $func7034 (WebGL-dev-t04607.wasm.br:0x1a944d)
+at $func59584 (WebGL-dev-t04607.wasm.br:0x11a283d)
+at $func56218 (WebGL-dev-t04607.wasm.br:0x1120ded)
+at $func3589 (WebGL-dev-t04607.wasm.br:0xe3dd1)
+at $func967 (WebGL-dev-t04607.wasm.br:0x748e3)
+at $func17391 (WebGL-dev-t04607.wasm.br:0x4a26c6)
+at $func56219 (WebGL-dev-t04607.wasm.br:0x1120e63)
+at $func3589 (WebGL-dev-t04607.wasm.br:0xe3dd1)
+at $func967 (WebGL-dev-t04607.wasm.br:0x748e3)
+at $func28084 (WebGL-dev-t04607.wasm.br:0x7e9afc)
+at $func28085 (WebGL-dev-t04607.wasm.br:0x7e9cd5)
+at $func28087 (WebGL-dev-t04607.wasm.br:0x7e9fff)
+at $func28081 (WebGL-dev-t04607.wasm.br:0x7e9798)
+at $func28082 (WebGL-dev-t04607.wasm.br:0x7e98ce)
+at $func56279 (WebGL-dev-t04607.wasm.br:0x11237b8)
+at window.azdrHarness (WebGL-dev-t04607.framework.js.br:2:16015)
+    ... (truncated, 2179 chars total)
