@@ -4,6 +4,7 @@ title: 'Reconcile the upstream changes from GitHub issue #10'
 status: To Do
 assignee: []
 created_date: '2026-12-11 19:14'
+updated_date: '2026-12-11 19:51'
 labels:
   - upstream-review
 dependencies: []
@@ -35,6 +36,12 @@ Track disposition of the changes proposed in the second upstream reconciliation 
 <!-- SECTION:PLAN:BEGIN -->
 1. Use Validation/TASK-054/upstream-paths.tsv (full 116-path list with local presence). 2. Group by area: trap fixes (TrapStench.mp3, Traps, TrapEffects, TrapSounds), mobile and touch (ai-* icons, collar_*, FamiliarCollarButtons, MobileCoinFlip, Mobile* files), monster action sheet relocation and prefabs, HD pivot and resident JSON, new scripts (LevelUpPopup, HitchPreload, TownInteriorScene.Obstacles, ProfilerSessionCapture), not applicable (_Recovery, docs, upstream tools). 3. Read upstream diffs per group against AZDR code and the TASK-040.x dispositions. 4. Write dispositions.md and lint it. 5. Create follow-up tasks only for ported items. Close with Closes #10 in the final commit.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11. Issue #10 was re-rendered with the TASK-055 triage table (files and .meta counts, local presence, Portuguese notes). The old Copilot draft was removed from the issue body and is not evidence. Next batch is tracked in TASK-056 (issue #13).
+<!-- SECTION:NOTES:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
