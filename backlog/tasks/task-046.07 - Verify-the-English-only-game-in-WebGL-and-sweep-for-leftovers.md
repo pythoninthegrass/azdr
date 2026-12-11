@@ -1,10 +1,10 @@
 ---
 id: TASK-046.07
 title: Verify the English-only game in WebGL and sweep for leftovers
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-09T18:41:19Z'
-updated_date: '2026-12-11T01:17:43Z'
+updated_date: '2026-12-11T01:28:51Z'
 labels:
   - i18n
   - webgl
@@ -25,7 +25,7 @@ Final proof for TASK-046. Build a dev WebGL export, seed ad_language=pt-BR in th
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Captures of the title, settings, a town conversation, a shop, the tower HUD, a minigame and the credits button show only English with a pt-BR preference seeded, saved under Validation/TASK-046.07.
-- [ ] #2 The rg sweep result is recorded, and every remaining hit is vendored text or an owner-approved leftover.
+- [x] #2 The rg sweep result is recorded, and every remaining hit is vendored text or an owner-approved leftover.
 - [x] #3 The finding on AzureDreams.Core.dll is recorded, with a follow-up proposed to the owner if it holds Portuguese strings.
 <!-- AC:END -->
 
@@ -63,4 +63,12 @@ Final proof for TASK-046. Build a dev WebGL export, seed ad_language=pt-BR in th
 AC #2 left unchecked: remaining hits that are not vendored or owner-approved are two dead Portuguese string literals (TowerGameController.NicoStory.cs:227, TowerGameController.DrHal.cs:96, never read), plus tools/adsnd/README.md and Portuguese print/docstring text in tools/downscale_hd_atlases.py and tools/downscale_town_blobs.py. Awaiting owner decision. Also noted: missing torre/elevator.png (404), mojibake comment at MonsterTurnSpriteView.FlameFire.cs:109.
 
 Follow-up 2026-12-10: removed the dead Portuguese string literals (DrHal.cs, NicoStory.cs) and fixed the mojibake comment (FlameFire.cs). The torre/elevator.png 404 was a gitignored asset; elevator.png and Resources/Tower/elevatorSheet.png were downloaded from tecbravin/azure-dreams-reimagined (untracked) and the redesigned elevator now renders (Validation/TASK-046.07/08-tower-elevator-redesigned.png, console-08). Added a `stairs` harness command (TDD, 597 tests, 0 failed). AC #2 remains open only for tools/adsnd/README.md and the Portuguese text in tools/downscale_hd_atlases.py and tools/downscale_town_blobs.py, pending the owner's decision.
+
+2026-12-10: translated tools/adsnd/README.md, tools/downscale_hd_atlases.py and tools/downscale_town_blobs.py (docstrings, comments and print messages; both scripts still compile). Final sweep in Validation/TASK-046.07/inventory-final.txt: remaining hits are guard tests, dated docs log lines, English comments with 'façade' or quoting the removed Voltar/Continuar labels, the torre/elevator.png asset path, and pt-BR fixtures in the harness prefs tests. AC #2 checked on that basis.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Verified the English-only game in WebGL with ad_language=pt-BR seeded before the first frame (harness query-string seed, read back as pt-BR in every session). Title, Settings, a town conversation, the monster shop, the tower HUD, the Gym minigame and the Beldo ending credits with the Skip credits button show English only. Added dev-only support: open_build prefs, HarnessPrefs with the pref command, and a stairs command, all test-first. Translated 172+ Portuguese code comments, removed two dead Portuguese string literals, fixed a mojibake comment, and translated tools/adsnd/README.md plus the two downscale scripts. AzureDreams.Core.dll holds no Portuguese. The torre/elevator.png 404 was a gitignored asset; it and elevatorSheet.png were restored locally from the original repo and the redesigned elevator renders. task recompile is clean and EditMode tests give 597 total, 0 failed, 2 expected Inconclusive audio tests. Evidence is in Validation/TASK-046.07 (live-run.md is the index).
+<!-- SECTION:FINAL_SUMMARY:END -->
