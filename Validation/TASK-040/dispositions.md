@@ -50,10 +50,26 @@ Each row below is an upstream difference that no subtask, doc or Validation fold
 | O8 | `MemoryTrim.cs` `ReleaseSerializedElevatorSheet` | AZDR keeps the serialized `_elevatorSheet` field resident. Memory-only; `MonsterPalettes.TrimUnreferenced` in the same hunk belongs to the GPU palette path | Upstream diff and `TowerGameController.Elevator.cs` line 8 read | Memory optimization; same stance as the GPU palette path unless WebGL memory is a problem |
 | O9 | `DebugItems.cs` trap picker shows `TrapDisplayName` instead of the enum name | AZDR shows `DebugTrapEffects[i]` raw (`TowerGameController.DebugItems.cs` line 230); `TrapDisplayName` already exists in `TowerGameController.Traps.cs` | Upstream diff and AZDR code read | Debug-only cosmetic |
 
+## Resolution of the open items
+
+Resolved on 2026-12-10 after the owner chose the cheapest close (O2, O6, O8 and O9 not applicable, O7 folded into TASK-041, O1 added to the bundle replacement, build checks for O3 to O5). O3 was closed by code reading instead of a build. The owner then deferred O4 and O5 to TASK-041; O4 stays unverified.
+
+| Id | Disposition | Basis |
+| --- | --- | --- |
+| O1 | Needed: replace the payload through the release bundle with the 45 sheets from 040.05 (the owner runs `task bundle:pack` and `bundle:upload`) | Pixel comparison above. Same disposition as the 040.05 sheets. Not verified on screen at the racetrack |
+| O2 | Not applicable | Owner decision: art choice, not a defect |
+| O3 | Not applicable | Code reading, no build: `FinishManagedTowerRun` credits a carried item to the inventory or storage and sets `_carriedItem` to null (`TowerGameController.Run.cs` lines 17 to 25) before `ReturnToTown` starts `LoadInterior` (`TowerGameController.cs` line 990), so the carried-item early exit at `TowerGameController.Interiors.cs` line 69 cannot be hit on a tower return. A held town pot was not traced into the tower. The stale `_changingInterior` case that upstream waits out for up to 3 s was not reproduced |
+| O6 | Not applicable | Owner decision: cosmetic |
+| O7 | Deferred to TASK-041 | Owner decision: the HUD and gear placement changes belong with the gear visual. Noted on TASK-041 |
+| O8 | Not applicable | Owner decision: memory-only |
+| O9 | Not applicable | Owner decision: debug-only cosmetic |
+| O4 | Deferred to TASK-041 | Owner decision. Unverified: not reproduced and no build was made. `own_goods` can give the Aura Bike in the harness, but no stray-contact symptom or pass criterion is defined. Noted on TASK-041 |
+| O5 | Deferred to TASK-041 | Owner decision: keyboard Follow and Wait behavior stays as is; it goes with the touch Follow and Wait buttons. Noted on TASK-041 |
+
 ## Test and warning bar
 
 TASK-040 DoD item 1 still says "13-item baseline". That wording is stale: TASK-046 cleared the baseline failures. The bar used here is zero failed EditMode tests, the two Inconclusive audio tests (`AudioCliffs_Exist_InExpectedFolders`, `AudioClips_ImportSettings_AreWebGLCompatible`), and no new compiler warnings. No tests were run during this closeout. The most recent recorded run is `Validation/TASK-046.07/editmode-results-stairs.xml`: 597 tests, 595 passed, 0 failed, 2 Inconclusive, result `Passed`. `Validation/TASK-046.07/recompile.log` and `build.log` record zero `warning CS`. No files under `Assets/` have changed since that run's commit (`git diff --stat a4eb9909..HEAD -- Assets` is empty).
 
 ## Gaps that remain
 
-The 040.01 evidence is notes and commits only. The 040.05 sprite fixes were verified on a handful of species, not the 19 prefab species, and ground contact was not driven. The Wedy fix was not captured in town. 040.06 AC2 was accepted on a design argument. Items O1 to O9 above have no disposition.
+The 040.01 evidence is notes and commits only. The 040.05 sprite fixes were verified on a handful of species, not the 19 prefab species, and ground contact was not driven. The Wedy fix was not captured in town. 040.06 AC2 was accepted on a design argument. O3 was closed by code reading only, O4 is deferred unverified, and O1 and O7 depend on work that has not happened (bundle replacement, TASK-041).
