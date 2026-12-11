@@ -284,6 +284,25 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.PlaceTrap(string name, (int x, int y)? cell, bool armed, out string placed, out int cellX, out int cellY)
+        {
+            placed = null;
+            cellX = cellY = 0;
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            var error = ((IHarnessGame)this).TrapInfo(name, out var info);
+            if (error != null) return error;
+            var effect = (TowerTrapEffect)info.Index;
+            var target = cell is { } wanted ? new Vector2Int(wanted.x, wanted.y) : _playerCell;
+            if (!InsideMap(target)) return $"cell ({target.x}, {target.y}) is outside the floor";
+            if (!TryPlaceTrap(target, effect, armed)) return $"cell ({target.x}, {target.y}) is not open floor";
+            UpdateMinimap();
+            placed = info.Name;
+            cellX = target.x;
+            cellY = target.y;
+            return null;
+        }
+
         string IHarnessGame.JoinFamiliar(string species, int level, out string joined)
         {
             joined = null;

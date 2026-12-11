@@ -7,7 +7,7 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
@@ -19,6 +19,7 @@ namespace AzureDreams.Harness.Tests
         public (string name, int amount)? LastGive, LastTake;
         public (string species, int level, (int x, int y)? near)? LastSpawn;
         public (string species, int level)? LastFamiliar;
+        public (string trap, (int x, int y)? cell, bool armed)? LastPlaceTrap;
         public bool? LastKillAll;
         public int KilledCount = 1;
         public string[] FloorSpecies = { "NOISE", "TROLL" };
@@ -107,6 +108,15 @@ namespace AzureDreams.Harness.Tests
             cellX = near?.x ?? 6;
             cellY = near?.y ?? 6;
             return SpawnError;
+        }
+
+        public string PlaceTrap(string name, (int x, int y)? cell, bool armed, out string placed, out int cellX, out int cellY)
+        {
+            LastPlaceTrap = (name, cell, armed);
+            placed = name.ToUpperInvariant();
+            cellX = cell?.x ?? 6;
+            cellY = cell?.y ?? 6;
+            return PlaceTrapError;
         }
 
         public string JoinFamiliar(string species, int level, out string joined)

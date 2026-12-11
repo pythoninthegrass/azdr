@@ -239,17 +239,21 @@ namespace AzureDreamsReimagined
         private void SpawnDebugTrap(int index)
         {
             if (_area != Area.Tower || !_player || (uint)index >= (uint)DebugTrapEffects.Length) return;
-            Vector2Int cell = _playerCell;
-            var effect = DebugTrapEffects[index];
+            if (!TryPlaceTrap(_playerCell, DebugTrapEffects[index], armed: false)) { _debugTrapPlacementFailed = true; return; }
+            _debugTrapPickerOpen = false;
+        }
+
+        private bool TryPlaceTrap(Vector2Int cell, TowerTrapEffect effect, bool armed)
+        {
             if (_towerItemTraps != null)
             {
-                if (!_towerItemTraps.PlaceDebugDisarmedTrap(cell, effect)) { _debugTrapPlacementFailed = true; return; }
+                if (!_towerItemTraps.PlaceDebugTrap(cell, effect, armed)) return false;
             }
             else
             {
                 var trap = new TowerTrapState { Effect = effect };
                 trap.Reveal();
-                trap.Disarm(out _);
+                if (!armed) trap.Disarm(out _);
                 _demoTraps[cell] = trap;
             }
             if (_trapMarkers.TryGetValue(cell, out var marker))
@@ -259,7 +263,7 @@ namespace AzureDreamsReimagined
             }
             _sprungGoUpTraps.Remove(cell);
             CreateTrapMarker(cell);
-            _debugTrapPickerOpen = false;
+            return true;
         }
 
         private bool TryOpenDebugItemPicker()

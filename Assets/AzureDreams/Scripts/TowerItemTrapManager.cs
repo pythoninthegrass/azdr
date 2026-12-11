@@ -452,7 +452,9 @@ namespace AzureDreamsReimagined
             return trap;
         }
 
-        internal bool PlaceDebugDisarmedTrap(Vector2Int cell, TowerTrapEffect effect)
+        internal bool PlaceDebugDisarmedTrap(Vector2Int cell, TowerTrapEffect effect) => PlaceDebugTrap(cell, effect, armed: false);
+
+        internal bool PlaceDebugTrap(Vector2Int cell, TowerTrapEffect effect, bool armed)
         {
             EnsureFloor();
             if (_floor.Dungeon == null || !_floor.IsWalkable(cell.x, cell.y)) return false;
@@ -460,7 +462,7 @@ namespace AzureDreamsReimagined
             _trapTerrain[cell] = _floor.Dungeon.Grid[cell.y, cell.x];
             var trap = new TowerTrapState { Effect = effect };
             trap.Reveal();
-            trap.Disarm(out _);
+            if (!armed) trap.Disarm(out _);
             _traps[cell] = trap;
             _floor.Dungeon.Grid[cell.y, cell.x] = CoreDungeon.TileType.Trap;
             _floor.Dungeon.SetFlag(cell.x, cell.y, CoreDungeon.TileFlag.HasTrap);

@@ -211,6 +211,47 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void PlaceTrap_DefaultsToAnArmedTrapUnderTheGameChosenCell()
+        {
+            var result = Ok(Run("{\"command\":\"place_trap\",\"trap\":\"bomb\"}"));
+
+            Assert.AreEqual(("bomb", ((int, int)?)null, true), _game.LastPlaceTrap);
+            Assert.AreEqual("BOMB", result.Value<string>("trap"));
+            Assert.AreEqual(true, result.Value<bool>("armed"));
+            Assert.AreEqual(6, result["cell"][0].Value<int>());
+        }
+
+        [Test]
+        public void PlaceTrap_PassesCellAndArmed()
+        {
+            var result = Ok(Run("{\"command\":\"place_trap\",\"trap\":\"go down\",\"cell\":[4,8],\"armed\":false}"));
+
+            Assert.AreEqual(("go down", ((int, int)?)(4, 8), false), _game.LastPlaceTrap);
+            Assert.AreEqual(false, result.Value<bool>("armed"));
+            Assert.AreEqual(4, result["cell"][0].Value<int>());
+            Assert.AreEqual(8, result["cell"][1].Value<int>());
+        }
+
+        [Test]
+        public void PlaceTrap_GameRejection_BecomesAnError()
+        {
+            _game.PlaceTrapError = "cell (1, 1) is not open floor";
+
+            StringAssert.Contains("not open floor", Error(Run("{\"command\":\"place_trap\",\"trap\":\"bomb\"}")));
+        }
+
+        [TestCase("{\"command\":\"place_trap\"}")]
+        [TestCase("{\"command\":\"place_trap\",\"trap\":\"\"}")]
+        [TestCase("{\"command\":\"place_trap\",\"trap\":\"bomb\",\"cell\":[1]}")]
+        [TestCase("{\"command\":\"place_trap\",\"trap\":\"bomb\",\"cell\":[1,\"a\"]}")]
+        [TestCase("{\"command\":\"place_trap\",\"trap\":\"bomb\",\"armed\":\"yes\"}")]
+        public void PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(string json)
+        {
+            Assert.IsNotEmpty(Error(Run(json)));
+            Assert.IsNull(_game.LastPlaceTrap);
+        }
+
+        [Test]
         public void Familiar_DefaultsToLevelOne()
         {
             var result = Ok(Run("{\"command\":\"familiar\",\"species\":\"blume\"}"));

@@ -34,6 +34,9 @@ namespace AzureDreamsReimagined
 
         string SpawnMonster(string species, int level, (int x, int y)? near, out string spawned, out int cellX, out int cellY);
 
+        // Tower only. Puts a revealed trap of the named effect on an open floor cell (null: Koh's cell), armed or disarmed, replacing any trap there. placed is the resolved trap name.
+        string PlaceTrap(string name, (int x, int y)? cell, bool armed, out string placed, out int cellX, out int cellY);
+
         // Tower only. Puts a freshly hatched familiar of the species (a monster-egg species, such as Blume or Viper) in the red collar slot beside Koh; the one it replaces goes to the bag.
         string JoinFamiliar(string species, int level, out string joined);
 

@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 
 namespace AzureDreams.Harness
 {
-    // The tower commands: floor, hp, mp, give, take, spawn, kill, stairs, seed, new_game and enter_tower; the game refuses them outside a tower run.
+    // The tower commands: floor, hp, mp, give, take, spawn, place_trap, kill, stairs, seed, new_game and enter_tower; the game refuses them outside a tower run.
     public static class TowerCommands
     {
         private const int MaxAmount = 20;
@@ -21,6 +21,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("give", command => Item(command, (IHarnessGame game, string name, int amount, out string item) => game.GiveItem(name, amount, out item)));
             DevHarness.Register("take", command => Item(command, (IHarnessGame game, string name, int amount, out string item) => game.TakeItem(name, amount, out item)));
             DevHarness.Register("spawn", Spawn);
+            DevHarness.Register("place_trap", PlaceTrap);
             DevHarness.Register("familiar", Familiar);
             DevHarness.Register("kill", Kill);
             DevHarness.Register("stairs", Stairs);
@@ -80,6 +81,21 @@ namespace AzureDreams.Harness
 
             HarnessArgs.Refuse(HarnessGameLocator.Require().SpawnMonster(species, level, near, out var spawned, out var cellX, out var cellY));
             return new JObject { ["species"] = spawned, ["level"] = level, ["cell"] = new JArray(cellX, cellY) };
+        }
+
+        private static JObject PlaceTrap(HarnessCommand command)
+        {
+            var trap = HarnessArgs.RequiredString(command, "trap");
+            var armed = command.Args["armed"] == null || HarnessArgs.OptionalBool(command, "armed");
+            (int x, int y)? at = null;
+            if (command.Args["cell"] != null)
+            {
+                var cell = HarnessArgs.Numbers(command.Args["cell"], command.Name, "cell", integersOnly: true);
+                at = ((int)cell[0], (int)cell[1]);
+            }
+
+            HarnessArgs.Refuse(HarnessGameLocator.Require().PlaceTrap(trap, at, armed, out var placed, out var cellX, out var cellY));
+            return new JObject { ["trap"] = placed, ["armed"] = armed, ["cell"] = new JArray(cellX, cellY) };
         }
 
         private static JObject Familiar(HarnessCommand command)
