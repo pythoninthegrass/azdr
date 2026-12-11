@@ -1,0 +1,255 @@
+status	local	group	additions	deletions	language	path
+modified	present	Art and audio	0	2		Assets/AzureDreams/Resources/DeduplicatedResources.txt
+modified	meta-only	Prefabs, scenes and data	1608	1		Assets/AzureDreams/Resources/Reimagined/Monsters/HD/Beldo.json
+modified	meta-only	Art and audio	0	0		Assets/AzureDreams/Resources/Reimagined/Tower/KohActionsHD/sleep.png
+modified	meta-only	Art and audio	0	0		Assets/AzureDreams/Resources/Reimagined/Tower/KohLocomotion.png
+added	absent	Art and audio	0	0		Assets/AzureDreams/Resources/Reimagined/Town/BridgeMasonry.png
+added	absent	Art and audio	146	0		Assets/AzureDreams/Resources/Reimagined/Town/BridgeMasonry.png.meta
+modified	meta-only	Prefabs, scenes and data	88	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/CasinoOldMan.json
+modified	meta-only	Prefabs, scenes and data	88	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/CasinoWoman.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/aniki.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/ayasii.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/baba.json
+modified	meta-only	Prefabs, scenes and data	651	1		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/bary.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/bet.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/brten.json
+modified	meta-only	Prefabs, scenes and data	258	3		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/cheril.json
+modified	meta-only	Prefabs, scenes and data	214	3		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/cheril_bed.json
+modified	meta-only	Prefabs, scenes and data	214	3		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/cheril_window.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/dai.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/der.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/ethrk.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/ett.json
+modified	meta-only	Prefabs, scenes and data	417	3		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/far.json
+modified	meta-only	Prefabs, scenes and data	186	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/fon.json
+modified	meta-only	Prefabs, scenes and data	52	52		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/gigi.json
+modified	meta-only	Prefabs, scenes and data	82	82		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/gosh.json
+modified	meta-only	Prefabs, scenes and data	306	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/gy.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/hal.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/hunter1.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/hunter2.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/hunter3.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/hunter4.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/hunter5.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/hush.json
+modified	meta-only	Prefabs, scenes and data	171	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/kei.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/kicca.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/kiku.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/kimani.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/kimotouto.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/koppe.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/kyaku.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/mamonoya.json
+modified	meta-only	Prefabs, scenes and data	255	102		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/mia.json
+modified	meta-only	Prefabs, scenes and data	171	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/mie.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/min.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/miru.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/nako.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/narder.json
+modified	meta-only	Prefabs, scenes and data	40	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/neko.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/nerdia.json
+modified	meta-only	Prefabs, scenes and data	604	3		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/niko.json
+added	meta-only	Prefabs, scenes and data	1123	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/nikotiti.json
+added	present	Prefabs, scenes and data	7	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/nikotiti.json.meta
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/nouhuko.json
+modified	meta-only	Prefabs, scenes and data	62	62		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/obasan.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/obasan2.json
+modified	meta-only	Prefabs, scenes and data	171	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/odori1.json
+modified	meta-only	Prefabs, scenes and data	171	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/odori2.json
+modified	meta-only	Prefabs, scenes and data	171	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/odori3.json
+modified	meta-only	Prefabs, scenes and data	171	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/odori4.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/okami.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/otouto.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/oyaji.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/ozisan.json
+modified	meta-only	Prefabs, scenes and data	249	85		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/paty.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pen.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_aniki.json
+modified	meta-only	Prefabs, scenes and data	126	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_baba.json
+modified	meta-only	Prefabs, scenes and data	621	1		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_bary.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_cheril.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_far.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_gigi.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_gosh.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_hunter1.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_kiku.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_kimani.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_kimotouto.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_mia.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_miru.json
+added	meta-only	Prefabs, scenes and data	1099	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_narder.json
+added	present	Prefabs, scenes and data	7	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_narder.json.meta
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_niko.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_obasan.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_otouto.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_oyaji.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_paty.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_selfy.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_slot83.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_slot84.json
+modified	meta-only	Prefabs, scenes and data	81	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/pool_vivian.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/ran.json
+modified	meta-only	Prefabs, scenes and data	2156	1		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/rees.json
+modified	meta-only	Prefabs, scenes and data	111	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/romi.json
+modified	meta-only	Prefabs, scenes and data	21	2		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/roost.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/selfy.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/selfy_equipped.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/serohiki.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/setumeiin.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/silver.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/sinn.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/slot79.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/slot80.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/slot82.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/sun.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/tonka.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/vivian.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/wata.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/wedy.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/yoda.json
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Reimagined/Town/Residents/SlotAttendant.json
+modified	present	Art and audio	0	0		Assets/AzureDreams/Resources/Reimagined/hd_streamed.txt
+modified	present	Art and audio	0	0		Assets/AzureDreams/Resources/Shaders/ActorSpriteDepth.shader
+modified	meta-only	Prefabs, scenes and data	0	0		Assets/AzureDreams/Resources/Town/Residents/Retail/selfy.json
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/AuraBikeDust.cs
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/CarpenterFenceUv.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/DxtSoftwareDecoder.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/DxtSoftwareDecoder.cs.meta
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/Haptics.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/Haptics.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/KohSpriteView.cs
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/MobileControlsOverlay.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/MobileProfile.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/MobileProfile.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/MonsterTurnSpriteView.Beldo.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/MonsterTurnSpriteView.Reimagined.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/MouseMenuInputDevice.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/MouseMenuInputDevice.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/Rendering/ActorSpriteDepth.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/RetailResidentBanks.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/RetailTownResidentSpriteView.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/SaveSystem.cs
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/SettingsGearVisual.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/SteamPlume.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/StreamedTextures.cs
+modified	present	Scripts	0	0	uses removed bilingual API (1 lines)	Assets/AzureDreams/Scripts/TowerGameController.AssetMode.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.Atmosphere.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.BarryShop.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.Beldo.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.BeldoFinalStrike.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.BeldoFinalStrike.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.BeldoHomecoming.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.BeldoPrewarm.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.BeldoScript.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.Camera.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.CombatOutcomes.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.CrispText.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.DustMotes.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.EventFloor.cs
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.FamiliarCollarButtons.cs
+modified	present	Scripts	0	0	uses removed bilingual API (1 lines)	Assets/AzureDreams/Scripts/TowerGameController.FamiliarInventory.cs
+modified	present	Scripts	0	0	Portuguese in 2 of 23 added lines; uses removed bilingual API (8 lines)	Assets/AzureDreams/Scripts/TowerGameController.FamiliarOrders.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.FloorMesh.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.FountainTownspeople.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.FramePacing.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.Graphics.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.GroundItems.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.HomeResidents.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.HudForm.cs
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.InputBindings.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.InventoryLayout.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.InventoryMenu.cs
+modified	present	Scripts	0	0	uses removed bilingual API (2 lines)	Assets/AzureDreams/Scripts/TowerGameController.KohHome.cs
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.LevelUpPopup.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.LightPools.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MenuWheel.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MenuWheel.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MiniMap.cs
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MobileInput.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MobileLifecycle.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MobileLifecycle.cs.meta
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MobileTextInput.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MobileTextInput.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MonsterShop.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MouseConfirm.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.MouseConfirm.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.Movement.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.Music.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.NicoPoses.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.NicoPoses.cs.meta
+added	absent	Scripts	0	0	uses removed bilingual API (1 lines)	Assets/AzureDreams/Scripts/TowerGameController.ParticlesSetting.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.ParticlesSetting.cs.meta
+added	absent	Scripts	0	0	uses removed bilingual API (2 lines)	Assets/AzureDreams/Scripts/TowerGameController.PartyVitalsHud.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.PartyVitalsHud.cs.meta
+modified	present	Scripts	0	0	uses removed bilingual API (1 lines)	Assets/AzureDreams/Scripts/TowerGameController.Prologue.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.ResidentDialoguePoses.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.ResidentDialoguePoses.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.RetailArt.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.RetailFloorMesh.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.RetailTown.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.SaveSummary.cs
+modified	present	Scripts	0	0	Portuguese in 3 of 94 added lines; uses removed bilingual API (6 lines)	Assets/AzureDreams/Scripts/TowerGameController.Settings.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.ShopText.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.SpellVfx.cs
+added	absent	Scripts	0	0	Portuguese in 3 of 65 added lines; uses removed bilingual API (3 lines)	Assets/AzureDreams/Scripts/TowerGameController.StyleChoice.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.StyleChoice.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.Title.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.TowerAmbience.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.TownMirror.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.TownMirror.cs.meta
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.TownStories.cs
+modified	present	Scripts	0	0	uses removed bilingual API (1 lines)	Assets/AzureDreams/Scripts/TowerGameController.Tutorial.cs
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.VideoInput.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.WaterRipples.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/TowerGameController.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TownBridgeUv.cs
+added	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TownBridgeUv.cs.meta
+modified	absent	Scripts	0	0		Assets/AzureDreams/Scripts/TownInteriorScene.GenericFurniture.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/URP/AzurePostProcessFeature.cs
+modified	present	Scripts	0	0		Assets/AzureDreams/Scripts/URP/UrpRenderScale.cs
+modified	present	Art and audio	0	0		Assets/AzureDreams/Shaders/AzureURPPostProcess.shader
+modified	present	Art and audio	0	0		Assets/Plugins/WebGL/AzureBgm.jslib
+modified	absent	Art and audio	0	0		Assets/Plugins/WebGL/MobileDevice.jslib
+added	absent	Art and audio	0	0		Assets/Plugins/WebGL/MobileTextInput.jslib
+added	absent	Art and audio	0	0		Assets/Plugins/WebGL/MobileTextInput.jslib.meta
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/baba.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/brten.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/cheril.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/cheril_bed.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/cheril_window.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/far.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/gy.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/mia.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/mie.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/narder.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/niko.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/nikotiti.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/odori1.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/odori2.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/odori3.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/odori4.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/paty.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/pool_bary.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/pool_cheril.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/pool_hunter1.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/pool_kimani.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/pool_kimotouto.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/rees.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/selfy.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/selfy_equipped.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/vivian.dxt5z
+modified	meta-only	Art and audio	0	0		Assets/StreamingAssets/HdArt/Town/Residents/Retail/wedy.dxt5z
+modified	present	Art and audio	0	0		Assets/WebGLTemplates/AzureDreamsPWA/index.html
+modified	present	Art and audio	0	0		Assets/WebGLTemplates/AzureDreamsPWA/manifest.webmanifest
+modified	absent	Upstream housekeeping	0	0	Portuguese in 156 of 319 added lines; uses removed bilingual API (1 lines)	CLAUDE.md
+modified	absent	Upstream housekeeping	0	0	Portuguese in 10 of 120 added lines	Documentation/CODE_INDEX.md
+modified	absent	Upstream housekeeping	0	0	Portuguese in 1 of 4 added lines	Documentation/SelfiRedesignedSprites.md
+modified	absent	Upstream housekeeping	0	0	Portuguese in 25 of 78 added lines	HANDOFF.md
+added	absent	Upstream housekeeping	0	0		Tools/fix_patty_walk_alignment.py
+added	absent	Upstream housekeeping	0	0		Tools/fix_resident_hd_frame_scales.py
+added	absent	Upstream housekeeping	0	0		Tools/hd_frame_base.py
+added	absent	Upstream housekeeping	0	0		Tools/install_guy_silhouette_hd.py
+added	absent	Upstream housekeeping	0	0		Tools/install_nico_new_poses_hd.py
+added	absent	Upstream housekeeping	0	0		Tools/install_nikotiti_hd.py
+added	absent	Upstream housekeeping	0	0		Tools/install_resident_new_poses_hd.py
+added	absent	Upstream housekeeping	0	0		Tools/restore_patty_original_hd.py
