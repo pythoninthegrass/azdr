@@ -1,0 +1,46 @@
+---
+id: TASK-054
+title: 'Reconcile the upstream changes from GitHub issue #10'
+status: To Do
+assignee: []
+created_date: '2026-12-11 19:14'
+labels:
+  - upstream-review
+dependencies: []
+references:
+  - 'https://github.com/pythoninthegrass/azdr/issues/10'
+  - >-
+    https://github.com/tecbravin/azure-dreams-reimagined/compare/d180f0f92e86dc3b3cfabb4bed3837766960a02b...1f2d0266c842052ad8bb1aa0b295d52ad8d76e77
+documentation:
+  - Validation/TASK-054/upstream-paths.tsv
+  - Validation/TASK-040/dispositions.md
+priority: medium
+ordinal: 86600
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Track disposition of the changes proposed in the second upstream reconciliation issue, range d180f0f9..1f2d0266 (two upstream commits, 116 paths). AZDR is a hard fork and the presence or absence of an upstream filename alone does not establish coverage; assets are gitignored (/Assets/**/*.png) and ship through the release bundle, so check the .meta and the bundle, not git. The Copilot draft in the issue is filename matching and is not evidence. Keep the shared GitHub issue open until every path group has a recorded disposition.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Every upstream path group has a recorded disposition (ported, already covered, or not applicable) with evidence, in Validation/TASK-054/dispositions.md
+- [ ] #2 Each disposition of ported has its own follow-up task; touch-input work is routed to TASK-041
+<!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Use Validation/TASK-054/upstream-paths.tsv (full 116-path list with local presence). 2. Group by area: trap fixes (TrapStench.mp3, Traps, TrapEffects, TrapSounds), mobile and touch (ai-* icons, collar_*, FamiliarCollarButtons, MobileCoinFlip, Mobile* files), monster action sheet relocation and prefabs, HD pivot and resident JSON, new scripts (LevelUpPopup, HitchPreload, TownInteriorScene.Obstacles, ProfilerSessionCapture), not applicable (_Recovery, docs, upstream tools). 3. Read upstream diffs per group against AZDR code and the TASK-040.x dispositions. 4. Write dispositions.md and lint it. 5. Create follow-up tasks only for ported items. Close with Closes #10 in the final commit.
+<!-- SECTION:PLAN:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
+- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+<!-- DOD:END -->
