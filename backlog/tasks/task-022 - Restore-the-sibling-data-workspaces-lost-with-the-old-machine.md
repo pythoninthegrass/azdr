@@ -4,7 +4,7 @@ title: Restore the sibling data workspaces lost with the old machine
 status: To Do
 assignee: []
 created_date: '2026-12-06 20:40'
-updated_date: '2026-12-06 20:40'
+updated_date: '2026-12-11 20:34'
 labels:
   - tooling
   - data-restore
@@ -37,3 +37,9 @@ Tracker for the three-tier recovery of the data folders this repo's tools expect
 - [ ] #2 A read-only extraction tool from tools/ runs end to end against the restored data
 - [ ] #3 The workspace folder map in docs/development.md notes this machine's layout
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11. The missing docs/validation scratch and evidence folders (HdMove/Originals and about 200 others) come from the upstream maintainer's workspace and were never committed; they are not restorable and are not part of this task. Noted in docs/development.md.
+<!-- SECTION:NOTES:END -->

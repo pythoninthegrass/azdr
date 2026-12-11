@@ -53,6 +53,8 @@ from the disc or the decompilation.
 | `bkp/` | Old backup | **NEVER use** |
 | `azure-decomp*`, `azure-main`, `extracted`, `extracted_re`, `*.iso` | Old extraction attempts | avoid; prefer the sources above |
 
+The table above is the upstream maintainer's workspace, not this clone's. Many tools and notes in this repo reference folders from it that were never committed, including `docs/validation/HdMove/Originals` and about 200 other `docs/validation/<name>` scratch and evidence folders. They cannot be restored; tools that read them will not run here, while tools that only write backups or previews create their folders on first run. See TASK-022 for the sibling data that can be rebuilt.
+
 ## Unity project
 
 - Editor **Unity 6000.6.7f1** (see `ProjectSettings/ProjectVersion.txt`). Main target: **WebGL**.
