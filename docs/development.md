@@ -3858,6 +3858,7 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 | `mp` | `value` (0 to max) | `{before, after, max}` | `command("mp", {"value": 0})` |
 | `give` / `take` | `item` (name), `amount` (1 to 20, default 1) | `{item, amount}` | `command("give", {"item": "gold sword"})` |
 | `spawn` | `species`, `level` (1 to 99, default 1), `cell [x, y]` (optional; else nearest free tile) | `{species, level, cell}` | `command("spawn", {"species": "kewne", "level": 5})` |
+| `place_trap` | `trap` (display or effect name), `cell [x, y]` (optional; else Koh's cell), `armed` (bool, default true) | `{trap, armed, cell}`; a revealed trap on an open floor cell, replacing any trap there | `command("place_trap", {"trap": "bomb", "cell": [5, 5]})` |
 | `familiar` | `species` (a monster-egg species such as blume or viper), `level` (1 to 99, default 1) | `{species, level}` | `command("familiar", {"species": "blume", "level": 3})` |
 | `kill` | `all` (bool, optional; default the nearest enemy) | `{killed}` | `command("kill", {"all": true})` |
 | `seed` | `seed` (1 or higher) | `{seed, appliesTo}` | `command("seed", {"seed": 173})` |
@@ -3886,6 +3887,7 @@ Notes:
 
 - `floor`, `hp`, `mp`, `spawn`, `kill` and `seed` need a live tower run and no turn resolving; `give` and `take` work in the tower and in the town (the town bag); `teleport` needs the matching area. `give` needs room for the whole amount and `take` leaves worn gear alone. `kill` plays out on the turn it commits, so the enemies vanish a moment after the call returns. `seed` takes effect on the next floor built: send `seed`, then `floor`, for a reproducible layout.
 - Names match case-insensitively, exact first, then a unique prefix; an ambiguous prefix lists the candidates and an unknown name is refused. Items use the debug item picker's English names (and `<species> Egg`); species use the egg catalog plus Beldo.
+- `place_trap` exists because the Num 2 debug trap picker (and every numpad debug shortcut) is editor-only: `TowerGameController.DebugKeyboard` is null in a WebGL export. Place the trap on a cell, then walk onto it with `key`; an armed trap springs on the step, and `teleport` does not spring it.
 - `item_info`, `monster_info`, `floor_info`, `trap_list`, `trap_info`, `fusion_trait_info`, `building_list` and `building_info` are read-only and work in town. Their values come from the same data the game uses (`item_resale`, `unit_progression.json`, the encounter table, the `TowerTrapEffect` enum, the `BuildingProjects` table).
 - A new verb goes through `HarnessConsole.Register(verb, help, args => lines)` for the `console` command, or `DevHarness.Register(name, handler)` for a command of its own; add a method to `IHarnessGame` when it needs controller state.
 
