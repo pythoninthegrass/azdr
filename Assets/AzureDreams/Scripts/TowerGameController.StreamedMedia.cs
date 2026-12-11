@@ -200,11 +200,11 @@ namespace AzureDreamsReimagined
             _streamedImageBytes = 0;
         }
 
-        // Cache generico (sem LRU) para texturas/sprites grandes usados raramente - tela de titulo,
-        // prologo, icones de dialogo. Diferente de _streamedPortraits (que troca retrato a retrato e
-        // pode descartar o mais antigo a qualquer momento), essas poucas imagens ficam na memoria ate
-        // a cena/estilo mudar (ReleaseStreamedTextures), porque varias podem estar visiveis ao mesmo
-        // tempo (ex.: tia + avo no flashback da chuva) e descartar uma no meio da cena a faria sumir.
+        // Generic cache (no LRU) for large, rarely used textures/sprites - title screen,
+        // prologue, dialogue icons. Unlike _streamedPortraits (which swaps portrait by portrait and
+        // may discard the oldest at any moment), these few images stay in memory until
+        // the scene/style changes (ReleaseStreamedTextures), because several can be visible at the same
+        // time (e.g. aunt + grandfather in the rain flashback) and discarding one mid-scene would make it vanish.
         private readonly Dictionary<string, Texture2D> _streamedTextures = new();
         private sealed class MediaTextureRequest
         {
@@ -221,8 +221,8 @@ namespace AzureDreamsReimagined
             if (_streamedTextureRequests.ContainsKey(relativePath) ||
                 (_streamedTextureRetryAfter.TryGetValue(relativePath, out float retry) && Time.unscaledTime < retry))
                 return null;
-            // Classic pode nao ter um correspondente para um arquivo so-Reimagined: mostra nada em vez
-            // de pedir um caminho que nao existe.
+            // Classic may have no counterpart for a Reimagined-only file: show nothing instead
+            // of requesting a path that does not exist.
             // Callers pass the stem ("Title/Newborn"); the files on disk are PNGs.
             string file = Path.HasExtension(relativePath) ? relativePath : relativePath + ".png";
             string resolved = AssetMode.ResolveMedia(file);
@@ -264,9 +264,9 @@ namespace AzureDreamsReimagined
             request.Dispose();
         }
 
-        // pixelsPerUnit deve bater com o spritePixelsToUnits que o PNG original tinha configurado no
-        // importer (conferido em cada .meta antes de mover o arquivo), senao o sprite aparece com a
-        // escala errada em cena. pivot sempre 0.5/0.5 para esses arquivos (idem ao original).
+        // pixelsPerUnit must match the spritePixelsToUnits the original PNG had set in the
+        // importer (checked in each .meta before moving the file), otherwise the sprite appears at the
+        // wrong scale in the scene. The pivot is always 0.5/0.5 for these files (same as the original).
         private Sprite StreamMediaSprite(string relativePath, float pixelsPerUnit, FilterMode filterMode = FilterMode.Point)
         {
             if (_streamedSprites.TryGetValue(relativePath, out var cachedSprite)) return cachedSprite;

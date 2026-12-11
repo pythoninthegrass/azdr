@@ -191,8 +191,8 @@ namespace AzureDreamsReimagined
                 PlayRetailSound(RetailSfx.Spell);
                 ApplyScroll(item, target);
             }
-            // Dragon (e qualquer especie com likesMetal>0) come o sino em vez de toca-lo
-            // quando ele e dado/jogado para ela - mesma mecanica de comer espada/escudo/moeda.
+            // Dragon (and any species with likesMetal>0) eats the bell instead of ringing it
+            // when it is given/thrown to it - the same mechanic as eating a sword/shield/coin.
             else if (item.Kind == ItemKind.Bell &&
                 !(target != _playerActor && (UnitProfile(target.Species)?.likesMetal ?? 0) > 0))
             {
@@ -410,8 +410,8 @@ namespace AzureDreamsReimagined
 
         private const sbyte BlindnessTurns = 20;
 
-        // Alguns familiares passam uma de suas proprias imunidades a status para Koh
-        // enquanto estao fora da bolsa e o acompanhando ativamente - ex: o talento
+        // Some familiars pass one of their own status immunities to Koh
+        // while they are out of the bag and actively following him - e.g. the talent
         // Owner rule (2026-11-30), overriding Clay Halo 3.2: active familiars
         // share immunities with Koh. Bag/dead/frog familiars supply no protection.
         private bool HasActiveFamiliarImmunity(ActorRecord actor, int immunity) =>
@@ -511,9 +511,9 @@ namespace AzureDreamsReimagined
                 actor.CurrentMp = Mathf.Min(actor.MaxMp, actor.CurrentMp + (UnitProfile(actor.Species)?.likesVegetation ?? 3));
         }
 
-        // Espadas e todos os escudos exceto Wood(1)/Leather(2)/Mirror(3)/Diamond(7) contam
-        // como "metal" para fins de alimentacao (ex: Dragon), assim como moedas (cobre/prata/
-        // ouro) e todos os sinos (Holy/Malicious/Familiar). Ids conforme o catalogo em
+        // Swords and all shields except Wood(1)/Leather(2)/Mirror(3)/Diamond(7) count
+        // as "metal" for feeding purposes (e.g. Dragon), as do coins (copper/silver/
+        // gold) and all bells (Holy/Malicious/Familiar). Ids follow the catalog in
         // Resources/Town/Retail/inventory_text.json.
         private static readonly HashSet<int> NonMetalShieldIds = new() { 1, 2, 3, 7 };
 
@@ -521,11 +521,11 @@ namespace AzureDreamsReimagined
             item.Kind == ItemKind.Sword || (item.Kind == ItemKind.Shield && !NonMetalShieldIds.Contains(item.Subtype)) ||
             item.Kind == ItemKind.Coin || item.Kind == ItemKind.Bell;
 
-        // Alimentar um monstro com metal (espada/escudo) recupera MP de acordo com o quanto
-        // a especie "gosta" de metal (likesMetal no unit_progression.json) - mesma mecanica
-        // de likesPitas/likesBigPitas usada para Pita Fruit. O Dragon e a unica especie com
-        // likesMetal alto nos dados atuais; qualquer outra especie simplesmente nao reage
-        // (likesMetal padrao = 0), igual ao "dislike" do jogo original.
+        // Feeding a monster metal (sword/shield) restores MP according to how much the
+        // species "likes" metal (likesMetal in unit_progression.json) - the same mechanic
+        // as likesPitas/likesBigPitas used for Pita Fruit. Dragon is the only species with
+        // a high likesMetal in the current data; any other species simply does not react
+        // (default likesMetal = 0), like the "dislike" of the original game.
         private void ApplyMetal(ActorRecord actor)
         {
             if (actor == _playerActor) return;
@@ -1176,8 +1176,8 @@ namespace AzureDreamsReimagined
 
         private void ApplyScroll(DungeonItemEntry item, ActorRecord actor)
         {
-            // Efeito visual generico de magia no local de quem usou o pergaminho - antes nao
-            // havia nenhum feedback visual aqui (so o som RetailSfx.Spell tocado pelo chamador).
+            // Generic spell visual effect at the position of whoever used the scroll - before this
+            // there was no visual feedback here (only the RetailSfx.Spell sound played by the caller).
             Vector2Int scrollCell = actor == _playerActor ? _playerCell : actor == _familiarActor ? _familiarCell :
                 actor == _blueCollarAlly?.Actor ? _blueCollarAlly.Cell :
                 _creatures.Find(creature => creature.Actor == actor).Cell;
@@ -1466,7 +1466,7 @@ namespace AzureDreamsReimagined
                 ApplySeed(item.Subtype, target);
             else if (target != null && item.Kind == ItemKind.Scroll)
             {
-                // Pergaminho arremessado nao tinha nenhum feedback visual/sonoro de magia.
+                // A thrown scroll had no visual/audio spell feedback.
                 PlayRetailSound(RetailSfx.Spell);
                 SpawnFx(_fxMagic, CellPosition(impact));
                 if (item.Subtype == 1) CreateSacredTile(impact);

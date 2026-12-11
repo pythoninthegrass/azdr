@@ -4,13 +4,13 @@ using UnityEngine;
 
 namespace AzureDreamsReimagined
 {
-    // Comando manual do Picket (especie 32): "Throw up" enquanto carrega um item roubado, 2 MP
-    // (0x200, ver monster/picket/update_picket_dash_and_retreat.c e show_picket_held_item.c).
-    // "Steal something" fica de fora: nenhum inimigo carrega itens no remake, e o roubo selvagem
-    // so tira da bolsa do Koh. Sem Steal nenhum item chega aqui, entao o Picket nao tem linha no menu.
+    // Picket manual command (species 32): "Throw up" while carrying a stolen item, 2 MP
+    // (0x200, see monster/picket/update_picket_dash_and_retreat.c and show_picket_held_item.c).
+    // "Steal something" is left out: no enemy carries items in the remake, and wild stealing
+    // only takes from Koh's bag. Without Steal no item gets here, so Picket has no menu line.
     public sealed partial class TowerGameController
     {
-        // MP cobrado pelo comando; o mesmo valor ja e gasto pela selvagem no fim do roubo.
+        // MP charged by the command; the same value is already spent by the wild one at the end of the theft.
         private const int PicketCommandMpRaw = 512;
 
         private readonly Dictionary<ActorRecord, DungeonItemEntry> _picketCarriedItems = new();

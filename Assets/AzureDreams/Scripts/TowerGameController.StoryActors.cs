@@ -5,8 +5,8 @@ namespace AzureDreamsReimagined
 {
     public sealed partial class TowerGameController
     {
-        // Reimagined usa o retrato novo Grandpa_variant1_frame0 (so existe no overlay Reimagined);
-        // Classic mantem o retrato original Grandpa_variant0_frame0.
+        // Reimagined uses the new portrait Grandpa_variant1_frame0 (it only exists in the Reimagined overlay);
+        // Classic keeps the original portrait Grandpa_variant0_frame0.
         private static string SilverPortrait => AssetMode.IsReimagined
             ? "Dialogue/Grandpa_variant1_frame0"
             : "Dialogue/Grandpa_variant0_frame0";

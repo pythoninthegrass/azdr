@@ -14,14 +14,14 @@ namespace AzureDreamsReimagined
         private readonly Dictionary<ActorRecord, bool> _speciesAiRolls = new();
         private readonly Dictionary<ActorRecord, (GameObject View, Renderer[] Renderers)> _submergedActors = new();
         private readonly List<(ActorRecord Actor, Vector2Int Cell)> _pendingRocks = new();
-        private readonly Dictionary<ActorRecord, bool> _manoevaDisguised = new(); // true = disfarcado de item, false = de monstro
-        // Ovo que cada Viper esta carregando (comeu do chao, ainda nao foi derrotada) -
-        // ver TryViperGrabEgg. Cai de volta no chao quando a Viper e derrotada (Movement.cs).
+        private readonly Dictionary<ActorRecord, bool> _manoevaDisguised = new(); // true = disguised as an item, false = as a monster
+        // Egg each Viper is carrying (ate it off the floor, not yet defeated) -
+        // see TryViperGrabEgg. It drops back on the floor when the Viper is defeated (Movement.cs).
         private readonly Dictionary<ActorRecord, AzureDreams.Core.DungeonItemEntry> _viperCarriedEgg = new();
         private string _speciesActionMessages;
 
-        // Narcolepsia do Naplass e Abduct do Garuda sao involuntarias/hostis e nunca aparecem
-        // como comando no menu da coleira.
+        // Naplass's Narcolepsy and Garuda's Abduct are involuntary/hostile and never appear
+        // as a command in the collar menu.
         private static bool HasSpeciesCommand(ActorRecord actor) =>
             actor != null && (IsDirectionalSpecies(actor) || (MonsterSpecies)actor.Species is
                 MonsterSpecies.U_BOAT or MonsterSpecies.MANOEVA or MonsterSpecies.BALOON or MonsterSpecies.STEALTH or
@@ -65,8 +65,8 @@ namespace AzureDreamsReimagined
             return enabled;
         }
 
-        // Chances roll_actor_flag_once por turno. VOLCANO e GLACIER exigem que o monstro tenha
-        // percebido Koh (aware); U_BOAT, NAPLASS e GARUDA nao.
+        // roll_actor_flag_once chances per turn. VOLCANO and GLACIER require the monster to have
+        // noticed Koh (aware); U_BOAT, NAPLASS and GARUDA do not.
         private bool TryEnemySpeciesAction(CreatureState creature, bool canAct, bool aware, Vector2Int kohCell)
         {
             var actor = creature.Actor;
@@ -112,10 +112,10 @@ namespace AzureDreamsReimagined
             }
         }
 
-        // Abduct do Garuda: pega um familiar adjacente (nunca Koh - so os dois "slots" de
-        // familiar existem como alvo possivel, igual ao original, que varre apenas o anel
-        // de aliados e nunca a lista de alvos do jogador) e o leva para um canto aleatorio
-        // do andar, reaproveitando o mesmo teletransporte das armadilhas de warp.
+        // Garuda's Abduct: grabs an adjacent familiar (never Koh - only the two familiar "slots"
+        // exist as possible targets, like the original, which scans only the ring
+        // of allies and never the player's target list) and takes it to a random corner
+        // of the floor, reusing the same teleport as the warp traps.
         private bool TryGarudaAbduct(ActorRecord actor, Vector2Int cell)
         {
             ActorRecord target = null;
@@ -140,15 +140,15 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // Manoeva so usa a habilidade de copiar a partir do andar 16 (ou na segunda torre) -
-        // nos andares baixos (5-8) ela nunca aparece, conforme pedido. O limiar exato nao
-        // esta nos dados extraidos, entao fica como escolha de design.
+        // Manoeva only uses the copy ability from floor 16 on (or in the second tower) -
+        // on the low floors (5-8) it never appears, as requested. The exact threshold is not
+        // in the extracted data, so it stays a design choice.
         private bool ManoevaCanDisguise => _floor >= 16 || InSecondTower;
 
-        // Manoeva mira o alvo na frente dela (monstro ou item no chao, igual ao
-        // check_forward_target do decomp) e se disfarca dele. Enquanto disfarcada ela fica
-        // parada, mas ataca o primeiro alvo que chegar a distancia; atacar ou receber dano
-        // desfaz o disfarce (ver RevertManoevaDisguise).
+        // Manoeva aims at the target in front of it (a monster or an item on the floor, like
+        // the decomp's check_forward_target) and disguises itself as it. While disguised it stays
+        // still, but attacks the first target that comes within reach; attacking or taking damage
+        // drops the disguise (see RevertManoevaDisguise).
         private bool TryManoevaDisguise(ActorRecord actor, Vector2Int cell)
         {
             foreach (var step in BellSteps)
@@ -170,8 +170,8 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // Atacar ou receber dano devolve a forma original (pedido do usuario). Usado tanto
-        // para monstros selvagens quanto para familiares disfarcados.
+        // Attacking or taking damage restores the original form (user request). Used for both
+        // wild monsters and disguised familiars.
         private bool RevertManoevaDisguise(ActorRecord actor)
         {
             if (actor == null || !_manoevaDisguised.Remove(actor)) return false;
@@ -196,23 +196,23 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // Manoeva se multiplica quando atingido e sobrevive - habilidade distinta e
-        // paralela a de copiar forma (confirmado pelo usuario; nao achei o nome da
-        // funcao correspondente no decomp nesta leva, entao a chance exata (50%) e a
-        // divisao de HP (pela metade) sao uma reconstrucao razoavel, nao um valor
-        // extraido byte a byte - ajustar se o usuario souber os numeros exatos).
-        // So se aplica a Manoevas selvagens (lista _creatures); uma Manoeva domesticada
-        // (familiar/aliado de colar azul) nao se multiplica.
-        // Retorna o dano ajustado: quando ha divisao, o dano retornado e reduzido para
-        // que o HP final do Manoeva original seja exatamente a metade que ele reteve.
+        // Manoeva multiplies when hit and survives - an ability distinct from and
+        // parallel to the copy-form one (confirmed by the user; I did not find the name of the
+        // matching function in the decomp in this batch, so the exact chance (50%) and the
+        // HP split (in half) are a reasonable reconstruction, not a value
+        // extracted byte by byte - adjust if the user knows the exact numbers).
+        // Only applies to wild Manoevas (_creatures list); a tamed Manoeva
+        // (familiar/blue collar ally) does not multiply.
+        // Returns the adjusted damage: when there is a split, the returned damage is reduced so
+        // that the original Manoeva's final HP is exactly the half it kept.
         private int TryManoevaSplit(ActorRecord target, int damage)
         {
             if (damage <= 0 || target == null || target.Species != (byte)MonsterSpecies.MANOEVA ||
                 _creatures.Count >= SpeciesSpawnLimit) return damage;
             int survivingHp = target.Hp - damage;
-            if (survivingHp <= 1) return damage; // morreu ou ficaria com 1 HP - nao ha o que dividir
+            if (survivingHp <= 1) return damage; // died or would be left with 1 HP - nothing to split
             int cellIndex = CreatureIndexOf(target);
-            if (cellIndex < 0) return damage; // Manoeva domesticada (familiar/aliado) - nao se multiplica
+            if (cellIndex < 0) return damage; // tamed Manoeva (familiar/ally) - does not multiply
             if (RollSpawnRange(2) != 0) return damage;
             Vector2Int cell = _creatures[cellIndex].Cell;
             Vector2Int? openCell = null;
@@ -225,7 +225,7 @@ namespace AzureDreamsReimagined
                 openCell = candidate;
                 break;
             }
-            if (openCell == null) return damage; // sem espaco livre ao lado - nao se multiplica
+            if (openCell == null) return damage; // no free space next to it - does not multiply
             int half = Mathf.Max(1, survivingHp / 2);
             SpawnManagedCreature(openCell.Value, AzureDreams.Core.MonsterSpecies.MANOEVA,
                 levelOverride: target.Level, allowSpawnSleep: false);
@@ -235,14 +235,14 @@ namespace AzureDreamsReimagined
             clone.Health = half;
             _creatures[cloneIndex] = clone;
             AddSpeciesMessage($"{TowerCombatName(target)} splits in two!");
-            return target.Hp - half; // dano ajustado para que o HP final seja exatamente 'half'
+            return target.Hp - half; // damage adjusted so the final HP is exactly 'half'
         }
 
-        // Narcolepsia do Naplass: 1 chance em 32 por turno de cochilar sozinho,
-        // sem exigir alvo ou linha de visao (igual ao jogo original - ver
-        // start_naplass_status_action.c no decomp). Reaproveita o gate generico
-        // de imunidade a status em Status(), entao qualquer talento de
-        // Sleep-proof que o Naplass venha a ter no futuro continua funcionando.
+        // Naplass's Narcolepsy: 1 in 32 chance per turn to doze off on its own,
+        // needing no target or line of sight (like the original game - see
+        // start_naplass_status_action.c in the decomp). Reuses the generic status immunity
+        // gate in Status(), so any Sleep-proof talent
+        // Naplass may get in the future keeps working.
         private void NaplassNarcolepsy(ActorRecord actor, Vector2Int cell)
         {
             SpawnFx(_fxMagic, CellPosition(cell));
@@ -282,7 +282,7 @@ namespace AzureDreamsReimagined
         private bool CanCreateRockAt(Vector2Int from, Vector2Int direction) =>
             direction != Vector2Int.zero && HasThrowPassage(from, direction) && IsOpenSpeciesTile(from + direction);
 
-        // Pedra do Volcano (monstro 0x36), 4 MP.
+        // Volcano stone (monster 0x36), 4 MP.
         private bool TryQueueSpeciesObstacle(ActorRecord actor, GameObject view, Vector2Int from, Vector2Int direction)
         {
             var cell = from + direction;

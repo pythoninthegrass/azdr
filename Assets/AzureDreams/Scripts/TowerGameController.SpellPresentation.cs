@@ -340,18 +340,18 @@ namespace AzureDreamsReimagined
             Vector2Int? reflectFrom = null, bool cycloneSmoke = false)
         {
             int family = spell > 0 ? SpellFamily(spell) : 17;
-            // Familias 0,1,2,3,6,7,8,9,13,14,15,16 sao todas magias elementais (fogo/agua/vento)
-            // tanto na forma nativa (conjurada por um monstro) quanto na mistura manual do Koh
-            // (MixtureFor/MixtureArt usam o elemento do conjurador para elas - sword, blade,
-            // summon e wave sao todas elementais). Antes, varias dessas familias tinham cor e/ou
-            // impacto fixos (ex: familia 8 sempre azul/agua mesmo com conjurador de fogo; familias
-            // 0-3 com elemento agua/vento nao mostravam NENHUM impacto - 'impact' ficava null),
-            // o que deixava a conjuracao nativa inconsistente com a mesma familia quando usada via
-            // mistura manual (que sempre usa MixtureArt). Corrigido para cair no caso 'elemento do
-            // conjurador' (ultimo _ do switch) em vez de forcar uma cor/impacto fixo, exceto para
-            // familias que sao de fato nao-elementais: veneno (4), parede elemental (5 - identidade
-            // vem do spell id, nao do elemento do conjurador, ver WallProtectionStatus), cegueira
-            // (10), paralisia (11), sono (12) e o placeholder de giro sem magia (17, spell==0).
+            // Families 0,1,2,3,6,7,8,9,13,14,15,16 are all elemental spells (fire/water/wind)
+            // both in the native form (cast by a monster) and in Koh's manual mixture
+            // (MixtureFor/MixtureArt use the caster's element for them - sword, blade,
+            // summon and wave are all elemental). Before, several of these families had a fixed color and/or
+            // impact (e.g. family 8 always blue/water even with a fire caster; families
+            // 0-3 with a water/wind element showed NO impact - 'impact' was null),
+            // which left the native cast inconsistent with the same family used via
+            // manual mixture (which always uses MixtureArt). Fixed to fall into the 'caster
+            // element' case (the last _ of the switch) instead of forcing a fixed color/impact, except for
+            // families that are truly non-elemental: poison (4), elemental wall (5 - identity
+            // comes from the spell id, not the caster's element, see WallProtectionStatus), blindness
+            // (10), paralysis (11), sleep (12) and the spell-less spin placeholder (17, spell==0).
             Color color = family switch
             {
                 4 => new Color(0.38f, 0.95f, 0.2f),

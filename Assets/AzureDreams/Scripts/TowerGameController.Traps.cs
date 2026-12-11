@@ -10,9 +10,9 @@ namespace AzureDreamsReimagined
         private const sbyte PrisonTrapTurns = 16;
         private Sprite _towerTrapSprite;
         private readonly Dictionary<TowerTrapEffect, Sprite> _trapSprites = new();
-        // Visual 'mola aberta' (go_up2) mostrado so no Reimagined depois que a armadilha de
-        // Go Up e ativada - no Classic nao ha uma segunda imagem, entao ela fica null e o
-        // marcador simplesmente mantem o sprite normal (igual ao comportamento de antes).
+        // 'Open spring' visual (go_up2) shown only in Reimagined after the Go Up trap is
+        // triggered - Classic has no second image, so it stays null and the
+        // marker simply keeps the normal sprite (same as the previous behavior).
         private Sprite _goUpSprungSprite;
         private bool _goUpSprungChecked;
         private readonly Dictionary<Vector2Int, (int Original, int Until)> _trapTerrainChanges = new();
@@ -77,8 +77,8 @@ namespace AzureDreamsReimagined
             }
         }
 
-        // Armadilha Go Down: mesma apresentacao (fade para preto) do Go Up, mas descendo um
-        // andar em vez de subir - nao ha elevador/mola envolvido, e so o alcapao abrindo.
+        // Go Down trap: same presentation (fade to black) as Go Up, but going down one
+        // floor instead of up - no elevator/spring involved, just the trapdoor opening.
         private System.Collections.IEnumerator PlayGoDownTransition()
         {
             _goDownTransition = true;
@@ -215,8 +215,8 @@ namespace AzureDreamsReimagined
             marker.transform.position = position;
         }
 
-        // Efeitos continuos dos marcadores de armadilha ja revelados: pentagrama pulsando
-        // (Seal e Frog) e a mola do Go Up balancando depois de ativada (go_up2, so Reimagined).
+        // Continuous effects of already revealed trap markers: pulsing pentagram
+        // (Seal and Frog) and the Go Up spring swaying after being triggered (go_up2, Reimagined only).
         private void AnimateTrapMarkerEffects()
         {
             if (_trapMarkers.Count == 0) return;
@@ -345,10 +345,10 @@ namespace AzureDreamsReimagined
                     else if (actor == _playerActor && InSecondTower && AtSecondTowerTop) ShowNoMoreFloors();
                     break;
                 case TowerTrapEffect.GoDown:
-                    // Sem restricao extra de andar: a armadilha ja nao e gerada nos andares
-                    // 1, 2, 3 e 40 (TowerItemTrapManager.GeneratedTrapEffect), entao o andar
-                    // de destino (_floor - 1) nunca fica abaixo de 3. JumpToFloor nao tem
-                    // limite inferior, igual ao usado pelo elevador para subir.
+                    // No extra floor restriction: the trap is no longer generated on floors
+                    // 1, 2, 3 and 40 (TowerItemTrapManager.GeneratedTrapEffect), so the
+                    // destination floor (_floor - 1) is never below 3. JumpToFloor has no
+                    // lower bound, same as the one the elevator uses to go up.
                     if (actor == _playerActor && _towerRun?.CurrentState == TowerRunManager.State.InTower)
                         _trapGoDown = true;
                     break;

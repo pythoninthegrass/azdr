@@ -4,25 +4,25 @@ namespace AzureDreamsReimagined
 {
     public sealed partial class TowerGameController
     {
-        // Pontos reais de piso livre, obtidos por engenharia reversa da malha 3D
-        // capturada de cada casa (Town/Interiors/Interior_0N_koh_house_N/geometry.json):
-        // para cada celula da grade foi medida a altura maxima dos vertices e mantidas
-        // apenas as celulas planas (altura ~0), com vizinhanca tambem livre, fora da
-        // cama, do box do banho (BathPoints/BathDoors) e das portas (BedroomDoors,
-        // HutLinks). Nivel 1 e espelhado por HomeLayoutPoint, mantendo o layout
-        // alinhado a geometria capturada (mesmo referencial de BathPoints/Beds/etc.).
+        // Real free-floor points, obtained by reverse engineering the captured 3D mesh
+        // of each house (Town/Interiors/Interior_0N_koh_house_N/geometry.json):
+        // for each grid cell the maximum vertex height was measured and only the flat
+        // cells (height ~0) were kept, with free neighbors too, away from the bed,
+        // the bath box (BathPoints/BathDoors) and the doors (BedroomDoors,
+        // HutLinks). Level 1 is mirrored by HomeLayoutPoint, keeping the layout
+        // aligned with the captured geometry (same frame of reference as BathPoints/Beds/etc.).
         private static readonly Vector3[][] HomeDecorationSlots =
         {
-            // Casa 1: 8 pontos de piso livre, extraidos da malha real de
-            // Interior_01_koh_house_1/geometry.json (celulas com altura ~0,
-            // vizinhanca livre, fora da cama, do box do banho e das portas).
+            // House 1: 8 free-floor points, extracted from the real mesh of
+            // Interior_01_koh_house_1/geometry.json (cells with height ~0,
+            // free neighbors, away from the bed, the bath box and the doors).
             new[]
             {
                 new Vector3(13f, 0f, 11f), new Vector3(18f, 0f, 11f), new Vector3(18f, 0f, 12f),
                 new Vector3(18f, 0f, 13f), new Vector3(19f, 0f, 13f), new Vector3(18f, 0f, 14f),
                 new Vector3(19f, 0f, 14f), new Vector3(20f, 0f, 14f)
             },
-            // Casa 2: 19 pontos extraidos de Interior_02_koh_house_2/geometry.json.
+            // House 2: 19 points extracted from Interior_02_koh_house_2/geometry.json.
             new[]
             {
                 new Vector3(12f, 0f, 12f), new Vector3(17f, 0f, 12f), new Vector3(12f, 0f, 13f),
@@ -33,7 +33,7 @@ namespace AzureDreamsReimagined
                 new Vector3(31f, 0f, 18f), new Vector3(14f, 0f, 19f), new Vector3(19f, 0f, 19f),
                 new Vector3(29f, 0f, 19f)
             },
-            // Casa 3: 30 pontos extraidos de Interior_03_koh_house_3/geometry.json.
+            // House 3: 30 points extracted from Interior_03_koh_house_3/geometry.json.
             new[]
             {
                 new Vector3(12f, 0f, 12f), new Vector3(27f, 0f, 12f), new Vector3(61f, 0f, 12f),

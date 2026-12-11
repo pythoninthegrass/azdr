@@ -427,8 +427,8 @@ namespace AzureDreamsReimagined
         private const int GrowthPromotedTalent = 32;
         private const int AtrociousTalent = 2097152;
 
-        // distribute_experience_and_report_gains: um monstro que derrota outro fica com a
-        // experiencia dele (sem dobrar) e o grupo de Koh nao ganha nada.
+        // distribute_experience_and_report_gains: a monster that defeats another keeps the
+        // other's experience (not doubled) and Koh's party gains nothing.
         private string GrantMonsterExperience(ActorRecord defeated, ActorRecord finisher, string defeatedName)
         {
             int index = CreatureIndexOf(finisher);

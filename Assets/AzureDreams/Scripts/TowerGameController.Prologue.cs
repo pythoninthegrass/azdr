@@ -212,9 +212,9 @@ namespace AzureDreamsReimagined
             _prologueSkipNeedsRelease = false;
             _prologueHold = 0f;
             _prologueBlack = 0f;
-            // Textura grande (sprite sheet da animacao de voo) agora vem de StreamingAssets - pode nao
-            // estar pronta neste frame; o timer so e sincronizado quando ela chega de verdade, em
-            // DrawPrologueAngel (senao a animacao perderia os primeiros quadros do voo).
+            // The large texture (flight-animation sprite sheet) now comes from StreamingAssets - it may not
+            // be ready this frame; the timer is only synced when it really arrives, in
+            // DrawPrologueAngel (otherwise the animation would lose the first frames of the flight).
             if (!_prologueAngel) _prologueAngel = StreamMediaTexture("Title/AngelOpeningFrames", FilterMode.Point, TextureWrapMode.Clamp);
             _prologueAngelStarted = Time.unscaledTime;
             SetPrologue(Prologue.Angel);
@@ -499,8 +499,8 @@ namespace AzureDreamsReimagined
 
         private void PlaceBirthSprite(string name, Vector3 position)
         {
-            // WreathResting e Newborn usam spritePixelsToUnits: 96 no importer original (conferido
-            // nos .meta antes de mover os arquivos) - precisa bater aqui ou a escala em cena fica errada.
+            // WreathResting and Newborn use spritePixelsToUnits: 96 in the original importer (checked
+            // in the .meta files before moving the files) - it must match here or the in-scene scale is wrong.
             var sprite = StreamMediaSprite("Title/" + name, 96f);
             if (!sprite) return;
             var pose = new GameObject(name);
@@ -672,7 +672,7 @@ namespace AzureDreamsReimagined
         private void SetRainPose(ref SpriteRenderer actor, string name, string direction, Vector3 position,
             float height, bool flipX = false)
         {
-            // Todo o elenco de RainCast usa spritePixelsToUnits: 48 no importer original.
+            // The whole RainCast cast uses spritePixelsToUnits: 48 in the original importer.
             var sprite = StreamMediaSprite($"Title/RainCast/{name}{direction}", 48f);
             if (!sprite) return;
             if (!actor)
@@ -1066,7 +1066,7 @@ namespace AzureDreamsReimagined
             float age = Time.unscaledTime - _prologueAngelStarted;
             float aspect = screen.width / screen.height;
             Color previousColor = GUI.color;
-            // Tres alturas: a de tras e menor, mais apagada e lenta; a da frente e grande e rapida.
+            // Three heights: the back one is smaller, fainter and slower; the front one is large and fast.
             DrawPrologueCloudLayer(screen, new Color(0.66f, 0.84f, 1f, 0.42f * previousColor.a),
                 new Vector2(0.47f, 0.12f), age * 0.015f, new Vector2(aspect * 1.15f, 1.55f));
             DrawPrologueCloudLayer(screen, new Color(0.74f, 0.89f, 1f, 0.55f * previousColor.a),
@@ -1083,8 +1083,8 @@ namespace AzureDreamsReimagined
                 new Rect(origin.x, Mathf.Repeat(origin.y - rise, 1f), size.x, size.y));
         }
 
-        // Nuvens do remake: ruido de gradiente repetivel, distorcido para nao deixar a grade aparecer,
-        // com bordas largas e um sombreado azulado na parte de baixo de cada massa.
+        // Remake clouds: tileable gradient noise, warped so the grid does not show,
+        // with wide edges and a bluish shade on the underside of each mass.
         private static Texture2D CreatePrologueCloudTexture()
         {
             const int size = 512;
@@ -1098,7 +1098,7 @@ namespace AzureDreamsReimagined
                 float warpedU = u + 0.11f * PrologueCloudNoise(u, v, 3, 4, 11);
                 float warpedV = v + 0.08f * PrologueCloudNoise(u, v, 4, 3, 29);
                 float noise = 0f, amplitude = 0.62f;
-                // Mais frequencia na vertical: as massas ficam esticadas na horizontal.
+                // Higher frequency vertically: the masses are stretched horizontally.
                 for (int octave = 0, periodX = 3, periodY = 5; octave < 5;
                      octave++, periodX *= 2, periodY *= 2, amplitude *= 0.5f)
                     noise += amplitude * PrologueCloudNoise(warpedU, warpedV, periodX, periodY, 47 + octave * 13);
@@ -1128,7 +1128,7 @@ namespace AzureDreamsReimagined
             return texture;
         }
 
-        // Ruido de gradiente que repete a cada periodX/periodY celulas (a textura emenda sem costura).
+        // Gradient noise that repeats every periodX/periodY cells (the texture tiles without a seam).
         private static float PrologueCloudNoise(float u, float v, int periodX, int periodY, int seed)
         {
             float x = u * periodX, y = v * periodY;
@@ -1145,7 +1145,7 @@ namespace AzureDreamsReimagined
             return Mathf.Lerp(bottom, top, blendY);
         }
 
-        // Dezesseis direcoes prontas: sao milhoes de consultas ao montar a textura.
+        // Sixteen precomputed directions: building the texture makes millions of lookups.
         private static readonly Vector2[] PrologueCloudGradients = BuildPrologueCloudGradients();
 
         private static Vector2[] BuildPrologueCloudGradients()
@@ -1178,7 +1178,7 @@ namespace AzureDreamsReimagined
             bool angelWasMissing = !_prologueAngel;
             if (!_prologueAngel) _prologueAngel = StreamMediaTexture("Title/AngelOpeningFrames", FilterMode.Point, TextureWrapMode.Clamp);
             if (!_prologueAngel) return;
-            if (angelWasMissing) _prologueAngelStarted = Time.unscaledTime; // reinicia o timer so quando a textura chega (streaming assincrono)
+            if (angelWasMissing) _prologueAngelStarted = Time.unscaledTime; // restart the timer only when the texture arrives (async streaming)
             var angelTexture = PrologueAngelPresentationTexture();
 
             const int frameCount = 10;

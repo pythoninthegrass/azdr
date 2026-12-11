@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace AzureDreamsReimagined
 {
-    // Habilidades de especie conferidas em dungeon/actor/select_creature_action_and_target.c e
-    // nos arquivos dungeon/monster/*. As chances roll_actor_flag_once(N) do original valem
-    // 1/N por turno. Adaptacao: o original olha a casa para onde o monstro esta virado; aqui
-    // vale o alvo adjacente que ele escolheu (ou um familiar ao alcance).
+    // Species abilities checked against dungeon/actor/select_creature_action_and_target.c and
+    // the dungeon/monster/* files. The original's roll_actor_flag_once(N) chances are
+    // 1/N per turn. Adaptation: the original looks at the square the monster is facing; here
+    // the adjacent target it chose (or a familiar in reach) counts.
     public sealed partial class TowerGameController
     {
         private const byte MeatItemId = 6;
@@ -17,7 +17,7 @@ namespace AzureDreamsReimagined
         private const int MeatMpGain = 10;          // feed_actor_restore_mp: +0xA00
         private const int MeatThrowTiles = 3;
         private const int HypnosisRange = 16;
-        private const int SleepSpellCue = 37;       // LaSleep: reaproveita o visual de sono
+        private const int SleepSpellCue = 37;       // LaSleep: reuses the sleep visual
         private const sbyte SpeciesStatusTurns = 16;
         private const int HeightRiseLimit = 32;
         private const int BiteMpRaw = 256;   // native plain attack spend_actor_mp(actor, 0x100)
@@ -29,15 +29,15 @@ namespace AzureDreamsReimagined
             internal SpeciesTarget(ActorRecord actor, Vector2Int cell) { Actor = actor; Cell = cell; }
         }
 
-        // Efeitos aplicados depois do dano do turno: quem foi derrotado nao conclui a acao.
+        // Effects applied after the turn's damage: whoever was defeated does not finish the action.
         private readonly List<(ActorRecord Caster, Action Effect)> _pendingSpeciesEffects = new();
-        // Bolas de gelo do Glacier: resolvidas junto com o dano, ja nas posicoes finais.
+        // Glacier ice balls: resolved together with the damage, already at the final positions.
         private readonly List<(ActorRecord Caster, Vector2Int Direction)> _pendingIceBoulders = new();
         private readonly List<(int Spell, int Level)> _speciesSpellScratch = new(MaxFamiliarSpells);
 
-        // ----- Monstros selvagens ------------------------------------------------------------
+        // ----- Wild monsters -----------------------------------------------------------------
 
-        /// <summary>true = o monstro usou a habilidade da especie e gastou o turno.</summary>
+        /// <summary>true = the monster used the species ability and spent its turn.</summary>
         private bool TryWildSpeciesAbility(CreatureState creature, bool aware, ActorRecord target,
             Vector2Int targetCell, Vector2Int kohCell)
         {
@@ -86,7 +86,7 @@ namespace AzureDreamsReimagined
             }
         }
 
-        // ----- Comando de especie dos familiares ---------------------------------------------
+        // ----- Familiar species command ------------------------------------------------------
 
         private static bool IsDirectionalSpecies(ActorRecord actor) =>
             actor != null && (MonsterSpecies)actor.Species is MonsterSpecies.VOLCANO or MonsterSpecies.GLACIER or
@@ -105,7 +105,7 @@ namespace AzureDreamsReimagined
             };
         }
 
-        /// <summary>Habilidades portadas neste arquivo; false = a especie nao e tratada aqui.</summary>
+        /// <summary>Abilities ported in this file; false = the species is not handled here.</summary>
         private bool TryFamiliarSpeciesAbility(ActorRecord actor, GameObject view, Vector2Int from, Vector2Int direction)
         {
             var front = from + direction;
@@ -178,7 +178,7 @@ namespace AzureDreamsReimagined
 
         // ----- Habilidades -------------------------------------------------------------------
 
-        // Gasta o MP (como no original, basta ter algum), mostra o gesto e agenda o efeito.
+        // Spends the MP (as in the original, having any is enough), shows the gesture and schedules the effect.
         private bool QueueSpeciesAbility(ActorRecord caster, GameObject view, Vector2Int direction, int mp,
             int sound, bool casting, Action effect)
         {
@@ -204,8 +204,8 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // Rugido do Zu: protegido contra rugido nao sente; um familiar do grupo muda para uma
-        // IA mais passiva; Koh, monstros e familiares em Esperar podem ficar paralisados.
+        // Zu's roar: roar-proof targets do not feel it; a group familiar switches to a more
+        // passive AI; Koh, monsters and familiars on Wait can be paralyzed.
         private bool QueueZuRoar(ActorRecord caster, GameObject view, Vector2Int direction, ActorRecord target)
         {
             var name = TowerCombatName(caster);
@@ -230,8 +230,8 @@ namespace AzureDreamsReimagined
             });
         }
 
-        // Original: byte de IA +1 (0 agressivo ... 4 esperar). Correspondencia com o menu do
-        // remake e inferida: Agressivo > Direto > Apoio > Seguir > Esperar; Mix Magic > Seguir.
+        // Original: AI byte +1 (0 aggressive ... 4 wait). The mapping to the remake's menu is
+        // inferred: Aggressive > Direct > Support > Follow > Wait; Mix Magic > Follow.
         private bool TryMakeFamiliarPassive(ActorRecord target)
         {
             bool red = _familiar && target == _familiarActor;
@@ -265,7 +265,7 @@ namespace AzureDreamsReimagined
                     InflictByLuck(target.Actor, StatusId.CONFUSION, 40, SpeciesStatusTurns,
                         "became confused");
                 })) return false;
-            QueueSpellCue(0, UnitElement(caster), from, target.Cell); // 0 = giro sem magia
+            QueueSpellCue(0, UnitElement(caster), from, target.Cell); // 0 = spin without a spell
             return true;
         }
 
@@ -328,7 +328,7 @@ namespace AzureDreamsReimagined
                 AddSpeciesMessage($"{TowerCombatName(target)} got its appetite back.");
             });
 
-        // Lavagem cerebral: rand % sorte do atacante + nivel/4 >= 48.
+        // Brainwash: rand % attacker luck + level/4 >= 48.
         private bool QueueBrainwash(ActorRecord caster, GameObject view, Vector2Int direction, ActorRecord target)
         {
             int bonus = caster.Level / 4;
@@ -344,7 +344,7 @@ namespace AzureDreamsReimagined
             });
         }
 
-        // rand % sorte < limite.
+        // rand % luck < threshold.
         private void InflictByLuck(ActorRecord target, sbyte status, int limit, int turns,
             string english)
         {
@@ -366,7 +366,7 @@ namespace AzureDreamsReimagined
             return Combat.HasStatus(target, status);
         }
 
-        // Voo do Baloon ferido: reaparece longe de Koh (distancia Manhattan 33+, 32 tentativas).
+        // Wounded Baloon's flight: reappears far from Koh (Manhattan distance 33+, 32 attempts).
         private bool QueueBaloonFlight(ActorRecord caster, GameObject view, Vector2Int direction) =>
             QueueSpeciesAbility(caster, view, direction, 16, 0x80A, true, () =>
             {
@@ -385,10 +385,10 @@ namespace AzureDreamsReimagined
                 }
             });
 
-        // ----- Cura propria e golpe confuso --------------------------------------------------
+        // ----- Self-heal and confused strike -------------------------------------------------
 
-        // select_creature_action_and_target.c: quem tem Heal/Forth e esta com HP baixo para o
-        // nivel cura a si mesmo, sem sorteio (entre os selvagens, Battnel e Nyuel com DeHeal).
+        // select_creature_action_and_target.c: whoever has Heal/Forth and low HP for the
+        // level heals itself, with no roll (among wild ones, Battnel and Nyuel with DeHeal).
         private bool TryMonsterSelfHeal(CreatureState creature)
         {
             var actor = creature.Actor;
@@ -413,7 +413,7 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // check_entity_interaction_compatibility: confuso, qualquer vizinho serve de alvo.
+        // check_entity_interaction_compatibility: confused, any neighbor works as a target.
         private bool HasAdjacentOther(ActorRecord self, Vector2Int from, Vector2Int kohCell)
         {
             for (int heading = 0; heading < 8; heading++)
@@ -429,7 +429,7 @@ namespace AzureDreamsReimagined
             return false;
         }
 
-        // Golpe de um monstro confuso em outro monstro ou num familiar arremessado.
+        // Strike by a confused monster on another monster or on a thrown familiar.
         private void StrikeBystander(CreatureState attacker, Vector2Int cell)
         {
             int enemy = CreatureAt(cell);
@@ -446,7 +446,7 @@ namespace AzureDreamsReimagined
             }
         }
 
-        // Familiar confuso acertando Koh ou outro aliado.
+        // Confused familiar hitting Koh or another ally.
         private void QueueConfusedFriendlyStrike(ActorRecord actor, Vector2Int from, Vector2Int cell,
             Vector2Int kohCell)
         {
@@ -467,7 +467,7 @@ namespace AzureDreamsReimagined
             RevertManoevaDisguise(actor);
         }
 
-        // ----- Obstaculos (Saber / Snowman) --------------------------------------------------
+        // ----- Obstacles (Saber / Snowman) ---------------------------------------------------
 
         private bool IsObstacleAt(Vector2Int cell, ActorRecord self)
         {
@@ -513,7 +513,7 @@ namespace AzureDreamsReimagined
             _iceBlocks.RemoveAt(index);
         }
 
-        // Familiar Saber/Snowman contra um monstro: golpe com 1,5x a forca (4 MP).
+        // Saber/Snowman familiar against a monster: a hit with 1.5x the strength (4 MP).
         private bool QueueHeavyStrike(ActorRecord actor, GameObject view, Vector2Int from, Vector2Int direction,
             int mp = 4, int sound = 0x606, int num = 3, int den = 2, string message = null)
         {
@@ -549,8 +549,8 @@ namespace AzureDreamsReimagined
             });
         }
 
-        // Com menos de 64 MP e carne na sala, o monstro vai ate ela antes de qualquer outra
-        // acao. Pisar nela consome a carne sem recuperar MP (comportamento do jogo original).
+        // With less than 64 MP and meat in the room, the monster goes to it before any other
+        // action. Stepping on it consumes the meat without restoring MP (original game behavior).
         private bool TryPlanMeatWalk(ActorRecord actor, Vector2Int from, Func<Vector2Int, bool> open, out Vector2Int step)
         {
             step = Vector2Int.zero;
@@ -579,7 +579,7 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // feed_actor_restore_mp: com anorexia o familiar recusa qualquer comida.
+        // feed_actor_restore_mp: with anorexia the familiar refuses any food.
         private bool RefusesByAnorexia(DungeonItemEntry item, ActorRecord actor)
         {
             if (item == null || actor == null || !Combat.HasStatus(actor, StatusId.ANOREXIA) ||
@@ -589,9 +589,9 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // ----- Bola de gelo (Glacier) --------------------------------------------------------
+        // ----- Ice ball (Glacier) ------------------------------------------------------------
 
-        // A bola (e quem ela empurra) segue em frente sem descer e subindo no maximo um bloco.
+        // The ball (and whoever it pushes) moves straight ahead without descending and climbing at most one block.
         private bool IceBoulderStep(Vector2Int cell, Vector2Int direction)
         {
             if (!HasTowerPassage(cell, direction)) return false;
@@ -607,7 +607,7 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // O MP e gasto mesmo que a bola se quebre no caminho.
+        // The MP is spent even if the ball breaks along the way.
         private bool QueueIceBoulder(ActorRecord caster, GameObject view, Vector2Int from, Vector2Int direction)
         {
             if (!IceBoulderStep(from, direction) ||
@@ -621,7 +621,7 @@ namespace AzureDreamsReimagined
             foreach (var (caster, direction) in _pendingIceBoulders)
             {
                 int casterIndex = CreatureIndexOf(caster);
-                // Koh age antes: um Glacier derrotado neste turno nao chega a lancar a bola.
+                // Koh acts first: a Glacier defeated this turn never gets to throw the ball.
                 if (casterIndex >= 0 && _creatureDamage.ForTarget(casterIndex) >= _creatures[casterIndex].Health) continue;
                 if (!TryActorCell(caster, out var from)) continue;
                 var spawn = from + direction;
@@ -658,8 +658,8 @@ namespace AzureDreamsReimagined
             _pendingIceBoulders.Clear();
         }
 
-        // apply_attack_power_and_element_effects: poder (7 + nivel) * 2, dano (poder - DEF) / 2.
-        // A afinidade elemental da mascara original nao foi portada.
+        // apply_attack_power_and_element_effects: power (7 + level) * 2, damage (power - DEF) / 2.
+        // The elemental affinity of the original mask was not ported.
         private void HitWithIceBoulder(ActorRecord caster, ActorRecord target) => HitWithProjectile(caster, target, Element.Water);
 
         private void HitWithProjectile(ActorRecord caster, ActorRecord target, int element)
@@ -740,7 +740,7 @@ namespace AzureDreamsReimagined
                 !_manoevaDisguised.ContainsKey(actor) && CanStrike(from, cell) && !IsSacredTile(cell) && eligible(actor);
         }
 
-        /// <summary>Quem ocupa a casa (Koh, familiares, ovos arremessados ou monstros), menos quem age.</summary>
+        /// <summary>Whoever occupies the square (Koh, familiars, thrown eggs or monsters), except whoever is acting.</summary>
         private bool TryActorAt(Vector2Int cell, ActorRecord self, out ActorRecord actor)
         {
             int enemy = CreatureAt(cell);

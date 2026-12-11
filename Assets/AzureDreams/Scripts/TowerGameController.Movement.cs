@@ -455,9 +455,9 @@ namespace AzureDreamsReimagined
                 bool skipsAction = (beldo && !_beldoIntroduced) || MonsterExhausted(cs.Actor) ||
                     ItemImmobilized(cs.Actor) || SlowBlocksAction(cs.Actor);
                 bool soloOpponent = beldo || (_ghoshDuelActive && cs.Actor.Species == (byte)MonsterSpecies.GHOSH);
-                // Monstros decidem com base em onde Koh vai ficar neste turno (sua acao ja
-                // "aconteceu" do ponto de vista da IA), nao em onde ele estava antes de agir -
-                // assim eles reagem a posicao final de Koh, igual a um turno sequencial.
+                // Monsters decide based on where Koh will be this turn (his action has already
+                // "happened" from the AI's point of view), not where he was before acting -
+                // so they react to Koh's final position, like a sequential turn.
                 var kohActedCell = destination;
                 bool aware = UpdateAwareness(cs.Actor, cs.Cell, kohActedCell) || soloOpponent;
                 bool hasTarget = TryChooseEnemyTarget(cs, kohActedCell, soloOpponent, out var chosen, out var targetCell);
@@ -468,8 +468,8 @@ namespace AzureDreamsReimagined
                 bool fleeing = _holyBellTurns > 0;
                 bool canAct = !skipsAction && !IsFrog(cs.Actor) && !fleeing && !confused && !blind;
                 bool carryingStolenItem = _enemyStolenItems.ContainsKey(cs.Actor);
-                // Ordem original: com pouco MP e carne na sala o monstro vai ate ela; depois a
-                // cura propria (mesmo confuso); so entao as habilidades de especie e o ataque.
+                // Original order: with low MP and meat in the room the monster goes to it; then
+                // self-healing (even when confused); only then the species abilities and the attack.
                 bool ableToChoose = !skipsAction && !IsFrog(cs.Actor) && !fleeing && !carryingStolenItem &&
                     !IsSubmerged(cs.Actor);
                 if (ableToChoose && !confused && !soloOpponent && TryPlanMeatWalk(cs.Actor, cs.Cell, move =>
@@ -527,16 +527,16 @@ namespace AzureDreamsReimagined
                 // A blinded monster only moves.
                 bool canAttack = !skipsAction && !IsFrog(cs.Actor) && !IsSubmerged(cs.Actor) &&
                     !fleeing && !blind && !IsSacredTile(targetCell);
-                // Troll so ataca de longe com o Bow Gun (arma 15), alinhado (linha, coluna ou
-                // diagonal), a ate 10 casas e com a linha livre - select_creature_action_and_target.c,
-                // case MONSTER_TROLL (unk_48 == 0xF), sem sorteio. Martelo, espada ou maos vazias
-                // atacam somente de perto.
+                // Troll only attacks from a distance with the Bow Gun (weapon 15), lined up (row, column or
+                // diagonal), up to 10 squares away and with a clear line - select_creature_action_and_target.c,
+                // case MONSTER_TROLL (unk_48 == 0xF), no random roll. A hammer, sword or empty hands
+                // attack only up close.
                 bool trollRangedAttack = canAttack && aware && !carryingStolenItem && !confused &&
                     HasTrollBowGun(cs.Actor) &&
                     TileDistance(cs.Cell, targetCell) is > 1 and <= 10 && IsAligned(cs.Cell, targetCell) &&
                     FamiliarHasSight(cs.Cell, targetCell, clearShot: true);
                 // A thief never starts a fight: only a cornered one attacks, in any of the eight directions.
-                // Confuso: golpeia uma direcao sorteada sempre que houver alguem ao lado, ate outro monstro.
+                // Confused: strikes a randomly chosen direction whenever anyone is adjacent, even another monster.
                 bool attack = confused
                     ? !skipsAction && !IsFrog(cs.Actor) && !IsSubmerged(cs.Actor) && !fleeing && !blind &&
                         !carryingStolenItem && HasAdjacentOther(cs.Actor, cs.Cell, kohActedCell)
@@ -547,9 +547,9 @@ namespace AzureDreamsReimagined
                     ? PrepareMonsterSpell(cs.Actor, cs.Cell, targetCell) : default;
                 if (attack && !confused && !blind)
                 {
-                    // O veneno da Viper substitui o dano do golpe corpo a corpo. As demais
-                    // habilidades de status ficam em TryWildSpeciesAbility. Weadog causa dano
-                    // normal E drena MP (ver bloco 'else if (attack)' abaixo).
+                    // The Viper's poison replaces the damage of the melee hit. The other
+                    // status abilities live in TryWildSpeciesAbility. Weadog deals
+                    // normal damage AND drains MP (see the 'else if (attack)' block below).
                     if (TryStatusOnAttack(cs.Actor, out var onAttackStatus)) spellStatus = onAttackStatus;
                 }
                 bool cast = spellPower > 0 || spellStatus != 0;
@@ -618,8 +618,8 @@ namespace AzureDreamsReimagined
                         QueueKrakenShock(cs.Actor, target, damage);
                         QueueViperAttackDown(cs.Actor, target, damage);
                     }
-                    // Weadog drena MP no mesmo golpe que causa dano normal (nao substitui o dano,
-                    // diferente de Zu/Blume/Viper - ver TryStatusOnAttack).
+                    // Weadog drains MP in the same hit that deals normal damage (it does not replace the damage,
+                    // unlike Zu/Blume/Viper - see TryStatusOnAttack).
                     if (cs.Actor.Species == (byte)MonsterSpecies.WEADOG && RollSpawnRange(4) == 0)
                         _pendingMonsterStatuses.Add((cs.Actor, target, targetCell, StatusId.MP_DRAIN, false));
                 }
@@ -745,7 +745,7 @@ namespace AzureDreamsReimagined
 
         private const sbyte ChaosTurns = 16;
 
-        // A Viper troca o dano de um ataque corpo a corpo em quatro por veneno.
+        // The Viper swaps the damage of a melee attack for four poison.
         private bool TryStatusOnAttack(CoreActor actor, out sbyte status)
         {
             status = actor.Species == (byte)MonsterSpecies.VIPER && RollSpawnRange(4) == 0 ? StatusId.POISON : (sbyte)0;
@@ -1201,7 +1201,7 @@ namespace AzureDreamsReimagined
                         RetailSfx.MonsterDefeat);
                     if (creature.CarriesWaterMedal) DropWaterMedal(creature.Cell);
                     DropEnemyStolenItem(creature.Actor, creature.Cell);
-                    // Viper carregando um ovo (TryViperGrabEgg): cai de volta no chao ao ser derrotada.
+                    // Viper carrying an egg (TryViperGrabEgg): it drops back on the floor when defeated.
                     DropViperCarriedEgg(creature.Actor, creature.Cell);
                     _finishingBlows.TryGetValue(creature.Actor, out var finisher);
                     string defeat = DescribeDefeatAndGrantExperience(creature.Actor, finisher.Actor);
