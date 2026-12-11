@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 23:12:28Z" end-time="2026-12-11 23:12:29Z" duration="0.1216066">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="611" result="Passed" start-time="2026-12-11 23:12:28Z" end-time="2026-12-11 23:12:29Z" duration="0.121607" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1731" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="367" result="Passed" start-time="2026-12-11 23:12:28Z" end-time="2026-12-11 23:12:29Z" duration="0.115713" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="70183" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1732" name="AzureDreamsReimagined" fullname="AzureDreamsReimagined" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-11 23:12:28Z" end-time="2026-12-11 23:12:29Z" duration="0.113695" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1733" name="Tests" fullname="AzureDreamsReimagined.Tests" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-12-11 23:12:28Z" end-time="2026-12-11 23:12:29Z" duration="0.113480" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1425" name="BlastTrapTests" fullname="AzureDreamsReimagined.Tests.BlastTrapTests" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-11 23:12:28Z" end-time="2026-12-11 23:12:29Z" duration="0.108935" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1428" name="ArmsKeepGoingThroughWallsButNotOutsideTheMap" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ArmsKeepGoingThroughWallsButNotOutsideTheMap" methodname="ArmsKeepGoingThroughWallsButNotOutsideTheMap" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="2006176161" result="Passed" start-time="2026-12-11 23:12:28Z" end-time="2026-12-11 23:12:29Z" duration="0.037703" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1430" name="ArmTileVictimBehindAWallStillTakesDamageAndDiagonalsDoNot" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ArmTileVictimBehindAWallStillTakesDamageAndDiagonalsDoNot" methodname="ArmTileVictimBehindAWallStillTakesDamageAndDiagonalsDoNot" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="62956797" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.037688" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1427" name="CenterHitsAtPowerTwelveAndEveryArmTileAtPowerSix" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.CenterHitsAtPowerTwelveAndEveryArmTileAtPowerSix" methodname="CenterHitsAtPowerTwelveAndEveryArmTileAtPowerSix" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1064519733" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.001167" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1438" name="DamageIsAtLeastOne" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.DamageIsAtLeastOne" methodname="DamageIsAtLeastOne" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="312622159" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.001094" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1429" name="EveryHitUsesThePlayersLevelNotTheVictims" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.EveryHitUsesThePlayersLevelNotTheVictims" methodname="EveryHitUsesThePlayersLevelNotTheVictims" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="122697791" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.001163" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1437" name="FireElementDoublesAgainstWindAndQuartersAgainstWater" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.FireElementDoublesAgainstWindAndQuartersAgainstWater" methodname="FireElementDoublesAgainstWindAndQuartersAgainstWater" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="109264241" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.000642" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1432" name="ItemMarkersTrapsAndLootOnArmTilesAreCleared" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ItemMarkersTrapsAndLootOnArmTilesAreCleared" methodname="ItemMarkersTrapsAndLootOnArmTilesAreCleared" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1821081819" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.001781" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1433" name="ManagedFloorLosesArmTilePropsAndKeepsTheSprungCenterTrap" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ManagedFloorLosesArmTilePropsAndKeepsTheSprungCenterTrap" methodname="ManagedFloorLosesArmTilePropsAndKeepsTheSprungCenterTrap" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="719273266" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.009912" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1426" name="PatternIsTheCenterThenFourArmsOfEightTiles" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.PatternIsTheCenterThenFourArmsOfEightTiles" methodname="PatternIsTheCenterThenFourArmsOfEightTiles" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="393123320" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.002416" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1436" name="PlayerOnAnArmTileTakesTheArmDamage" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.PlayerOnAnArmTileTakesTheArmDamage" methodname="PlayerOnAnArmTileTakesTheArmDamage" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1534296443" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.002114" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1431" name="ResolveReportsNoHitWhenNobodyIsInThePattern" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ResolveReportsNoHitWhenNobodyIsInThePattern" methodname="ResolveReportsNoHitWhenNobodyIsInThePattern" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1596207072" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.004577" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1435" name="TheSprungTrapAtTheCenterStaysSoItCanBeRearmed" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.TheSprungTrapAtTheCenterStaysSoItCanBeRearmed" methodname="TheSprungTrapAtTheCenterStaysSoItCanBeRearmed" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="344736529" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.000493" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1434" name="ThingsOutsideThePatternAreLeftAlone" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ThingsOutsideThePatternAreLeftAlone" methodname="ThingsOutsideThePatternAreLeftAlone" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1766044390" result="Passed" start-time="2026-12-11 23:12:29Z" end-time="2026-12-11 23:12:29Z" duration="0.000585" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

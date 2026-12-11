@@ -1,0 +1,60 @@
+task: [recompile] rc=0
+out="$(unity recompile --project-path "$PWD" --timeout 600 --format json 2>&1)" || rc=$?
+if echo "$out" | rg -q EDITOR_NOT_RUNNING; then
+  unity projects open "$PWD" --batchmode --until-ready --timeout 900 --format json
+  rc=0
+  out="$(unity recompile --project-path "$PWD" --timeout 600 --format json 2>&1)" || rc=$?
+  unity close "$PWD" --format json || true
+fi
+echo "$out"
+exit $rc
+
+{
+  "success": true,
+  "command": "projects open",
+  "data": {
+    "projectPath": "/Users/lance/git/azdr",
+    "editorVersion": "6000.6.7f1",
+    "editorPath": "/Applications/Unity/Hub/Editor/6000.6.7f1/Unity.app",
+    "launchedPid": 55953,
+    "ready": {
+      "outcome": "ready",
+      "elapsedSeconds": 6
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
+{
+  "success": true,
+  "command": "close",
+  "data": {
+    "project": "/Users/lance/git/azdr",
+    "pid": 55953,
+    "closed": true,
+    "method": "graceful",
+    "reason": "closed",
+    "unsaved": []
+  },
+  "errors": [],
+  "warnings": []
+}
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "up_to_date",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": null,
+    "errors": [],
+    "warnings": [],
+    "summary": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
+exit=0

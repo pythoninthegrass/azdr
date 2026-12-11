@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Failed(Child)" total="12" passed="0" failed="12" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.0609477">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="610" result="Failed" site="Child" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.060948" total="12" passed="0" failed="12" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1730" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="366" result="Failed" site="Child" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.055038" total="12" passed="0" failed="12" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="47337" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1731" name="AzureDreamsReimagined" fullname="AzureDreamsReimagined" runstate="Runnable" testcasecount="48" result="Failed" site="Child" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.050016" total="12" passed="0" failed="12" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1732" name="Tests" fullname="AzureDreamsReimagined.Tests" runstate="Runnable" testcasecount="48" result="Failed" site="Child" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.049844" total="12" passed="0" failed="12" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1425" name="BlastTrapTests" fullname="AzureDreamsReimagined.Tests.BlastTrapTests" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" testcasecount="12" result="Failed" site="Child" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.048912" total="12" passed="0" failed="12" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1428" name="ArmsKeepGoingThroughWallsButNotOutsideTheMap" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ArmsKeepGoingThroughWallsButNotOutsideTheMap" methodname="ArmsKeepGoingThroughWallsButNotOutsideTheMap" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1648247287" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.029986" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Hits (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:208 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.ArmsKeepGoingThroughWallsButNotOutsideTheMap () [0x00052] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:72 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1430" name="ArmTileVictimBehindAWallStillTakesDamageAndDiagonalsDoNot" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ArmTileVictimBehindAWallStillTakesDamageAndDiagonalsDoNot" methodname="ArmTileVictimBehindAWallStillTakesDamageAndDiagonalsDoNot" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="147593078" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.001595" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.ArmTileVictimBehindAWallStillTakesDamageAndDiagonalsDoNot () [0x0006c] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:101 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1427" name="CenterHitsAtPowerTwelveAndEveryArmTileAtPowerSix" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.CenterHitsAtPowerTwelveAndEveryArmTileAtPowerSix" methodname="CenterHitsAtPowerTwelveAndEveryArmTileAtPowerSix" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1399967080" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000521" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Pattern (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:205 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.CenterHitsAtPowerTwelveAndEveryArmTileAtPowerSix () [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:60 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1437" name="DamageIsAtLeastOne" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.DamageIsAtLeastOne" methodname="DamageIsAtLeastOne" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="214727469" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000408" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.DamageIsAtLeastOne () [0x00022] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:200 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1429" name="EveryHitUsesThePlayersLevelNotTheVictims" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.EveryHitUsesThePlayersLevelNotTheVictims" methodname="EveryHitUsesThePlayersLevelNotTheVictims" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="153591901" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000432" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.EveryHitUsesThePlayersLevelNotTheVictims () [0x0002f] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:88 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1436" name="FireElementDoublesAgainstWindAndQuartersAgainstWater" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.FireElementDoublesAgainstWindAndQuartersAgainstWater" methodname="FireElementDoublesAgainstWindAndQuartersAgainstWater" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1517278470" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000433" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.FireElementDoublesAgainstWindAndQuartersAgainstWater () [0x00033] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:189 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1432" name="ItemMarkersTrapsAndLootOnArmTilesAreCleared" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ItemMarkersTrapsAndLootOnArmTilesAreCleared" methodname="ItemMarkersTrapsAndLootOnArmTilesAreCleared" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="754336663" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.001272" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.ItemMarkersTrapsAndLootOnArmTilesAreCleared () [0x000fb] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:128 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1426" name="PatternIsTheCenterThenFourArmsOfEightTiles" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.PatternIsTheCenterThenFourArmsOfEightTiles" methodname="PatternIsTheCenterThenFourArmsOfEightTiles" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1514322228" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000545" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Pattern (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:205 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.PatternIsTheCenterThenFourArmsOfEightTiles () [0x0000b] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:47 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1435" name="PlayerOnAnArmTileTakesTheArmDamage" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.PlayerOnAnArmTileTakesTheArmDamage" methodname="PlayerOnAnArmTileTakesTheArmDamage" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="268848009" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000432" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.PlayerOnAnArmTileTakesTheArmDamage () [0x00076] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:179 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1431" name="ResolveReportsNoHitWhenNobodyIsInThePattern" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ResolveReportsNoHitWhenNobodyIsInThePattern" methodname="ResolveReportsNoHitWhenNobodyIsInThePattern" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="182672589" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000342" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.ResolveReportsNoHitWhenNobodyIsInThePattern () [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:109 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1434" name="TheSprungTrapAtTheCenterStaysSoItCanBeRearmed" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.TheSprungTrapAtTheCenterStaysSoItCanBeRearmed" methodname="TheSprungTrapAtTheCenterStaysSoItCanBeRearmed" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="1285690501" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000374" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.TheSprungTrapAtTheCenterStaysSoItCanBeRearmed () [0x00033] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:166 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1433" name="ThingsOutsideThePatternAreLeftAlone" fullname="AzureDreamsReimagined.Tests.BlastTrapTests.ThingsOutsideThePatternAreLeftAlone" methodname="ThingsOutsideThePatternAreLeftAlone" classname="AzureDreamsReimagined.Tests.BlastTrapTests" runstate="Runnable" seed="774360732" result="Failed" label="Error" start-time="2026-12-11 23:07:03Z" end-time="2026-12-11 23:07:03Z" duration="0.000702" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.BlastTrapTests.Resolve (UnityEngine.Vector2Int center) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:211 
+  at AzureDreamsReimagined.Tests.BlastTrapTests.ThingsOutsideThePatternAreLeftAlone () [0x000a3] in /Users/lance/git/azdr/Assets/Tests/Editor/BlastTrapTests.cs:153 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+              <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
