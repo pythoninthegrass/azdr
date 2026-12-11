@@ -133,6 +133,15 @@ Reference: `references/Azure-Dreams-trap-rooms.pdf` pages 2-4, checked against `
 - Content per room: `special & 255` equal to 0 yields only ID 7 (Bomb) at conditional chance 1/256. Attempts = `min(area/8 + bonus 0..7, 28) + 1`, with a type roll 1..19 per attempt. IDs 6 and 19 (rarity 3) are discarded and each trap sets `TILE_HAS_OBJECT 0x20` so traps do not stack. ID, name and rarity were verified in `SLUS_006.14` RAM `0x80072CD0` (20 rows of 12 bytes); hash and extraction in `docs/validation/TrapRooms/source.json`. Frequency of ordinary traps outside rooms is unchanged from earlier project behavior.
 - Validation: `docs/validation/TrapRooms/Validate.cs` (results in `result.json`) and `TowerItemTrapManagerTests` 20/20; no PlayMode or save writes.
 
+### Bomb trap blast
+
+Source: `effect/trap.c` in the local decompilation, `create_five_part_target_effect` (lines 592-642) and the per-tick `advance_trap_effect_and_process_collisions` (lines 367-399); sound 0x817 at the trigger and 0x601 on a hit. Implemented in `TowerGameController.BlastTrap.cs` (`BlastTrapPattern`, `BlastTrapHits`, `ResolveBlastTrap`), with `ExplodeTrap` in `Traps.cs` and `PresentBlastTrap` in `TrapEffects.cs`; covered by `BlastTrapTests`.
+
+- Pattern: the trap tile is hit at power 12, then four cardinal arms of eight tiles (directions 0, 2, 4 and 6 of `dir_step_x` and `dir_step_y`) are hit at power 6, 33 cells in all. The arms start one tile out and do not stop at walls; cells outside the map are skipped.
+- Damage: the call is `apply_attack_power_and_element_effects(target, base_power, power_bonus, elements, hit_angle, source, hit_kind)` with `power_bonus` set to `dungeon_actor_ring_anchor->level`, the player's level, for every victim. Power is `(base + level) * 2`, defense is current defense plus the shield bonus (halved for Frog, minimum 1), and damage is `(power - defense) / 2`, forced to at least 1. Element 9 is Fire (1) plus bit 8, which only skips the item-record trigger and has no effect here because the source is null. A Wind target doubles the power and a Water target loses a quarter of it (`effect/screen/change.c:740-830`).
+- Floor contents: each arm tile clears its floor object (a trap in the remake; retail floor objects are traps and monsters waiting to spawn) and its ground item. The sprung trap on the center tile is not cleared.
+- Remake deviations: all 33 cells resolve at once, where retail moves each arm one tile per tick, so a victim that would step out of an arm before it arrives is still hit; the center tile also clears its ground item, floor marker and loot, which retail does not; retail's monsters waiting to spawn have no remake equivalent and are not cleared. `SpellOrImpactDamage` (through `Combat.ResolveSpellDamage` in the Core DLL) reproduces the formula above, including the affinity rule, which `BlastTrapTests` checks numerically.
+
 ### Monster dens
 
 Sources: `generate.c` (`choose_random_region_feature`, `initialize_random_room_slot`) and `effect/trap.c` (`advance_monster_den_sequence`) in the local decompilation.
