@@ -13,7 +13,7 @@ references:
   - >-
     https://github.com/tecbravin/azure-dreams-reimagined/compare/d180f0f92e86dc3b3cfabb4bed3837766960a02b...1f2d0266c842052ad8bb1aa0b295d52ad8d76e77
 documentation:
-  - docs/upstream/issue-10-paths.tsv
+  - docs/validation/TASK-054/upstream-paths.tsv
   - docs/validation/TASK-040/dispositions.md
 priority: medium
 ordinal: 86600
@@ -27,14 +27,14 @@ Track disposition of the changes proposed in the second upstream reconciliation 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every upstream path group has a recorded disposition (ported, already covered, or not applicable) with evidence, in docs/upstream/issue-10-dispositions.md
+- [ ] #1 Every upstream path group has a recorded disposition (ported, already covered, or not applicable) with evidence, in docs/validation/TASK-054/dispositions.md
 - [ ] #2 Each disposition of ported has its own follow-up task; touch-input work is routed to TASK-041
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Use docs/upstream/issue-10-paths.tsv (full 116-path list with local presence). 2. Group by area: trap fixes (TrapStench.mp3, Traps, TrapEffects, TrapSounds), mobile and touch (ai-* icons, collar_*, FamiliarCollarButtons, MobileCoinFlip, Mobile* files), monster action sheet relocation and prefabs, HD pivot and resident JSON, new scripts (LevelUpPopup, HitchPreload, TownInteriorScene.Obstacles, ProfilerSessionCapture), not applicable (_Recovery, docs, upstream tools). 3. Read upstream diffs per group against AZDR code and the TASK-040.x dispositions. 4. Write dispositions.md and lint it. 5. Create follow-up tasks only for ported items. Close with Closes #10 in the final commit.
+1. Use docs/validation/TASK-054/upstream-paths.tsv (full 116-path list with local presence). 2. Group by area: trap fixes (TrapStench.mp3, Traps, TrapEffects, TrapSounds), mobile and touch (ai-* icons, collar_*, FamiliarCollarButtons, MobileCoinFlip, Mobile* files), monster action sheet relocation and prefabs, HD pivot and resident JSON, new scripts (LevelUpPopup, HitchPreload, TownInteriorScene.Obstacles, ProfilerSessionCapture), not applicable (_Recovery, docs, upstream tools). 3. Read upstream diffs per group against AZDR code and the TASK-040.x dispositions. 4. Write dispositions.md and lint it. 5. Create follow-up tasks only for ported items. Close with Closes #10 in the final commit.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -42,7 +42,7 @@ Track disposition of the changes proposed in the second upstream reconciliation 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-11. Issue #10 was re-rendered with the TASK-055 triage table (files and .meta counts, local presence, Portuguese notes). The old Copilot draft was removed from the issue body and is not evidence. Next batch is tracked in TASK-056 (issue #13).
 
-2026-12-11 triage draft. docs/upstream/issue-10-dispositions.md holds dispositions for all 116 paths from three read-only reviews (tower and gameplay, mobile and UI, art and data), merged and spot-checked: 10 PORT items, 11 owner decisions, touch work deferred to TASK-041, resource-optimization and GPU-palette changes kept declined per TASK-040.04, .05 and O8. Decomp citations for Tyrant, Stealth, Manoeva, u_boat and Glacier are unverified; the level-up popup citation was corrected (player/object/can_entity_gain_level.c:387 and :700). Acceptance criteria stay unchecked until the owner decisions are resolved.
+2026-12-11 triage draft. docs/validation/TASK-054/dispositions.md holds dispositions for all 116 paths from three read-only reviews (tower and gameplay, mobile and UI, art and data), merged and spot-checked: 10 PORT items, 11 owner decisions, touch work deferred to TASK-041, resource-optimization and GPU-palette changes kept declined per TASK-040.04, .05 and O8. Decomp citations for Tyrant, Stealth, Manoeva, u_boat and Glacier are unverified; the level-up popup citation was corrected (player/object/can_entity_gain_level.c:387 and :700). Acceptance criteria stay unchecked until the owner decisions are resolved.
 <!-- SECTION:NOTES:END -->
 
 ## Definition of Done

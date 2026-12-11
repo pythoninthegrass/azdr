@@ -1,6 +1,6 @@
 # TASK-054: dispositions for upstream range d180f0f9..1f2d0266 (issue #10)
 
-Draft from three read-only reviews (tower and gameplay, mobile and UI, art and data), merged and spot-checked on 2026-12-11. Path list: `docs/upstream/issue-10-paths.tsv`. Dispositions use the TASK-040 vocabulary: ported (PORT), already covered, not applicable, plus OWNER DECISION for behavior the owner must approve and DEFER for work that belongs to another task. Nothing here has been built or run; decomp citations marked "unverified" were quoted from upstream comments and not opened.
+Draft from three read-only reviews (tower and gameplay, mobile and UI, art and data), merged and spot-checked on 2026-12-11. Path list: `docs/validation/TASK-054/upstream-paths.tsv`. Dispositions use the TASK-040 vocabulary: ported (PORT), already covered, not applicable, plus OWNER DECISION for behavior the owner must approve and DEFER for work that belongs to another task. Nothing here has been built or run; decomp citations marked "unverified" were quoted from upstream comments and not opened.
 
 Ground rules applied: AZDR is English-only (TASK-046), so Portuguese-only hunks are not applicable and ported logic takes the English string; assets are gitignored and ship through the release bundle, so a tracked `.meta` without a payload is normal; the memory and GPU-palette work declined in TASK-040.04, TASK-040.05 and TASK-040 O8 stays declined.
 
