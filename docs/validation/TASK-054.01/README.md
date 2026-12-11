@@ -13,3 +13,9 @@ The 12 failures exist without this change: `AssetModeTests` (2) and `BeldoKewneA
 Each Unity run deletes the tracked `.meta` files of assets missing from this checkout; they were restored after every run with `git ls-files -d -z | xargs -0 git checkout --`.
 
 The visual check of the blast was not done: see the task notes.
+
+## Visual check attempt (2026-12-11)
+
+`task build:dev TAG=blast` exported `Build/WebGL-dev-blast` with exit 0 and no `warning CS` lines in `Logs/webgl-dev-blast.log`. The build was opened through `open_build("dev-blast")` in the harness's own headless Chrome profile, `new_game` and `enter_tower` reached floor 1, `invulnerable` and `teleport` to cell (5, 5) worked (the floor 1 map is cells 1 to 10 on each axis), and `command("key", {"key": "Numpad2"})` was sent with 3 and with 15 frames. The debug trap picker never opened: `picker-not-opened-webgl.png` is the screen after the second press.
+
+Cause: `TowerGameController.DebugKeyboard` (`TowerGameController.cs:1737`) returns `Application.isEditor ? Keyboard.current : null`, so the Num 2 picker, `TryOpenDebugTrapPicker` and every other numpad debug shortcut are unreachable in a WebGL export, including the Web-Dev profile. The picker route can only be driven in the Editor, which would mean Play mode on the owner's machine and is not allowed. No blast was triggered, so this check is not passed. The build was closed with `close_build()`.
