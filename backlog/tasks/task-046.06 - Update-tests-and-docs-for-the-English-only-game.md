@@ -34,19 +34,19 @@ Remove Portuguese from tests, harness tooling and docs. Known on 2026-12-09: Ass
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Build the rg inventory (Validation/TASK-046.06/inventory-before.txt) over docs, tools, Assets/Tests, Assets/AzureDreams/Harness and root docs, excluding vendored text and recomp, and classify each hit as change, keep or ask.
+1. Build the rg inventory (docs/validation/TASK-046.06/inventory-before.txt) over docs, tools, Assets/Tests, Assets/AzureDreams/Harness and root docs, excluding vendored text and recomp, and classify each hit as change, keep or ask.
 2. Tests and harness: the sweep found no Portuguese in TownHeroineGiftTests, tools/azdr_harness, tools/azdr_mcp.py, Assets/AzureDreams/Harness or Assets/Tests/Harness. The only test hits are the 046.05 and 046.01 guard tests, which stay. No test edit is planned.
 3. Docs and comments: fix docs/Town-Minigames.md (2 lines), docs/Town-Locations.md:237, docs/Runtime-and-UI.md:35, the tools/extend_dialogue_font.py docstring, and the two code comments (TowerGameController.InternalResolution.cs:80, TowerGameController.ArcadeResidents.cs:9).
 4. docs/development.md is a chronological log with many Portuguese quotes: ask the owner which treatment to use before editing it; fix only entries that state a now-false current fact.
 5. Verify: task recompile (0 errors, no warning CS), task test (zero failed), markdownlint -c .markdownlint.jsonc before/after on changed docs, rg inventory after.
-6. Save evidence and live-run.md under Validation/TASK-046.06/. DoD #3 stays unchecked: no rendering change. Update the stale "13 baseline" wording in the notes.
+6. Save evidence and live-run.md under docs/validation/TASK-046.06/. DoD #3 stays unchecked: no rendering change. Update the stale "13 baseline" wording in the notes.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -62,13 +62,13 @@ Owner-approved leftovers (decision: fix development.md:136 only, leave the dated
 
 DoD #3 left unchecked: only tests, docs, a tool docstring and two comments changed, nothing renders, so no WebGL build was made.
 
-Evidence: Validation/TASK-046.06/ (inventory-before.txt, inventory-after.txt, editmode-t04606.xml, task-test.log, recompile.log, markdownlint-*.txt, live-run.md).
+Evidence: docs/validation/TASK-046.06/ (inventory-before.txt, inventory-after.txt, editmode-t04606.xml, task-test.log, recompile.log, markdownlint-*.txt, live-run.md).
 
-Follow-up at the owner's request: tools/extend_dialogue_font.py was deleted (it only added accented Latin glyphs for Portuguese). A repo-wide rg found no references other than backlog and Validation records; the earlier note about its docstring describes an intermediate state. The font asset itself (Assets/AzureDreams/Fonts/Community/ADStateDisplay/azure_dreams_dialogue.ttf) was not touched.
+Follow-up at the owner's request: tools/extend_dialogue_font.py was deleted (it only added accented Latin glyphs for Portuguese). A repo-wide rg found no references other than backlog and docs/validation records; the earlier note about its docstring describes an intermediate state. The font asset itself (Assets/AzureDreams/Fonts/Community/ADStateDisplay/azure_dreams_dialogue.ttf) was not touched.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Removed the remaining Portuguese from docs, one tool docstring and two code comments; tests and harness tooling were already clean, and the 046.05 guard tests are untouched. task recompile: 0 errors, 0 warnings. task test: 577 total, 575 passed, 0 failed, 2 Inconclusive (the known audio import tests). markdownlint output is identical before and after on every changed doc. Not verified: WebGL or any visual check (nothing renders differently). Owner-approved leftovers in docs/development.md are listed in the notes and in Validation/TASK-046.06/live-run.md.
+Removed the remaining Portuguese from docs, one tool docstring and two code comments; tests and harness tooling were already clean, and the 046.05 guard tests are untouched. task recompile: 0 errors, 0 warnings. task test: 577 total, 575 passed, 0 failed, 2 Inconclusive (the known audio import tests). markdownlint output is identical before and after on every changed doc. Not verified: WebGL or any visual check (nothing renders differently). Owner-approved leftovers in docs/development.md are listed in the notes and in docs/validation/TASK-046.06/live-run.md.
 <!-- SECTION:FINAL_SUMMARY:END -->

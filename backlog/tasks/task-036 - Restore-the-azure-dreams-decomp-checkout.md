@@ -40,7 +40,7 @@ First use once restored: re-check the Pulunpa sleep-resistance mask. `Assets/Azu
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -50,14 +50,14 @@ First use once restored: re-check the Pulunpa sleep-resistance mask. `Assets/Azu
 1. AC1: confirm ~/git/azure-dreams-decomp is a clean checkout of thingstuffs/azure-dreams-decomp (it already exists; it was 1 commit behind origin/master, fast-forwarded to 84b169752).
 2. AC2: confirm a cited path resolves (docs/Decomp-and-Rendering.md cites src/engine/graphics/decompress_lz.c and tools/decoded/lz.py; verified_decode delegates to the latter).
 3. AC3: read spawn_pulunpa.c and include/shared/actor_property_flags.h: ACTOR_RESIST_SLEEP = 0x200, ACTOR_PARTY_MEMBER = 0x4000. PulunpaSpawn.cs tests Flags14 & 0x4000 (wrong). TDD: add a failing EditMode test for the sleep-resistance mask (0x200), fix PulunpaSpawn.cs with a named constant, then correct docs/Tower.md (Pulunpa spawn port) and drop the 'decomp unavailable' open note. A fresh record has Flags14 = 0, so spawn behavior does not change; only the mask value and the docs.
-4. Run EditMode with the Editor closed (task test): zero failed, two Inconclusive audio tests expected, no new warnings (TASK-046 bar; the 13-item wording is stale). Save the result under Validation/TASK-036.
+4. Run EditMode with the Editor closed (task test): zero failed, two Inconclusive audio tests expected, no new warnings (TASK-046 bar; the 13-item wording is stale). Save the result under docs/validation/TASK-036.
 5. Commits: docs and code in conventional commits, backlog task file separately, no attribution trailer, no push.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-2026-12-10: ~/git/azure-dreams-decomp already existed on this machine (clean, remote https://github.com/thingstuffs/azure-dreams-decomp.git, branch master, one commit behind). Fast-forwarded to 84b169752. AC2: src/engine/graphics/decompress_lz.c and tools/decoded/lz.py resolve. AC3: spawn_pulunpa.c reads work->flags14 & ACTOR_RESIST_SLEEP; include/shared/actor_property_flags.h has ACTOR_RESIST_SLEEP = 0x200 and ACTOR_PARTY_MEMBER = 0x4000, so the 0x4000 test in PulunpaSpawn.cs was wrong. Red: PulunpaSpawnTests.ResistSleepMask_MatchesDecompActorResistSleep failed to compile (Validation/TASK-036/red-run.log). Green: Validation/TASK-036/editmode-036-green.xml, 598 tests, 596 passed, 0 failed, 2 Inconclusive (AssetImportValidationTests audio import), no warning CS in the two Editor logs searched. DoD #1 uses the TASK-046 bar; the 13-item wording is stale. DoD #3 not applicable (no visual change; spawn behavior is unchanged because a fresh record has Flags14 = 0). The pre-existing doc line numbers for spawn_pulunpa.c in docs/Tower.md (lines 56-129) no longer match the current decomp file and were not changed.
+2026-12-10: ~/git/azure-dreams-decomp already existed on this machine (clean, remote https://github.com/thingstuffs/azure-dreams-decomp.git, branch master, one commit behind). Fast-forwarded to 84b169752. AC2: src/engine/graphics/decompress_lz.c and tools/decoded/lz.py resolve. AC3: spawn_pulunpa.c reads work->flags14 & ACTOR_RESIST_SLEEP; include/shared/actor_property_flags.h has ACTOR_RESIST_SLEEP = 0x200 and ACTOR_PARTY_MEMBER = 0x4000, so the 0x4000 test in PulunpaSpawn.cs was wrong. Red: PulunpaSpawnTests.ResistSleepMask_MatchesDecompActorResistSleep failed to compile (docs/validation/TASK-036/red-run.log). Green: docs/validation/TASK-036/editmode-036-green.xml, 598 tests, 596 passed, 0 failed, 2 Inconclusive (AssetImportValidationTests audio import), no warning CS in the two Editor logs searched. DoD #1 uses the TASK-046 bar; the 13-item wording is stale. DoD #3 not applicable (no visual change; spawn behavior is unchanged because a fresh record has Flags14 = 0). The pre-existing doc line numbers for spawn_pulunpa.c in docs/Tower.md (lines 56-129) no longer match the current decomp file and were not changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

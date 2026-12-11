@@ -35,7 +35,7 @@ Native: 'Bite' / 'Decreases HP with poison.' (the hint does not match the code: 
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -58,5 +58,5 @@ Not done here, by design: no Unity Play mode and no WebGL export, so the task's 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Live pass on a CLI-built Web-Dev export (task build:dev TAG=t015) through azdr-mcp, no Editor Play mode. The familiar harness command put a level 3 Viper in the red collar. The collar Command list shows Bite (AC3). One Bite on an adjacent Kewne logged "Viper hit Kewne for 8 damage." and cost 1 MP (80 to 79, AC1). Not observed live: the ATK-lowering luck roll and the 0x4000 guard; ViperBiteTests covers both. Evidence and notes are in Validation/TASK-015.05/ (live-run.md, screenshots, plist hashes unchanged).
+Live pass on a CLI-built Web-Dev export (task build:dev TAG=t015) through azdr-mcp, no Editor Play mode. The familiar harness command put a level 3 Viper in the red collar. The collar Command list shows Bite (AC3). One Bite on an adjacent Kewne logged "Viper hit Kewne for 8 damage." and cost 1 MP (80 to 79, AC1). Not observed live: the ATK-lowering luck roll and the 0x4000 guard; ViperBiteTests covers both. Evidence and notes are in docs/validation/TASK-015.05/ (live-run.md, screenshots, plist hashes unchanged).
 <!-- SECTION:FINAL_SUMMARY:END -->

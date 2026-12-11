@@ -23,5 +23,5 @@ Source: HANDOFF.md (Open / blocked).
 - [ ] #1 The dictionary text coding around 0xFB63E in DUNGEON.BIN (symbols D_800E0D92 through D_800E0DEA) is decoded and every original combat log string is extracted
 - [ ] #2 The extraction method is documented so the decode is reproducible
 - [ ] #3 Original strings are compared with the remake wording for evasion and critical lines and every difference is recorded
-- [ ] #4 The extracted text is stored as a reference artifact under docs/ or Validation/
+- [ ] #4 The extracted text is stored as a reference artifact under docs/ or docs/validation/
 <!-- AC:END -->

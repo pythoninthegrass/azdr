@@ -28,7 +28,7 @@ Tier 1. Put SLUS_006.14, TOWN/TOWN.BIN, DUNGEON/DUNGEON.BIN, MAIN/MAIN.BIN, and 
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -50,7 +50,7 @@ Approved by Lance. Use repo-local ignored assets.
 1. Keep maintained source in `tools/`. Put the five verified Tier 1 containers under `.tools/disc/` at their original disc-relative paths. Ignore the local tree by default and track only `.tools/disc/.gitkeep` to preserve the destination in a fresh checkout. Do not create copies or symlinks under `~/git`.
 2. Verify the input BIN against the decomp lock, build the pinned and patched `dumpsxiso` on macOS, and use the decomp extraction driver. Keep its scratch files ignored and preserve any preexisting files at the destination. Verify all five SHA-1 digests and the EXE and TOWN.BIN SHA-256 digests before and after placing the outputs.
 3. Inventory and migrate Tier 1 tool defaults to the repo-local destination, preserving explicit CLI paths and existing sibling-layout callers where supported. Cover the path change with a focused regression test and run a read-only extractor through its normal entry point against the new layout. Later-tier data migration is outside this task.
-4. Document the tested macOS commands and repo-local paths in `docs/Decomp-and-Rendering.md`. Record verification under `Validation/` and confirm that only the directory marker, no disc bytes, is eligible for tracking.
+4. Document the tested macOS commands and repo-local paths in `docs/Decomp-and-Rendering.md`. Record verification under `docs/validation/` and confirm that only the directory marker, no disc bytes, is eligible for tracking.
 
 When Git stalled fetching the shallow submodules, used a source snapshot of the same pinned mkpsxiso commit and exact submodule revisions; only the source acquisition method changed.
 <!-- SECTION:PLAN:END -->
@@ -64,7 +64,7 @@ Lance corrected the storage requirement: local assets belong inside the Reimagin
 
 Lance approved the revised repo-local plan.
 
-Built the pinned and patched dumpsxiso as arm64 via an exact source snapshot; Git stalled fetching shallow submodules, so the three affected gitlink revisions were populated from their pinned upstream archives. Verified the source BIN, all five container SHA-1 values, and both SHA-256 values before and after copying into `.tools/disc/`. Python regression tests and a read-only town selection extraction through the default CLI path passed; explicit `--source` was also verified. See `Validation/DiscContainersMacOS/checks.md`.
+Built the pinned and patched dumpsxiso as arm64 via an exact source snapshot; Git stalled fetching shallow submodules, so the three affected gitlink revisions were populated from their pinned upstream archives. Verified the source BIN, all five container SHA-1 values, and both SHA-256 values before and after copying into `.tools/disc/`. Python regression tests and a read-only town selection extraction through the default CLI path passed; explicit `--source` was also verified. See `docs/validation/DiscContainersMacOS/checks.md`.
 
 The EditMode XML has 265 results: 250 passed, 13 failed, and two inconclusive. The failed test names exactly match `Logs/editmode-verify-20261206.xml`. The CLI reported a license access-token message but wrote the complete report. WebGL build requested for the project checklist.
 
@@ -78,7 +78,7 @@ The implementation was committed as `bf8474481` with only `.tools/disc/.gitkeep`
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Restored the five verified NTSC-U containers into the Reimagined checkout's gitignored `.tools/disc/` and kept `.tools/disc/.gitkeep` as the only tracked file there. Built pinned and patched arm64 dumpsxiso on macOS. All five container SHA-1 values and both required SHA-256 values matched. Updated the extractor defaults to prefer repo-local containers while keeping explicit path arguments and historical sources usable. Documented the build and extraction steps in `docs/Decomp-and-Rendering.md` and recorded evidence in `Validation/DiscContainersMacOS/checks.md`.
+Restored the five verified NTSC-U containers into the Reimagined checkout's gitignored `.tools/disc/` and kept `.tools/disc/.gitkeep` as the only tracked file there. Built pinned and patched arm64 dumpsxiso on macOS. All five container SHA-1 values and both required SHA-256 values matched. Updated the extractor defaults to prefer repo-local containers while keeping explicit path arguments and historical sources usable. Documented the build and extraction steps in `docs/Decomp-and-Rendering.md` and recorded evidence in `docs/validation/DiscContainersMacOS/checks.md`.
 
 Two Python regression tests passed; the town selection report and sound renders worked through their default CLI paths. Unity EditMode matched the exact 13-test baseline, and the CLI-built WebGL export rendered the intro in an isolated browser smoke test without browser console errors.
 <!-- SECTION:FINAL_SUMMARY:END -->

@@ -12,7 +12,7 @@ dependencies: []
 references:
   - Taskfile.yml
   - docs/development.md
-  - Validation/TASK-040.02/editmode-full-final.xml
+  - docs/validation/TASK-040.02/editmode-full-final.xml
   - >-
     backlog/tasks/task-048 -
     Make-the-harness-state-command-report-the-current-interior.md
@@ -24,7 +24,7 @@ ordinal: 81600
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-The harness EditMode tests are compiled only when the AZDR_HARNESS scripting define is active, and `task test` uses whichever build profile is active in the local Editor state. After a release build (Web profile, no AZDR_HARNESS) that profile stays active, so `task test` silently runs about 332 tests instead of 544 or more, the 140 or so harness tests are missing, and the run exits green or with only baseline failures. Found during TASK-048: filtered runs executed 0 tests with exit code 0 and no warning, and the cause was only visible by comparing the suite count with the baseline (Validation/TASK-040.02/editmode-full-final.xml has 472). The Taskfile `test` summary and docs/development.md (Harness section, around the lines saying the default run includes the harness tests because the active profile defines AZDR_HARNESS) currently assume the profile is already right. The workaround used in TASK-048 was activating the Web-Dev profile with `unity run . -- -activeBuildProfile "Assets/Settings/Build Profiles/Web-Dev.asset"`, which changes only local, untracked Editor state.
+The harness EditMode tests are compiled only when the AZDR_HARNESS scripting define is active, and `task test` uses whichever build profile is active in the local Editor state. After a release build (Web profile, no AZDR_HARNESS) that profile stays active, so `task test` silently runs about 332 tests instead of 544 or more, the 140 or so harness tests are missing, and the run exits green or with only baseline failures. Found during TASK-048: filtered runs executed 0 tests with exit code 0 and no warning, and the cause was only visible by comparing the suite count with the baseline (docs/validation/TASK-040.02/editmode-full-final.xml has 472). The Taskfile `test` summary and docs/development.md (Harness section, around the lines saying the default run includes the harness tests because the active profile defines AZDR_HARNESS) currently assume the profile is already right. The workaround used in TASK-048 was activating the Web-Dev profile with `unity run . -- -activeBuildProfile "Assets/Settings/Build Profiles/Web-Dev.asset"`, which changes only local, untracked Editor state.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -41,7 +41,7 @@ The harness EditMode tests are compiled only when the AZDR_HARNESS scripting def
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -60,19 +60,19 @@ Options:
 (c) Both. Recommended: (a) makes the run correct, (b) makes any remaining gap loud and covers zero-test filtered runs.
 
 Plan for (c):
-1. Reproduce (red): activate Web.asset via `unity run`, run `task test TAG=049-red`, confirm ~332 tests, no harness fixtures, no failure from the new check. Save XML under Validation/TASK-049/.
+1. Reproduce (red): activate Web.asset via `unity run`, run `task test TAG=049-red`, confirm ~332 tests, no harness fixtures, no failure from the new check. Save XML under docs/validation/TASK-049/.
 2. Write tools/tests/test_check_test_results.py first (zero total, harness absent, harness present with failures, filtered run that deliberately targets non-harness tests), confirm it fails, then write tools/check_test_results.py (stdlib only) to pass. Harness-presence check is skipped only when the user passes --filter that excludes the namespace? Decision to confirm: filtered runs also fail on zero tests, but the harness-presence check applies to full runs only (no --filter in CLI_ARGS).
 3. Taskfile `test`: step 1 `unity run . --log-file ... -- -activeBuildProfile Web-Dev.asset`; step 2 `unity test ...`; step 3 run the guard on the XML. Preserve the unity test exit code so the guard runs even when baseline failures make it exit 2, and the task exit reflects the worst of the two. Update desc and summary (drop the stale 265, state 544+ and the profile switch).
 4. Update docs/development.md lines ~3798 and ~3839 to describe the real behavior.
 5. Verify green path (normal run, 544+ tests, failures equal the 13 baseline via name compare), zero-test filter fails, and the harness-missing path fails (simulate by running the guard against the saved 049-red XML).
-6. Save evidence under Validation/TASK-049/, record final summary, finalize.
+6. Save evidence under docs/validation/TASK-049/, record final summary, finalize.
 Open design questions for the owner: (1) option (c) vs (a) or (b) alone; (2) harness-presence check on full runs only; (3) leave Web-Dev active at the end (current state).
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Evidence in Validation/TASK-049/: editmode-049-red.xml (Web active, before the fix: 332 tests, 0 harness fixtures, exit 2 from baseline failures only), editmode-049-green.xml and task-test-green.out (started from Web active, after the fix: 544 tests, 250 Harness.Tests mentions, failures equal the 13 baseline, baseline-compare.out), editmode-049-zero.xml and task-test-zero.out (filter matching nothing: guard exit 1), editmode-049-filtered.xml (filtered 6-test run passes), task-test-harness-missing.out and editmode-049-sim.xml (task run with a scratch Taskfile copy whose activation step pointed at Web.asset: fails with the clear message, scratch file deleted), guard-on-red.out. Release build state was simulated by activating Web.asset with the same -activeBuildProfile mechanism, not by a 7-minute task build. No C# changed, so no WebGL build was run; DoD 1 no-new-warnings rests on that. DoD 3 (visual checks) does not apply and is left unchecked. Pre-existing and unrelated: tools/tests/test_verified_decode.py fails without the sibling azure-dreams-decomp checkout (fails identically with the change stashed). Active profile at finish: Web-Dev.
+Evidence in docs/validation/TASK-049/: editmode-049-red.xml (Web active, before the fix: 332 tests, 0 harness fixtures, exit 2 from baseline failures only), editmode-049-green.xml and task-test-green.out (started from Web active, after the fix: 544 tests, 250 Harness.Tests mentions, failures equal the 13 baseline, baseline-compare.out), editmode-049-zero.xml and task-test-zero.out (filter matching nothing: guard exit 1), editmode-049-filtered.xml (filtered 6-test run passes), task-test-harness-missing.out and editmode-049-sim.xml (task run with a scratch Taskfile copy whose activation step pointed at Web.asset: fails with the clear message, scratch file deleted), guard-on-red.out. Release build state was simulated by activating Web.asset with the same -activeBuildProfile mechanism, not by a 7-minute task build. No C# changed, so no WebGL build was run; DoD 1 no-new-warnings rests on that. DoD 3 (visual checks) does not apply and is left unchecked. Pre-existing and unrelated: tools/tests/test_verified_decode.py fails without the sibling azure-dreams-decomp checkout (fails identically with the change stashed). Active profile at finish: Web-Dev.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

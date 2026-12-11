@@ -37,7 +37,7 @@ After the text subtasks leave no caller, delete the language machinery: GameLang
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -48,7 +48,7 @@ After the text subtasks leave no caller, delete the language machinery: GameLang
 2. Extract the main Settings row labels into a static helper (still calling T for the Language row) so the label list is reachable without a GUI frame. Behavior-preserving, no deletion yet.
 3. Write EnglishOnlySettingsTests: with ad_language=pt-BR in PlayerPrefs, the row labels are English only and contain no Language row; the row count matches the navigation clamp; a saved ad_language triggers no DeleteKey/Save (key still present afterward). Run it and confirm it fails because the label reads "Idioma".
 4. Delete GameLanguage.cs and .meta, T(), the Language row and toggle; renumber _settingsRow indices (0 BGM, 1 SFX, 2 Game style, 3 Autorun, 4 Graphics, 5 Input Mapping, 6 Return to title, 7 Close) and derive the clamp from the helper; test the shifted rows.
-5. Verify: task recompile, task test (read results XML), dev WebGL build via azdr-mcp for AC3 with plist hash before and after, release build harness-marker scan. Evidence under Validation/TASK-046.05/.
+5. Verify: task recompile, task test (read results XML), dev WebGL build via azdr-mcp for AC3 with plist hash before and after, release build harness-marker scan. Evidence under docs/validation/TASK-046.05/.
 6. Leave test and doc mentions of the language (docs/development.md etc.) for TASK-046.06 and list them in the notes.
 <!-- SECTION:PLAN:END -->
 
@@ -61,7 +61,7 @@ Method: extracted the main Settings row labels into a static MainSettingsRowLabe
 
 Row shift: rows after Language moved down by one (0 BGM, 1 SFX, 2 Game style, 3 Autorun, 4 Graphics, 5 Input Mapping, 6 Return to title, 7 Close). Input handling, draw code and the Open* helpers now use SettingsRow* constants, and the navigation clamp is MainSettingsRowLabels.Length - 1. SettingsRowIndexPointsAtItsLabel covers each constant; the WebGL run confirmed seven Down presses land on Close.
 
-Results: task recompile 0 errors, 0 warnings. task test (TAG t04605): 577 total, 575 passed, 0 failed, 2 Inconclusive (the two AssetImportValidationTests audio tests, expected). Dev and release builds have no warning CS. Release export has none of DevHarness, HarnessBridge, IHarnessGame, HarnessKeyDriver; the dev export contains them (positive control). Evidence in Validation/TASK-046.05/ (live-run.md).
+Results: task recompile 0 errors, 0 warnings. task test (TAG t04605): 577 total, 575 passed, 0 failed, 2 Inconclusive (the two AssetImportValidationTests audio tests, expected). Dev and release builds have no warning CS. Release export has none of DevHarness, HarnessBridge, IHarnessGame, HarnessKeyDriver; the dev export contains them (positive control). Evidence in docs/validation/TASK-046.05/ (live-run.md).
 
 DoD #1 wording says a 13-item baseline; the suite is now at zero failures, so I checked it against that.
 

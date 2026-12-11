@@ -41,7 +41,7 @@ Upstream changed the Beldo encounter and homecoming, added a Kewne approach scen
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 - [x] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
@@ -64,7 +64,7 @@ Steps (TDD, EditMode only, no Editor Play):
 a. Check which pieces are unit-testable (BeldoHomecomingTests.cs exists); write failing tests for the pure logic (absorbed-Kewne predicate, skip state, planted-sprite pivot/ppu math) first.
 b. Port 5, 4, 3 (small), then 1+2, then 6 if approved; adapt to AZDR conventions rather than copy verbatim.
 c. Run EditMode: failures must equal the 13-item baseline, no new warnings.
-d. CLI WebGL build on a throwaway port; capture floor 31/40 scenes (Kewne approach, fusion, planted sword, egg, homecoming Koh portrait) in Classic and Redesigned; save under Validation/TASK-040.02.
+d. CLI WebGL build on a throwaway port; capture floor 31/40 scenes (Kewne approach, fusion, planted sword, egg, homecoming Koh portrait) in Classic and Redesigned; save under docs/validation/TASK-040.02.
 e. Add SwordPlanted.png to the asset bundle manifest, record dispositions in task notes, update docs/Story-Events.md.
 
 Open decisions for owner: scope of item 6 and whether to retain upstream's retail-script comments.
@@ -75,7 +75,7 @@ Open decisions for owner: scope of item 6 and whether to retain upstream's retai
 <!-- SECTION:NOTES:BEGIN -->
 Owner decisions 2026-12-08: hold-Cancel fast-forward (item 6) is NOT ported here; owner will track it as a separate follow-up. Planted-sword PNG is fetched directly from upstream commit d180f0f9.
 
-2026-12-08 WebGL pass 1 (Build/WebGL-dev-040.02b, harness, Redesigned art, headless Chrome on a throwaway port, no Editor Play): new_game -> enter_tower -> floor 40 -> teleport (32,44) starts the Beldo introduction. Observed: scripted Kewne approach before page 1, Beldo pages 1-3, scripted Kewne gone and Beldo fusion pose after 'part of me', sepia flashback pictures with Guy lines. Screenshots in Validation/TASK-040.02/webgl-redesigned/. Console: no errors beyond two 404 resource loads that predate this task.
+2026-12-08 WebGL pass 1 (Build/WebGL-dev-040.02b, harness, Redesigned art, headless Chrome on a throwaway port, no Editor Play): new_game -> enter_tower -> floor 40 -> teleport (32,44) starts the Beldo introduction. Observed: scripted Kewne approach before page 1, Beldo pages 1-3, scripted Kewne gone and Beldo fusion pose after 'part of me', sepia flashback pictures with Guy lines. Screenshots in docs/validation/TASK-040.02/webgl-redesigned/. Console: no errors beyond two 404 resource loads that predate this task.
 
 Harness addition approved by owner (option 2): new_game and enter_tower commands (IHarnessGame.StartGame/EnterTowerRun, TowerCommands, 4 tests, docs/development.md table). Keys go through chrome-devtools-axi press against the isolated azdr-harness session (port 9335).
 
@@ -87,5 +87,5 @@ Not yet verified: choice and Forgive/Never branches; Rescue/Victory scenes and h
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Ported the upstream Beldo corrections: scripted Kewne approach and absorption with the absorbed-Kewne lock, planted-sword HD sprite (Redesigned only) routed through the asset bundle lock, floor-40 egg ground icon, and Koh portraits in the Beldo and homecoming dialogue. Hold-Cancel skip and palette work were deliberately left out. Added harness commands new_game, enter_tower, key and art to reach floor 40 headlessly. EditMode failures stay at 13; WebGL evidence is under Validation/TASK-040.02. Planted sword, egg close-up, choice branches and bag lock were accepted on unit tests, not seen in WebGL.
+Ported the upstream Beldo corrections: scripted Kewne approach and absorption with the absorbed-Kewne lock, planted-sword HD sprite (Redesigned only) routed through the asset bundle lock, floor-40 egg ground icon, and Koh portraits in the Beldo and homecoming dialogue. Hold-Cancel skip and palette work were deliberately left out. Added harness commands new_game, enter_tower, key and art to reach floor 40 headlessly. EditMode failures stay at 13; WebGL evidence is under docs/validation/TASK-040.02. Planted sword, egg close-up, choice branches and bag lock were accepted on unit tests, not seen in WebGL.
 <!-- SECTION:FINAL_SUMMARY:END -->

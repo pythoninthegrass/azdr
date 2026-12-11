@@ -16,8 +16,8 @@ references:
   - >-
     backlog/tasks/task-040.04 -
     Reconcile-upstream-monster-palette-and-shader-changes.md
-  - Validation/TASK-040.05/final2-classic-flame.png
-  - Validation/TASK-040.05/final2-reimagined-flame.png
+  - docs/validation/TASK-040.05/final2-classic-flame.png
+  - docs/validation/TASK-040.05/final2-reimagined-flame.png
   - Assets/AzureDreams/Scripts/MonsterTurnSpriteView.FlameFire.cs
 priority: medium
 type: bug
@@ -27,14 +27,14 @@ ordinal: 69600
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-A Flame (species 6) spawned with the harness on floor 1 draws a hard-edged mottled rectangle in Classic and Reimagined, with no HD fire. Found in TASK-040.04 (flat red and black version, on main without the depth change) and narrowed in TASK-040.05: with upstream's re-exported streamed sheets (StreamingAssets/Monsters/Community/monster_06_*.png) the flat color becomes full color but the rectangle remains (Validation/TASK-040.05/final2-classic-flame.png, final2-reimagined-flame.png). So the flat color belongs to the sprite-data batch; the rectangle does not. Suspects not yet checked: the Flame prefab binding to FlameActions.png versus the streamed Community sheets, the FlameFireHD quad (MonsterTurnSpriteView.FlameFire.cs, Resources/Shaders/FlameFireHD.shader) drawing its body texture without the sprite alpha, and the Community action load path for species 6. Out of scope: Flame fire extinguish, the GPU palette path and fusion glow (TASK-043).
+A Flame (species 6) spawned with the harness on floor 1 draws a hard-edged mottled rectangle in Classic and Reimagined, with no HD fire. Found in TASK-040.04 (flat red and black version, on main without the depth change) and narrowed in TASK-040.05: with upstream's re-exported streamed sheets (StreamingAssets/Monsters/Community/monster_06_*.png) the flat color becomes full color but the rectangle remains (docs/validation/TASK-040.05/final2-classic-flame.png, final2-reimagined-flame.png). So the flat color belongs to the sprite-data batch; the rectangle does not. Suspects not yet checked: the Flame prefab binding to FlameActions.png versus the streamed Community sheets, the FlameFireHD quad (MonsterTurnSpriteView.FlameFire.cs, Resources/Shaders/FlameFireHD.shader) drawing its body texture without the sprite alpha, and the Community action load path for species 6. Out of scope: Flame fire extinguish, the GPU palette path and fusion glow (TASK-043).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Identify why a spawned Flame draws a hard-edged rectangle in Classic and Reimagined, with evidence from a CLI-built WebGL export.
 - [x] #2 Record whether the cause is a code, shader or asset defect and fix it with a failing test or a before/after capture, or record a decision not to fix.
-- [x] #3 Evidence is saved under Validation for the task and the result is noted in docs/Monsters-Familiars.md.
+- [x] #3 Evidence is saved under docs/validation for the task and the result is noted in docs/Monsters-Familiars.md.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -42,7 +42,7 @@ A Flame (species 6) spawned with the harness on floor 1 draws a hard-edged mottl
 - [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -59,7 +59,7 @@ Steps:
 3. Add a temporary uncommitted harness verb that dumps every renderer under the spawned Flame (name, sprite name and rect, texture name and size, material and shader, sortingOrder, bounds, flipX, enabled). Build once with TAG=044 and capture Classic and Reimagined. This gives the object-level cause with CLI-built WebGL evidence. If more discriminating variants are needed (hide a renderer, swap sheets), add them as further temporary verbs in the same build to avoid 10 to 15 minute rebuilds.
 4. Check a natural tower spawn and a Flame in a battle in the same build.
 5. Classify the cause as code, shader or asset. Do not choose a fix design without asking Lance. If code: failing EditMode test first, confirm failure, then implement. If shader or asset only: before/after WebGL capture and flag the TDD deviation. Document-only is a valid outcome.
-6. Save evidence in Validation/TASK-044/, add a note to docs/Monsters-Familiars.md, run EditMode and compare to the 13-item baseline (Validation/TASK-040.02/editmode-full-final.xml) if any code changes, revert temporary harness files with git checkout of the specific files, finalize per the guide, commit with conventional commits and no attribution trailer. No push, issue #9 stays open.
+6. Save evidence in docs/validation/TASK-044/, add a note to docs/Monsters-Familiars.md, run EditMode and compare to the 13-item baseline (docs/validation/TASK-040.02/editmode-full-final.xml) if any code changes, revert temporary harness files with git checkout of the specific files, finalize per the guide, commit with conventional commits and no attribution trailer. No push, issue #9 stays open.
 
 Outcome: steps 1 to 3 and 5 done as planned (two builds, 044 and 044b, because the first renderer filter matched no object). Step 4 partly done: a combat pose was captured, a natural spawn was not. Owner chose document only, so no fix, no code change and no EditMode run; the temporary harness verbs were reverted with git checkout.
 <!-- SECTION:PLAN:END -->
@@ -73,5 +73,5 @@ AC1 findings (builds dev-044 and dev-044b, upstream streamed sheets in the tree;
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Cause found: the rectangle is an asset defect. The Flame is a single SpriteRenderer drawing the streamed monster_06 Community sheet, and those sheets (and Resources/Monsters/Community/monster_06.png) carry an opaque rectangular block of mottled palette indices where the shield should be; the prefab atlas FlameActions.png has a clean shield on a transparent background. The alpha is byte-identical before and after the upstream d180f0f9 re-export, so the block predates TASK-040.05. Reimagined shows no HD fire because Resources/Reimagined/Monsters/HD/Flame.json is missing, so the HD path returns early and the Classic sprite stays. The FlameFireHD shader is not involved. Evidence: WebGL export dev-044b renderer dump and Classic, Reimagined and combat-pose captures, plus an offline cell comparison and sheet scan, all in Validation/TASK-044; note added to docs/Monsters-Familiars.md. Owner decision: document only, no fix. Verification gaps: a natural tower spawn was not checked, the fire quad with a Flame.json present was not checked, and the EditMode suite was not run because no code changed (DoD 1 left unchecked). Follow-ups (not created): mask the block in the sheets, or keep FlameActions.png for species 6, and restore Flame.json.
+Cause found: the rectangle is an asset defect. The Flame is a single SpriteRenderer drawing the streamed monster_06 Community sheet, and those sheets (and Resources/Monsters/Community/monster_06.png) carry an opaque rectangular block of mottled palette indices where the shield should be; the prefab atlas FlameActions.png has a clean shield on a transparent background. The alpha is byte-identical before and after the upstream d180f0f9 re-export, so the block predates TASK-040.05. Reimagined shows no HD fire because Resources/Reimagined/Monsters/HD/Flame.json is missing, so the HD path returns early and the Classic sprite stays. The FlameFireHD shader is not involved. Evidence: WebGL export dev-044b renderer dump and Classic, Reimagined and combat-pose captures, plus an offline cell comparison and sheet scan, all in docs/validation/TASK-044; note added to docs/Monsters-Familiars.md. Owner decision: document only, no fix. Verification gaps: a natural tower spawn was not checked, the fire quad with a Flame.json present was not checked, and the EditMode suite was not run because no code changed (DoD 1 left unchecked). Follow-ups (not created): mask the block in the sheets, or keep FlameActions.png for species 6, and restore Flame.json.
 <!-- SECTION:FINAL_SUMMARY:END -->

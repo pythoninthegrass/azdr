@@ -22,7 +22,7 @@ ordinal: 11300
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 through 2026-12-04): upstream wrote the code but nobody verified it before the fork. Rules: no gameplay in Editor Play on the owner machine; visual checks run against a CLI-built WebGL export on a throwaway port (docs/development.md, 'Driving the WebGL build in a browser') or an owner confirmation session; EditMode failures must be exactly the 13-item baseline; evidence saved under Validation/. Scope: the ~3 HANDOFF [needs test] entries covering the Beldo confrontation on floor 31 and floor 40, including retail combat sprites in both art modes (fusion with Kewne, sword summon, arm plus sword for the duel, idle laugh, rescue).
+Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 through 2026-12-04): upstream wrote the code but nobody verified it before the fork. Rules: no gameplay in Editor Play on the owner machine; visual checks run against a CLI-built WebGL export on a throwaway port (docs/development.md, 'Driving the WebGL build in a browser') or an owner confirmation session; EditMode failures must be exactly the 13-item baseline; evidence saved under docs/validation/. Scope: the ~3 HANDOFF [needs test] entries covering the Beldo confrontation on floor 31 and floor 40, including retail combat sprites in both art modes (fusion with Kewne, sword summon, arm plus sword for the duel, idle laugh, rescue).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -38,7 +38,7 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 - [ ] #6 Covered HANDOFF.md [needs test] entries move to Done recently with a date
 <!-- DOD:END -->
@@ -46,10 +46,10 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Map each AC line to code and docs (BeldoScript.cs, Beldo.cs, BeldoArena.cs, BeldoSealView.cs, BeldoKewneApproach.cs, SoundEffects.cs; docs/Story-Events.md Beldo sections) and write the checklist in Validation/TASK-011.03/checklist.md.
+1. Map each AC line to code and docs (BeldoScript.cs, Beldo.cs, BeldoArena.cs, BeldoSealView.cs, BeldoKewneApproach.cs, SoundEffects.cs; docs/Story-Events.md Beldo sections) and write the checklist in docs/validation/TASK-011.03/checklist.md.
 2. Identify items that cannot be reached or observed headless (audio, the "3 original lines" wording, floor 31 reachability, Forgive/Never branches) and ask before narrowing any AC.
-3. Build `task build:dev TAG=011.03`, open it with azdr-mcp (headless, no AUTO_CONNECT or USER_DATA_DIR), and run floor 31 and floor 40 in Classic and Redesigned, unskipped, capturing dated screenshots and log excerpts under Validation/TASK-011.03/.
-4. Run `task test` with the Editor closed, compare against Validation/TASK-046.07/editmode-results-stairs.xml, and grep the build log for `warning CS`.
+3. Build `task build:dev TAG=011.03`, open it with azdr-mcp (headless, no AUTO_CONNECT or USER_DATA_DIR), and run floor 31 and floor 40 in Classic and Redesigned, unskipped, capturing dated screenshots and log excerpts under docs/validation/TASK-011.03/.
+4. Run `task test` with the Editor closed, compare against docs/validation/TASK-046.07/editmode-results-stairs.xml, and grep the build log for `warning CS`.
 5. Check only the ACs and DoD items with evidence; write notes and the final summary; leave In Progress if any AC is unobserved.
 6. Commit evidence (docs(validation)), the task file and any .serena changes separately; no attribution trailer; do not push.
 <!-- SECTION:PLAN:END -->
@@ -57,5 +57,5 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Evidence: Validation/TASK-011.03/ (checklist.md, run-log.md, about 100 screenshots, editmode-results.xml), committed in 6dae17b6. Dev export Build/WebGL-dev-011.03, zero `warning CS`. AC1 observed: floor 31 apparition (Classic 14 of 14 lines, Redesigned partial) and the floor 40 Introduction and Rescue, both art modes, unskipped. AC4 observed: Forgive in Classic, Never in Redesigned, both reach the rainy homecoming. AC2 not met: 18 pictures observed (Classic all 18); voices and SFX 601/602/605 not observable headless (agreed); the "3 original lines" are unmapped. AC3 not met: seal alignment, egg height, planted sword and blink 0x818 are off camera during the cutscene and gone after the break; duel sprites are NOT observable because Beldo renders as a large teal gourd-shaped mesh in both art modes and on floor 31 (possible defect; predates this build, also visible in TASK-040.02 and TASK-040.06 captures). Console shows `SphereCollider` AddComponent errors (3) and one 404 in WebGL. No fix attempted; awaiting Lance. Tests: `task test` EditMode 598 total, 596 passed, 0 failed, 2 Inconclusive (AssetImportValidationTests audio tests), identical non-passing set to Validation/TASK-046.07/editmode-results-stairs.xml; the task wrapper nonetheless exited non-zero ("Unity process exited with code 2"), cause not investigated. DoD #6 left unchecked: HANDOFF.md does not exist, location of the entries unknown.
+Evidence: docs/validation/TASK-011.03/ (checklist.md, run-log.md, about 100 screenshots, editmode-results.xml), committed in 6dae17b6. Dev export Build/WebGL-dev-011.03, zero `warning CS`. AC1 observed: floor 31 apparition (Classic 14 of 14 lines, Redesigned partial) and the floor 40 Introduction and Rescue, both art modes, unskipped. AC4 observed: Forgive in Classic, Never in Redesigned, both reach the rainy homecoming. AC2 not met: 18 pictures observed (Classic all 18); voices and SFX 601/602/605 not observable headless (agreed); the "3 original lines" are unmapped. AC3 not met: seal alignment, egg height, planted sword and blink 0x818 are off camera during the cutscene and gone after the break; duel sprites are NOT observable because Beldo renders as a large teal gourd-shaped mesh in both art modes and on floor 31 (possible defect; predates this build, also visible in TASK-040.02 and TASK-040.06 captures). Console shows `SphereCollider` AddComponent errors (3) and one 404 in WebGL. No fix attempted; awaiting Lance. Tests: `task test` EditMode 598 total, 596 passed, 0 failed, 2 Inconclusive (AssetImportValidationTests audio tests), identical non-passing set to docs/validation/TASK-046.07/editmode-results-stairs.xml; the task wrapper nonetheless exited non-zero ("Unity process exited with code 2"), cause not investigated. DoD #6 left unchecked: HANDOFF.md does not exist, location of the entries unknown.
 <!-- SECTION:NOTES:END -->

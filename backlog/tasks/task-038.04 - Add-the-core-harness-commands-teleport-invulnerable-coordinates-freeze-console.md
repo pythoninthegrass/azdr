@@ -45,7 +45,7 @@ The commands named in the request, ported to azdr's town and tower. `teleport` (
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -64,5 +64,5 @@ The commands named in the request, ported to azdr's town and tower. `teleport` (
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Added the core harness commands behind AZDR_HARNESS: teleport, invulnerable, vulnerable, coordinates, freeze, resume, console, and a game block in state. Handlers go through IHarnessGame, implemented by the gated TowerGameController.Harness.cs partial. Harness EditMode tests: 59 of 59 pass with the define (31 new). The default EditMode run fails exactly the same 13 baseline tests as before, with no new compiler warnings. A live check of the Web-Dev export through the MCP server covered state, invulnerable, freeze, coordinates (with screenshot), console and the error paths. Tower teleport success cannot be reached headless, so it is covered by unit tests only. Evidence is in Validation/TASK-038.04.
+Added the core harness commands behind AZDR_HARNESS: teleport, invulnerable, vulnerable, coordinates, freeze, resume, console, and a game block in state. Handlers go through IHarnessGame, implemented by the gated TowerGameController.Harness.cs partial. Harness EditMode tests: 59 of 59 pass with the define (31 new). The default EditMode run fails exactly the same 13 baseline tests as before, with no new compiler warnings. A live check of the Web-Dev export through the MCP server covered state, invulnerable, freeze, coordinates (with screenshot), console and the error paths. Tower teleport success cannot be reached headless, so it is covered by unit tests only. Evidence is in docs/validation/TASK-038.04.
 <!-- SECTION:FINAL_SUMMARY:END -->

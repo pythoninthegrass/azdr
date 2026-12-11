@@ -28,7 +28,7 @@ modified_files:
   - tools/tests/test_azdr_harness_session.py
   - tools/tests/test_azdr_harness_server.py
   - docs/development.md
-  - Validation/TASK-038.03/
+  - docs/validation/TASK-038.03/
 parent_task_id: TASK-038
 priority: high
 type: task
@@ -55,7 +55,7 @@ The agent-facing side. A Python MCP server (same uvx shape as megabonk's megabon
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -69,7 +69,7 @@ The agent-facing side. A Python MCP server (same uvx shape as megabonk's megabon
 5. Guards: refuse a build whose unity-build.provenance.json profile is not Web-Dev (static check), and refuse after boot if window.azdrHarnessReady never becomes true (runtime check); open_build on an already open session errors instead of reloading; nothing ever calls axi reload or re-navigates a booted page.
 6. Static server: serve.py applies Content-Encoding br for .br, COOP/COEP, and 206 range requests, on a free ephemeral port bound to 127.0.0.1.
 7. Tests first under tools/tests/ (offline, fake runner): parse_eval, parse_console, regex validation, log filtering with since_launch, provenance check, range/br/COOP headers against a real local server on a tmp dir, session guards (no reload, double open refused, bridge-absent refused), server tool registration.
-8. Verify end to end: drive the MCP server over stdio against Build/WebGL-dev-harness-check (ping, state, screenshot, log_wait) and against a build lacking the bridge (release export from 038.02 if still present). Evidence under Validation/TASK-038.03. Never Play mode.
+8. Verify end to end: drive the MCP server over stdio against Build/WebGL-dev-harness-check (ping, state, screenshot, log_wait) and against a build lacking the bridge (release export from 038.02 if still present). Evidence under docs/validation/TASK-038.03. Never Play mode.
 9. Commit with conventional commits, no attribution trailer.
 <!-- SECTION:PLAN:END -->
 
@@ -80,7 +80,7 @@ Added the azdr-harness MCP server: package tools/azdr_harness/ (axi.py wraps chr
 
 Deviation from the task text: console capture uses axi's own `console` listing instead of a debug.html page-level array; it already holds every message since page open with no template change, and since_launch filters to the current page session.
 
-Verification: 32 offline tests in tools/tests/ pass (axi parsing, console paging, serve headers and ranges, session guards with a fake axi, tool registration). End to end over stdio MCP against Build/WebGL-dev-harness-check: a release export is refused, ping before open errors, open_build then ping returns pong, state returns scene ReimaginedDemo and harness version 1, an unknown command and a bad regex are tool errors, a second open is refused, log_wait and log_tail return console lines, screenshot returns an inline PNG, close_build tears down. Transcript and screenshot in Validation/TASK-038.03/. The runtime bridge-absent path (page boots but the flag never appears) is covered by a unit test only; the end-to-end refusal used the static provenance check. DoD #1: no C# or Unity files changed in this task, so the EditMode run was not repeated; the baseline from TASK-038.02 stands. Gameplay was driven only in a CLI-built export, never Play mode.
+Verification: 32 offline tests in tools/tests/ pass (axi parsing, console paging, serve headers and ranges, session guards with a fake axi, tool registration). End to end over stdio MCP against Build/WebGL-dev-harness-check: a release export is refused, ping before open errors, open_build then ping returns pong, state returns scene ReimaginedDemo and harness version 1, an unknown command and a bad regex are tool errors, a second open is refused, log_wait and log_tail return console lines, screenshot returns an inline PNG, close_build tears down. Transcript and screenshot in docs/validation/TASK-038.03/. The runtime bridge-absent path (page boots but the flag never appears) is covered by a unit test only; the end-to-end refusal used the static provenance check. DoD #1: no C# or Unity files changed in this task, so the EditMode run was not repeated; the baseline from TASK-038.02 stands. Gameplay was driven only in a CLI-built export, never Play mode.
 
 Notes for follow-ups: the ruff config that applies here enforces PLW1510 and import sorting; code is ruff-formatted. TASK-038.04 commands can be called through the generic command tool before they get dedicated wrappers.
 <!-- SECTION:FINAL_SUMMARY:END -->

@@ -16,7 +16,7 @@ references:
   - docs/Decomp-and-Rendering.md
 documentation:
   - docs/Decomp-and-Rendering.md
-  - Validation/VerifiedDecode/checks.md
+  - docs/validation/VerifiedDecode/checks.md
 modified_files:
   - tools/verified_decode/verify_container_reports.py
   - tools/verified_decode/extract_verified_sprites.py
@@ -31,7 +31,7 @@ modified_files:
   - tools/extract_town_sprite_banks.py
   - tools/extract_town_vram.py
   - docs/Decomp-and-Rendering.md
-  - Validation/VerifiedDecode/checks.md
+  - docs/validation/VerifiedDecode/checks.md
 priority: high
 ordinal: 30200
 ---
@@ -47,7 +47,7 @@ Tier 2a. extracted_assets/verified_decode is lost with the old machine and is be
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -66,7 +66,7 @@ Approved by Lance.
 1. Inventory direct imports and transitive callers with `rg` under `tools/`. Verify the API and metadata schema against those callers, surviving fixtures, the decomp C loaders, and `tools/decoded/lz.py` in the sibling decomp checkout.
 2. Add focused regression tests and confirm they fail for the missing modules. Rebuild `verify_container_reports.py` and `extract_verified_sprites.py` under the tracked `tools/verified_decode/` directory. Reuse the decomp LZ implementation through a compatibility adapter; reconstruct sprite metadata, CLUT previews, and 4bpp detiling from source evidence. Update consumers to use the tracked modules and preserve supported input paths and output formats.
 3. Run the regression suite and verify the direct and transitive imports. Exercise normal consumers against the verified `.tools/disc/` inputs with outputs isolated from Unity assets. Check decoded sizes, offsets, and sprite results against independent evidence wherever available; keep disc-derived bytes out of Git.
-4. Record recovered offsets, CLUTs, loaders, corrections, and remaining unknowns in `docs/Decomp-and-Rendering.md`, with validation evidence under `Validation/VerifiedDecode/`. Verify the Unity EditMode baseline and CLI-built WebGL smoke check without entering Editor Play mode, then commit and close the task.
+4. Record recovered offsets, CLUTs, loaders, corrections, and remaining unknowns in `docs/Decomp-and-Rendering.md`, with validation evidence under `docs/validation/VerifiedDecode/`. Verify the Unity EditMode baseline and CLI-built WebGL smoke check without entering Editor Play mode, then commit and close the task.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -84,5 +84,5 @@ The completed CLI WebGL build played the intro in isolated Chrome on loopback po
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Reconstructed both verified_decode libraries in `tools/verified_decode/` and moved all nine direct consumers to tracked imports. Container decompression delegates to the sibling decomp decoder; sprite metadata, CLUT previews, and 4bpp detiling were verified against surviving fixtures and the authenticated retail disc. The Town VRAM and geometry payloads, three tower geometry payloads, 51 metadata fixtures, and four sprite previews matched existing outputs. The type-0x29 stream at DUNGEON offset 0x7E4000 decoded to 46,951 bytes.
 
-All six Python tests passed. Unity EditMode matched the exact 13-failure baseline without compiler warnings, and the CLI WebGL build rendered the intro in isolated Chrome with no console errors. Reconstruction notes: `docs/Decomp-and-Rendering.md`. Evidence: `Validation/VerifiedDecode/checks.md`. Commit: `a6a337058`.
+All six Python tests passed. Unity EditMode matched the exact 13-failure baseline without compiler warnings, and the CLI WebGL build rendered the intro in isolated Chrome with no console errors. Reconstruction notes: `docs/Decomp-and-Rendering.md`. Evidence: `docs/validation/VerifiedDecode/checks.md`. Commit: `a6a337058`.
 <!-- SECTION:FINAL_SUMMARY:END -->

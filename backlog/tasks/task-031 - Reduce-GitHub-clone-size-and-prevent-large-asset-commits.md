@@ -10,7 +10,7 @@ labels: []
 dependencies: []
 documentation:
   - docs/development.md
-  - Validation/RepositoryTrim/checks.md
+  - docs/validation/RepositoryTrim/checks.md
 type: chore
 ordinal: 41600
 ---
@@ -33,7 +33,7 @@ A normal GitHub clone downloads 1.69 GiB before checkout. Preserve reproducible 
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -76,7 +76,7 @@ Moved the complete pre-cutover backup to ~/Downloads/azure-dreams-reimagined-mai
 
 Implemented publishing through task bundle:upload after confirming GitHub reports unity-assets.zip as uploaded with the same SHA-256 as the target commit's lock. Reuses a matching attachment on retry; a missing or wrong digest blocks publication. All six focused tests and Ruff checks passed. The live v0.1.0 draft still has the verified attachment and was not published during development.
 
-Release workflow is documented in docs/development.md and linked from AGENTS.md. Published v0.1.0 with its verified attachment. Validation/RepositoryTrim/checks.md collects the evidence. Visual checks were not applicable because the restored Unity content was byte-identical and the workflow changes do not affect gameplay or rendering. Follow-up implementation and docs are in 4f96cbb97.
+Release workflow is documented in docs/development.md and linked from AGENTS.md. Published v0.1.0 with its verified attachment. docs/validation/RepositoryTrim/checks.md collects the evidence. Visual checks were not applicable because the restored Unity content was byte-identical and the workflow changes do not affect gameplay or rendering. Follow-up implementation and docs are in 4f96cbb97.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

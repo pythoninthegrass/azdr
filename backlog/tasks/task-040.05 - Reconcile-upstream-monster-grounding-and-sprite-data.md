@@ -42,7 +42,7 @@ The upstream batch changed monster prefabs and their atlas bindings, corrected W
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 - [x] #6 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
@@ -61,8 +61,8 @@ Plan:
 2. Flame: spawn on Build/WebGL-dev-040.04-base, then inspect the Flame prefab, `_atlas` guid 22f56d1d..., its sprite import, FlameFireHD material and sheet to find the silhouette cause. Decide attributable or not; ask before fixing anything not attributable.
 3. AC2: Weadog/Weedy proportions and ground contact: spawn Weadog and the clipping species (Golem, Troll, Tyrant, Kraken, Zu etc.) in both styles; use a small uncommitted temporary harness verb for idle/walk/attack frames and ground contact; compare against the upstream sheets where pixels differ (alpha bottom-row scan). Any code fix follows TDD (failing EditMode test first); a shader/asset-only fix uses before/after WebGL captures and the deviation is flagged.
 4. AC3: Diff each upstream PNG against AZDR (hash and alpha/bottom-row/pixel diff) to classify the 45 RetailActions/Community sheets, the 4 HD JSONs, and the StreamingAssets Community sheets as identical, pixel-changed, or import-only; check whether changed payloads are in `unity-assets.zip` and restore through `task bundle:restore` into a scratch checkout.
-5. Record dispositions with evidence as a table in docs/Monsters-Familiars.md (style of the TASK-040.04 table); save evidence under Validation/TASK-040.05/.
-6. Gate: EditMode failures equal the 13-item baseline (Validation/TASK-040.02/editmode-full-final.xml), no new warnings. Conventional commits, no attribution trailer, no `Closes #9`.
+5. Record dispositions with evidence as a table in docs/Monsters-Familiars.md (style of the TASK-040.04 table); save evidence under docs/validation/TASK-040.05/.
+6. Gate: EditMode failures equal the 13-item baseline (docs/validation/TASK-040.02/editmode-full-final.xml), no new warnings. Conventional commits, no attribution trailer, no `Closes #9`.
 
 Scope update (owner): add upstream's `HdArt/Town/Residents/Retail/wedy.dxt5z` (Wedy resident sheet, the likely 'Weedy big head' fix) and the 7 StreamingAssets `Monsters/Community/monster_01_*.png` payloads to this task's dispositions and bundle-restore check. Decision (owner): do not port the `_atlas` clearing or `isReadable 0` unless a CLI-built WebGL export shows AZDR behaving differently; record the result either way.
 
@@ -76,7 +76,7 @@ AC3 pixel diff (scratch, 2026-12-08): decoded all 53 upstream payloads at d180f0
 
 Experiment 2026-12-08 (uncommitted, local gitignored payloads overwritten, originals backed up in the Claude scratchpad localbak): upstream's re-export is not limited to the 53 files first listed. d180f0f9 re-exported 327 StreamingAssets/Monsters/Community/monster_XX_*.png across 44 species (monster_01..2d), plus 45 Resources/Monsters/{RetailActions,Community} sheets, plus wedy.dxt5z. AZDR carries the parent (flattened 2-7 entry palette) versions. Evidence: base-classic-nyuel.png and base-reimagined-nyuel.png (collapsed gray/blue shape) vs final-classic-nyuel.png (build dev-040.05, upstream Resources sheets: full shading). Flame (species 6, streamed monster_06_*): flat red/black silhouette in dev-040.04-base and dev-040.05; with the upstream streamed sheets (dev-040.05b) it renders in full color but a hard-edged mottled rectangle remains in Classic and Reimagined (final2-classic-flame.png, final2-reimagined-flame.png). So the flat color is attributable to this batch; the rectangle is not fixed by it and its cause is still open. Weadog captured in Reimagined (final2-reimagined-weadog.png) but proportions and ground contact are not yet verified against the base build.
 
-Progress 2026-12-08: dispositions table committed in f07e0088 (docs/Monsters-Familiars.md, evidence in Validation/TASK-040.05). Wedy: upstream wedy.dxt5z has a smaller head (45 of 48 cells differ), the 'Weedy big head' fix; needed, via bundle. Bundle: scratch pack/restore of all 373 changed paths with tools/release_assets.py passes (bundle-roundtrip.log); restore over old local files fails with 'local file differs', so existing checkouts must delete the old payloads first. EditMode: 472 tests, 13 failures, identical set to Validation/TASK-040.02/editmode-full-final.xml; no code changed. Flame rectangle filed as TASK-044. Owner decisions: replace the payloads through the bundle (recommend; owner runs pack/upload), keep upstream payloads in the local working tree, Flame rectangle as a follow-up. Open: AC1 not fully proven (clearing _atlas was never built, only 5 species spawned, not the 19 prefab species); AC2 not proven (Weadog only captured, no idle/movement/attack ground-contact drive, Wedy not captured in town).
+Progress 2026-12-08: dispositions table committed in f07e0088 (docs/Monsters-Familiars.md, evidence in docs/validation/TASK-040.05). Wedy: upstream wedy.dxt5z has a smaller head (45 of 48 cells differ), the 'Weedy big head' fix; needed, via bundle. Bundle: scratch pack/restore of all 373 changed paths with tools/release_assets.py passes (bundle-roundtrip.log); restore over old local files fails with 'local file differs', so existing checkouts must delete the old payloads first. EditMode: 472 tests, 13 failures, identical set to docs/validation/TASK-040.02/editmode-full-final.xml; no code changed. Flame rectangle filed as TASK-044. Owner decisions: replace the payloads through the bundle (recommend; owner runs pack/upload), keep upstream payloads in the local working tree, Flame rectangle as a follow-up. Open: AC1 not fully proven (clearing _atlas was never built, only 5 species spawned, not the 19 prefab species); AC2 not proven (Weadog only captured, no idle/movement/attack ground-contact drive, Wedy not captured in town).
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -87,7 +87,7 @@ created: 2026-12-08T22:45:16Z
 
 ---
 
-From TASK-040.04: a Flame spawned with the harness (floor 1) renders as a flat red and black silhouette with a hard rectangular edge and no HD fire, in Classic and Reimagined, on a build from main without the 040.04 depth change as well. Cause not investigated. Screenshots: Validation/TASK-040.04/*base-classic-flame.png, *base-reimagined-flame.png, *final-reimagined-flame-locate.png. Upstream's Flame prefab _atlas change (d180f0f9) is sprite data in your scope.
+From TASK-040.04: a Flame spawned with the harness (floor 1) renders as a flat red and black silhouette with a hard rectangular edge and no HD fire, in Classic and Reimagined, on a build from main without the 040.04 depth change as well. Cause not investigated. Screenshots: docs/validation/TASK-040.04/*base-classic-flame.png, *base-reimagined-flame.png, *final-reimagined-flame-locate.png. Upstream's Flame prefab _atlas change (d180f0f9) is sprite data in your scope.
 
 ---
 <!-- COMMENTS:END -->
@@ -95,7 +95,7 @@ From TASK-040.04: a Flame spawned with the harness (floor 1) renders as a flat r
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Compared the sprite-data half of upstream d180f0f9 by decoded pixels, importer settings and WebGL captures, and recorded the dispositions in docs/Monsters-Familiars.md (commit f07e0088, evidence in Validation/TASK-040.05).
+Compared the sprite-data half of upstream d180f0f9 by decoded pixels, importer settings and WebGL captures, and recorded the dispositions in docs/Monsters-Familiars.md (commit f07e0088, evidence in docs/validation/TASK-040.05).
 
 Findings: AZDR's monster sheets are flattened 2-7 entry palette PNGs (the upstream parent version): 45 Resources/Monsters/{RetailActions,Community} sheets and 327 StreamingAssets/Monsters/Community/monster_XX_*.png across 44 species. Upstream re-exported them with real index data. Nyuel goes from a collapsed gray and blue shape to full shading, and Flame's flat red and black color becomes full color, in dev WebGL exports. The Wedy resident sheet (wedy.dxt5z) has a smaller head upstream (the Weedy big head fix). These payloads are gitignored, so the fix ships by replacing them through the release bundle (owner runs task bundle:pack and bundle:upload). A scratch pack and restore of all 373 changed paths passes; restore over old local files fails with local file differs, so existing checkouts must delete the old payloads first.
 

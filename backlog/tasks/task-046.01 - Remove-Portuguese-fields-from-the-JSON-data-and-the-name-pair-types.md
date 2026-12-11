@@ -34,7 +34,7 @@ Drop the Portuguese values from the data the game loads, and the code that reads
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -47,11 +47,11 @@ Research (2026-12-09, no code touched yet)
 - Readers of pt members: InventoryText.cs:14, TowerGameController.Inventory.cs:925,960, DebugItems.cs:59, Experience.cs:19,156, MonsterShop.cs:28,33,103,108,151,159,176,400-407, HomeResidents.cs:12,565,653, Interiors.cs:21,54, GeneralStore.cs:231,269, HomeGoods.cs:32,298, SecondTowerItems.cs (Names tuple table (en, pt)[] plus line 145). OUTSIDE the listed readers: Restaurant.cs:178 (text.portuguese) and HeroineGifts.cs:86 (response.portuguese[index]) and TownHeroineGiftTests.cs:21 (asserts portuguese length). MonsterShop.cs:108 also has a hard-coded Portuguese string.
 
 Plan
-1. Baseline: script in scratchpad dumps every English field of each changed JSON (and the English-string results of each reader) to Validation/TASK-046.01/baseline-*.json before any edit.
+1. Baseline: script in scratchpad dumps every English field of each changed JSON (and the English-string results of each reader) to docs/validation/TASK-046.01/baseline-*.json before any edit.
 2. Tests first (EditMode, Resources.Load, readers via reflection): one test per changed data file loading it and asserting English fields are present and equal to the baseline, and that the file has no pt/ptBr/portuguese key. Run to confirm they fail for the right reason (the no-pt-key assertions fail, loading assertions pass).
 3. Readers: drop the pt members from the Serializable classes and the call sites that read them; where a call site passes the pt into T()/StoryTalk/StoryAsk (which stay until .02-.05) pass the English value or null so it compiles, and list each touched site in the notes.
 4. JSON: jq deterministic key deletion, formatting and key order preserved, diff checked as only the removed keys.
-5. Run task test and compare failing names to the 13-item baseline; read warning lines from the webgl-dev log; build task build:dev and check the screens fed by the data through the harness; save evidence under Validation/TASK-046.01/.
+5. Run task test and compare failing names to the 13-item baseline; read warning lines from the webgl-dev log; build task build:dev and check the screens fed by the data through the harness; save evidence under docs/validation/TASK-046.01/.
 
 Open scope questions for the owner before step 3 (see task comments): restaurant_meals.json and heroine-gifts.json readers; SecondTowerItems Names tuple table shape; the hard-coded Portuguese at MonsterShop.cs:108; metadata keys.
 <!-- SECTION:PLAN:END -->
@@ -62,7 +62,7 @@ Open scope questions for the owner before step 3 (see task comments): restaurant
 2026-12-09 owner approved the four scope answers (extra files, SecondTowerItems tuple table to string[], MonsterShop.cs hard-coded Portuguese, metadata keys).
 
 Findings during the work:
-- All Assets/AzureDreams/Resources/**/*.json is gitignored (.gitignore:353), so the 9 edited JSON files are local-only and cannot be committed; a fresh checkout gets whatever data it carries. The English baseline copies were kept outside the repo (scratchpad) for that reason; Validation/ holds only hashes, scripts, XML and logs.
+- All Assets/AzureDreams/Resources/**/*.json is gitignored (.gitignore:353), so the 9 edited JSON files are local-only and cannot be committed; a fresh checkout gets whatever data it carries. The English baseline copies were kept outside the repo (scratchpad) for that reason; docs/validation/ holds only hashes, scripts, XML and logs.
 - tools/extract_heroine_gifts.py and tools/extract_koh_home_goods.py still write the portuguese/pt keys, so regenerating those two files would bring the keys back. Not touched (outside the approved scope).
 
 Code touched (pt member removal, English value kept):
@@ -70,8 +70,8 @@ Code touched (pt member removal, English value kept):
 - Call sites outside the readers touched only to compile: Inventory.cs:925,960 and DebugItems.cs:59 (T(a, a.pt) became a), HeroineGifts.cs:86 and Restaurant.cs StoryTalk and MonsterShop.cs StoryAsk/StoryTalk (second string passed as null; StoryTalk/StoryAsk still own the pair signature for TASK-046.02). TownHeroineGiftTests.cs: dropped the portuguese.Length assertion.
 
 Verification:
-- New Assets/Tests/Editor/EnglishOnlyDataTests.cs (28 tests: per file no pt keys or Portuguese text, English-content SHA-256 pinned from the pre-change files via Validation/TASK-046.01/english_hash.py, load through the real reader type and collection counts, reader types have no pt members). Red run before the change: 9 hash tests passed, 19 failed on the pt assertions (editmode-red.xml). Green after: all 28 pass.
-- Full EditMode run Logs/editmode-t04601-green.xml (512 tests): failing names equal the 13-item baseline Validation/TASK-040.02/editmode-full-final.xml (script compare: no new failures, none fixed).
+- New Assets/Tests/Editor/EnglishOnlyDataTests.cs (28 tests: per file no pt keys or Portuguese text, English-content SHA-256 pinned from the pre-change files via docs/validation/TASK-046.01/english_hash.py, load through the real reader type and collection counts, reader types have no pt members). Red run before the change: 9 hash tests passed, 19 failed on the pt assertions (editmode-red.xml). Green after: all 28 pass.
+- Full EditMode run Logs/editmode-t04601-green.xml (512 tests): failing names equal the 13-item baseline docs/validation/TASK-040.02/editmode-full-final.xml (script compare: no new failures, none fixed).
 - Compiler warnings: task build:dev TAG=t04601 log Logs/webgl-dev-t04601.log has zero 'warning CS' lines and zero 'error CS' (the 35 other 'warning' lines are runtime Evict-before-extend messages). The CLI test run does not log compile output, so the build log is the check.
 - WebGL visual check: partial. In dev-t04601 the F2 interior list (Interiors catalog labels) shows English (interior-menu-after.png). Monster shop, general store, inventory text, Weedy book, home goods, restaurant and gift dialogue were NOT reached: no harness command opens an interior or a menu, and a throwaway command costs a 7-minute build each.
 

@@ -27,7 +27,7 @@ modified_files:
   - Assets/Tests/Editor/HarnessGatingTests.cs
   - taskfile.yml
   - docs/development.md
-  - Validation/TASK-038.02/
+  - docs/validation/TASK-038.02/
 parent_task_id: TASK-038
 priority: high
 type: task
@@ -53,7 +53,7 @@ Bridge and build target. A jslib plus a C# receiver expose `window.azdrHarness(c
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -66,7 +66,7 @@ Bridge and build target. A jslib plus a C# receiver expose `window.azdrHarness(c
 4. `task build:dev` in taskfile.yml: same as `build` with the Web-Dev profile into `Build/WebGL-dev-<TAG>` and Logs/webgl-dev-<TAG>.log.
 5. Tests first: HarnessBridge.Receive (ok, malformed, never throws) under the define; a default-assembly test that Web.asset has no AZDR_HARNESS and Web-Dev.asset defines it, and that the jslib meta carries the define constraint.
 6. Document the one-frame limit (synchronous commands only; multi-frame work returns a started/pending result that a later command polls) in docs/development.md next to the browser-driving section.
-7. Verify with a real CLI build of Web-Dev served on a throwaway port and driven with chrome-devtools-axi eval: ready flag, ping result, and that a release `task build` export has neither the define nor window.azdrHarness. Evidence under Validation/TASK-038.02. Never Play mode.
+7. Verify with a real CLI build of Web-Dev served on a throwaway port and driven with chrome-devtools-axi eval: ready flag, ping result, and that a release `task build` export has neither the define nor window.azdrHarness. Evidence under docs/validation/TASK-038.02. Never Play mode.
 8. Run the default EditMode suite for the 13-failure baseline; commit with conventional commits, no attribution trailer.
 <!-- SECTION:PLAN:END -->
 
@@ -75,7 +75,7 @@ Bridge and build target. A jslib plus a C# receiver expose `window.azdrHarness(c
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Added HarnessBridge (testable Receive plus a WebGL-only installer) and Assets/Plugins/WebGL/AzureHarness.jslib, whose PluginImporter define constraint AZDR_HARNESS keeps it out of release builds. The page gets window.azdrHarness(json) -> json and window.azdrHarnessReady. The bridge passes the command as a malloc'd UTF-8 pointer to a MonoPInvokeCallback receiver, and C# returns the result through AzureHarnessSetResult, so no pointers are returned across the boundary. Added Assets/Settings/Build Profiles/Web-Dev.asset (copy of Web.asset with m_ScriptingDefines [AZDR_HARNESS]) and `task build:dev`. Documented the synchronous one-call limit in docs/development.md.
 
-Verification: a CLI build via `task build:dev TAG=harness-check` served on throwaway port 8765 and driven with chrome-devtools-axi (isolated session on port 9333, stopped afterward): azdrHarnessReady is true, ping returns ok, state reports scene ReimaginedDemo, harness version 1 and platform WebGLPlayer, malformed JSON and an unknown command return ok:false. The boot screenshot shows the intro movie rendering. A release `task build` export contains no azdrHarness, AzureHarnessInstall or harness assembly strings, while the dev export contains all of them. EditMode: 28 of 28 harness tests pass with a temporary define (reverted); the default run has exactly the 13-failure baseline and the release build log has no warnings. Evidence in Validation/TASK-038.02/.
+Verification: a CLI build via `task build:dev TAG=harness-check` served on throwaway port 8765 and driven with chrome-devtools-axi (isolated session on port 9333, stopped afterward): azdrHarnessReady is true, ping returns ok, state reports scene ReimaginedDemo, harness version 1 and platform WebGLPlayer, malformed JSON and an unknown command return ok:false. The boot screenshot shows the intro movie rendering. A release `task build` export contains no azdrHarness, AzureHarnessInstall or harness assembly strings, while the dev export contains all of them. EditMode: 28 of 28 harness tests pass with a temporary define (reverted); the default run has exactly the 13-failure baseline and the release build log has no warnings. Evidence in docs/validation/TASK-038.02/.
 
 For TASK-038.03: chrome-devtools-axi eval JSON-encodes the string result, so the returned text is a quoted JSON string wrapping the harness JSON and needs unwrapping twice. Also fixed the UAC0005 warning that HarnessGatingTests (TASK-038.01) introduced; the earlier recompile checks had not surfaced it, only the build log did.
 <!-- SECTION:FINAL_SUMMARY:END -->

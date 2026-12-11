@@ -30,7 +30,7 @@ The harness cannot start a tower run: a headless Web-Dev run starts in town, and
 <!-- AC:BEGIN -->
 - [x] #1 A harness command or documented driver step takes a headless Web-Dev build from town into a tower run without Editor Play mode
 - [x] #2 Starting the run never writes the owner's PlayerPrefs saves
-- [x] #3 At least the teleport, set floor, spawn and kill commands are exercised against the live export with evidence saved under Validation
+- [x] #3 At least the teleport, set floor, spawn and kill commands are exercised against the live export with evidence saved under docs/validation
 - [x] #4 docs/development.md no longer says the harness cannot start a tower run
 <!-- AC:END -->
 
@@ -39,7 +39,7 @@ The harness cannot start a tower run: a headless Web-Dev run starts in town, and
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -61,7 +61,7 @@ Recommendation: keep (a) as is, no new code.
 Steps:
 1. Confirm owner agrees the task reduces to live verification plus a docs fix (scope change from the task text: no C# change, no TDD cycle because no new behavior).
 2. Build a Web-Dev export in the background: `task build:dev TAG=050`; check Logs/webgl-dev-050.log for `warning CS` lines.
-3. Record owner's PlayerPrefs state before the session (defaults domain checksum for the Editor's company/product key), open_build in the isolated headless session, run new_game, enter_tower, then exercise teleport (cell), floor, hp, mp, give, take, spawn, kill, seed with state polls between steps; save command transcripts and screenshots under Validation/TASK-050/. Also run one negative check: a tower command from Town returns the Town refusal.
+3. Record owner's PlayerPrefs state before the session (defaults domain checksum for the Editor's company/product key), open_build in the isolated headless session, run new_game, enter_tower, then exercise teleport (cell), floor, hp, mp, give, take, spawn, kill, seed with state polls between steps; save command transcripts and screenshots under docs/validation/TASK-050/. Also run one negative check: a tower command from Town returns the Town refusal.
 4. close_build, confirm session teardown, re-check the owner's PlayerPrefs are unchanged.
 5. Fix the stale sentence in docs/development.md and state where PlayerPrefs live for open_build. Lint changed lines with markdownlint -c .markdownlint.jsonc (no -f).
 6. Because no C# changes, skip the release build and `task build` check; run `task test` once only if anything under Assets changes. Finish per the finalization guide, commit with a conventional commit and no attribution trailer.
@@ -70,13 +70,13 @@ Steps:
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-2026-12-10: Owner approved the reduced scope (no C# change; enter_tower from TASK-040.02 is the mechanism). Built `task build:dev TAG=050` (TAG goes after the task name per taskfile.dev; dry run resolved to Build/WebGL-dev-050). 0 warning CS. Live run and PlayerPrefs check recorded in Validation/TASK-050/live-run.md. The first owner-plist baseline overlapped the CLI build and the plist changed during it; it is documented and not used as evidence. The clean before/after session check is byte-identical.
+2026-12-10: Owner approved the reduced scope (no C# change; enter_tower from TASK-040.02 is the mechanism). Built `task build:dev TAG=050` (TAG goes after the task name per taskfile.dev; dry run resolved to Build/WebGL-dev-050). 0 warning CS. Live run and PlayerPrefs check recorded in docs/validation/TASK-050/live-run.md. The first owner-plist baseline overlapped the CLI build and the plist changed during it; it is documented and not used as evidence. The clean before/after session check is byte-identical.
 
 Not observed live: effect of seed (applies to the next floor built), bag contents after give/take (only command replies checked), enemy count after kill beyond its reply. DoD #1 (EditMode run at the 13-item baseline) was not run because no file under Assets changed; the export built with 0 warning CS.
 
-2026-12-10: task test run after the live pass: 544 tests, 13 failures, identical by name to Validation/TASK-040.02/editmode-full-final.xml; 0 warning CS in the run log. Saved as Validation/TASK-050/editmode-full.xml. This supersedes the earlier note that DoD #1 was not run.
+2026-12-10: task test run after the live pass: 544 tests, 13 failures, identical by name to docs/validation/TASK-040.02/editmode-full-final.xml; 0 warning CS in the run log. Saved as docs/validation/TASK-050/editmode-full.xml. This supersedes the earlier note that DoD #1 was not run.
 
-2026-12-10 addendum (Validation/TASK-050/live-run.md): seed and kill re-checked live. Same seed (173) twice gave the same arrival cell [4,10] and room; seed 999 gave [7,12] and a different room; unseeded floor 12 arrived at [40,37]. A second kill all was refused with no enemies on this floor. Still not observed: bag contents after give and take. The owner plist flipped state at the CLI build (01:13:13) and at the task test run (01:23:03), both Unity batch runs and both before the browser sessions it was checked against; the sessions themselves did not change it (inference from timing).
+2026-12-10 addendum (docs/validation/TASK-050/live-run.md): seed and kill re-checked live. Same seed (173) twice gave the same arrival cell [4,10] and room; seed 999 gave [7,12] and a different room; unseeded floor 12 arrived at [40,37]. A second kill all was refused with no enemies on this floor. Still not observed: bag contents after give and take. The owner plist flipped state at the CLI build (01:13:13) and at the task test run (01:23:03), both Unity batch runs and both before the browser sessions it was checked against; the sessions themselves did not change it (inference from timing).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
@@ -86,7 +86,7 @@ The harness could already start a tower run: `enter_tower` (TASK-040.02) calls t
 
 Verified live: a tower command from town is refused; `new_game` then `enter_tower` reaches floor 1; `teleport` (cell 6,6), `floor` (1 to 12), `spawn` (Kewne L5, screenshot), `kill all` (9 killed), `hp`, `mp`, `give`, `take` and `seed` returned the expected values, and `state` agreed for teleport, floor, hp and mp. The owner PlayerPrefs plist was byte-identical before and after a clean `new_game` plus `enter_tower` session; those commands do write PlayerPrefs, but into the isolated Chrome profile's page storage. `task test`: 544 tests, the same 13 failures as the baseline, 0 warning CS.
 
-Not verified: the effect of `seed` (applies to the next floor built), bag contents after `give` and `take`, and the enemy count after `kill` beyond its reply and a screenshot. A first owner-plist baseline overlapped the Unity build and the plist changed during it; the build is the likely cause but unproven, so it is not used as evidence (details in Validation/TASK-050/live-run.md). Evidence is under Validation/TASK-050/.
+Not verified: the effect of `seed` (applies to the next floor built), bag contents after `give` and `take`, and the enemy count after `kill` beyond its reply and a screenshot. A first owner-plist baseline overlapped the Unity build and the plist changed during it; the build is the likely cause but unproven, so it is not used as evidence (details in docs/validation/TASK-050/live-run.md). Evidence is under docs/validation/TASK-050/.
 
 Addendum: a follow-up live session confirmed `seed` (same seed 173 twice gave the same arrival cell [4,10] and room; seed 999 gave [7,12] and a different room) and `kill` (a second `kill all` was refused with no enemies on this floor). Remaining unverified: bag contents after `give` and `take`, which `state` cannot report. The owner plist also changed at the CLI build and at the `task test` run, both Unity batch runs and both outside the browser sessions; that cause is inferred from timing.
 <!-- SECTION:FINAL_SUMMARY:END -->

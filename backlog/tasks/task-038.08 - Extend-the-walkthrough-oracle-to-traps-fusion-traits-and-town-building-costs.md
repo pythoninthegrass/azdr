@@ -46,7 +46,7 @@ TASK-038.06 parses only the item tables, Monster Book blocks and per-floor lists
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -57,7 +57,7 @@ TASK-038.06 parses only the item tables, Monster Book blocks and per-floor lists
 2. Parse 3.C traps (name, description with wrapped lines joined), 5.C Fusion Trait Chart (slash-separated species split into one record each, trait, wrapped description), 2.B building blocks (heading name, cost, suggested by, purpose). All records carry source heading and line.
 3. Live side (EditMode tests first, FakeHarnessGame extended): IHarnessGame.TrapInfo/TrapList, FusionTraitInfo, BuildingInfo/BuildingList; commands trap_info, trap_list, fusion_trait_info, building_info, building_list in QueryCommands.cs; implemented in TowerGameController.Harness.cs from TowerTrapEffect and TrapDisplayName, UnitProfile talentIds and the talent catalog, and the BuildingProjects table. All work in town.
 4. oracle.py: oracle_trap, oracle_fusion_trait, oracle_building and check_* with explicit alias tables (Ashrua to Ashra, Pickett to Picket, walkthrough trait text to native talent names, walkthrough building names to game ids), native disagreements from the unit catalog and the notes in docs/Monsters-Familiars.md, trap set difference (Monster Den walkthrough-only, Go Down live-only). server.py tools for all six.
-5. Docs: operator guide command catalog and oracle section, TASK-038.06 notes. Evidence under Validation/TASK-038.08: tests XML, unparsed list, live command output from a dev build in isolated headless Chrome.
+5. Docs: operator guide command catalog and oracle section, TASK-038.06 notes. Evidence under docs/validation/TASK-038.08: tests XML, unparsed list, live command output from a dev build in isolated headless Chrome.
 <!-- SECTION:PLAN:END -->
 
 ## Final Summary
@@ -73,5 +73,5 @@ MCP tools: oracle_trap, oracle_fusion_trait, oracle_building, check_trap, check_
 
 Findings: all 22 chart rows agree by name with the live game; Amusement Center is the one building mismatch (walkthrough 30000g, game 3000g); the trap description cannot be compared.
 
-Verification: 122 offline Python tests pass; EditMode run with AZDR_HARNESS: 443 tests, failures exactly the 13-item baseline (compared against Validation/TASK-038.02/editmode-no-define.xml); red run first showed the 11 new command tests failing with unknown harness command; no `warning CS` in the dev build log. Live: the new commands were called against Build/WebGL-dev-038-08 in the harness's isolated headless Chrome (all five commands, five rejection paths, all 22 chart species) and the real check_* functions were run over those live values. Not verified live: the MCP tool wrappers themselves (the azdr-harness server could not be restarted from this session, so the new tools were not registered; they are covered by server tests with a fake session). Note for operators: the active build profile was Web, not Web-Dev, so `task test` did not compile the harness tests until `task build:dev` re-activated Web-Dev; the operator guide's statement that the default run includes them depends on the last profile built. Evidence is in Validation/TASK-038.08.
+Verification: 122 offline Python tests pass; EditMode run with AZDR_HARNESS: 443 tests, failures exactly the 13-item baseline (compared against docs/validation/TASK-038.02/editmode-no-define.xml); red run first showed the 11 new command tests failing with unknown harness command; no `warning CS` in the dev build log. Live: the new commands were called against Build/WebGL-dev-038-08 in the harness's isolated headless Chrome (all five commands, five rejection paths, all 22 chart species) and the real check_* functions were run over those live values. Not verified live: the MCP tool wrappers themselves (the azdr-harness server could not be restarted from this session, so the new tools were not registered; they are covered by server tests with a fake session). Note for operators: the active build profile was Web, not Web-Dev, so `task test` did not compile the harness tests until `task build:dev` re-activated Web-Dev; the operator guide's statement that the default run includes them depends on the last profile built. Evidence is in docs/validation/TASK-038.08.
 <!-- SECTION:FINAL_SUMMARY:END -->

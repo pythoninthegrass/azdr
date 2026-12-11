@@ -19,7 +19,7 @@ modified_files:
   - tools/watch_upstream.py
   - tools/tests/test_watch_upstream.py
   - docs/upstream-watch.md
-  - Validation/TASK-039/README.md
+  - docs/validation/TASK-039/README.md
 type: feature
 ordinal: 58600
 ---
@@ -44,7 +44,7 @@ AZDR is a hard fork of tecbravin/azure-dreams-reimagined. Track upstream main in
 - [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -59,7 +59,7 @@ AZDR is a hard fork of tecbravin/azure-dreams-reimagined. Track upstream main in
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Local tests and real-upstream smoke passed; see Validation/TASK-039/README.md. Hosted Copilot authentication and issue publication are pending the first manual Actions run after the workflows and checkpoint configuration land on main. Unity EditMode and WebGL checks are not applicable to this CI-only change.
+Local tests and real-upstream smoke passed; see docs/validation/TASK-039/README.md. Hosted Copilot authentication and issue publication are pending the first manual Actions run after the workflows and checkpoint configuration land on main. Unity EditMode and WebGL checks are not applicable to this CI-only change.
 
 Manual dispatch on main passed all three jobs. The built-in token authenticated Copilot CLI, the publisher created issue #9 with the checklist, the REST recovery query found its marker, and tracking issue #8 advanced to d180f0f92e86dc3b3cfabb4bed3837766960a02b. The scheduled trigger uses the same jobs; an actual cron occurrence was not needed for the end-to-end check. GitHub emitted non-blocking Node.js 20 deprecation annotations for v4 artifact actions. Unity-specific Definition of Done items are not applicable.
 <!-- SECTION:NOTES:END -->

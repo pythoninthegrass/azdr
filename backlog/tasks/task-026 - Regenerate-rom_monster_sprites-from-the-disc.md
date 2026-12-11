@@ -27,7 +27,7 @@ Tier 3a. tools/extract_monster_sprites.py (in-repo) reads DUNGEON/DUNGEON.BIN ou
 - [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -40,7 +40,7 @@ Tier 3a. tools/extract_monster_sprites.py (in-repo) reads DUNGEON/DUNGEON.BIN ou
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-2026-12-06: Ran tools/extract_monster_sprites.py against the retail BIN (DUNGEON.BIN SHA-256 verified): 46 species, 7,602 poses, manifest and contact sheet in ../extracted_assets/rom_monster_sprites; --install not run, Assets/ untouched. AC #2 is blocked: tools/check_arachne_hd.py needs ArtExperiments/ArachneHD/FullSheet-v1/source-map.json and Validation/ArachneHD/gpu-result.json, which are not on this machine. Blocked on TASK-022 (restore the sibling data workspaces).
+2026-12-06: Ran tools/extract_monster_sprites.py against the retail BIN (DUNGEON.BIN SHA-256 verified): 46 species, 7,602 poses, manifest and contact sheet in ../extracted_assets/rom_monster_sprites; --install not run, Assets/ untouched. AC #2 is blocked: tools/check_arachne_hd.py needs ArtExperiments/ArachneHD/FullSheet-v1/source-map.json and docs/validation/ArachneHD/gpu-result.json, which are not on this machine. Blocked on TASK-022 (restore the sibling data workspaces).
 
 2026-12-06: Arachne spot check (old AC #2) moved to its own task because it needs inputs TASK-022 has not restored, and TASK-022 closes only when this task does. Data now lives under .tools/extracted_assets/rom_monster_sprites.
 <!-- SECTION:NOTES:END -->

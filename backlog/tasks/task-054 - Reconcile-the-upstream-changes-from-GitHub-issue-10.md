@@ -14,7 +14,7 @@ references:
     https://github.com/tecbravin/azure-dreams-reimagined/compare/d180f0f92e86dc3b3cfabb4bed3837766960a02b...1f2d0266c842052ad8bb1aa0b295d52ad8d76e77
 documentation:
   - docs/upstream/issue-10-paths.tsv
-  - Validation/TASK-040/dispositions.md
+  - docs/validation/TASK-040/dispositions.md
 priority: medium
 ordinal: 86600
 ---
@@ -50,6 +50,6 @@ Track disposition of the changes proposed in the second upstream reconciliation 
 - [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
 - [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->

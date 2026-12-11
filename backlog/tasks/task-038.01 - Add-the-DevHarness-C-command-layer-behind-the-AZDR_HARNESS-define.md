@@ -24,8 +24,8 @@ modified_files:
   - Assets/Tests/Harness/AzureDreams.Harness.Tests.asmdef
   - Assets/Tests/Harness/DevHarnessTests.cs
   - Assets/Tests/Editor/HarnessGatingTests.cs
-  - Validation/TASK-038.01/harness-define-set.xml
-  - Validation/TASK-038.01/editmode-no-define.xml
+  - docs/validation/TASK-038.01/harness-define-set.xml
+  - docs/validation/TASK-038.01/editmode-no-define.xml
 parent_task_id: TASK-038
 priority: high
 type: task
@@ -51,7 +51,7 @@ Transport-independent core. `DevHarness.Run(HarnessCommand) -> HarnessResult` ex
 <!-- DOD:BEGIN -->
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [x] #3 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #3 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #4 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -70,7 +70,7 @@ Transport-independent core. `DevHarness.Run(HarnessCommand) -> HarnessResult` ex
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-2026-12-10: removed the task-specific copy of DoD #3 (WebGL visual check). The Final Summary already recorded it as not applicable to this slice, which has no visual surface; the WebGL evidence lives in TASK-038.02 (Validation/TASK-038.02/dev-build-boot.png and dev-build-bridge-eval.txt) and TASK-038.03.
+2026-12-10: removed the task-specific copy of DoD #3 (WebGL visual check). The Final Summary already recorded it as not applicable to this slice, which has no visual surface; the WebGL evidence lives in TASK-038.02 (docs/validation/TASK-038.02/dev-build-boot.png and dev-build-bridge-eval.txt) and TASK-038.03.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
@@ -78,7 +78,7 @@ Transport-independent core. `DevHarness.Run(HarnessCommand) -> HarnessResult` ex
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Added the AzureDreams.Harness assembly (defineConstraints AZDR_HARNESS, every file also wrapped in #if AZDR_HARNESS) with HarnessCommand (JSON parse), HarnessResult ({command, ok, result|error}), HarnessRunner (try/catch around handlers) and DevHarness (handler registry, Run(string) -> string and Run(HarnessCommand) -> HarnessResult, ping, state with scene, build info and harness version). JSON uses Newtonsoft referenced only from the harness assemblies; the Runtime asmdef is untouched.
 
-Tests: 22 in AzureDreams.Harness.Tests (parse errors, unknown command, throwing handler, dispatch, result shape, ping, state) plus HarnessGatingTests in the default EditMode assembly, which asserts no harness type is loaded when the define is absent. With the define set for Standalone and WebGL in ProjectSettings (temporary, reverted, not committed): 23 of 23 pass. Without the define: full EditMode run has exactly 13 failures (baseline), the gating test passes, zero compile warnings. Evidence in Validation/TASK-038.01/.
+Tests: 22 in AzureDreams.Harness.Tests (parse errors, unknown command, throwing handler, dispatch, result shape, ping, state) plus HarnessGatingTests in the default EditMode assembly, which asserts no harness type is loaded when the define is absent. With the define set for Standalone and WebGL in ProjectSettings (temporary, reverted, not committed): 23 of 23 pass. Without the define: full EditMode run has exactly 13 failures (baseline), the gating test passes, zero compile warnings. Evidence in docs/validation/TASK-038.01/.
 
 Notes for follow-ups: Unity 6 scriptingDefineSymbols keys in ProjectSettings.asset are platform names (Standalone, WebGL), not group ids; the Web-Dev profile in TASK-038.02 should set the define through its profile, and running the harness tests needs the define on the Editor's active target. I did not capture a failing run with the define active before implementing (the first red attempt was blocked by the define not applying), so the red step was only a missing-assembly state. DoD #3 (WebGL visual check) is not applicable to this slice and is left unchecked.
 <!-- SECTION:FINAL_SUMMARY:END -->

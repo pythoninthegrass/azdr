@@ -40,7 +40,7 @@ Related: GitHub issue #9 and TASK-040 / TASK-040.01 (the reconciliation that def
 - [ ] #2 A touch layer exists with controls for attack, inventory, Aura Bike, cancel, confirm, follow, joystick, lift, map, rest, throw, and wait, each showing its icon and invoking the existing game action.
 - [ ] #3 The settings gear is readable on touch and desktop and still opens settings; desktop and non-touch layouts keep their current behavior.
 - [ ] #4 The icons and their .meta import metadata restore through the release asset bundle (`task bundle:pack` and `task bundle:restore`) with unity-assets.lock.json updated.
-- [ ] #5 The touch layout is verified in a CLI-built WebGL export with evidence saved under Validation for this task.
+- [ ] #5 The touch layout is verified in a CLI-built WebGL export with evidence saved under docs/validation for this task.
 - [ ] #6 Behavior covered by EditMode tests where testable, and docs/Runtime-and-UI.md describes the touch layer.
 <!-- AC:END -->
 
@@ -49,12 +49,12 @@ Related: GitHub issue #9 and TASK-040 / TASK-040.01 (the reconciliation that def
 - [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-2026-12-10 from TASK-040 closeout (Validation/TASK-040/dispositions.md): three more upstream d180f0f9 items were deferred here by the owner. O7: tower HUD gold coin icon without the G suffix, town money plaque shifted left and the settings gear moved beside it (HudTextCache.cs, RetailArt.cs, CornerHud.cs, one DrawCornerSettingsButton call in TowerGameController.cs); belongs with the gear visual. O5: familiar Follow and Wait override (FamiliarOrders.cs MovementOverride, InventoryMenu.cs, SpellPresentation.cs, the Familiar command in TowerGameController.cs); upstream toggles red and blue-collar allies together and does not persist Wait, AZDR toggles only the red familiar; pairs with the touch Follow and Wait buttons. O4: AuraBikeGroundContact.cs and TowerGameController.AuraBike.cs gate ground contacts to town and not interior (AllowsAuraBikeGroundContact); unverified in AZDR, no symptom reproduced, the harness own_goods command can give the bike for a check.
+2026-12-10 from TASK-040 closeout (docs/validation/TASK-040/dispositions.md): three more upstream d180f0f9 items were deferred here by the owner. O7: tower HUD gold coin icon without the G suffix, town money plaque shifted left and the settings gear moved beside it (HudTextCache.cs, RetailArt.cs, CornerHud.cs, one DrawCornerSettingsButton call in TowerGameController.cs); belongs with the gear visual. O5: familiar Follow and Wait override (FamiliarOrders.cs MovementOverride, InventoryMenu.cs, SpellPresentation.cs, the Familiar command in TowerGameController.cs); upstream toggles red and blue-collar allies together and does not persist Wait, AZDR toggles only the red familiar; pairs with the touch Follow and Wait buttons. O4: AuraBikeGroundContact.cs and TowerGameController.AuraBike.cs gate ground contacts to town and not interior (AllowsAuraBikeGroundContact); unverified in AZDR, no symptom reproduced, the harness own_goods command can give the bike for a check.
 <!-- SECTION:NOTES:END -->

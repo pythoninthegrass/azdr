@@ -2,7 +2,7 @@ project_name: "az-dreams-re"
 default_status: "To Do"
 statuses: ["To Do", "In Progress", "Done"]
 labels: []
-definition_of_done: ["EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear", "Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves", "Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session", "Evidence such as screenshots logs and captures is saved under Validation for the task", "Changes are committed with conventional commits and no attribution trailer"]
+definition_of_done: ["EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear", "Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves", "Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session", "Evidence such as screenshots logs and captures is saved under docs/validation for the task", "Changes are committed with conventional commits and no attribution trailer"]
 date_format: yyyy-mm-dd
 max_column_width: 20
 default_editor: "vim"

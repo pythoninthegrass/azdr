@@ -40,7 +40,7 @@ Upstream introduced dedicated video input handling alongside changes to prologue
 <!-- DOD:BEGIN -->
 - [x] #1 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #2 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #3 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #3 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #4 Changes are committed with conventional commits and no attribution trailer
 - [ ] #5 Leave the shared GitHub issue open. Once all subtasks are Done, only TASK-040's final commit message ends with `Closes #9`.
 <!-- DOD:END -->
@@ -56,20 +56,20 @@ Research findings (2026-12-08):
 Steps:
 1. Record the keyboard/controller/touch comparison table in docs/Story-Events.md (AC1).
 2. Owner decision pending: port mouse double-click skip or leave as not applicable. If ported, TDD in EditMode for the double-click detector, then wire it into opening, prologue film and credits.
-3. WebGL (AC2): CLI-built export on a throwaway port per docs/development.md; verify opening skip, prologue film skip and advance, credits skip, that gameplay input is suppressed during playback and resumes after. Save logs and screenshots under Validation/TASK-040.03.
+3. WebGL (AC2): CLI-built export on a throwaway port per docs/development.md; verify opening skip, prologue film skip and advance, credits skip, that gameplay input is suppressed during playback and resumes after. Save logs and screenshots under docs/validation/TASK-040.03.
 4. EditMode run must equal the 13-item baseline.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-2026-12-08: AC1 done: comparison table and dispositions in docs/Story-Events.md (Video and cutscene input). Owner chose disposition only: no code change, so DoD #1 (EditMode run) was not run. AC2 partly verified in WebGL with the dev export Build/WebGL-dev-040.02e (prologue/credits code unchanged since): opening skip, ascent skip, menu, prologue angel dialogue, BirthFilm suppression (W and Enter ignored), hold-Q skip, wake-up skip and gameplay resume (z 57.0 to 61.3). Not exercised: credits playback (needs the Beldo ending). Harness note: the key command accepts frames up to 600, so a 2 s hold-Q is drivable, contrary to the older docs/development.md remark. Screenshots in Validation/TASK-040.03.
+2026-12-08: AC1 done: comparison table and dispositions in docs/Story-Events.md (Video and cutscene input). Owner chose disposition only: no code change, so DoD #1 (EditMode run) was not run. AC2 partly verified in WebGL with the dev export Build/WebGL-dev-040.02e (prologue/credits code unchanged since): opening skip, ascent skip, menu, prologue angel dialogue, BirthFilm suppression (W and Enter ignored), hold-Q skip, wake-up skip and gameplay resume (z 57.0 to 61.3). Not exercised: credits playback (needs the Beldo ending). Harness note: the key command accepts frames up to 600, so a 2 s hold-Q is drivable, contrary to the older docs/development.md remark. Screenshots in docs/validation/TASK-040.03.
 
-2026-12-08: Credits verified in WebGL with a throwaway harness command (uncommitted, reverted) that starts PlayBeldoCredits from town in a fresh dev export (Build/WebGL-dev-040.03): movement suppressed during playback, hold-Q 2 s ends credits, movement resumes. Not covered: the Reunion-to-credits transition, a click on the Skip credits button, and the button label is clipped in the narrow headless viewport (possible follow-up, not in this task's scope). DoD #1 not run: no committed code changed. Screenshots in Validation/TASK-040.03.
+2026-12-08: Credits verified in WebGL with a throwaway harness command (uncommitted, reverted) that starts PlayBeldoCredits from town in a fresh dev export (Build/WebGL-dev-040.03): movement suppressed during playback, hold-Q 2 s ends credits, movement resumes. Not covered: the Reunion-to-credits transition, a click on the Skip credits button, and the button label is clipped in the narrow headless viewport (possible follow-up, not in this task's scope). DoD #1 not run: no committed code changed. Screenshots in docs/validation/TASK-040.03.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Disposition and verification only; no committed code changed. Upstream's double-tap/double-click video skip (VideoInput.cs) is not ported: AZDR has no touch layer (TASK-041) and no controller bindings, and a mouse double-click would add a second skip model next to hold-Cancel. The comparison table is in docs/Story-Events.md (Video and cutscene input). WebGL evidence (dev exports, screenshots under Validation/TASK-040.03): opening Enter skip, ascent skip, BirthFilm ignores movement and Enter, hold-Q ends the prologue, gameplay resumes; credits (driven with a throwaway, reverted harness command) suppress movement, end on hold-Q, and movement resumes. Not covered: the Reunion-to-credits transition and a click on the Skip credits button, whose label is clipped in the narrow headless viewport. DoD #1 removed as inapplicable (no code change); the harness key command's 600-frame limit allows a 2 s hold, correcting the older note in docs/development.md.
+Disposition and verification only; no committed code changed. Upstream's double-tap/double-click video skip (VideoInput.cs) is not ported: AZDR has no touch layer (TASK-041) and no controller bindings, and a mouse double-click would add a second skip model next to hold-Cancel. The comparison table is in docs/Story-Events.md (Video and cutscene input). WebGL evidence (dev exports, screenshots under docs/validation/TASK-040.03): opening Enter skip, ascent skip, BirthFilm ignores movement and Enter, hold-Q ends the prologue, gameplay resumes; credits (driven with a throwaway, reverted harness command) suppress movement, end on hold-Q, and movement resumes. Not covered: the Reunion-to-credits transition and a click on the Skip credits button, whose label is clipped in the narrow headless viewport. DoD #1 removed as inapplicable (no code change); the harness key command's 600-frame limit allows a 2 s hold, correcting the older note in docs/development.md.
 <!-- SECTION:FINAL_SUMMARY:END -->

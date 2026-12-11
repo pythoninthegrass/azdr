@@ -30,7 +30,7 @@ Native try_toggle_brainwash_status (src/dungeon/actor/state/try_toggle_brainwash
 - [x] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
@@ -48,7 +48,7 @@ Native try_toggle_brainwash_status (src/dungeon/actor/state/try_toggle_brainwash
 
 <!-- SECTION:NOTES:BEGIN -->
 QueueBrainwash now rolls RollSpawnRange(caster.Luck) + caster.Level / 4 >= 48 (TowerGameController.SpeciesAbilities.cs). The native source was not available (decomp checkout missing, TASK-036); the formula is taken from this task's description and should be re-checked against try_toggle_brainwash_status.c once TASK-036 lands.
-Tests (BlumeBrainwashTests): four new cases for a commanded familiar Blume and a wild Blume, each with a high-luck attacker vs 1-luck target (lands) and a 1-luck attacker vs 255-luck target (resists). Luck is a byte, so the landing cases use level 180 (bonus 45) with luck 255. The red run failed all four on the target-luck code; the green full run has 281 tests, 13 failures, all outside Blume and matching the documented baseline, with no new warnings from touched files. Evidence: Validation/TASK-032/.
+Tests (BlumeBrainwashTests): four new cases for a commanded familiar Blume and a wild Blume, each with a high-luck attacker vs 1-luck target (lands) and a 1-luck attacker vs 255-luck target (resists). Luck is a byte, so the landing cases use level 180 (bonus 45) with luck 255. The red run failed all four on the target-luck code; the green full run has 281 tests, 13 failures, all outside Blume and matching the documented baseline, with no new warnings from touched files. Evidence: docs/validation/TASK-032/.
 Decision (AC #3): not porting native toggle-off or STATUS_PLAYER_SIDE. Both callers pre-filter already-brainwashed targets (TASK-015.01), the familiar path already excludes player-side targets, and the remake has no behavior that needs clearing brainwash or flipping sides. Revisit if the owner wants native toggling.
 Environment: this checkout had no AzureDreams.Core.dll; restored with task bundle:restore ARCHIVE=<azure-dreams-reimagined/.tools/bundles/unity-assets.zip> because the v0.2.0 release is a draft without unity-assets.zip. Unity runs also touched .vscode/settings.json and Assets/UniversalRenderPipelineGlobalSettings.asset; those are left uncommitted. No Play mode or WebGL build was used (DoD #2, #3 not applicable: no visual change).
 <!-- SECTION:NOTES:END -->
