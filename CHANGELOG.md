@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/pythoninthegrass/azdr/compare/v0.3.0...v0.4.0) (2026-12-11)
+
+
+### Features
+
+* **harness:** add a stairs command that reports the stairs cell ([d2b4da9](https://github.com/pythoninthegrass/azdr/commit/d2b4da99e3f6f68d4ef1364b80989b1760794168))
+* **harness:** seed PlayerPrefs from the page URL ([d3e8ca4](https://github.com/pythoninthegrass/azdr/commit/d3e8ca436851fdf8f0015a6a01f41e6df99a7043))
+
 ## [0.3.0](https://github.com/pythoninthegrass/azdr/compare/v0.2.0...v0.3.0) (2026-12-10)
 
 
