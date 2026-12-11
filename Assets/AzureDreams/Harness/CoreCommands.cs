@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 
 namespace AzureDreams.Harness
 {
-    // The core harness commands: teleport, invulnerable, vulnerable, coordinates, freeze, resume and console.
+    // The core harness commands: teleport, invulnerable, vulnerable, coordinates, freeze, resume, console and pref.
     public static class CoreCommands
     {
         public static void Register()
@@ -20,6 +20,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("console", Console);
             TowerCommands.Register();
             QueryCommands.Register();
+            HarnessPrefs.Register();
         }
 
         public static JToken GameState()

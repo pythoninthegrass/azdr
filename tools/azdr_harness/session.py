@@ -6,6 +6,7 @@ import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
+from urllib.parse import urlencode
 
 from . import serve
 from .axi import Axi, AxiError
@@ -76,7 +77,7 @@ class Session:
         self.last_message_id = 0
         self._log_lock = threading.Lock()
 
-    def open_build(self, build_dir: Path) -> str:
+    def open_build(self, build_dir: Path, prefs: dict[str, str] | None = None) -> str:
         if self.is_open or self.httpd is not None:
             raise HarnessError(
                 "a build is already open; call close_build first (a booted page is never reloaded)"
@@ -84,6 +85,11 @@ class Session:
         check_bridge_build(build_dir)
         self.httpd, port = self.start_server(Path(build_dir))
         url = f"http://127.0.0.1:{port}/index.html"
+        if prefs:
+            # The Web-Dev build stores each pref=<key>=<value> param in PlayerPrefs before the first scene loads.
+            url += "?" + urlencode(
+                [("pref", f"{key}={value}") for key, value in prefs.items()]
+            )
         try:
             self.axi.open(url)
             self.is_open = True

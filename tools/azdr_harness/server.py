@@ -53,9 +53,9 @@ def _resolve_build(build: str) -> Path:
 
 
 @mcp.tool()
-async def open_build(build: str) -> dict:
-    """Serve a Web-Dev export on a free loopback port, boot it once in headless Chrome and wait for the harness bridge. build is an export directory (relative to the repo or absolute) or a tag, meaning Build/WebGL-<tag>; make one with `task build:dev TAG=<tag>`. Refuses a release build and a build whose bridge never comes up. A booted page is never reloaded: call close_build before opening another build. Boot takes about a minute."""
-    url = await _run(_get_session().open_build, _resolve_build(build))
+async def open_build(build: str, prefs: dict[str, str] | None = None) -> dict:
+    """Serve a Web-Dev export on a free loopback port, boot it once in headless Chrome and wait for the harness bridge. build is an export directory (relative to the repo or absolute) or a tag, meaning Build/WebGL-<tag>; make one with `task build:dev TAG=<tag>`. Refuses a release build and a build whose bridge never comes up. A booted page is never reloaded: call close_build before opening another build. Boot takes about a minute. prefs, such as {\"ad_language\": \"pt-BR\"}, are written to the page's PlayerPrefs before the first scene loads (ad_-prefixed keys only)."""
+    url = await _run(_get_session().open_build, _resolve_build(build), prefs)
     return {"url": url}
 
 

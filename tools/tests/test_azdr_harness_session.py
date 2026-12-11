@@ -131,6 +131,30 @@ def test_open_build_serves_opens_and_waits_for_the_bridge(tmp_path):
     assert any("azdrHarnessReady" in c[1] for c in axi.calls if c[0] == "eval")
 
 
+def test_open_build_with_prefs_appends_one_pref_param_each_to_the_page_url(tmp_path):
+    axi = FakeAxi()
+    session = make_session(tmp_path, axi)
+
+    url = session.open_build(
+        write_build(tmp_path / "b"),
+        prefs={"ad_language": "pt-BR", "ad_other": "a b"},
+    )
+
+    assert (
+        url
+        == "http://127.0.0.1:8123/index.html?pref=ad_language%3Dpt-BR&pref=ad_other%3Da+b"
+    )
+    assert ("open", url) in axi.calls
+
+
+def test_open_build_without_prefs_keeps_the_plain_url(tmp_path):
+    session = make_session(tmp_path, FakeAxi())
+
+    assert session.open_build(write_build(tmp_path / "b")) == (
+        "http://127.0.0.1:8123/index.html"
+    )
+
+
 def test_open_build_twice_is_refused_and_never_reopens_the_page(tmp_path):
     axi = FakeAxi()
     session = make_session(tmp_path, axi)
