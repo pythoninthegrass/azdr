@@ -142,6 +142,13 @@ public class PulunpaSpawnTests
     }
 
     [Test]
+    public void ResistSleepMask_MatchesDecompActorResistSleep()
+    {
+        // include/shared/actor_property_flags.h: ACTOR_RESIST_SLEEP = 0x200 (0x4000 is ACTOR_PARTY_MEMBER).
+        Assert.AreEqual(0x200, PulunpaSpawn.ResistSleepMask);
+    }
+
+    [Test]
     public void Initialize_ReturnsRecordAndStoresLastResult()
     {
         var go = new GameObject("PulunpaLast");

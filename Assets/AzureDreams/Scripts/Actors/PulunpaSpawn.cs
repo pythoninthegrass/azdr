@@ -74,6 +74,9 @@ namespace AzureDreamsReimagined
             }
         }
 
+        // ACTOR_RESIST_SLEEP in the decomp's actor_property_flags.h; 0x4000 is ACTOR_PARTY_MEMBER.
+        public const int ResistSleepMask = 0x200;
+
         private ActorRecord _record;
 
         public ActorRecord Record => _record;
@@ -101,7 +104,7 @@ namespace AzureDreamsReimagined
 
             int kind = flags & 3;
 
-            bool resistSleep = (record.Flags14 & 0x4000) != 0;
+            bool resistSleep = (record.Flags14 & ResistSleepMask) != 0;
             bool sleepRollPerformed = false;
             bool secondRandomConsumed = false;
             bool sleepApplied = false;

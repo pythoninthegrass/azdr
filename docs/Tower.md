@@ -154,7 +154,7 @@ First real C# slice of the Pulunpa spawn factory (`create_actor_grid_object`, `s
 - Final raw bytes: `0x9A = 0xFF`, `0x9C = 0xFF` (-1), `0xA8 = 0`; `0xA7 = 1` only in the variant branch.
 - Integration: call `Initialize` once per spawn, outside any turn tick, then feed `Record` into the existing actor pipeline. It does not advance turns, register nodes, move actors or touch clocks, and is not yet wired into `TowerGameController`.
 - Tests: `Assets/Tests/Editor/PulunpaSpawnTests.cs` 7/7, `Assets/Tests/PulunpaSpawnRuntimeTests.cs` 1/1.
-- Sleep resistance is `Flags14 & 0x4000` in `PulunpaSpawn.cs`, a correction of the earlier `0x200` mask. That is the same bit kind 1 sets as PartyMember. Open: the decomp checkout was unavailable, so `spawn_pulunpa.c` and `ACTOR_RESIST_SLEEP` have not been re-checked.
+- Sleep resistance is `Flags14 & PulunpaSpawn.ResistSleepMask` (`0x200`), matching `ACTOR_RESIST_SLEEP` in the decomp's `include/shared/actor_property_flags.h` as read by `spawn_pulunpa_in_slot_g` in `src/dungeon/monster/pulunpa/spawn_pulunpa.c`. An earlier revision of the port tested `0x4000`, which is `ACTOR_PARTY_MEMBER` (the bit kind 1 sets); that was wrong. Checked against decomp commit `84b169752`.
 - Limitations: a fresh record starts with `Flags14 = 0`, so the sleep-resistance branch is represented but unreachable in practice; `unk_8C` callback pointers and frame tables are choices, not engine addresses; the unpublished status-slot algorithm is not replaced; visual binding is unresolved and no proxy prefab exists.
 
 ## Tower HD art
