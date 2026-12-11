@@ -4,12 +4,12 @@ title: Add a touch controls layer to AZDR and port the upstream mobile control i
 status: To Do
 assignee: []
 created_date: '2026-12-08T19:57:50Z'
-updated_date: '2026-12-11T03:33:42Z'
+updated_date: '2026-12-11 21:05'
 labels:
   - upstream-review
 dependencies: []
 references:
-  - https://github.com/pythoninthegrass/azdr/issues/9
+  - 'https://github.com/pythoninthegrass/azdr/issues/9'
   - >-
     https://github.com/tecbravin/azure-dreams-reimagined/commit/d180f0f92e86dc3b3cfabb4bed3837766960a02b
 documentation:
@@ -44,6 +44,14 @@ Related: GitHub issue #9 and TASK-040 / TASK-040.01 (the reconciliation that def
 - [ ] #6 Behavior covered by EditMode tests where testable, and docs/Runtime-and-UI.md describes the touch layer.
 <!-- AC:END -->
 
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-10 from TASK-040 closeout (docs/validation/TASK-040/dispositions.md): three more upstream d180f0f9 items were deferred here by the owner. O7: tower HUD gold coin icon without the G suffix, town money plaque shifted left and the settings gear moved beside it (HudTextCache.cs, RetailArt.cs, CornerHud.cs, one DrawCornerSettingsButton call in TowerGameController.cs); belongs with the gear visual. O5: familiar Follow and Wait override (FamiliarOrders.cs MovementOverride, InventoryMenu.cs, SpellPresentation.cs, the Familiar command in TowerGameController.cs); upstream toggles red and blue-collar allies together and does not persist Wait, AZDR toggles only the red familiar; pairs with the touch Follow and Wait buttons. O4: AuraBikeGroundContact.cs and TowerGameController.AuraBike.cs gate ground contacts to town and not interior (AllowsAuraBikeGroundContact); unverified in AZDR, no symptom reproduced, the harness own_goods command can give the bike for a check.
+
+2026-12-11, from the TASK-054 triage (docs/validation/TASK-054/dispositions.md). Touch-layer items deferred here from upstream range d180f0f9..1f2d0266: FamiliarCollarButtons.cs (quick tap toggles follow and wait, hold opens the command list for one collar through _commandSingleCollar, the coin icon follows the familiar's AI), collar_blue.png and collar_red.png with their .meta, the consumers of the six ai-* icons (their .meta files are already in AZDR from 2a097bc1), the familiarBlue bit 15 in MobileGameInputDevice, swipe to switch character and tap-a-familiar in the inventory (ConsumeFacingSwipe, _mobileControls), the _mobileControls hint gating in Settings.cs, ShopText.cs and InventoryMenu.cs, the FamiliarOrders Follow and Stop toggle (mode = FamiliarsWaitingOverride ? 0 : 2, which needs a MovementOverride that AZDR lacks), MobileCoinFlip, and the MobileControlsOverlay, SettingsGearVisual and MobileGestures hunks. Owner declined the non-touch parts (shop option removals, door icon on every back button, the formation diagram, Stay striking an adjacent enemy); a door icon gated on touch only is still possible here.
+<!-- SECTION:NOTES:END -->
+
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
@@ -52,9 +60,3 @@ Related: GitHub issue #9 and TASK-040 / TASK-040.01 (the reconciliation that def
 - [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
-
-## Implementation Notes
-
-<!-- SECTION:NOTES:BEGIN -->
-2026-12-10 from TASK-040 closeout (docs/validation/TASK-040/dispositions.md): three more upstream d180f0f9 items were deferred here by the owner. O7: tower HUD gold coin icon without the G suffix, town money plaque shifted left and the settings gear moved beside it (HudTextCache.cs, RetailArt.cs, CornerHud.cs, one DrawCornerSettingsButton call in TowerGameController.cs); belongs with the gear visual. O5: familiar Follow and Wait override (FamiliarOrders.cs MovementOverride, InventoryMenu.cs, SpellPresentation.cs, the Familiar command in TowerGameController.cs); upstream toggles red and blue-collar allies together and does not persist Wait, AZDR toggles only the red familiar; pairs with the touch Follow and Wait buttons. O4: AuraBikeGroundContact.cs and TowerGameController.AuraBike.cs gate ground contacts to town and not interior (AllowsAuraBikeGroundContact); unverified in AZDR, no symptom reproduced, the harness own_goods command can give the bike for a check.
-<!-- SECTION:NOTES:END -->

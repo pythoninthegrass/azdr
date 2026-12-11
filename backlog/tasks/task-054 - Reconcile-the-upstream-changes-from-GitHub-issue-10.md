@@ -4,7 +4,7 @@ title: 'Reconcile the upstream changes from GitHub issue #10'
 status: To Do
 assignee: []
 created_date: '2026-12-11 19:14'
-updated_date: '2026-12-11 20:02'
+updated_date: '2026-12-11 21:05'
 labels:
   - upstream-review
 dependencies: []
@@ -43,6 +43,10 @@ Track disposition of the changes proposed in the second upstream reconciliation 
 2026-12-11. Issue #10 was re-rendered with the TASK-055 triage table (files and .meta counts, local presence, Portuguese notes). The old Copilot draft was removed from the issue body and is not evidence. Next batch is tracked in TASK-056 (issue #13).
 
 2026-12-11 triage draft. docs/validation/TASK-054/dispositions.md holds dispositions for all 116 paths from three read-only reviews (tower and gameplay, mobile and UI, art and data), merged and spot-checked: 10 PORT items, 11 owner decisions, touch work deferred to TASK-041, resource-optimization and GPU-palette changes kept declined per TASK-040.04, .05 and O8. Decomp citations for Tyrant, Stealth, Manoeva, u_boat and Glacier are unverified; the level-up popup citation was corrected (player/object/can_entity_gain_level.c:387 and :700). Acceptance criteria stay unchecked until the owner decisions are resolved.
+
+2026-12-11 owner decisions: 1 declined (Stench trap); 2 approved (Stealth reveal rule, verify decomp and reconcile with TASK-029); 3 deferred (QuickMonsters phase); 4 skipped (keep the 2.4 s celebration); 5 declined (resource-optimization and memory batch); 6 declined (shop UI); 7 declined (FamiliarOrders diagram and Stay); 8 approved (Frog and Noise pivot JSON and Koh hit.png through the bundle, Noise pivots only); 9 deferred (Noise flute cast); 10 declined (tower-entry Kewne walk-in); 11 declined (keep the Skip credits button). Decisions 8 and 9 conflict inside Noise.json: take the pivots, leave the magic flute action out. Result: 12 PORT items (the ten listed plus Stealth and the Frog/Noise/hit.png bundle port), TASK-041 appends, no open owner decisions. Details in docs/validation/TASK-054/dispositions.md.
+
+2026-12-11 follow-up tasks created after a decomp verification pass: TASK-054.01 to TASK-054.15 (blast trap, terrain patch, diagonal rule, level-up popup, Koh hop, Manoeva, U-Boat, Glacier boulder, per-turn rolls, resident scale and Vivian, homecoming placement, Beldo rebuild, roulette walkability, optional caching, Frog/Noise/hit art through the bundle). The monster AI item was split four ways and the Beldo and roulette hunks into two tasks. The Tyrant berserk port and the approved Stealth rule were not given new tasks: TASK-029 already covers them, and the verified decomp findings, including a correction to its Stealth text, were added there. Touch items were appended to TASK-041. Corrections from verification are in docs/validation/TASK-054/dispositions.md under Verification results. TASK-054 stays In Progress until the children are done or closed.
 <!-- SECTION:NOTES:END -->
 
 ## Definition of Done
