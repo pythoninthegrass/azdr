@@ -1,9 +1,10 @@
 ---
 id: TASK-054.01
 title: Port the retail blast trap pattern
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11 21:04'
+updated_date: '2026-12-11 23:13'
 labels:
   - upstream-review
   - tower
@@ -27,11 +28,11 @@ AZDR's ExplodeTrap (TowerGameController.Traps.cs:446-471) hits a five-tile cross
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The blast affects the center plus four cardinal arms of 8 tiles (33 cells) and does not stop at walls
-- [ ] #2 Center damage uses power 12 and each arm tile power 6, with the player's level for every hit
-- [ ] #3 Floor objects (traps through RemoveTrapAt) and ground items on each affected tile are cleared
-- [ ] #4 The unverified power semantics are resolved against the decomp or recorded as a documented deviation
-- [ ] #5 EditMode tests cover the cell set, the per-tile power and level, and the clearing
+- [x] #1 The blast affects the center plus four cardinal arms of 8 tiles (33 cells) and does not stop at walls
+- [x] #2 Center damage uses power 12 and each arm tile power 6, with the player's level for every hit
+- [x] #3 Floor objects (traps through RemoveTrapAt) and ground items on each affected tile are cleared
+- [x] #4 The unverified power semantics are resolved against the decomp or recorded as a documented deviation
+- [x] #5 EditMode tests cover the cell set, the per-tile power and level, and the clearing
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -40,11 +41,27 @@ AZDR's ExplodeTrap (TowerGameController.Traps.cs:446-471) hits a five-tile cross
 1. Write a failing EditMode test for the blast cell set (center plus 4 arms of 8) and the per-tile power and level. 2. Read apply_attack_power_and_element_effects to resolve how power maps to damage. 3. Replace the cross in ExplodeTrap with the five-part pattern and clear objects and items per tile. 4. Update PresentBlastTrap to animate the arms. 5. Run the EditMode suite; no Play mode.
 <!-- SECTION:PLAN:END -->
 
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Read: ../azure-dreams-decomp/src/dungeon/effect/trap.c create_five_part_target_effect (592-642) and advance_trap_effect_and_process_collisions (367-399), config/names.tsv dir_step_x and dir_step_y, include/shared/dungeon_item_entries.h (floor_objects holds traps, kind 0x15, and monsters waiting to spawn, kind 0x13), src/dungeon/level/find_entry_at_tile_coordinates.c, and src/dungeon/effect/screen/change.c apply_attack_power_and_element_effects (740-930) with try_trigger_target_record_effect.
+
+Damage semantics established: the signature is (target, base_power, power_bonus, elements, hit_angle, source, hit_kind), so the trap call (12 or 6, player level, 9, ...) gives power = (base + level) * 2, not a final damage. Defense is current defense plus the shield bonus (halved for Frog, minimum 1); damage = (power - defense) / 2, forced to at least 1. Element 9 is Fire (bit 1) plus bit 8, which only skips try_trigger_target_record_effect, and the trap passes a null source so bit 8 has no effect. Fire against a Wind target doubles the power (positive affinity is not quartered, a retail bug the decomp notes) and against a Water target subtracts a quarter. SpellOrImpactDamage (ItemEffects.cs:1013) through Combat.ResolveSpellDamage already implements this: BlastTrapTests checks a neutral target, a Wind and a Water target and the minimum of 1 numerically, so no damage-system change was needed. The only change is that DamageFromTrap takes an optional level and element (the blast passes the player level and Element.Fire).
+
+Implemented: TowerGameController.BlastTrap.cs (BlastTrapPattern, BlastTrapHits, ResolveBlastTrap, ClearTrapAt); ExplodeTrap now calls ResolveBlastTrap; PresentBlastTrap draws the same cells. TrapCross stays for the terrain traps (TASK-054.02).
+
+Deviations from retail: (1) all 33 cells resolve at once, where retail moves each arm one tile per tick; (2) the center tile also clears its ground item, floor marker and loot (the previous AZDR behavior), which retail does not; the sprung trap at the center is kept, as retail only clears arm tiles; (3) retail floor objects also include monsters waiting to spawn, which have no AZDR equivalent and are not cleared; (4) every victim on a cell is hit (player, familiar, enemy, thrown egg), where retail hits the first object found near the tile height; (5) the visual draws the same 33 cells at once (up to 198 puffs in Classic, 33 particle bursts in Reimagined) with no per-tick sweep, and it also covers cells over walls.
+
+Verification: BlastTrapTests 13 of 13 pass (red run first: 12 of 12 failed on the missing methods). task recompile: 0 errors, 0 warnings. The unfiltered suite is NOT green: 12 tests fail, but the same 12 fail on clean HEAD (598 tests, 12 failed, 2 inconclusive) and the set is identical with this change (AssetModeTests 2, BeldoKewneApproachTests 1, EnglishOnlyDataTests 9; missing Reimagined art without a restored bundle, and Portuguese keys in town data). Evidence is in docs/validation/TASK-054.01/. Each Unity run deleted about 520 tracked .meta files (no restored bundle); they were restored with git checkout after every run.
+
+Not verified: the visual check. The harness command catalog cannot place a trap (trap_list and trap_info only describe them). The in-game debug trap picker (Num 2, DebugItems.cs) could place a disarmed Bomb trap, but it needs a rearm flow through the game UI and I did not attempt it; no task build:dev export was made. An owner confirmation session is needed: step on a Bomb trap with enemies, items and a trap on the arms, and check the five-part burst, the hit sound and the clearing. Also unverified: timing against retail arm ticks, and the Damage Guard status behavior (shown damage 0 but hp_delta still applied in retail).
+<!-- SECTION:NOTES:END -->
+
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
 - [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
