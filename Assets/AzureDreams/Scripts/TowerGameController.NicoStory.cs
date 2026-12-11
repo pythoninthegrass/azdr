@@ -224,7 +224,6 @@ namespace AzureDreamsReimagined
         {
             // TOWN.BIN 0x2CF92D: the "first donor" page line is skipped after the first donation.
             string request = stage == NicoFirstDonation ? "Yeah, we’ve done it.\n{name} is the first donor." : "Yeah, we’ve done it.";
-            string localized = stage == NicoFirstDonation ? "Conseguimos!\n{name} é o primeiro doador." : "Conseguimos!";
             NicoAsk(nico, NicoCollecting, request,
                 ("0 G...", () => DonateToNicoFountain(nico, stage, 0)),
                 ("1 G...", () => DonateToNicoFountain(nico, stage, 1)),

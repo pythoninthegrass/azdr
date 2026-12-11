@@ -93,7 +93,6 @@ namespace AzureDreamsReimagined
         private bool HalIntroduction(NPCController npc, bool towerVariant)
         {
             string tower = towerVariant ? "The monster tower..." : "The tower of monsters...";
-            string towerPt = towerVariant ? "A torre dos monstros..." : "A torre de monstros...";
             return StoryAsk(npc, "I am (or should be) the Great\nProfessor of Archeology.\nWhy have you come here?", HalPortraitPath,
                 ("No particular reason.", () => HalTalk(npc,
                     "Well, hurry on, would you.\nI'm busy here.")),
