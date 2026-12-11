@@ -4,7 +4,7 @@ title: Verify the English-only game in WebGL and sweep for leftovers
 status: In Progress
 assignee: []
 created_date: '2026-12-09T18:41:19Z'
-updated_date: '2026-12-11T00:00:31Z'
+updated_date: '2026-12-11T01:17:43Z'
 labels:
   - i18n
   - webgl
@@ -61,4 +61,6 @@ Final proof for TASK-046. Build a dev WebGL export, seed ad_language=pt-BR in th
 2026-12-10 run (evidence in Validation/TASK-046.07/live-run.md). Seed: harness query-string (`open_build prefs`) plus dev-only HarnessPrefs; read back as pt-BR in all six sessions. Captures (title, Settings, Weedy conversation, monster shop, tower HUD, Gym minigame, Beldo ending credits with Skip credits button) show English only. Comments in 12 TowerGameController files translated (172+ lines, comments only). Core.dll: no Portuguese. task recompile 0 errors/0 warnings; task test 595 total, 593 passed, 0 failed, 2 Inconclusive audio tests (task exits 2 because of Inconclusive; XML result is Passed). DoD #1 checked against the corrected bar (zero failed, no new warnings), not the stale 13-failure wording.
 
 AC #2 left unchecked: remaining hits that are not vendored or owner-approved are two dead Portuguese string literals (TowerGameController.NicoStory.cs:227, TowerGameController.DrHal.cs:96, never read), plus tools/adsnd/README.md and Portuguese print/docstring text in tools/downscale_hd_atlases.py and tools/downscale_town_blobs.py. Awaiting owner decision. Also noted: missing torre/elevator.png (404), mojibake comment at MonsterTurnSpriteView.FlameFire.cs:109.
+
+Follow-up 2026-12-10: removed the dead Portuguese string literals (DrHal.cs, NicoStory.cs) and fixed the mojibake comment (FlameFire.cs). The torre/elevator.png 404 was a gitignored asset; elevator.png and Resources/Tower/elevatorSheet.png were downloaded from tecbravin/azure-dreams-reimagined (untracked) and the redesigned elevator now renders (Validation/TASK-046.07/08-tower-elevator-redesigned.png, console-08). Added a `stairs` harness command (TDD, 597 tests, 0 failed). AC #2 remains open only for tools/adsnd/README.md and the Portuguese text in tools/downscale_hd_atlases.py and tools/downscale_town_blobs.py, pending the owner's decision.
 <!-- SECTION:NOTES:END -->
