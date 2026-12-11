@@ -47,5 +47,5 @@ Byte-identity check: the 38 tracked files under `docs/community/` and `Assets/Az
 
 ## Not done by this task
 
-- No Unity, no EditMode test run, no Play mode, no WebGL build: nothing in `Assets/` changed, so the Unity definition-of-done items do not apply to a pure data-restore task beyond confirming zero `Assets/` modifications (`git status` shows only `tools/restore_community_sources.py`, `Validation/CommunityRestore/`, and the untracked `DECISIONS-028.md`).
+- No Unity, no EditMode test run, no Play mode, no WebGL build: nothing in `Assets/` changed, so the Unity definition-of-done items do not apply to a pure data-restore task beyond confirming zero `Assets/` modifications (`git status` shows only `tools/restore_community_sources.py`, `docs/validation/CommunityRestore/`, and the untracked `DECISIONS-028.md`).
 - The task file is not marked Done; that stays with the owner.

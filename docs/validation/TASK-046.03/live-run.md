@@ -1,6 +1,6 @@
 # TASK-046.03 live check (tower, item, shop and species text)
 
-Same build and method as `Validation/TASK-046.02/live-run.md`.
+Same build and method as `docs/validation/TASK-046.02/live-run.md`.
 
 | Screen | Evidence |
 | --- | --- |

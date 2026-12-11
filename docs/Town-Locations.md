@@ -172,7 +172,7 @@ Open items:
 
 Regenerate with `python tools/extract_vivian_town_sprites.py --install` (needs Pillow). It installs only `Resources/Town/Residents/Vivian.png` and `Vivian.json`. `NPC_Vivian.prefab` references them through `RetailTownResidentSpriteView`; `ActorLocomotionView` selects idle/walk with native offsets intact and facing is camera-relative. `PlayClip` exposes the other clips with original loop/hold behavior. The original private dance controllers also move and rotate the actor; the existing theater choreography is not claimed to reproduce them.
 
-Validation: a Play Mode probe of the real prefab checks all 39 frames, eight clips in four directions, timings, holds, mirroring, foot pivot and walk transitions; report in `../Validation/Vivian/`.
+Validation: a Play Mode probe of the real prefab checks all 39 frames, eight clips in four directions, timings, holds, mirroring, foot pivot and walk transitions; report in `validation/Vivian/`.
 
 ### Guy
 
@@ -188,7 +188,7 @@ The bank keeps all eight directions for twelve timed clips: 60 unique complete f
 - Silver's house also has two Nyuel while he is its resident, on the clear floor next to him. The four named Nyuel at the racetrack keep their racing/conversation path.
 - The monster shop has one Pulunpa inside each captured cage: X 19-21 / Z 10-12 and X 10-12 / Z 15-17. Floor is Y 0; the sampled collision height is the roof and must not be used as standing height.
 
-`TowerGameController.InteriorMonsters.cs` spawns the existing prefabs through `SpawnActor`. Nyuel use the recovered directional body atlas from the racetrack, without a rider. Pulunpa use the community idle/walk sequences and original palette mapping. `TownDisplayMonster` alternates short walks and pauses inside a fixed rectangle that stays within the cage footprint; movement is reported through `ActorLocomotionView`, so turning and walking use the normal monster animation path. They are presentation actors only: not tower enemies, inventory familiars or interactive NPCs. Setup checks placement IDs to prevent duplicates; the controller's `_generated` ownership handles cleanup. No save keys, prefabs or art assets are added. Validation results are in `../Validation/CaptiveCreatures/`.
+`TowerGameController.InteriorMonsters.cs` spawns the existing prefabs through `SpawnActor`. Nyuel use the recovered directional body atlas from the racetrack, without a rider. Pulunpa use the community idle/walk sequences and original palette mapping. `TownDisplayMonster` alternates short walks and pauses inside a fixed rectangle that stays within the cage footprint; movement is reported through `ActorLocomotionView`, so turning and walking use the normal monster animation path. They are presentation actors only: not tower enemies, inventory familiars or interactive NPCs. Setup checks placement IDs to prevent duplicates; the controller's `_generated` ownership handles cleanup. No save keys, prefabs or art assets are added. Validation results are in `validation/CaptiveCreatures/`.
 
 ## Buildings, interiors and collision fixes
 
@@ -203,7 +203,7 @@ All interior wall and slope handling below goes through the kinematic movement c
 - `RetailTownGround` and `RetailTownGroundOpen` use this support in temple 2. `TownPlayerPositionOpen` checks walls and the arrival surface; `TownObstacleTop` skips generic furniture recovery here. The whole model also gets a `MeshCollider` for physics queries. Leaving elevated support keeps height so gravity acts instead of snapping to the lower floor.
 - Main ramps: centers x 14.75 and 31.25, z 14.375 -> 10, support y = 14.375 - z. Upper fence strips use y = 15 - z. Values come from the captured faces, not invented rectangles.
 - Walking down the negative gradient triggers a slide, accelerating 2.5 to 7 units/s with substeps <= 0.08. Walking up is normal. Carrying an object, jumping or leaving the interior cancels it; reaching the floor or an obstacle clears animation and state. The seated animation reuses the casino's slide presentation. The slide itself was requested by the user; no original timing is claimed.
-- Validation without Play/PlayerPrefs: `Validation/TempleTwo/Validate.cs` and `result.json` (ramp, fence, wall/pillar samples, 112 climb steps, 30 slide steps on both ramps; walking up does not slide). No owner playthrough was run.
+- Validation without Play/PlayerPrefs: `docs/validation/TempleTwo/Validate.cs` and `result.json` (ramp, fence, wall/pillar samples, 112 climb steps, 30 slide steps on both ramps; walking up does not slide). No owner playthrough was run.
 
 ### Casino 2 wooden ramp
 
@@ -216,7 +216,7 @@ Surface 10 of the captured room holds the original wooden incline (x14..18, z9..
 
 ### Restaurant walls
 
-`Interior_0e_restaurant.unity` already had side-wall footprints at x 9 and x 34 and a partial rear wall at z 9. The front wall was missing and the rear spans at the windows were open. `TowerGameController.RestaurantCollision.cs` registers, after `room.CollisionFootprints` in `AdoptInterior`, a continuous rear wall (x 9..34, z 8.98..9.02) and two front spans (x 9..17 and 18..34, z 18.98..19.02). The one-cell opening x 17..18 aligns with the entry/exit mat (17.5, 18.5) and is wide enough for Koh's 0.30 radius. Side walls, furniture and the divider are kept. It applies to both Classic and Reimagined with no scene, prefab or material changes. `Validation/RestaurantCollision/Validate.cs` (isolated controller, no Play/saves) passed 97 wall and 20 door-path probes; no gameplay or door transition was run.
+`Interior_0e_restaurant.unity` already had side-wall footprints at x 9 and x 34 and a partial rear wall at z 9. The front wall was missing and the rear spans at the windows were open. `TowerGameController.RestaurantCollision.cs` registers, after `room.CollisionFootprints` in `AdoptInterior`, a continuous rear wall (x 9..34, z 8.98..9.02) and two front spans (x 9..17 and 18..34, z 18.98..19.02). The one-cell opening x 17..18 aligns with the entry/exit mat (17.5, 18.5) and is wide enough for Koh's 0.30 radius. Side walls, furniture and the divider are kept. It applies to both Classic and Reimagined with no scene, prefab or material changes. `docs/validation/RestaurantCollision/Validate.cs` (isolated controller, no Play/saves) passed 97 wall and 20 door-path probes; no gameplay or door transition was run.
 
 ### Fortune House
 
@@ -224,13 +224,13 @@ Shiela uses the 3-unit conversation reach across the counter, like the other mer
 
 - Original floor from the geometry: main floor Y2, wooden stairs at X11-13 and X19-21 / Z12-14 linking Y2 to Y4, upper platform Y4. The stairs had been folded into solid rectangles and their sloped faces ignored. Heights are now interpolated on the original triangles and the platform's horizontal floors count. Roof, high ornaments and vases do not become walkable.
 - The two stone side passages (X9-10 and X22-23 / Z15-17) are blocked, including during jumps. The front limit ends at the building (Z17), keeping access to the central door at (16, 16.5), plants and walls.
-- Validation (isolated test with Koh's real movement; receipt `Validation/NpcRestaurant/fortune-access-passed.txt`) covers both stairs, the Y4 platform, blocked outer stairs, and talking to Shiela at 1.8 units with the ball present. Older validation that permitted the side stone stairs is obsolete.
+- Validation (isolated test with Koh's real movement; receipt `docs/validation/NpcRestaurant/fortune-access-passed.txt`) covers both stairs, the Y4 platform, blocked outer stairs, and talking to Shiela at 1.8 units with the ball present. Older validation that permitted the side stone stairs is obsolete.
 
 ### Koh home bath
 
 The former extractor used town animation groups 204/205/207 (Koh getting into a small pot), unrelated to bathing. The native `SSTP_PLT_DM_BATH` and `SSTP_PLT_DM_BATH_TURN` callbacks select `D_800D01E0` -> `D_800D0060`, whose frame groups are 240/241; the extractor installs those static front/back bath poses. Holds and the single turn are reconstructed staging, as original bath timing is not established.
 
-The bathroom cutaway had floor, walls and purchased decorations but no bath vessel. It now builds a hollow wooden barrel for house 1 and an oval porcelain tub for house 2 (also used by the house 3 cutaway), each with inner wall, rim and water surface. These meshes are reconstructed, not extracted PS1 props. Native house texture tiles and purchased furnishings are preserved. Koh sits at a bath-specific height with head and shoulders above the water, and the bath meshes/materials are released when the sequence ends. Validation was an isolated sequence probe of all three levels, not a saved-game playthrough (`Validation/NpcRestaurant/bath-updated-1.png`, `bath-updated-2.png`).
+The bathroom cutaway had floor, walls and purchased decorations but no bath vessel. It now builds a hollow wooden barrel for house 1 and an oval porcelain tub for house 2 (also used by the house 3 cutaway), each with inner wall, rim and water surface. These meshes are reconstructed, not extracted PS1 props. Native house texture tiles and purchased furnishings are preserved. Koh sits at a bath-specific height with head and shoulders above the water, and the bath meshes/materials are released when the sequence ends. Validation was an isolated sequence probe of all three levels, not a saved-game playthrough (`docs/validation/NpcRestaurant/bath-updated-1.png`, `bath-updated-2.png`).
 
 ### Pool water and swimming
 
@@ -238,7 +238,7 @@ The bathroom cutaway had floor, walls and purchased decorations but no bath vess
 - Swimming: the old swimsuit locomotion branch returned before the swimming branch, which reused walking poses. `tools/extract_koh_swimming.py` installs 35 native frames from alternate town groups 50..54 (seven frames of six ticks in five views). Source: `SSTP_PLT_DM_SWIM` (41), callback `0x800992F8` -> `D_800D0158` -> alternate table `D_800CFFC0` = 52,51,50,51,52,53,54,53. Swimming is selected before swimsuit locomotion and normal swimsuit walking resumes on exit.
 - Water: only the restored-pool material enables `TownWater`'s optional depth write, giving a stable surface before sprite rendering and hiding submerged body pixels; other town water is unchanged. The original opaque flat floor under the pool is removed from rendered geometry, exposing the reconstructed basin 1.2 units below the water. Water detection uses the captured water triangles, not rectangular bounds, respecting the shaped corners and slide inlet.
 - Residents: `PoolSwimmerView` caches its room and retail view at configuration. In water the visual is offset below the surface with a bob; actor roots, navigation and dialogue reach are unchanged, and offsets restore on leaving.
-- Validation (main Editor): 3 pool regression tests plus `PoolChangingRoomTests` and `DialogueChoiceCloseRegressionTests` passed (5/5); render in `Validation/NpcRestaurant/pool-fixed.png`. Saved-game pool events were not replayed.
+- Validation (main Editor): 3 pool regression tests plus `PoolChangingRoomTests` and `DialogueChoiceCloseRegressionTests` passed (5/5); render in `docs/validation/NpcRestaurant/pool-fixed.png`. Saved-game pool events were not replayed.
 
 ## Shops and services
 
@@ -253,7 +253,7 @@ Regenerate with `tools/extract_general_store_items.py` (Python + Pillow) into `A
 - Icons: table `SLUS_006.14:0x8007361C`, native descriptors and the general store's original VRAM. Hashes of both binaries are verified before extraction.
 - Music Box: inventory record `SLUS_006.14:0x45BFC`; name `0x8002F738`, description `0x8002F6DC`, icon 20. Its 700 G price comes from the existing stock, not from this record.
 
-Validation sheet: `Validation/GeneralStore/original-icons.png`. This is only the text and menu-icon extraction. It does not replace the 3D furniture models or change the existing UI or purchase flow.
+Validation sheet: `docs/validation/GeneralStore/original-icons.png`. This is only the text and menu-icon extraction. It does not replace the 3D furniture models or change the existing UI or purchase flow.
 
 ### Blacksmith Temper and Fortune Teller Charge
 
@@ -261,4 +261,4 @@ These are added gameplay services; original NPC dialogue is intact. Both show a 
 
 - Temper (Barry): offered alongside Buy, Sell and Farewell. Select a carried sword, shield or Trained Wand, review the resulting modifier and price, then confirm. Ordinary wands, Troll Hammers and Bow Guns are excluded. Each transaction adds exactly one modifier point, preserves identification/curse/equipped flags and cannot exceed +99. Cost follows the resulting level: +0 -> +1 costs 100 G, +2 -> +3 costs 300 G, +98 -> +99 costs 9900 G. Negative modifiers have a minimum charge of 100 G per step. Item change and payment persist together; inventory slots do not change.
 - Charge (Fortune Teller): recharges carried balls at 200 G per charge, using the existing nine-charge cap, including empty balls.
-- Validation: isolated probes (receipts `Validation/NpcRestaurant/BarryTemper-passed.txt`, `ShielaCharge-passed.txt`); the full main-scene UI was not visually checked.
+- Validation: isolated probes (receipts `docs/validation/NpcRestaurant/BarryTemper-passed.txt`, `ShielaCharge-passed.txt`); the full main-scene UI was not visually checked.

@@ -1,6 +1,6 @@
 # TASK-015.05 live run (Viper Bite)
 
-Same build and method as `Validation/TASK-015.01/live-run.md` (`task build:dev TAG=t015`, azdr-mcp, no Editor Play mode, plist hash unchanged).
+Same build and method as `docs/validation/TASK-015.01/live-run.md` (`task build:dev TAG=t015`, azdr-mcp, no Editor Play mode, plist hash unchanged).
 
 Setup: `familiar {"species": "viper", "level": 3}` replaced the Blume in the red collar; the Kewne enemy stayed adjacent.
 

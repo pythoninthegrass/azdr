@@ -2,7 +2,7 @@
 
 This document consolidates the HD art installed for the Redesigned art style: town exteriors, interiors, vegetation and ground, title and UI icons, the Aura Bike and effects, and the remaining-work audit. Classic always keeps the native textures, shaders and property blocks. Imagegen produced all repainted art; Python tools only register, crop, resample, transfer CLUT palettes and restore native alpha.
 
-Common rules for every installer: native SHA-256 hashes stay unchanged, native alpha masks are restored exactly, UV layout is preserved, and earlier HD pixels outside the new patches are kept. Sources, prompts, backups and manifests live under `ArtExperiments/<Topic>/`; validation scripts and reports under `Validation/<Topic>/`. Python tools need Pillow and NumPy. Validation ran in the Unity Editor outside Play Mode with isolated fixtures, no save or PlayerPrefs writes, and no WebGL build, unless noted.
+Common rules for every installer: native SHA-256 hashes stay unchanged, native alpha masks are restored exactly, UV layout is preserved, and earlier HD pixels outside the new patches are kept. Sources, prompts, backups and manifests live under `ArtExperiments/<Topic>/`; validation scripts and reports under `docs/validation/<Topic>/`. Python tools need Pillow and NumPy. Validation ran in the Unity Editor outside Play Mode with isolated fixtures, no save or PlayerPrefs writes, and no WebGL build, unless noted.
 
 ## Exterior and town
 
@@ -19,9 +19,9 @@ Common rules for every installer: native SHA-256 hashes stay unchanged, native a
 | Texture settings | mipmaps with alpha coverage (cutoff .01), trilinear, anisotropy 4 |
 | Combined catalog after the fountain refinement | 328 native bindings, 176 HD atlases, 5,418 patches |
 
-Reproduce: preparation tool, imagegen grids and door sheet, installer, then `Validation/BuildingExteriorsHD/Import.cs` via Unity Editor script eval outside Play Mode. Never call BuildTownMap in a test; its setup may touch player progression.
+Reproduce: preparation tool, imagegen grids and door sheet, installer, then `docs/validation/BuildingExteriorsHD/Import.cs` via Unity Editor script eval outside Play Mode. Never call BuildTownMap in a test; its setup may touch player progression.
 
-Evidence: `ArtExperiments/BuildingExteriorsHD/` and `Validation/BuildingExteriorsHD/`. The 176 exterior overrides are DXT5 for WebGL and RGBA32 for Standalone;
+Evidence: `ArtExperiments/BuildingExteriorsHD/` and `docs/validation/BuildingExteriorsHD/`. The 176 exterior overrides are DXT5 for WebGL and RGBA32 for Standalone;
 
 ### Fountain, approach and plaza
 
@@ -37,7 +37,7 @@ The source mesh is `Resources/Town/Retail/Construction/fountain.bytes` (SHA-256 
 
 `TownWater.shader` samples HD pixels with direct filtering instead of interpolating four widely spaced native texels, in both URP and Built-in paths.
 
-Evidence: `ArtExperiments/FountainPlazaHD`, `Validation/FountainHD`. The low incline in the undeveloped town capture sits under the fountain lot and is not the plaza access; the fountain mesh supplies the approach UVs. Rebuild: fountain tool, imagegen grids, installer, then the exterior `Import.cs`.
+Evidence: `ArtExperiments/FountainPlazaHD`, `docs/validation/FountainHD`. The low incline in the undeveloped town capture sits under the fountain lot and is not the plaza access; the fountain mesh supplies the approach UVs. Rebuild: fountain tool, imagegen grids, installer, then the exterior `Import.cs`.
 
 ### Cherrl house window
 
@@ -52,7 +52,7 @@ Native layout: wall y0..1, window y1..2, awning y2..3 (evidence: `Assets/AzureDr
 
 Depth stability: the first-visit sprite sits against the facade and the default depth rotated with the camera, cutting through the wall at oblique angles (flicker). Cherrl's setup offsets 0.04 units outward and passes the fixed wall normal to; the shader intersects depth with that plane. A zero normal keeps the old behavior for other actors.
 
-Validation: `Validation/CherrlWindow/validation-result.json` and `Multi.cs`. The depth test reproduced the old cut in 24 configurations and kept the silhouette in 30 angle/tilt/projection combinations; it models the sprite/facade relation, not the full town.
+Validation: `docs/validation/CherrlWindow/validation-result.json` and `Multi.cs`. The depth test reproduced the old cut in 24 configurations and kept the silhouette in 30 angle/tilt/projection combinations; it models the sprite/facade relation, not the full town.
 
 ### Civic planters, bridges and minigames
 
@@ -68,7 +68,7 @@ Redesigned only. Sources, references, UV inventories and generated art: `ArtExpe
 
 Runtime: `MinigameTextureBinding` refreshes textures on style change or streaming completion; coins use pixels-per-unit equal to texture width so world size holds from 16² to 512². `TowerGameController.CasinoHdArt.cs` draws the reels at 1× (256²) or 4× (1024²) with native-unit offsets and scroll, reading compressed textures through the GPU; `TownInteriorScene.InteriorObjectStyleRefreshed` fires after materials update so the casino can apply its animated texture, and style changes do not restart reels or the prize. `BowlingBallHdView` swaps its own mesh/material and restores originals in Classic.
 
-Tooling, in order: `tools/prepare_civic_minigame_hd.py` and `map_civic_planters.py`; `tools/install_civic_minigame_hd.py`; `Validation/CivicMinigameHD/Import.cs`; `tools/stream_civic_minigame_hd.py` then `--archive` (only this task's 15 city/slot atlases, paired PNG and .meta in `Validation/HdMove`, bottom-up orientation fixed for those blobs only); `RefreshStreamed.cs`; `tools/check_civic_minigame_hd.py`.
+Tooling, in order: `tools/prepare_civic_minigame_hd.py` and `map_civic_planters.py`; `tools/install_civic_minigame_hd.py`; `docs/validation/CivicMinigameHD/Import.cs`; `tools/stream_civic_minigame_hd.py` then `--archive` (only this task's 15 city/slot atlases, paired PNG and .meta in `docs/validation/HdMove`, bottom-up orientation fixed for those blobs only); `RefreshStreamed.cs`; `tools/check_civic_minigame_hd.py`.
 
 Full-town captures show incorrect neighboring surfaces (bridge water and sides) from earlier HD resources; they remain open and were not replaced silently (`RenderTownIsolated.cs` recomposes this task's 14 city atlases/17 patches over native pixels for diagnosis). The art is recreated with CLUT colors transferred from sources, not extracted.
 
@@ -82,9 +82,9 @@ Redesigned only; geometry, colliders and Classic textures unchanged.
 
 Sources and manifests: `ArtExperiments/RemainingTownPropsHD`; `tools/prepare_remaining_*_hd.py` and `tools/install_remaining_*_hd.py` (installers read sources archived by the streaming migration).
 
-Blob streaming: `tools/stream_remaining_town_props_hd.py` reuses functions from the shared encoder `build_streamed_hd_art.py` (it and `StreamedTextures.cs` are untouched) and rebuilds only 1,016 blobs (965 interior + 51 exterior), archiving PNG/.meta pairs in `Validation/HdMove/Originals` and `Metas`. Repeat: install PNGs, import in Unity, run the wrapper, then `--archive`; it replaces existing blobs, unlike the original CLI. The earlier shared blob showed a vertical flip (GPU error 59.085, or 2.699 with Y inverted); the wrapper sends rows bottom-up as `LoadRawTextureData` requires. Fixing the other blobs is a pending item; do not run the generic encoder over these files first.
+Blob streaming: `tools/stream_remaining_town_props_hd.py` reuses functions from the shared encoder `build_streamed_hd_art.py` (it and `StreamedTextures.cs` are untouched) and rebuilds only 1,016 blobs (965 interior + 51 exterior), archiving PNG/.meta pairs in `docs/validation/HdMove/Originals` and `Metas`. Repeat: install PNGs, import in Unity, run the wrapper, then `--archive`; it replaces existing blobs, unlike the original CLI. The earlier shared blob showed a vertical flip (GPU error 59.085, or 2.699 with Y inverted); the wrapper sends rows bottom-up as `LoadRawTextureData` requires. Fixing the other blobs is a pending item; do not run the generic encoder over these files first.
 
-Evidence: `Validation/RemainingTownPropsHD`; `tools/check_remaining_town_props_hd.py` verifies 1,016 native hashes, alpha and earlier HD regions in 989 backed-up atlases.
+Evidence: `docs/validation/RemainingTownPropsHD`; `tools/check_remaining_town_props_hd.py` verifies 1,016 native hashes, alpha and earlier HD regions in 989 backed-up atlases.
 
 ## Interior
 
@@ -113,7 +113,7 @@ Uses the same overlay path, `Reimagined/Town/InteriorObjects/<room>/<native text
 | Interior planters | library page 21 CLUT 28865 (blue/white ceramic) | Registered via `pillars-planter-refs.json`; restaurant variants keep their palettes; foliage separate |
 | Theater stage | `TheaterStageCentre=(26.5,1,14.5)`, horizontal faces at y=1 | Waxed hardwood on seven UV islands (surface slots 3, 8, 15, 16, 17, 18, 33) including floor x19..33 / z9..19; earlier high-Y candidates were furniture and were restored (`theater-stage-confirmed.json`) |
 
-Validation (`Validation/InteriorDetailsHD/`): 1,331 atlases across 42 rooms, 13,575 patches, no missing overlays among 510 floor and 170 wall slots. One deliberately dark arcade backing uses only three colors in its two native cells and keeps its original pixels.
+Validation (`docs/validation/InteriorDetailsHD/`): 1,331 atlases across 42 rooms, 13,575 patches, no missing overlays among 510 floor and 170 wall slots. One deliberately dark arcade backing uses only three colors in its two native cells and keeps its original pixels.
 
 ### General store, home goods and wallpaper
 
@@ -132,7 +132,7 @@ Sources: `tools/extract_koh_home_goods.py` (`Town/Home/Goods/koh_goods.json`, na
 
 Integration: `TowerGameController.HomeGoodsHdArt.cs` handles style switches and Ready; `HomeGoodsFrames` and `HomeGoodsMaterial` use `AssetMode.Load`. Pivots and world sizes stay fixed while rects and PPU follow texture scale. `KohHomeGoodsView.RefreshSpriteFrames` keeps clip, frame, tick and elapsed time, so switching does not restart reactions. `TownInteriorScene.ApplyHomeWallpaper` uses the same path; shop icon and music box caches reset on switch/Ready. Import: NPOT preserved, bilinear, no mipmaps (avoids leaking between frames), Standalone RGBA32, WebGL DXT5, max 8192.
 
-Reproduce: `tools/install_general_store_hd.py` (writes `installed-manifest.json`), `tools/check_general_store_hd.py` (78 resources, 134 frames, hashes, alpha), `Validation/GeneralStoreHD/Import.cs`; `Validate.cs` and the render scripts cover style resolution, swaps, animation state and the 16 reaction cycles in `Animations`.
+Reproduce: `tools/install_general_store_hd.py` (writes `installed-manifest.json`), `tools/check_general_store_hd.py` (78 resources, 134 frames, hashes, alpha), `docs/validation/GeneralStoreHD/Import.cs`; `Validate.cs` and the render scripts cover style resolution, swaps, animation state and the 16 reaction cycles in `Animations`.
 
 ### Restaurant dishes
 
@@ -178,7 +178,7 @@ Reimagined adds world-space detail to the captured terrain atlas (`page_13_clut_
 
 The selection crystal has a registered HD animation only in Redesigned: `Resources/Reimagined/Title/RetailEffects/Crystals.png`, 3584×1024 (seven columns by two rows), keeping the original opposite rotations, UV layout, per-frame silhouette bounds and seven four-tick durations; native 448×128 art and `data.json` are unchanged. Sources: `ArtExperiments/TitleCrystalHD/`; rebuild with `tools/install_title_crystal_hd.py`. `RefreshTitleCrystalStyle` refreshes the cached atlas on art-mode change without rebuilding flare resources or altering confirmation flights.
 
-The main title menu has three entries: Gallery was removed from the drawn rows, keyboard wrap and dispatch, though its page stays available to internal flows. Continue availability and New Game/Continue confirmation are preserved. `Validation/TitleCrystalHD/Validate.cs` covers dimensions, UV cells, timing, style loads and the menu guard.
+The main title menu has three entries: Gallery was removed from the drawn rows, keyboard wrap and dispatch, though its page stays available to internal flows. Continue availability and New Game/Continue confirmation are preserved. `docs/validation/TitleCrystalHD/Validate.cs` covers dimensions, UV cells, timing, style loads and the menu guard.
 
 ### Title lens flare, crystals and sounds
 
@@ -191,13 +191,13 @@ Original assets come from MAIN.BIN texture package 0x257000: ten lens-flare elem
 | `update_settings_phase_motion.c` | On confirm: horizontal speeds ±2, acceleration factor 1.125, vertical speed -4; crystals cross the screen while still spinning |
 | `update_settings_menu_animation.c` | 105 ticks from end of rise to menu arrival, 96-tick confirmation, blinking selected row; sound 0x51A for Continue and New Game, 0x522 for Options (0x503/0x505 were incorrect substitutions) |
 
-`tools/extract_retail_sfx.py --files .tools/extracted_assets/full_disc/files 51A 522` decodes the original VAB commands to preloaded WAVs; 51A lasts about 1.546 s. Validation receipts: `Validation/NpcRestaurant/Title-lens-*.png`, `TitleEffects-passed.txt`.
+`tools/extract_retail_sfx.py --files .tools/extracted_assets/full_disc/files 51A 522` decodes the original VAB commands to preloaded WAVs; 51A lasts about 1.546 s. Validation receipts: `docs/validation/NpcRestaurant/Title-lens-*.png`, `TitleEffects-passed.txt`.
 
 ### Save progress icons
 
 The nine badges on save/load cards use HD art only in Redesigned. `TowerGameController.SaveSummary.cs:SaveSlotIcon` loads a cached set via `AssetMode.Load` from `UI/SaveIcons`; Classic uses the serialized scene textures, and a missing HD badge falls back to its original. Order: question mark, Nico, Selfi, Fur, Vivian, Cherrl, Patty, Mia, Beldo (existing filename; the last icon, a blue-haired angry head, follows the original). Milestone bits and locked-slot logic are unchanged.
 
-`tools/install_save_icons_hd.py` crops alpha components and packs nine 256px transparent PNGs with padding; original SHA-256 values are in `manifest.json`. Source: `ArtExperiments/SaveIconsHD`; runtime images: `Assets/AzureDreams/Resources/Reimagined/UI/SaveIcons`. `Validation/SaveIconsHD/Validate.cs` covers style switches, index mapping, cache reuse and fallbacks without touching saves.
+`tools/install_save_icons_hd.py` crops alpha components and packs nine 256px transparent PNGs with padding; original SHA-256 values are in `manifest.json`. Source: `ArtExperiments/SaveIconsHD`; runtime images: `Assets/AzureDreams/Resources/Reimagined/UI/SaveIcons`. `docs/validation/SaveIconsHD/Validate.cs` covers style switches, index mapping, cache reuse and fallbacks without touching saves.
 
 ## Aura Bike and effects
 
@@ -232,7 +232,7 @@ The bike is a camera-facing sprite whose tires sit at different image heights, w
 
 `AuraBikeSpriteView` passes the current frame to the component; in `LateUpdate` each point is projected along the camera ray onto the ground sampled by `ActorGroundShadow.GroundSampler` (orthographic or perspective). Shadows are small flat sprites created once as bike siblings, with no per-frame allocations. `ActorGroundShadow.ContactOverride` turns off the generic blob/silhouette only during HD contact; Classic, no visible source, or a disabled component restores the previous route. Contact shadows fade as the bike rises and vanish at 0.5 units of elevation.
 
-Validation: `Validation/AuraBikeHD/GroundContact/Validate.cs` (projected points within 0.1 pixel across directions, phases, tilts, rotations, camera types). Contact positions are an artistic approximation, not a 3D tire model, and were not checked in a live game.
+Validation: `docs/validation/AuraBikeHD/GroundContact/Validate.cs` (projected points within 0.1 pixel across directions, phases, tilts, rotations, camera types). Contact positions are an artistic approximation, not a 3D tire model, and were not checked in a live game.
 
 ### Monster Hut aura
 
@@ -240,7 +240,7 @@ The Redesigned stored familiar/egg effect is a translucent world-space cylinder 
 
 `TowerGameController.Summoning.AddStoredFamiliarLight` keeps the Classic billboard in its own child and configures `StoredFamiliarAura`; `AssetMode.Changed` switches renderer and fallback without rebuilding geometry. Animation runs entirely in `StoredFamiliarAura.shader`, referenced via `Resources/Reimagined/Town/MonsterHut/Aura.mat` so builds keep it.
 
-`Validation/HutAuraHD/Validate.cs` checks spawn route, mesh, parent scales, mode switches and GPU frames. The size adjustment reran successfully; the alignment/alpha adjustment compiled cleanly but its fixture rerun is pending, so older passing results predate it.
+`docs/validation/HutAuraHD/Validate.cs` checks spawn route, mesh, parent scales, mode switches and GPU frames. The size adjustment reran successfully; the alignment/alpha adjustment compiled cleanly but its fixture rerun is pending, so older passing results predate it.
 
 ## Remaining-work audit (2026-12-02)
 

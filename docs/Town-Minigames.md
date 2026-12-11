@@ -52,7 +52,7 @@ Reproduce extraction with `tools/extract_bowling_pins.py` (Pillow) and `tools/ex
 
 Direction comes from the original `src/town/minigame/update_actor_movement_animation_collision.c`, state 0: type A0 < 2 sets flag 1 (X mirror); an even type selects D_800F7DD4 (back), an odd type keeps D_800F7DFC (front); reaction table D_800F7D64. Slots 0/1 are mirrored and 2/3 normal, in both asset versions. `BeginArcadeGame` passes the index through `ArcadeCreatureView.SetSoilclawSlot`. This replaces the earlier camera-inferred direction.
 
-Override of the native mapping: in `ArcadeOriginalSpriteView.PresentFrame`, with the fixed arcade camera, slot 3 is upper left (yellow), slot 0 upper right (blue), slot 2 lower left (pink) and slot 1 lower right. At the owner's explicit direction, blue and pink use the same unmirrored front sequence as yellow; slot 1 keeps its previous mirror. It applies to Classic and Redesigned; up-reaction frames, scoring and timing are unchanged. The fixture `Validation/SoilclawFacing/Validate.cs` expects frame 7/front in all four slots and a mirror only on slot 1. Not yet verified visually or in an isolated fixture run.
+Override of the native mapping: in `ArcadeOriginalSpriteView.PresentFrame`, with the fixed arcade camera, slot 3 is upper left (yellow), slot 0 upper right (blue), slot 2 lower left (pink) and slot 1 lower right. At the owner's explicit direction, blue and pink use the same unmirrored front sequence as yellow; slot 1 keeps its previous mirror. It applies to Classic and Redesigned; up-reaction frames, scoring and timing are unchanged. The fixture `docs/validation/SoilclawFacing/Validate.cs` expects frame 7/front in all four slots and a mirror only on slot 1. Not yet verified visually or in an isolated fixture run.
 
 The Soilclaw-only material `SoilclawSprite` uses render queue Transparent+10 and ZTestAlways so billboards are not clipped by the scene's black plates, following the intent of the original's explicit depth bias. It includes alpha and the SpriteRenderer flip. Takopoo and Tower monsters are unaffected. Limitation: Soilclaw draws in front of scene geometry during the minigame, with the HUD kept on top.
 
@@ -60,7 +60,7 @@ The active HUD shrank from 450x108 to 390x60 and sits in the lower corner, since
 
 ### Validation and open items
 
-- Runtime scripts compile against Unity 6000.6.7f1. A focused isolated Play Mode probe (2026-11-18) loaded both real scenes and verified the NPC conversations and instructions, movement/jump input, 30 mole hits and 30 misses, best-score preservation, cancellation, touch travel both ways, a 90-point perfect batting result, replay, cleanup, no gold changes and return to Koh's prior position. An isolated preview scene later covered countdowns, spawning, ink returns, projectile reuse and replay with no save data written. Reports and previews are under `../Validation/Arcade/`; the log is `../Validation/NpcRestaurant/UnityProbe/arcade-playmode.log`.
+- Runtime scripts compile against Unity 6000.6.7f1. A focused isolated Play Mode probe (2026-11-18) loaded both real scenes and verified the NPC conversations and instructions, movement/jump input, 30 mole hits and 30 misses, best-score preservation, cancellation, touch travel both ways, a 90-point perfect batting result, replay, cleanup, no gold changes and return to Koh's prior position. An isolated preview scene later covered countdowns, spawning, ink returns, projectile reuse and replay with no save data written. Reports and previews are under `validation/Arcade/`; the log is `validation/NpcRestaurant/UnityProbe/arcade-playmode.log`.
 - This is focused feature validation, not a full test-suite run or WebGL build.
 - Compilation exposed unrelated blockers, corrected only on the blocking lines: an extra parenthesis in the gym dialogue, a duplicate theater method, a missing core namespace in fusion presentation and an obsolete Unity object-ID call.
 
@@ -126,7 +126,7 @@ Windows follow the UI design system (see Runtime-and-UI.md): ticket and results 
 ### Validation and open items
 
 - A focused isolated Play Mode probe (2026-11-18, before the race port) verified menus, ticket purchase, spectator and player races, unique finish places, single settlement, safe lobby arrival, both bridge elevations, underpasses, crossing order and scene cleanup. A later isolated run (2026-11-23) completed four races (controlled and automatic, each with a winning and a losing bet) and verified real Input System input, purchase/deduction, duplicate purchase, insufficient gold, finish order, an 800 G prize for 2 tickets at x4, single payout and old-ticket compatibility. Neither run exercises the ported race simulation.
-- Artifacts: `../Validation/NpcRestaurant/` (`race-passed.txt`, `race-play-passed.txt`, `UnityProbe/race-playmode.log`, `racetrack-lobby-npcs.png`, `racetrack-riders-bridge.png`). Full scene loading and model appearance were not exercised in the isolated simulation; no WebGL build was run.
+- Artifacts: `validation/NpcRestaurant/` (`race-passed.txt`, `race-play-passed.txt`, `UnityProbe/race-playmode.log`, `racetrack-lobby-npcs.png`, `racetrack-riders-bridge.png`). Full scene loading and model appearance were not exercised in the isolated simulation; no WebGL build was run.
 - Open: original race sound effects are not ported; native identities of the minor residents are unconfirmed.
 
 ## Casino roulette
@@ -142,7 +142,7 @@ Applies to the roulette room `Interior_06_casino_2`. Win chances, multipliers (x
 Open items:
 
 - The black-screen point the user reported is not identified. Wall obstruction is a reproducible cause, not a confirmation of every case; check near the wheel/platform junction. Geometric tests do not replace visual review.
-- Pending: run `Validation/RouletteCorrections/{Validate,Camera}.cs` (10,000 ticks per prize, collider/ramps, old-versus-new camera comparison) and a visual review. Earlier results in `Validation/CasinoPrizes` (three payouts for a 1,000 bet: 6,000/3,000/2,000; coins above the real wheel collider after 60 ticks) do not count as evidence for the current camera and surface.
+- Pending: run `docs/validation/RouletteCorrections/{Validate,Camera}.cs` (10,000 ticks per prize, collider/ramps, old-versus-new camera comparison) and a visual review. Earlier results in `docs/validation/CasinoPrizes` (three payouts for a 1,000 bet: 6,000/3,000/2,000; coins above the real wheel collider after 60 ticks) do not count as evidence for the current camera and surface.
 - The Weedy/Patty corrections have separate validation pending, still pending.
 
 ## Octopus dumpling stall
@@ -155,7 +155,7 @@ Open items:
 - Layout: the facade covers 4.1 x 1.85 tiles behind the vendor and the counter 2.4 x 0.7. Two rectangles in `_townBuildings` block passage. Shin stands 0.9 tile from center facing the counter, with the same TownObject interaction and 1.65 m radius. The assembly is rotated 180 degrees. The opening's back is recessed to local z = -2.1 so it does not cover the head of the billboard-tilted sprite.
 - Commerce: price 100 G, gift flag 4811, availability, dialogue and purchase logic are byte-equivalent to the code before `TakoyakiGiftFlag`. No dialogue, prices or entry services were created.
 
-Validation (outside Play): 12 imports with NPOT dimensions preserved, 4 style/Ready swaps, 3 idempotent children, 3 trays (12 vertices/18 indices), stable geometry/UVs, counter/facade footprints and the quest guard; 6 GPU previews with `sinn` at 3 angles x 2 modes in `Validation/OctopusStallHD`. Compile and Console checked; no PlayerPrefs writes. No play session or WebGL build was run.
+Validation (outside Play): 12 imports with NPOT dimensions preserved, 4 style/Ready swaps, 3 idempotent children, 3 trays (12 vertices/18 indices), stable geometry/UVs, counter/facade footprints and the quest guard; 6 GPU previews with `sinn` at 3 angles x 2 modes in `docs/validation/OctopusStallHD`. Compile and Console checked; no PlayerPrefs writes. No play session or WebGL build was run.
 
 ## T-shirt stall
 
@@ -165,4 +165,4 @@ The vendor `center_pop` (native bank `oyaji`, TOWN.BIN dialogue 0x2CEE5A) alread
 - Classic uses the native shirt from chain 0x800F8F08. The counter is reconstructed from the owner's capture, and its Classic texture uses cutouts from that reference; no matching retail model was found. HD has painted wood and a front-facing Koh print (corrected after a rejected first attempt). Sources, prompts, manifest and installer: `ArtExperiments/TshirtStallHD` and `tools/install_tshirt_stall_hd.py`.
 - Analytic rectangular collision in `TownPositionOpen`, transformed into the counter's local space, blocks crossing the top without per-frame allocations. `TryTownConversation` allows talking to `center_pop` up to 3 m away while the counter exists, like other attendants. No purchase, price or dialogue was invented; the existing dialogue is kept.
 
-Validation: `Validation/TshirtStallHD/Validate.cs` imports 6 PNGs (ClassicPoint/RGBA32, HDTrilinear/mips/WebGLDXT5), checks 4 style swaps, idempotent Configure, invariant geometry/UVs and 6 collision points. `Render.cs` produces 6 GPU previews with the real vendor at 3 angles x 2 modes, outside Play and without writing preferences. No play session or WebGL build was run.
+Validation: `docs/validation/TshirtStallHD/Validate.cs` imports 6 PNGs (ClassicPoint/RGBA32, HDTrilinear/mips/WebGLDXT5), checks 4 style swaps, idempotent Configure, invariant geometry/UVs and 6 collision points. `Render.cs` produces 6 GPU previews with the real vendor at 3 angles x 2 modes, outside Play and without writing preferences. No play session or WebGL build was run.

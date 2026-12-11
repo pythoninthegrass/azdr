@@ -158,7 +158,7 @@ Upstream commit d180f0f9 added `TowerGameController.VideoInput.cs`: a double tap
 
 Dispositions: touch double-tap and the mobile-overlay hit test are not applicable because AZDR has no touch layer (TASK-040.01, TASK-041). Mouse double-click skip and per-film skip are not ported: they would add a second skip model next to the hold-Cancel one. Controller input does not exist in AZDR, so there is nothing to reconcile.
 
-WebGL evidence (dev export built from 4edb236b, TASK-040.03 screenshots under `Validation/TASK-040.03`): Enter during the opening clip jumps to the title ascent; a second Enter shows the menu; New Game starts the prologue; movement and Enter during BirthFilm leave the film playing; holding Q for about 2 s ends the film and prologue, and a second hold finishes the wake-up scene, after which S moves Koh through town (z 57.0 to 61.3). Credits were reached with a throwaway harness command (not committed) that runs the real `PlayBeldoCredits` coroutine from town: S during playback left Koh at cell 64,43, holding Q for about 2 s ended the credits, and S then moved Koh (z 43.0 to 47.3). The Reunion-to-credits transition was not driven, and the **Skip credits** button label is clipped ("kip credit") in the narrow headless viewport; the button itself was not clicked.
+WebGL evidence (dev export built from 4edb236b, TASK-040.03 screenshots under `docs/validation/TASK-040.03`): Enter during the opening clip jumps to the title ascent; a second Enter shows the menu; New Game starts the prologue; movement and Enter during BirthFilm leave the film playing; holding Q for about 2 s ends the film and prologue, and a second hold finishes the wake-up scene, after which S moves Koh through town (z 57.0 to 61.3). Credits were reached with a throwaway harness command (not committed) that runs the real `PlayBeldoCredits` coroutine from town: S during playback left Koh at cell 64,43, holding Q for about 2 s ended the credits, and S then moved Koh (z 43.0 to 47.3). The Reunion-to-credits transition was not driven, and the **Skip credits** button label is clipped ("kip credit") in the narrow headless viewport; the button itself was not clicked.
 
 ### Confrontation staging (floor 40)
 
@@ -194,7 +194,7 @@ Requested progression:
 
 Keys: `town.story.vivian.capeBarPhase` (1 silent, 2 closed, 3 reopened), `town.story.vivian.closedBarTalk`, `town.story.vivian.reopenedThanks`. Old saves at step 2 infer silent/closed from the saved day without restarting the route; later steps never regress. Advancement hooks `FinishManagedTowerRun`, before the day increment, not merely leaving or entering the bar.
 
-Validation passed in an isolated Unity test (receipt `Validation/NpcRestaurant/okami-bar-passed.txt`). Full scene art was not rendered.
+Validation passed in an isolated Unity test (receipt `docs/validation/NpcRestaurant/okami-bar-passed.txt`). Full scene art was not rendered.
 
 ## Restaurant
 
@@ -202,7 +202,7 @@ Validation passed in an isolated Unity test (receipt `Validation/NpcRestaurant/o
 
 The earlier dishwashing escort in `TowerGameController.RestaurantBillScenes.cs` walked x18,z15.5 straight to x30,z15.5 then x30,z13, crossing the captured divider (solid upper span x26..27,z12.25..19; doorway z10.75..12.25). `RestaurantDishDoorRoute` now takes Koh around the dining table via x24.5,z15.5, turns to z11.5, crosses the doorway center to x27.5,z11.5, then approaches Coppe. Patty follows the same corridor; her final point (29,11.5) stays separate from Koh (30,12) and Coppe (31,12). Koh faces +Z toward the worktop x29..32,z13..14. No separate sink fixture exists in the scene, so the standing point is inferred from the counter, not native choreography.
 
-On arrival Patty says "Father. He hasn't got enough money to pay.". Dismissing the page starts `PlayRestaurantPattyReturn`, which reverses the route and restores Patty's exact start position and direction; only then does Coppe's dishwashing dialogue appear. Both failed payment and the explicit insufficient-money choice use this sequence. Debt settlement still happens at the end of the washing dialogue; running away stays a separate exit sequence. Input is locked by `_restaurantMealAnimating`, released in `finally`. No scene, prefab, collision or save-format changes. Validation (`Validation/RestaurantBillScenes/Route.cs` and its result file) used inactive isolated objects: trajectory collision probes, arrival-before-dialogue and return-before-continuation.
+On arrival Patty says "Father. He hasn't got enough money to pay.". Dismissing the page starts `PlayRestaurantPattyReturn`, which reverses the route and restores Patty's exact start position and direction; only then does Coppe's dishwashing dialogue appear. Both failed payment and the explicit insufficient-money choice use this sequence. Debt settlement still happens at the end of the washing dialogue; running away stays a separate exit sequence. Input is locked by `_restaurantMealAnimating`, released in `finally`. No scene, prefab, collision or save-format changes. Validation (`docs/validation/RestaurantBillScenes/Route.cs` and its result file) used inactive isolated objects: trajectory collision probes, arrival-before-dialogue and return-before-continuation.
 
 ### Ghosh at the restaurant
 
@@ -249,7 +249,7 @@ Six temporary extras use native banks narder, oyaji, obasan, hunter1, nouhuko an
 
 Roost already accepted Snowman at step 1; he now asks explicitly after Blume is delivered and on later visits, keeping the daily herb available after his line. New partial `RoostSnowman` instantiates the real Snowman prefab right after delivery (step 2) and on re-entering town. Anchor (70.5, footOffset, 108.5), seven tiles left of Blume's start (77.5, footOffset, 108.5). Cycle at 0.35 tile/s: walk, wait 0.6 s, magic 1.2 s, wait 0.8 s; repeat walk and magic, then reverse. Sprites/HD use existing `SpawnActor` in both styles; no pollen effect, no combat change. Proximity collision is integrated in `Movement`. This is a user-requested scene, not original.
 
-Open: `Validate.cs` compiled in dry run but did not execute (Editor was in Play Mode). Still pending: an isolated fixture and visual review of the Snowman walk/magic, the path beside the fountain, and the Fon/theater transition. Pre-change backups are in `Validation/TownEventFollowups/Before/*.before`; native results are in `Native-result.json` (four `TOWN.BIN` Shift-JIS excerpts confirmed).
+Open: `Validate.cs` compiled in dry run but did not execute (Editor was in Play Mode). Still pending: an isolated fixture and visual review of the Snowman walk/magic, the path beside the fountain, and the Fon/theater transition. Pre-change backups are in `docs/validation/TownEventFollowups/Before/*.before`; native results are in `Native-result.json` (four `TOWN.BIN` Shift-JIS excerpts confirmed).
 
 ### Confirmed scene visual replacement
 

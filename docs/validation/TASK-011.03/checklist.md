@@ -14,7 +14,7 @@ Status values: observed, not observed, defective (possible).
 | Floor 40 Introduction unskipped | Redesigned | observed | `*f40-redesigned-kewne-approach.png` to `*f40-redesigned-after-intro.png` |
 | Rescue scene unskipped through the choice and the homecoming | Classic | observed | `*f40-classic-rescue-*.png`, `*f40-classic-forgive-*.png`, `*f40-classic-homecoming-1.png` |
 | Rescue scene unskipped through the choice and the homecoming | Redesigned | observed | `*f40-redesigned-rescue-*.png`, `*f40-redesigned-never-*.png`, `*f40-redesigned-homecoming.png` |
-| Victory branch (kill Beldo outright, remake-only script) | both | not observed | not run; not part of the task ACs, cited only from `Validation/TASK-040.06/redesigned-05-victory-prompt.png` |
+| Victory branch (kill Beldo outright, remake-only script) | both | not observed | not run; not part of the task ACs, cited only from `docs/validation/TASK-040.06/redesigned-05-victory-prompt.png` |
 
 ## AC2: lines, pictures, voices, SFX
 
@@ -38,7 +38,7 @@ Status values: observed, not observed, defective (possible).
 | Duel sprites | Redesigned | defective (possible): same gourd mesh | `*f40-redesigned-duel-view.png`, `*f40-redesigned-rescue-start.png` |
 | Floor 31 apparition sprite | both | defective (possible): same gourd mesh behind the portrait | `*f31-classic-*.png`, `*f31-redesigned-vision-*.png` |
 
-The gourd also appears in `Validation/TASK-040.06/classic-03-rescue-prompt.png` and `Validation/TASK-040.02/webgl-redesigned/20261208T151001-B-near-seal.png`, so it predates this build. The console shows `Can't add component because class 'SphereCollider' doesn't exist!` three times in WebGL; `SphereCollider` is a physics module component that WebGL may have stripped. Whether it is the cause of the mesh is not established. No fix attempted.
+The gourd also appears in `docs/validation/TASK-040.06/classic-03-rescue-prompt.png` and `docs/validation/TASK-040.02/webgl-redesigned/20261208T151001-B-near-seal.png`, so it predates this build. The console shows `Can't add component because class 'SphereCollider' doesn't exist!` three times in WebGL; `SphereCollider` is a physics module component that WebGL may have stripped. Whether it is the cause of the mesh is not established. No fix attempted.
 
 ## AC4: Forgive and Never complete
 

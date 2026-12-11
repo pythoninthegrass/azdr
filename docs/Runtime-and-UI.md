@@ -69,7 +69,7 @@ The main scene and script default values carry these bindings; existing personal
 - Names, headers, numeric fields and buttons use font fitting without automatic wrapping. Descriptive text has its own wrapping style capped at four lines.
 - The Sort option has reserved space so it does not cover the title. Item rows grew with panel height.
 
-Validation: runtime compile plus an isolated Unity test at logical widths 640, 854 and 1066, with zero to five familiars and the familiar page. It checked centering, no overlap or off-screen clipping, the larger dimensions, and fitting of long names with the real OpenDyslexic font (receipt: `Validation/NpcRestaurant/InventoryLayout-passed.txt`). The full interface was not captured visually in that run, so a screenshot pass is still open.
+Validation: runtime compile plus an isolated Unity test at logical widths 640, 854 and 1066, with zero to five familiars and the familiar page. It checked centering, no overlap or off-screen clipping, the larger dimensions, and fitting of long names with the real OpenDyslexic font (receipt: `docs/validation/NpcRestaurant/InventoryLayout-passed.txt`). The full interface was not captured visually in that run, so a screenshot pass is still open.
 
 ## WebGL player settings
 
@@ -117,7 +117,7 @@ Baseline: Unity 6000.5.6f1, Timeline 1.8.7.
 - **Shader and CLUT:** `KohColorKey.shader` uses consistent LF line endings. The CLUT generator names new assets `clut_words`; the Editor renamed 51 existing Texture2D objects.
 - **Result:** `Logs/AssetRepairValidation.json` confirms all 40 quarantine PNGs load as sprites and the rename completed. The open Editor recompiled and logged `ASSET_REPAIR_OK`. Earlier errors in the retained log are historical.
 
-Full-suite validation runs in a copy at `Validation/AssetAndTests_20261104` (Assets, Packages, ProjectSettings) on Unity 6000.5.6f1, which preserves the user's open Editor and unsaved scene. Reports go to the principal project's `Logs/CurrentFullEditMode.xml` and `Logs/CurrentFullPlayMode.xml`.
+Full-suite validation runs in a copy at `docs/validation/AssetAndTests_20261104` (Assets, Packages, ProjectSettings) on Unity 6000.5.6f1, which preserves the user's open Editor and unsaved scene. Reports go to the principal project's `Logs/CurrentFullEditMode.xml` and `Logs/CurrentFullPlayMode.xml`.
 
 ## Unity Pipeline disconnect fix
 
