@@ -43,7 +43,7 @@ Issue #10's Copilot draft was narration plus filename matching. Publish a determ
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-2026-12-11. Shipped in 1c6a16c6, 312a3d02 and caaa1689 (pushed to main). Evidence is in Validation/TASK-055/README.md. DoD #1 and #3 are Unity checks and do not apply to this Python and workflow change; they stay unchecked, as in TASK-039. The Copilot step has run once, on a one-commit batch; a batch large enough to hit the 48 KB excerpt cap has not run in CI. actionlint was not available, so copilot.yml was only parsed.
+2026-12-11. Shipped in 1c6a16c6, 312a3d02 and caaa1689 (pushed to main). Evidence is in docs/upstream/watch-triage-verification.md. DoD #1 and #3 are Unity checks and do not apply to this Python and workflow change; they stay unchecked, as in TASK-039. The Copilot step has run once, on a one-commit batch; a batch large enough to hit the 48 KB excerpt cap has not run in CI. actionlint was not available, so copilot.yml was only parsed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -26,14 +26,14 @@ Track disposition of the changes proposed in the third upstream reconciliation i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every upstream path group has a recorded disposition (ported, already covered, or not applicable) with evidence, in Validation/TASK-056/dispositions.md
+- [ ] #1 Every upstream path group has a recorded disposition (ported, already covered, or not applicable) with evidence, in docs/upstream/issue-13-dispositions.md
 - [ ] #2 Each disposition of ported has its own follow-up task, with Portuguese text and T() pairs reduced to English; touch-input work is routed to TASK-041
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Pull the full path list with gh api and annotate local presence (as in Validation/TASK-054/upstream-paths.tsv). 2. Group by area using the issue's triage table: new HUD and party vitals, Beldo and girl animations and HD art, mobile lifecycle and haptics, DXT software decoder and particles setting, style choice, town mirror, tower and town data. 3. Read upstream diffs per group against AZDR code and the TASK-040 and TASK-054 dispositions; treat Portuguese-only files (CLAUDE.md, HANDOFF.md, Documentation) as not applicable. 4. Write dispositions.md and lint it. 5. Create follow-up tasks only for ported items. Close with Closes #13 in the final commit.
+1. Pull the full path list with gh api and annotate local presence (as in docs/upstream/issue-10-paths.tsv). 2. Group by area using the issue's triage table: new HUD and party vitals, Beldo and girl animations and HD art, mobile lifecycle and haptics, DXT software decoder and particles setting, style choice, town mirror, tower and town data. 3. Read upstream diffs per group against AZDR code and the TASK-040 and TASK-054 dispositions; treat Portuguese-only files (CLAUDE.md, HANDOFF.md, Documentation) as not applicable. 4. Write dispositions.md and lint it. 5. Create follow-up tasks only for ported items. Close with Closes #13 in the final commit.
 <!-- SECTION:PLAN:END -->
 
 ## Definition of Done
