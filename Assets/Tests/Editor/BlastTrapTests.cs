@@ -130,6 +130,39 @@ namespace AzureDreamsReimagined.Tests
         }
 
         [Test]
+        public void ManagedFloorLosesArmTilePropsAndKeepsTheSprungCenterTrap()
+        {
+            var floor = new TowerFloorManager();
+            floor.Generate(1, 7);
+            var manager = new TowerItemTrapManager(floor, 123);
+            Vector2Int center = default;
+            bool found = false;
+            for (int y = 5; y < floor.SideLength - 12 && !found; y++)
+                for (int x = 5; x < floor.SideLength - 12 && !found; x++)
+                    if (floor.IsWalkable(x, y) && floor.IsWalkable(x + 1, y) && floor.IsWalkable(x + 2, y))
+                    {
+                        center = new Vector2Int(x, y);
+                        found = true;
+                    }
+            Assert.That(found, Is.True, "The generated floor has no three walkable cells in a row.");
+            Field("_area").SetValue(_controller, Enum.Parse(Field("_area").FieldType, "Tower"));
+            Field("_useGeneratedTowerFloors").SetValue(_controller, true);
+            Field("_towerFloorLayout").SetValue(_controller, floor);
+            Field("_towerItemTraps").SetValue(_controller, manager);
+            var itemCell = center + Vector2Int.right;
+            var trapCell = center + Vector2Int.right * 2;
+            DungeonItemEntry item = MonsterEgg.CreateTowerSpawn((byte)MonsterSpecies.FROG, true, 5, 23);
+            var manager_type = typeof(TowerItemTrapManager);
+            Assert.That((bool)manager_type.GetMethod("TryPlaceItem", Flags).Invoke(manager, new object[] { itemCell, item }), Is.True);
+            Assert.That((bool)manager_type.GetMethod("PlaceDebugDisarmedTrap", Flags).Invoke(manager, new object[] { trapCell, Effect("Poison") }), Is.True);
+            Assert.That((bool)manager_type.GetMethod("PlaceDebugDisarmedTrap", Flags).Invoke(manager, new object[] { center, Effect("Bomb") }), Is.True);
+            Resolve(center);
+            Assert.That(manager_type.GetMethod("GetItemAt", Flags).Invoke(manager, new object[] { itemCell }), Is.Null, "The ground item survived the blast.");
+            Assert.That(manager.TrapAt(trapCell), Is.Null, "The arm tile trap survived the blast.");
+            Assert.That(manager.TrapAt(center), Is.Not.Null, "The sprung trap at the center must stay.");
+        }
+
+        [Test]
         public void ThingsOutsideThePatternAreLeftAlone()
         {
             var center = new Vector2Int(5, 5);
@@ -195,6 +228,9 @@ namespace AzureDreamsReimagined.Tests
 
         private bool Resolve(Vector2Int center) =>
             (bool)T.GetMethod("ResolveBlastTrap", Flags).Invoke(_controller, new object[] { center });
+
+        private static object Effect(string name) =>
+            Enum.Parse(typeof(TowerTrapState).GetProperty("Effect", Flags | BindingFlags.Public).PropertyType, name);
 
         private static FieldInfo Field(string name) => T.GetField(name, Flags);
 
