@@ -259,6 +259,23 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void Stairs_ReportsTheStairsCell()
+        {
+            var result = Ok(Run("{\"command\":\"stairs\"}"));
+
+            Assert.AreEqual(14, result["cell"][0].Value<int>());
+            Assert.AreEqual(22, result["cell"][1].Value<int>());
+        }
+
+        [Test]
+        public void Stairs_GameRejection_BecomesAnError()
+        {
+            _game.StairsError = "no tower run is active";
+
+            StringAssert.Contains("no tower run", Error(Run("{\"command\":\"stairs\"}")));
+        }
+
+        [Test]
         public void Kill_DefaultsToTheNearestEnemy()
         {
             var result = Ok(Run("{\"command\":\"kill\"}"));

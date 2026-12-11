@@ -62,3 +62,7 @@ Checked UTF-16 string literals and ASCII metadata names: no Portuguese found.
 - Non-seeded runs (no stored preference) were not captured separately; the seeded runs cover the harder case.
 - Only the Gym minigame was captured, not the other minigames.
 - Credits were captured up to the start of the roll and the "Skip credits" button, not to the final frame.
+
+## Elevator assets follow-up
+
+The tower 404 was `Assets/StreamingAssets/torre/elevator.png`, missing because `.gitignore` excludes PNGs under `Assets/`. Both `elevator.png` and `Resources/Tower/elevatorSheet.png` were downloaded from the original repo (`tecbravin/azure-dreams-reimagined`) into their paths; they stay untracked. A rebuild (`t04607c`, `build-stairs.log`) no longer logs the 404 (`console-08-elevator-stairs.txt`; the only error left is the `SphereCollider` one). A new `stairs` harness command reports the stairs cell (10, 10 on 1F), and `08-tower-elevator-redesigned.png` shows the redesigned elevator pad (gold frame, green orb) drawn there. `editmode-results-stairs.xml`: 597 tests, 0 failed, 2 Inconclusive.

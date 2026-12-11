@@ -313,6 +313,13 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.StairsCell(out int x, out int y)
+        {
+            x = _stairCell.x;
+            y = _stairCell.y;
+            return HarnessTowerGuard();
+        }
+
         string IHarnessGame.KillEnemies(bool all, out int killed)
         {
             killed = 0;

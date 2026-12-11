@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 
 namespace AzureDreams.Harness
 {
-    // The tower commands: floor, hp, mp, give, take, spawn, kill, seed, new_game and enter_tower; the game refuses them outside a tower run.
+    // The tower commands: floor, hp, mp, give, take, spawn, kill, stairs, seed, new_game and enter_tower; the game refuses them outside a tower run.
     public static class TowerCommands
     {
         private const int MaxAmount = 20;
@@ -23,6 +23,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("spawn", Spawn);
             DevHarness.Register("familiar", Familiar);
             DevHarness.Register("kill", Kill);
+            DevHarness.Register("stairs", Stairs);
             DevHarness.Register("seed", Seed);
             DevHarness.Register("key", Key);
             DevHarness.Register("art", Art);
@@ -95,6 +96,12 @@ namespace AzureDreams.Harness
             var all = HarnessArgs.OptionalBool(command, "all");
             HarnessArgs.Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
             return new JObject { ["killed"] = killed };
+        }
+
+        private static JObject Stairs(HarnessCommand command)
+        {
+            HarnessArgs.Refuse(HarnessGameLocator.Require().StairsCell(out var x, out var y));
+            return new JObject { ["cell"] = new JArray(x, y) };
         }
 
         // Switches between Classic and Redesigned art for this session only; nothing is written to the saved preference.

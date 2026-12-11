@@ -3860,6 +3860,7 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 | `kill` | `all` (bool, optional; default the nearest enemy) | `{killed}` | `command("kill", {"all": true})` |
 | `seed` | `seed` (1 or higher) | `{seed, appliesTo}` | `command("seed", {"seed": 173})` |
 | `key` | `key` (a `Key` name such as `Enter`, `Q`, `Space`, `Up`), `frames` (1..600, default 3) | `{key, frames}` | `command("key", {"key": "Q", "frames": 130})` |
+| `stairs` | none | `{cell: [x, y]}`, the stairs elevator cell of the current floor; nothing moves | `command("stairs")` |
 | `art` | `style` (`classic` or `reimagined`) | `{style}` | `command("art", {"style": "classic"})` |
 | `pref` | `key` (a PlayerPrefs key that starts with `ad_`) | `{key, value}`; `value` is null when unset | `command("pref", {"key": "ad_language"})` |
 | `new_game` | none; refused unless the title screen is up | `{requested, pollState}` | `command("new_game")` |

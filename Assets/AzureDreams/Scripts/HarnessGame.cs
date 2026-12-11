@@ -39,6 +39,9 @@ namespace AzureDreamsReimagined
 
         string KillEnemies(bool all, out int killed);
 
+        // Tower only. Reports the cell of the stairs elevator on the current floor without moving anyone.
+        string StairsCell(out int x, out int y);
+
         string SetSeed(int seed);
 
         // Both start work that finishes on later frames (web packs load asynchronously); poll state for the new area.
