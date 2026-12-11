@@ -17,7 +17,7 @@ namespace AzureDreamsReimagined.Editor
         private const string ResourceRoot = "Assets/AzureDreams/Resources/";
         private const string DeferredIndexAssetPath = ResourceRoot + "WebDeferredResourceIndex.json";
         private const string DeferredIndexDiskPath = "Assets/AzureDreams/Resources/WebDeferredResourceIndex.json";
-        private const string BuildCacheRelativePath = "Validation/WebDeferredResourcePacks";
+        private const string BuildCacheRelativePath = "docs/validation/WebDeferredResourcePacks";
 
         private sealed class StagedAsset
         {

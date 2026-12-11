@@ -26,7 +26,7 @@ namespace AzureDreams.Reimagined.EditorTests
 
         private static Type NestedOfController(string name) => typeof(TowerGameController).GetNestedType(name, Any);
 
-        // Hashes come from Validation/TASK-046.01/english_hash.py run on the files as they were before the change.
+        // Hashes come from docs/validation/TASK-046.01/english_hash.py run on the files as they were before the change.
         private static readonly DataFile[] Files =
         {
             new() { Path = "Town/Retail/unit_progression", Reader = () => NestedOfController("ProgressionCatalog"),
@@ -148,7 +148,7 @@ namespace AzureDreams.Reimagined.EditorTests
                 foreach (var item in items) CollectKeys(item, keys);
         }
 
-        // Mirrors Validation/TASK-046.01/english_hash.py: every scalar except Portuguese keys and the root "source".
+        // Mirrors docs/validation/TASK-046.01/english_hash.py: every scalar except Portuguese keys and the root "source".
         private static void WalkEnglish(object node, string path, int depth, List<string> lines)
         {
             if (node is List<KeyValuePair<string, object>> members)

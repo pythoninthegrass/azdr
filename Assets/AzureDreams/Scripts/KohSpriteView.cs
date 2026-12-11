@@ -294,7 +294,7 @@ namespace AzureDreamsReimagined
             { -2, 7, 8, 7, -2, 7, 8, 7 }
         };
         // Held walk: both strides. Columns 7..11 are the original stride; 12..14 are the
-        // same poses 8..10 with the legs mirrored so the other leg leads (see Validation/HeldWalk).
+        // same poses 8..10 with the legs mirrored so the other leg leads (see docs/validation/HeldWalk).
         private static readonly int[] HeldWalkColumns = { 7, 8, 9, 10, 11, 12, 13, 14 };
 
         internal void PresentLift(bool lifting)
