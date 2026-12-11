@@ -430,10 +430,10 @@ namespace AzureDreamsReimagined
             RemoveGenerated(rock);
         }
 
-        private bool DamageFromTrap(ActorRecord actor, int power, string source)
+        private bool DamageFromTrap(ActorRecord actor, int power, string source, int level = -1, int element = 0)
         {
             if (actor.Hp == 0 || (actor == _playerActor && _testInvulnerable)) return false;
-            int damage = Mathf.Min(actor.Hp, SpellOrImpactDamage(actor, power, actor.Level));
+            int damage = Mathf.Min(actor.Hp, SpellOrImpactDamage(actor, power, level >= 0 ? level : actor.Level, element));
             if (damage <= 0) return false;
             int remaining = actor.Hp - damage;
             AdjustItemHealth(actor, -damage);
@@ -446,29 +446,7 @@ namespace AzureDreamsReimagined
         private void ExplodeTrap(Vector2Int center)
         {
             StartCoroutine(PresentBlastTrap(center));
-            bool hit = false;
-            foreach (var offset in TrapCross)
-            {
-                var cell = center + offset;
-                if (!InsideMap(cell) || _walls.Contains(cell)) continue;
-                _towerItemTraps?.TakeItem(cell);
-                ConsumeFloorMarker(_itemMarkers, cell);
-                if (_hasLoot && _lootCell == cell)
-                {
-                    _hasLoot = false;
-                    if (_salvageMarker) RemoveGenerated(_salvageMarker);
-                    _salvageMarker = null;
-                }
-                if (cell == _playerCell) hit |= DamageFromTrap(_playerActor, 10, "a Bomb trap");
-                if (_familiar && cell == _familiarCell)
-                    hit |= DamageFromTrap(_familiarActor, 10, "a Bomb trap");
-                int enemy = CreatureAt(cell);
-                if (enemy >= 0) hit |= DamageFromTrap(_creatures[enemy].Actor, 10, "a Bomb trap");
-                foreach (var ally in _thrownEggs)
-                    if (ally.View && ally.Cell == cell)
-                        hit |= DamageFromTrap(ally.Actor, 10, "a Bomb trap");
-            }
-            if (hit) PlayTrapSound("601"); // the retail damage routine's hit, together with the blast
+            if (ResolveBlastTrap(center)) PlayTrapSound("601"); // the retail damage routine's hit, together with the blast
         }
 
         private void WakeUnitsOnFloor()

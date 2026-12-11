@@ -71,21 +71,16 @@ namespace AzureDreamsReimagined
             var fire = AssetMode.IsReimagined ? AssetMode.Load<GameObject>("FX/FX_Fire") : null;
             if (fire)
             {
-                // Remake: a particle explosion (fire and smoke) on each tile of the cross, same duration.
-                foreach (var offset in TrapCross)
-                {
-                    var cell = center + offset;
-                    if (InsideMap(cell) && !_walls.Contains(cell)) SpawnFx(fire, CellPosition(cell), TrapAnimationSpeed);
-                }
+                // Remake: a particle explosion (fire and smoke) on each tile of the blast, same duration.
+                foreach (var (cell, _) in BlastTrapHits(center))
+                    SpawnFx(fire, CellPosition(cell), TrapAnimationSpeed);
                 for (float elapsed = 0f; elapsed < .7f; elapsed += Time.deltaTime * TrapAnimationSpeed)
                     yield return null;
                 yield break;
             }
             var puffs = new List<(SpriteRenderer View, Vector3 Origin, float Angle)>();
-            foreach (var offset in TrapCross)
+            foreach (var (cell, _) in BlastTrapHits(center))
             {
-                var cell = center + offset;
-                if (!InsideMap(cell) || _walls.Contains(cell)) continue;
                 for (int i = 0; i < 6; i++)
                 {
                     var puff = CreateSpellOrb(Color.white);
