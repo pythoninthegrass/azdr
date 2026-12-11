@@ -246,6 +246,22 @@ class TriageTests(unittest.TestCase):
         self.assertIn("| Scripts | 2 |", table)
         self.assertIn("| Art and audio | 1 |", table)
 
+    def test_meta_files_are_counted_and_listed_separately(self):
+        paths = "\n".join(
+            [
+                "A\tAssets/New.cs",
+                "A\tAssets/New.cs.meta",
+                "A\tAssets/Other.cs.meta",
+                "A\tAssets/Hero.png.meta",
+            ]
+        )
+        table = watch.triage_markdown(paths, {"Assets/Hero.png.meta"})
+        self.assertIn("| Group | Files | Meta | Absent in AZDR |", table)
+        self.assertIn("| Scripts | 1 | 2 | 1 | 0 | 0 | 0 |", table)
+        self.assertIn("| Art and audio | 0 | 1 | 0 | 0 | 0 | 0 |", table)
+        self.assertIn("Scripts .meta files (2)", table)
+        self.assertIn("<summary>Scripts (1)</summary>", table)
+
     def test_table_stays_within_the_issue_budget(self):
         paths = "\n".join(f"A\tAssets/Generated/File{i:05d}.png" for i in range(3000))
         table = watch.triage_markdown(paths, set(), budget=20000)

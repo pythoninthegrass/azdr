@@ -262,38 +262,45 @@ def triage_markdown(paths, local, budget=TRIAGE_BUDGET, notes=""):
         )
 
     lines = [
-        "| Group | Paths | Absent in AZDR | Meta-only | Present | Portuguese |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Group | Files | Meta | Absent in AZDR | Meta-only | Present | Portuguese |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for group, entries in rows.items():
         if entries:
-            counts = Counter(entry[1] for entry in entries)
-            portuguese = sum("Portuguese" in entry[3] for entry in entries)
+            files = [entry for entry in entries if not entry[2].endswith(".meta")]
+            counts = Counter(entry[1] for entry in files)
+            portuguese = sum("Portuguese" in entry[3] for entry in files)
             lines.append(
-                f"| {group} | {len(entries)} | {counts['absent']} "
-                f"| {counts['meta-only']} | {counts['present']} | {portuguese} |"
+                f"| {group} | {len(files)} | {len(entries) - len(files)} "
+                f"| {counts['absent']} | {counts['meta-only']} | {counts['present']} "
+                f"| {portuguese} |"
             )
     lines.append(
-        "\n`meta-only` means AZDR tracks the `.meta` but the payload ships in the release bundle "
-        "(`/Assets/**/*.png` is gitignored), so absence from git is not absence from the game."
+        "\nCounts after Meta cover files only. `meta-only` means AZDR tracks the `.meta` but the "
+        "payload ships in the release bundle (`/Assets/**/*.png` is gitignored), so absence from "
+        "git is not absence from the game."
     )
 
     omitted = 0
     for group, entries in rows.items():
-        if not entries:
-            continue
-        lines.append(
-            f"\n<details><summary>{group} ({len(entries)})</summary>\n\n"
-            "| Change | In AZDR | Path | Notes |\n| --- | --- | --- | --- |"
-        )
-        for change, local_state, path, note in entries:
-            row = f"| {change} | {local_state} | `{path.replace('|', chr(92) + '|')}` | {note} |"
-            if budget < 0:
-                omitted += 1
+        for title, subset in (
+            (group, [e for e in entries if not e[2].endswith(".meta")]),
+            (f"{group} .meta files", [e for e in entries if e[2].endswith(".meta")]),
+        ):
+            if not subset:
                 continue
-            budget -= len(row) + 1
-            lines.append(row)
-        lines.append("\n</details>")
+            lines.append(
+                f"\n<details><summary>{title} ({len(subset)})</summary>\n\n"
+                "| Change | In AZDR | Path | Notes |\n| --- | --- | --- | --- |"
+            )
+            for change, local_state, path, note in subset:
+                row = f"| {change} | {local_state} | `{path.replace('|', chr(92) + '|')}` | {note} |"
+                if budget < 0:
+                    omitted += 1
+                    continue
+                budget -= len(row) + 1
+                lines.append(row)
+            lines.append("\n</details>")
     if omitted:
         lines.append(
             f"\n{omitted} paths omitted to fit the issue size limit. "
