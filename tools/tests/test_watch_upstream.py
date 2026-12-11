@@ -179,6 +179,26 @@ class PublishTests(unittest.TestCase):
         self.assertIn("No Copilot report", body)
         self.assertNotIn("Let me look", body)
 
+    def test_issue_lists_scripts_without_a_summary(self):
+        batch = watch.Batch(
+            "review",
+            self.base,
+            self.head,
+            "M\tAssets/A.cs\nM\tAssets/B.cs\nM\tAssets/C.cs",
+            "Fix",
+            watch.format_notes({"Assets/C.cs": watch.LanguageStats(2, 2, 0)}),
+        )
+        watch.publish(self.issues, batch, wrap_report("- `Assets/A.cs`: Adds a popup."))
+        body = self.issues.create.call_args.args[1]
+        self.assertIn("Not summarized (1): `Assets/B.cs`", body)
+        self.assertNotIn("`Assets/C.cs`, ", body)
+        self.assertNotIn("Not summarized (2)", body)
+
+    def test_complete_report_has_no_missing_list(self):
+        batch = watch.Batch("review", self.base, self.head, "M\tAssets/A.cs", "Fix")
+        watch.publish(self.issues, batch, wrap_report("- `Assets/A.cs`: Adds a popup."))
+        self.assertNotIn("Not summarized", self.issues.create.call_args.args[1])
+
     def test_issue_body_carries_the_triage_table(self):
         watch.publish(self.issues, self.batch, local_files={"Assets/A.png.meta"})
         body = self.issues.create.call_args.args[1]
@@ -277,6 +297,20 @@ class ReportTests(unittest.TestCase):
     def test_duplicate_lines_collapse(self):
         line = "- `Assets/A.cs`: Same sentence."
         self.assertEqual(self.extract(wrap_report(line, line)), line)
+
+
+class SummaryTargetTests(unittest.TestCase):
+    def test_targets_are_scripts_that_are_not_portuguese_only(self):
+        notes = watch.format_notes({"Assets/Doc.cs": watch.LanguageStats(2, 2, 0)})
+        batch = watch.Batch(
+            "review",
+            "a" * 40,
+            "b" * 40,
+            "M\tAssets/A.cs\nM\tAssets/Doc.cs\nM\tAssets/Hero.png\nA\tAssets/A.cs.meta",
+            "",
+            notes,
+        )
+        self.assertEqual(watch.summary_targets(batch), ["Assets/A.cs"])
 
 
 class PromptTests(unittest.TestCase):
