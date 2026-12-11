@@ -4,6 +4,7 @@ title: Add a touch controls layer to AZDR and port the upstream mobile control i
 status: To Do
 assignee: []
 created_date: '2026-12-08T19:57:50Z'
+updated_date: '2026-12-11T03:33:42Z'
 labels:
   - upstream-review
 dependencies: []
@@ -51,3 +52,9 @@ Related: GitHub issue #9 and TASK-040 / TASK-040.01 (the reconciliation that def
 - [ ] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
 - [ ] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-10 from TASK-040 closeout (Validation/TASK-040/dispositions.md): three more upstream d180f0f9 items were deferred here by the owner. O7: tower HUD gold coin icon without the G suffix, town money plaque shifted left and the settings gear moved beside it (HudTextCache.cs, RetailArt.cs, CornerHud.cs, one DrawCornerSettingsButton call in TowerGameController.cs); belongs with the gear visual. O5: familiar Follow and Wait override (FamiliarOrders.cs MovementOverride, InventoryMenu.cs, SpellPresentation.cs, the Familiar command in TowerGameController.cs); upstream toggles red and blue-collar allies together and does not persist Wait, AZDR toggles only the red familiar; pairs with the touch Follow and Wait buttons. O4: AuraBikeGroundContact.cs and TowerGameController.AuraBike.cs gate ground contacts to town and not interior (AllowsAuraBikeGroundContact); unverified in AZDR, no symptom reproduced, the harness own_goods command can give the bike for a check.
+<!-- SECTION:NOTES:END -->

@@ -1,10 +1,10 @@
 ---
 id: TASK-040
 title: 'Reconcile the upstream changes from GitHub issue #9'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-08T19:48:21Z'
-updated_date: '2026-12-11T03:26:12Z'
+updated_date: '2026-12-11T03:33:51Z'
 labels:
   - upstream-review
 dependencies: []
@@ -25,7 +25,7 @@ Track disposition of the changes proposed in the first upstream reconciliation i
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Every reconciliation subtask is Done.
-- [ ] #2 Each proposed upstream change has a recorded disposition: ported, already covered, or not applicable, with supporting evidence.
+- [x] #2 Each proposed upstream change has a recorded disposition: ported, already covered, or not applicable, with supporting evidence.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -35,7 +35,7 @@ Track disposition of the changes proposed in the first upstream reconciliation i
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under Validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
-- [ ] #6 After all subtasks are Done, the final commit message ends with `Closes #9`.
+- [x] #6 After all subtasks are Done, the final commit message ends with `Closes #9`.
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,4 +61,12 @@ AC2 stays unchecked: the review found upstream differences with no recorded disp
 DoD #1: the '13-item baseline' wording is stale. The bar used is the TASK-046 one: zero failed EditMode tests, the two Inconclusive audio tests, no new warnings. No tests were run during this closeout. Cited run: Validation/TASK-046.07/editmode-results-stairs.xml (597 tests, 595 passed, 0 failed, 2 Inconclusive, result Passed) with zero warning CS in build.log and recompile.log; no files under Assets/ changed after that run. DoD #2, #3 and #4 are checked from the subtasks' own notes and the existing Validation/TASK-040.0x folders, not re-verified; 040.01 has no Validation folder and rests on notes and commits 0b7ce9d4 and 1dd8deaf. DoD #5 is checked against the commit messages of the TASK-040 commits (no attribution trailers). DoD #6 stays unchecked until the open items are resolved.
 
 Not done: Done status, final summary, and the Closes #9 commit, because AC2 has no evidence for O1 to O9.
+
+2026-12-10 open items resolved by owner decision (cheapest close). O1: needed, replace through the release bundle with the 040.05 sheets. O2, O6, O8, O9: not applicable. O3: not applicable by code reading (FinishManagedTowerRun clears the carried item before LoadInterior), no build. O4, O5, O7: deferred to TASK-041 (noted there); O4 is unverified, no build or repro. Resolution table in Validation/TASK-040/dispositions.md. AC2 is checked on those recorded dispositions, several of which rest on code reading or owner decision rather than a build or capture.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Every change in upstream d180f0f9 (GitHub issue #9, 300 paths) now has a recorded disposition in Validation/TASK-040/dispositions.md. Ported: the Beldo corrections (040.02), hold-Cancel skip (040.06) and the Reversal depth slope (040.04). Needed, shipping through the release bundle: the re-exported monster sheets and wedy.dxt5z (040.05) and NyuelIndexed.png (found in the closeout review). Not applicable: touch-only hunks, the GPU palette path and its isReadable and prefab edits, Flame extinguish, video double-tap skip, CarpenterFenceUv and the Archmage wand (neither exists in AZDR), and cosmetic or memory-only items by owner decision. Deferred to TASK-041: the touch layer and icons, HUD gold icon and gear placement, familiar Follow and Wait override, and Aura Bike town-only contacts. No game code changed. Verification: no tests were run in the closeout; the cited run is Validation/TASK-046.07/editmode-results-stairs.xml (597 tests, 0 failed, 2 expected Inconclusive audio, zero warning CS), with no Assets changes since. The DoD wording about a 13-item baseline is stale and was replaced by that bar. Risks: the Issue #9 Copilot draft was disregarded; the closeout review found nine upstream differences the subtasks had not covered, and five of them (O2 art, O3, O6, O8, O9) are closed on owner decision or code reading without a build; O4 is unverified. 040.01 has no Validation folder (notes and commits only), 040.05 did not spawn the 19 prefab species or drive ground contact, and 040.06 AC2 was accepted on a design argument. Existing checkouts must delete the old sheet payloads before bundle restore.
+<!-- SECTION:FINAL_SUMMARY:END -->
