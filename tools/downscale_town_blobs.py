@@ -1,11 +1,11 @@
-"""Reduz a 75% os blobs HD de interiores escolhidos (academia, fliperama, pista, cassino, biblioteca, predios genericos).
+"""Downscale the HD blobs of the chosen interiors to 75% (gym, arcade, racetrack, casino, library, generic buildings).
 
-Fonte: PNGs originais em Validation/HdMove/Originals/Town/InteriorObjects/<interior>/. Reencoda a partir do PNG
-(nao do blob), no mesmo formato do pipeline (DXT5, ou DXT1 quando 100% opaco), e atualiza o .info.
-Texturas page_134* (atlas das roletas/slots do cassino, lido em pixels por CasinoHdArt) ficam intactas.
-Retomavel (marcas em Validation/TownDownscale/done). Originais dos blobs em Validation/TownDownscale/Before.
+Source: the original PNGs in Validation/HdMove/Originals/Town/InteriorObjects/<interior>/. Re-encodes from the PNG
+(not from the blob), in the same format as the pipeline (DXT5, or DXT1 when 100% opaque), and updates the .info.
+page_134* textures (the casino roulette/slot atlas, read in pixels by CasinoHdArt) are left untouched.
+Resumable (markers in Validation/TownDownscale/done). Original blobs in Validation/TownDownscale/Before.
 
-  python tools/downscale_town_blobs.py [--budget SEGUNDOS]
+  python tools/downscale_town_blobs.py [--budget SECONDS]
   python tools/downscale_town_blobs.py --manifest
 """
 import argparse, gzip, shutil, sys, time
@@ -49,7 +49,7 @@ def process(blob):
     png = ORIGINALS / (rel[:-len(B.EXT)] + ".png")
     info_path = B.INFO / (rel + ".info")
     if not png.exists() or not info_path.exists():
-        print("sem original/info:", rel)
+        print("no original/info:", rel)
         return None
     fields = info_path.read_text().split("\t")
     mips, filt, wrap, linear = int(fields[2]), fields[3], fields[4], fields[5]
@@ -89,13 +89,13 @@ def main():
     n = saved = 0
     for blob in targets():
         if time.time() - t0 > o.budget:
-            print("tempo esgotado; rode de novo")
+            print("time budget exhausted; run again")
             break
         s = process(blob)
         if s is not None:
             n += 1
             saved += s
-    print("reduzidos", n, "economia MB %.1f" % (saved / 1e6))
+    print("downscaled", n, "saved MB %.1f" % (saved / 1e6))
 
 
 if __name__ == "__main__":

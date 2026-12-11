@@ -1,12 +1,12 @@
-"""Reduz os atlas HD grandes (Monsters/HD e Town/Residents) para 75% e atualiza os JSON.
+"""Downscale the large HD atlases (Monsters/HD and Town/Residents) to 75% and update the JSON files.
 
-Fases (rodar nesta ordem):
-  python tools/downscale_hd_atlases.py --backup          # copia PNG originais + JSON para Validation/AtlasDownscale/Before
-  python tools/downscale_hd_atlases.py --json            # escala JSON (cellSize, frameRects, pixelsPerUnit / groundingPixels, pixelsPerUnitScale)
-  python tools/downscale_hd_atlases.py --png [--worker N --workers M]   # reduz PNG em Originals e regrava .dxt5z + .info
-  python tools/downscale_hd_atlases.py --manifest        # regenera hd_streamed.txt
-  python tools/downscale_hd_atlases.py --verify          # confere dimensoes PNG x JSON x info
-Retomavel: cada PNG processado deixa um marcador em Validation/AtlasDownscale/done.
+Phases (run in this order):
+  python tools/downscale_hd_atlases.py --backup          # copies the original PNGs and JSON to Validation/AtlasDownscale/Before
+  python tools/downscale_hd_atlases.py --json            # scales the JSON (cellSize, frameRects, pixelsPerUnit / groundingPixels, pixelsPerUnitScale)
+  python tools/downscale_hd_atlases.py --png [--worker N --workers M]   # downscales the PNGs in Originals and rewrites the .dxt5z + .info files
+  python tools/downscale_hd_atlases.py --manifest        # regenerates hd_streamed.txt
+  python tools/downscale_hd_atlases.py --verify          # checks the PNG x JSON x info dimensions
+Resumable: each processed PNG leaves a marker in Validation/AtlasDownscale/done.
 """
 import argparse, gzip, json, math, shutil, sys
 from pathlib import Path
@@ -37,7 +37,7 @@ def pngs():
 
 
 def json_for(png):
-    """JSON de layout que acompanha o atlas (None para a mascara de variante, que usa o JSON do atlas)."""
+    """The layout JSON that goes with the atlas (None for the variant mask, which uses the atlas JSON)."""
     rel = png.relative_to(ORIG)
     name = rel.name[:-len("_VariantMask.png")] if rel.name.endswith("_VariantMask.png") else rel.stem
     return RES / rel.parent / (name + ".json")
@@ -92,13 +92,13 @@ def scale_json():
             continue
         cell = d["cellSize"]
         if (cell * F) != int(cell * F):
-            print("cellSize nao divisivel:", j.name, cell)
+            print("cellSize not divisible:", j.name, cell)
             continue
         d["cellSize"] = int(cell * F)
-        if "frameRects" in d:  # monstros
+        if "frameRects" in d:  # monsters
             d["pixelsPerUnit"] = d["pixelsPerUnit"] * F
             d["frameRects"] = [rect_scale(r) for r in d["frameRects"]]
-        else:  # moradores
+        else:  # residents
             d["pixelsPerUnitScale"] = d["pixelsPerUnitScale"] * F
             if "groundingPixels" in d:
                 d["groundingPixels"] = d["groundingPixels"] * F
@@ -134,7 +134,7 @@ def do_png(p):
         return False
     j = json_for(p)
     if not (JDONE / j.relative_to(RES)).exists():
-        print("sem JSON escalado, pulando", p.name)
+        print("no scaled JSON, skipping", p.name)
         return False
     mask = p.name.endswith("_VariantMask.png")
     src = Image.open(p)
@@ -142,7 +142,7 @@ def do_png(p):
     cell = json.loads(j.read_text(encoding="utf-8"))["cellSize"]
     nw, nh = int(round(w * F)), int(round(h * F))
     if nw % cell and not mask:
-        print("AVISO largura nao multipla da celula:", p.name, nw, cell)
+        print("WARNING width is not a multiple of the cell:", p.name, nw, cell)
     im = resize(src, mask)
     if "Hikewne" in p.name and not mask:
         rgb = im.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1.5, percent=80, threshold=0))
@@ -171,7 +171,7 @@ def do_png(p):
 
 
 class _MetaPath:
-    """meta_settings le Path(str(png)+'.meta'); aqui o .meta ja esta pronto."""
+    """meta_settings reads Path(str(png)+'.meta'); here the .meta is already in place."""
     def __init__(self, meta): self.meta = meta
     def __str__(self): return str(self.meta)[:-5]
 
@@ -180,7 +180,7 @@ def verify():
     bad = 0
     for p in pngs():
         if not (DONE / p.relative_to(ORIG).with_suffix(".ok")).exists():
-            print("pendente", p.name); bad += 1; continue
+            print("pending", p.name); bad += 1; continue
         w, h = Image.open(p).size
         rel = p.relative_to(ORIG).with_suffix("").as_posix()
         info = (B.INFO / (rel + B.EXT + ".info")).read_text().split("\t")
@@ -190,7 +190,7 @@ def verify():
         else:
             ew, eh = w, h
         if (iw, ih) != (ew, eh):
-            print("info diverge", p.name, (iw, ih), (ew, eh)); bad += 1
+            print("info mismatch", p.name, (iw, ih), (ew, eh)); bad += 1
         j = json_for(p)
         if not p.name.endswith("_VariantMask.png") and j.exists():
             d = json.loads(j.read_text(encoding="utf-8"))

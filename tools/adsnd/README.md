@@ -1,34 +1,24 @@
-# adsnd — música original renderizada a partir do disco
+# adsnd — original music rendered from the disc
 
-A trilha do Azure Dreams (PS1) não existe como áudio no CD. Cada música é uma sequência **KDT** da Konami
-(contêiner `KCET → TSDB → KDT2 → "KDT "`), tocada em tempo real pelo driver de som do jogo no SPU, com os
-instrumentos de um banco **VAB** da Sony. As faixas do disco em `STR/` são só vozes e vinhetas.
+The Azure Dreams (PS1) soundtrack does not exist as audio on the CD. Each song is a Konami **KDT** sequence (container `KCET → TSDB → KDT2 → "KDT "`), played in real time by the game's sound driver on the SPU, with the instruments of a Sony **VAB** bank. The disc tracks in `STR/` are only voices and jingles.
 
-`adsnd.c` reimplementa o driver a partir do decomp (`azure-dreams-decomp/src/engine/audio/sequence`)
-e um SPU (ADPCM com flags de loop, ADSR de hardware, afinação, volume/pan, envio de reverb).
+`adsnd.c` reimplements the driver from the decomp (`azure-dreams-decomp/src/engine/audio/sequence`) and an SPU (ADPCM with loop flags, hardware ADSR, pitch, volume/pan, reverb send).
 
-## Fatos que valem lembrar
+## Facts worth remembering
 
-- **Bancos:** todas as músicas da cidade usam o VAB de `TOWN.BIN` setor 1245; as da torre, o VAB de
-  `DUNGEON.BIN` setor 3780 (descoberto pelos programas que cada sequência usa).
-- **No disco, o corpo do VAB (samples) começa no setor seguinte ao cabeçalho**, não logo depois dele.
-- **Tempo:** o sequenciador avança 1 tick por interrupção do root counter 2 (`SetRCnt(2, 0x1C00)`,
-  33,8688 MHz ÷ 8 ÷ 0x1C00 = **590,625 Hz**); modulação a cada 11 ticks. Confirmado contra a OST (1,00×).
-- **Formato KDT:** cabeçalho `"KDT "`, tamanho, divisão (480), nº de trilhas; tamanhos das trilhas (u16) em
-  0x10; dados a partir de 0x50. Eventos compactos (`audio_read_compact_sequence_event`); bit 7 do segundo
-  byte = "sem delta a seguir". Loop: cc99=20 salva, cc99=30 volta (contagem via NRPN 20 + cc6; 127 = infinito).
-- Um contêiner pode ter **duas** sequências (ex.: Entrance/Exit of Comedians); `render_all.py` varre tudo.
+- **Banks:** all the town songs use the VAB at `TOWN.BIN` sector 1245; the tower songs use the VAB at `DUNGEON.BIN` sector 3780 (found from the programs each sequence uses).
+- **On disc, the VAB body (samples) starts in the sector after the header**, not right after it.
+- **Tempo:** the sequencer advances 1 tick per root counter 2 interrupt (`SetRCnt(2, 0x1C00)`, 33.8688 MHz ÷ 8 ÷ 0x1C00 = **590.625 Hz**); modulation every 11 ticks. Confirmed against the OST (1.00×).
+- **KDT format:** header `"KDT "`, size, division (480), track count; track sizes (u16) at 0x10; data from 0x50. Compact events (`audio_read_compact_sequence_event`); bit 7 of the second byte = "no delta follows". Loop: cc99=20 saves, cc99=30 jumps back (count via NRPN 20 + cc6; 127 = infinite).
+- A container can hold **two** sequences (for example Entrance/Exit of Comedians); `render_all.py` scans everything.
 
-## Uso (na raiz do workspace `Projetos Pessoais/Azure`)
+## Usage (from the root of the `Projetos Pessoais/Azure` workspace)
 
 ```bash
 gcc -O2 -o adsnd "Azure Dreams Reimagined/tools/adsnd/adsnd.c" -lm
-python3 "Azure Dreams Reimagined/tools/adsnd/render_all.py" ./adsnd /tmp/render 2 8      # 57 sequências
-python3 "Azure Dreams Reimagined/tools/adsnd/match_ost.py" /tmp/render <gravações...>        # opcional: valida
-python3 "Azure Dreams Reimagined/tools/adsnd/export_classic.py" /tmp/render                 # gera o Clássico
+python3 "Azure Dreams Reimagined/tools/adsnd/render_all.py" ./adsnd /tmp/render 2 8      # 57 sequences
+python3 "Azure Dreams Reimagined/tools/adsnd/match_ost.py" /tmp/render <recordings...>        # optional: validates
+python3 "Azure Dreams Reimagined/tools/adsnd/export_classic.py" /tmp/render                 # generates the Classic set
 ```
 
-`export_classic.py` contém o mapeamento cue → sequência e grava `Media/Music/<cue>.ogg` (um ciclo exato,
-com crossfade de 46 ms na emenda, −16 LUFS) e `Resources/Music/LevelUp.ogg`.
-Todos os renders, inclusive variações ainda não usadas pelo jogo (tema da cidade por nível 1–5, casa do
-Koh por reforma, Pub/Vivian, Temple 1/2), ficam em `.tools/extracted_assets/music_rendered/`.
+`export_classic.py` holds the cue → sequence mapping and writes `Media/Music/<cue>.ogg` (one exact cycle, with a 46 ms crossfade at the seam, −16 LUFS) and `Resources/Music/LevelUp.ogg`. All the renders, including variations the game does not use yet (town theme by level 1–5, Koh's house by renovation, Pub/Vivian, Temple 1/2), are kept in `.tools/extracted_assets/music_rendered/`.

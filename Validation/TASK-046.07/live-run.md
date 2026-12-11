@@ -66,3 +66,7 @@ Checked UTF-16 string literals and ASCII metadata names: no Portuguese found.
 ## Elevator assets follow-up
 
 The tower 404 was `Assets/StreamingAssets/torre/elevator.png`, missing because `.gitignore` excludes PNGs under `Assets/`. Both `elevator.png` and `Resources/Tower/elevatorSheet.png` were downloaded from the original repo (`tecbravin/azure-dreams-reimagined`) into their paths; they stay untracked. A rebuild (`t04607c`, `build-stairs.log`) no longer logs the 404 (`console-08-elevator-stairs.txt`; the only error left is the `SphereCollider` one). A new `stairs` harness command reports the stairs cell (10, 10 on 1F), and `08-tower-elevator-redesigned.png` shows the redesigned elevator pad (gold frame, green orb) drawn there. `editmode-results-stairs.xml`: 597 tests, 0 failed, 2 Inconclusive.
+
+## Final sweep
+
+`inventory-final.txt` is the sweep after the leftover fixes. The dead string literals, the mojibake comment, `tools/adsnd/README.md`, and the Portuguese text in `tools/downscale_hd_atlases.py` and `tools/downscale_town_blobs.py` are now English. Remaining hits outside the guard tests and the dated `docs/development.md` log are English "façade" comments, the `"torre/elevator.png"` path (an asset identifier), English comments that quote the removed "Voltar" and "Continuar" labels, and the `pt-BR` fixtures in the harness prefs tests.
