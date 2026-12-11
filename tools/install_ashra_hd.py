@@ -78,7 +78,7 @@ def main():
  for i,v in enumerate(variants.VARIANTS):
   lut=variants.build_lut(palette,ramps,v);Image.fromarray(lut.clip(0,255).astype(np.uint8)).save(O/f'Ashra_Lut_{v}.png')
   preview.alpha_composite(variants.recolor(frames[0].resize((256,256)),mask.crop((0,0,384,384)).resize((256,256)),lut),(i*256,0))
- dest=P/'Validation/AshraHD';dest.mkdir(exist_ok=True);preview.save(dest/'variants-preview.png')
+ dest=P/'docs/validation/AshraHD';dest.mkdir(exist_ok=True);preview.save(dest/'variants-preview.png')
  gif=[]
  for name,rows in actions.items():
   for sample in range(12):

@@ -4,14 +4,14 @@ Only the `buildTarget: WebGL` block of each .png.meta is touched. Dimensions are
 (HD atlas layouts validate texture.width against the JSON), exact-colour data
 (*_VariantMask, *_Lut_*) and pixel-art/tower tiles are skipped.
 Usage: python tools/compress_webgl_textures.py [--apply] [--revert]
-Backups: Validation/WebMemory/Before/<relative path>.before
+Backups: docs/validation/WebMemory/Before/<relative path>.before
 """
 import re, struct, sys, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "Assets/AzureDreams/Resources/Reimagined"
-BACKUP = ROOT / "Validation/WebMemory/Before"
+BACKUP = ROOT / "docs/validation/WebMemory/Before"
 FOLDERS = ["Monsters/HD", "Town/InteriorObjects", "Town/BuildingExteriors", "Town/Residents",
            "Town/Restaurant", "Town/InteriorProps", "Town/Minigames", "Town/AuraBike"]
 DXT5 = 12

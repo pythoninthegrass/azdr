@@ -13,7 +13,7 @@ for i in range(10):
  assert max(abs(v-n*8)for v,n in zip(b,native))<=2,(i,b,native)
  assert im.tobytes()==atlas.crop((i%3*512,i//3*512,(i%3+1)*512,(i//3+1)*512)).tobytes()
  reports.append(dict(frame=i,bounds=b,nativeBounds=native))
-result=dict(frames=10,alpha=True,nativeRegistrationWithinQuarterPixel=True,nativeTiming=True,originalHashesUnchanged=True,editorRuntimeValidated=(P/'Validation/SoilclawHD/runtime-result.json').exists(),poses=reports)
+result=dict(frames=10,alpha=True,nativeRegistrationWithinQuarterPixel=True,nativeTiming=True,originalHashesUnchanged=True,editorRuntimeValidated=(P/'docs/validation/SoilclawHD/runtime-result.json').exists(),poses=reports)
 (R/'validation.json').write_text(json.dumps(result,indent=2))
 with zipfile.ZipFile(R/'Soilclaw-HD.zip','w',zipfile.ZIP_DEFLATED)as z:
  for f in [R/'Soilclaw-HD.png',R/'Animations.json',R/'source-hashes.json',R/'validation.json',*R.glob('*.md'),*R.glob('*.gif'),*sorted((R/'frames').glob('*.png'))]:z.write(f,str(f.relative_to(R)))

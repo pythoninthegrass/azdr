@@ -27,9 +27,9 @@ for name,offset in [('idle',0),('walk',5)]:
 mask=np.asarray(Image.open(O/'Ashra_VariantMask.png'));assert np.array_equal(mask[:,:,3],np.asarray(atlas)[:,:,3])
 assert np.all(np.count_nonzero(mask[:,:,:3],axis=2)==1)
 for variant in ['enemy','fire','water','wind']:assert Image.open(O/f'Ashra_Lut_{variant}.png').size==(256,4)
-runtime=json.loads((P/'Validation/AshraHD/runtime-result.json').read_text())
-gpu=json.loads((P/'Validation/AshraHD/gpu-result.json').read_text())
-defeat=json.loads((P/'Validation/AshraHD/defeat-result.json').read_text())
+runtime=json.loads((P/'docs/validation/AshraHD/runtime-result.json').read_text())
+gpu=json.loads((P/'docs/validation/AshraHD/gpu-result.json').read_text())
+defeat=json.loads((P/'docs/validation/AshraHD/defeat-result.json').read_text())
 assert runtime['weightedChecks']==896 and runtime['modeChecks']==4 and runtime['palettes']==4
 assert max(abs(a-b)for a,b in zip(gpu['rows'][0]['bounds'],gpu['rows'][1]['bounds']))<=1
 assert defeat['ticks']==16 and defeat['originalFade']

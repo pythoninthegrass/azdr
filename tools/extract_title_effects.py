@@ -14,7 +14,7 @@ def meta(path,kind):
 def main():
  b=disc_container(P,'MAIN/MAIN.BIN',TOOLS_DATA/'extracted_assets/full_disc/files/MAIN/MAIN.BIN').read_bytes()
  v.BASE=0x80066f60;v.CELL=64;v.ORIGIN_X=32;v.ORIGIN_Y=32
- scratch=P.parent/'Validation/Title/Menu';scratch.mkdir(parents=True,exist_ok=True);parse_package(b[0x257000:0x258800],scratch)
+ scratch=P.parent/'docs/validation/Title/Menu';scratch.mkdir(parents=True,exist_ok=True);parse_package(b[0x257000:0x258800],scratch)
  vr=(scratch/'vram_words_le.bin').read_bytes();written=(scratch/'vram_written_mask.bin').read_bytes();out=P/'Assets/AzureDreams/Resources/Title/RetailEffects';out.mkdir(parents=True,exist_ok=True)
  pointers=struct.unpack_from('<10I',b,0x80088790-v.BASE);offsets=struct.unpack_from('<10h',b,0x800887b8-v.BASE);masks=struct.unpack_from('<10I',b,0x800887cc-v.BASE)
  for i,cp in enumerate(pointers):

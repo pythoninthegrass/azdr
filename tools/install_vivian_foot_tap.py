@@ -64,7 +64,7 @@ def verify(require_editor=False):
         changes.append(dict(frame=f,changedPixels=count,outsideBootChanges=0))
     for path,digest in json.loads((R/'classic-hashes.json').read_text()).items():assert hashlib.sha256((P/path).read_bytes()).hexdigest()==digest
     if require_editor:
-        runtime=json.loads((P/'Validation/VivianHD/runtime-result.json').read_text());assert runtime['poses']==39 and runtime['weightedChecks']==384 and runtime['footTapIdle']
+        runtime=json.loads((P/'docs/validation/VivianHD/runtime-result.json').read_text());assert runtime['poses']==39 and runtime['weightedChecks']==384 and runtime['footTapIdle']
     (R/'validation.json').write_text(json.dumps(dict(poses=39,originalPosesPreserved=21 if walking else 36,nonIdlePreserved=not walking,walkingUpdated=walking,changes=changes,editorChecked=require_editor),indent=2))
     print('Vivian idle:3boot taps preserved; zero body movement outsideboot; Classic unchanged.')
 

@@ -6,7 +6,7 @@ import numpy as np
 P=Path(__file__).resolve().parents[1];A=P/'ArtExperiments/RemainingTownPropsHD'
 def actual(path):
     p=P/path
-    return p if p.exists()else P/'Validation/HdMove/Originals'/p.relative_to(P/'Assets/AzureDreams/Resources/Reimagined')
+    return p if p.exists()else P/'docs/validation/HdMove/Originals'/p.relative_to(P/'Assets/AzureDreams/Resources/Reimagined')
 def main():
     rows=json.loads((A/'interior-installed-manifest.json').read_text())['overlays']
     rows+=json.loads((A/'installed-manifest.json').read_text())['windmills']

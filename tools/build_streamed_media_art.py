@@ -17,9 +17,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_streamed_hd_art as B
 
 MEDIA = ROOT / "Assets/StreamingAssets/Media"
-# Os PNGs originais dos retratos Reimagined ficam fora do build (Validation/PortraitPngs); em StreamingAssets
+# Os PNGs originais dos retratos Reimagined ficam fora do build (docs/validation/PortraitPngs); em StreamingAssets
 # restam placeholders de 0 bytes que so mantem os nomes nos indices. A Galeria reconstroi o PNG a partir do blob.
-SOURCE_ROOTS = [ROOT / "Validation/PortraitPngs", MEDIA]
+SOURCE_ROOTS = [ROOT / "docs/validation/PortraitPngs", MEDIA]
 FOLDERS = ["Reimagined/Portraits"]
 LARGE = 512  # igual a LargeImageSize em TowerGameController.StreamedMedia.cs: pinturas = Trilinear, pixel art = Point
 

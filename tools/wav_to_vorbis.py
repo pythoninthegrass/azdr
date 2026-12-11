@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Convert Assets/**/*.wav to Vorbis (.ogg, libvorbis q6), keeping the .meta/GUID (renamed to .ogg.meta).
 If an .ogg twin of the same length already exists the WAV is just retired. WAVs are moved to
-../Old Files/Reimagined wav originals 2026-12-02/<path under Assets> (backup). Resumable; log in Validation/WavToVorbis/log.json."""
+../Old Files/Reimagined wav originals 2026-12-02/<path under Assets> (backup). Resumable; log in docs/validation/WavToVorbis/log.json."""
 import os, sys, json, shutil, subprocess, time
 from concurrent.futures import ThreadPoolExecutor
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root)
 OLD = os.path.join("..", "Old Files", "Reimagined wav originals 2026-12-02")
-os.makedirs("Validation/WavToVorbis", exist_ok=True)
+os.makedirs("docs/validation/WavToVorbis", exist_ok=True)
 wavs = []
 for r, d, fs in os.walk("Assets"):
     for f in fs:
@@ -27,7 +27,7 @@ def work(p):
         if abs(dur(ogg) - dw) <= 0.15:
             so = os.path.getsize(p); retire(p); return (p, "twin-retired", so, os.path.getsize(ogg))
         return (p, "twin-length-mismatch", 0, 0)
-    tmp = "Validation/WavToVorbis/" + str(abs(hash(p))) + ".ogg"
+    tmp = "docs/validation/WavToVorbis/" + str(abs(hash(p))) + ".ogg"
     r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", p, "-vn", "-c:a", "libvorbis", "-q:a", "6", tmp], capture_output=True, text=True)
     if r.returncode or abs(dur(tmp) - dw) > 0.15:
         if os.path.exists(tmp): os.remove(tmp)
@@ -41,7 +41,7 @@ t0 = time.time(); res = []
 with ThreadPoolExecutor(6) as ex:
     for x in ex.map(work, wavs):
         res.append(x)
-json.dump(res, open("Validation/WavToVorbis/log.json", "w"))
+json.dump(res, open("docs/validation/WavToVorbis/log.json", "w"))
 import collections
 c = collections.Counter(x[1] for x in res); print(dict(c), "secs", round(time.time() - t0))
 print("MB before", round(sum(x[2] for x in res) / 1e6, 1), "after", round(sum(x[3] for x in res) / 1e6, 1))

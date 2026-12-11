@@ -56,7 +56,7 @@ def main():
         lut=variants.build_lut(palette,RAMPS,v);Image.fromarray(lut.clip(0,255).astype(np.uint8)).save(OUTPUT/f'Manoeva_Lut_{v}.png')
         im=atlas.crop((0,0,384,384)).resize((256,256),Image.Resampling.LANCZOS);m=mask.crop((0,0,384,384)).resize((256,256),Image.Resampling.LANCZOS)
         preview.alpha_composite(variants.recolor(im,m,lut),(col*256,0))
-    dest=PROJECT/'Validation/ManoevaHD';dest.mkdir(exist_ok=True)
+    dest=PROJECT/'docs/validation/ManoevaHD';dest.mkdir(exist_ok=True)
     preview.save(dest/'variants-preview.png')
     (dest/'install-result.json').write_text(json.dumps(dict(species=30,poses=85,sprites=90,padding=5,ppu=288,ramps=RAMPS),indent=2))
     print('Installed85poses+5padding,7actions8directions,three palette regions.')

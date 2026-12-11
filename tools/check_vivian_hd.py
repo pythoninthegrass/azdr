@@ -21,7 +21,7 @@ atlas=Image.open(O/'vivian.png');assert atlas.size==(3456,2160)
 for f in range(36):
  im=Image.open(R/'frames'/f'Vivian_pose{f:03d}.png');a=np.array(im)[:,:,3];b=Image.fromarray((a>=128).astype('uint8')*255).getbbox();assert b and min(b[:2])>0 and max(b[2:])<432,(f,b)
  assert np.array_equal(np.array(im),np.array(atlas.crop((f%8*432,f//8*432,f%8*432+432,f//8*432+432))))
-r=json.loads((P/'Validation/VivianHD/runtime-result.json').read_text());g=json.loads((P/'Validation/VivianHD/gpu-result.json').read_text());s=json.loads((P/'Validation/VivianHD/spawn-result.json').read_text())
+r=json.loads((P/'docs/validation/VivianHD/runtime-result.json').read_text());g=json.loads((P/'docs/validation/VivianHD/gpu-result.json').read_text());s=json.loads((P/'docs/validation/VivianHD/spawn-result.json').read_text())
 assert r['weightedChecks']==384 and r['modeChecks']==4 and r['legacyBankGuards']==2 and r['ppu']==160
 assert g['gpuRenders']==8 and g['maxBoundsError']<=2,g
 assert s['hdOnActualBankRoute']and s['legacyBodyRemoved']and s['idempotent']

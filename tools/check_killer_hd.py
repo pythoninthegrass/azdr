@@ -17,7 +17,7 @@ for a in layout['actions']:
  for d in a['directions']:
   assert len(d['frames'])==len(d['ticks']) and all(t>0 for t in d['ticks'])
   assert all(0<=f<75 for f in d['frames']);entries+=len(d['frames'])
-gpu=json.loads((P/'Validation/KillerHD/gpu-result.json').read_text());bounds=[r['bounds']for r in gpu['rows'][:2]]
+gpu=json.loads((P/'docs/validation/KillerHD/gpu-result.json').read_text());bounds=[r['bounds']for r in gpu['rows'][:2]]
 assert max(abs(a-b)for a,b in zip(*bounds))<=1,bounds
 paths=[TOOLS_DATA/'extracted_assets/rom_monster_sprites/40_Killer.png',TOOLS_DATA/'extracted_assets/rom_monster_sprites/40_Killer.json',P/'Assets/AzureDreams/Resources/Monsters/RetailActions/monster_28.png']
 result=dict(poses=75,rectangles=80,sequenceEntries=entries,alphaAndBounds=True,classicHdBounds=bounds,sourceSha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest()for p in paths})

@@ -60,6 +60,6 @@ def main():
  preview=Image.new('RGB',(640,((len(entries)+3)//4)*72),(30,30,40));draw=ImageDraw.Draw(preview)
  for i,e in enumerate(entries):
   x=(i%4)*160;y=(i//4)*72;im=Image.open(OUT/(e.get('iconAsset',e['id'])+'.png')).resize((32,32),Image.Resampling.NEAREST);preview.paste(im,(x+6,y+4),im);draw.text((x+4,y+40),e['id'],fill='white')
- target=WORK/'Validation/GeneralStore';target.mkdir(parents=True,exist_ok=True);preview.save(target/'original-icons.png')
+ target=WORK/'docs/validation/GeneralStore';target.mkdir(parents=True,exist_ok=True);preview.save(target/'original-icons.png')
  print('Extracted',len(entries),'records/icons;',len(set(e['icon']['index'] for e in entries)),'native icon descriptors. Output:',OUT)
 if __name__=='__main__':main()

@@ -15,7 +15,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 BANKS_FILE = PROJECT / "ArtExperiments/RemainingResidentsHD/banks.json"
 NATIVE = PROJECT / "Assets/AzureDreams/Resources/Town/Residents/Retail"
 REDESIGNED = PROJECT / "Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail"
-EVIDENCE = PROJECT / "Validation/RemainingResidentsHD"
+EVIDENCE = PROJECT / "docs/validation/RemainingResidentsHD"
 
 
 def require(condition: bool, message: str) -> None:

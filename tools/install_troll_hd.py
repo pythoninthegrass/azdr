@@ -73,7 +73,7 @@ def main():
             cm = mask.crop((0,0,384,384)).resize((256,256),Image.Resampling.LANCZOS)
             previews.alpha_composite(variants.recolor(cel,cm,lut),(col*256,row*256))
         report['equipment'][weapon] = dict(name=name,poses=50,ppu=384,atlas=[3840,1920])
-    dest = PROJECT/'Validation/TrollHD'
+    dest = PROJECT/'docs/validation/TrollHD'
     dest.mkdir(exist_ok=True)
     previews.save(dest/'variants-preview.png')
     (dest/'install-result.json').write_text(json.dumps(report,indent=2))

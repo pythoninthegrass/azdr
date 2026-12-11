@@ -19,13 +19,13 @@ def verify(require_editor=False):
         assert abs((432-b[3]-pivot['y']*432)*s-8)<1e-6
     result=dict(poses=45,nativeClips=True,sourceHashes=True,bodyHeight=278/160,footOffset=8/160,aligned=True,editorChecked=False)
     if require_editor:
-        evidence=json.loads((P/'Validation/GhoshSharpness/prefab-result.json').read_text())
+        evidence=json.loads((P/'docs/validation/GhoshSharpness/prefab-result.json').read_text())
         assert evidence['legacyBodyDisabled'] and evidence['oneVisibleBodyRenderer'] and not evidence['playMode']
-        runtime=json.loads((P/'Validation/GhoshHD/runtime-result.json').read_text())
+        runtime=json.loads((P/'docs/validation/GhoshHD/runtime-result.json').read_text())
         assert runtime['weightedChecks']==768
-        gpu=json.loads((P/'Validation/GhoshHD/gpu-result.json').read_text())
+        gpu=json.loads((P/'docs/validation/GhoshHD/gpu-result.json').read_text())
         assert gpu['gpuRenders']==16 and gpu['noPlay']
-        for path in [P/'Validation/GhoshSharpness/prefab-result.json',P/'Validation/GhoshHD/runtime-result.json',P/'Validation/GhoshHD/gpu-result.json']:
+        for path in [P/'docs/validation/GhoshSharpness/prefab-result.json',P/'docs/validation/GhoshHD/runtime-result.json',P/'docs/validation/GhoshHD/gpu-result.json']:
             assert path.stat().st_mtime>(O/'gosh.png').stat().st_mtime,'Stale Editor evidence'
         result['editorChecked']=True
     (R/'validation.json').write_text(json.dumps(result,indent=2))

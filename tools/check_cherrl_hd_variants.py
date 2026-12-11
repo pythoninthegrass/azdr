@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 P=Path(__file__).resolve().parents[1]
 for name,bank in [('CherrlShawl','cheril_window'),('CherrlChappy','cheril_bed'),('CherrlRecovery','cheril_recovery')]:
- r=P/f'ArtExperiments/{name}HD/FullSheet-v1';v=P/f'Validation/{name}HD';n=P/f'Assets/AzureDreams/Resources/Town/Residents/Retail/{bank}';o=P/f'Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/{bank}'
+ r=P/f'ArtExperiments/{name}HD/FullSheet-v1';v=P/f'docs/validation/{name}HD';n=P/f'Assets/AzureDreams/Resources/Town/Residents/Retail/{bank}';o=P/f'Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/{bank}'
  native=json.loads(n.with_suffix('.json').read_text());hd=json.loads(o.with_suffix('.json').read_text());count=native['frameCount'];directions=len(native['clips'][0]['directions'])
  assert native['clips']==hd['clips'] and native['source']==hd['source']
  assert hd['cellSize']==432 and hd['pixelsPerUnitScale']==6 and hd['groundingPixels']==native['groundingPixels']*6

@@ -26,7 +26,7 @@ def main():
    path=surface['texturePath']
    if path in seen:continue
    seen.add(path);source=P/path;native=Image.open(source).convert('RGBA');target=OUT/room['room']/source.name
-   streamedOriginal=P/'Validation/HdMove/Originals/Town/InteriorObjects'/room['room']/source.name
+   streamedOriginal=P/'docs/validation/HdMove/Originals/Town/InteriorObjects'/room['room']/source.name
    previous=target if target.exists()else streamedOriginal
    canvas=Image.open(previous).convert('RGBA').resize((1024,1024),Image.Resampling.NEAREST)if previous.exists()else native.resize((1024,1024),Image.Resampling.NEAREST)
    before=np.asarray(canvas).copy();mask=np.zeros((1024,1024),bool);patches=[]
@@ -41,7 +41,7 @@ def main():
    backup=A/'Before'/target.relative_to(P)
    if previous.exists()and not backup.exists():backup.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(previous,backup)
    # Preserve Unity-owned metadata when restoring a streamed source for rebuilding its blob.
-   streamedMeta=P/'Validation/HdMove/Metas/Town/InteriorObjects'/room['room']/(source.name+'.meta')
+   streamedMeta=P/'docs/validation/HdMove/Metas/Town/InteriorObjects'/room['room']/(source.name+'.meta')
    if streamedMeta.exists()and not Path(str(target)+'.meta').exists():
     target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(streamedMeta,Path(str(target)+'.meta'))
    target.parent.mkdir(parents=True,exist_ok=True);canvas.save(target)

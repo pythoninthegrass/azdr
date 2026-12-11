@@ -5,7 +5,7 @@ guardar so a metade de cor. A diferenca de modo: DXT5 sempre decodifica a cor em
   c0 < c1  -> troca os extremos e inverte o bit baixo de cada indice (0<->1, 2<->3)
   c0 == c1 -> todas as cores iguais; indice 3 (transparente em DXT1) vira 0
 O blob mantem a extensao .dxt5z; o manifesto ganha a coluna 8 = "1" (DXT1). Retomavel (marca no .info).
-Originais vao para Validation/Dxt1/Before/HdArt/<caminho>.
+Originais vao para docs/validation/Dxt1/Before/HdArt/<caminho>.
 
   python tools/convert_opaque_dxt1.py [--budget SEGUNDOS] [--folder Town]
   python tools/convert_opaque_dxt1.py --manifest
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build_streamed_hd_art as B
 
-BACKUP = ROOT / "Validation/Dxt1/Before/HdArt"
+BACKUP = ROOT / "docs/validation/Dxt1/Before/HdArt"
 
 
 def to_dxt1(raw):

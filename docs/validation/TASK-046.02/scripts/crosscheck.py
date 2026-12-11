@@ -10,7 +10,7 @@ from tree_sitter import Language, Parser
 
 parser = Parser(Language(cs.language()))
 REPO = pathlib.Path(sys.argv[1])
-entries = json.load(open(REPO / "Validation/TASK-046.02/before-english.json"))
+entries = json.load(open(REPO / "docs/validation/TASK-046.02/before-english.json"))
 
 
 def decode(raw):

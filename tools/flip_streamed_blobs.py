@@ -3,10 +3,10 @@
 Works on the compressed blocks, no re-encode: reverse the block rows of every mip level and the 4 texel rows inside each
 DXT5 block (colour indices: 4 bytes, one per row; alpha indices: 4 x 12 bits).  Lossless; flipping twice restores the file.
 Only blobs NOT built by the Codex scoped pipeline (ArtExperiments/*/streamed-installed-manifest.json, already bottom-up) are
-touched; flipped resources are recorded in Validation/BlobFlip/flipped.json so a re-run never flips twice.
+touched; flipped resources are recorded in docs/validation/BlobFlip/flipped.json so a re-run never flips twice.
 
   python tools/flip_streamed_blobs.py [--workers 2] [--limit N] [--check PATH]   (PATH = resource like Town/BuildingExteriors/x)
-Backups of every original blob: Validation/BlobFlip/Before/.
+Backups of every original blob: docs/validation/BlobFlip/Before/.
 """
 import argparse, concurrent.futures, glob, gzip, json, shutil
 from pathlib import Path
@@ -14,10 +14,10 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'Assets/StreamingAssets/HdArt'
-INFO = ROOT / 'Validation/HdMove/Info'
-BEFORE = ROOT / 'Validation/BlobFlip/Before'
-STATE = ROOT / 'Validation/BlobFlip/flipped.json'
-MARK = ROOT / 'Validation/BlobFlip/done'  # one empty file per flipped resource (written right after the blob is replaced)
+INFO = ROOT / 'docs/validation/HdMove/Info'
+BEFORE = ROOT / 'docs/validation/BlobFlip/Before'
+STATE = ROOT / 'docs/validation/BlobFlip/flipped.json'
+MARK = ROOT / 'docs/validation/BlobFlip/done'  # one empty file per flipped resource (written right after the blob is replaced)
 EXT = '.dxt5z'
 
 

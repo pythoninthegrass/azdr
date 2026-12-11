@@ -100,7 +100,7 @@ if __name__ == "__main__":
     sheet = Image.new("RGBA", (6 * 132, 3 * 132), (40, 0, 40, 255))
     for index in range(18):
         sheet.paste(Image.open(OUT / f"Scene{index:02d}.png"), (index % 6 * 132 + 2, index // 6 * 132 + 2))
-    preview = P / "Validation/BeldoScene"
+    preview = P / "docs/validation/BeldoScene"
     preview.mkdir(parents=True, exist_ok=True)
     sheet.save(preview / "pictures.png")
     print("ok")

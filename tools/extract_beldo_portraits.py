@@ -75,7 +75,7 @@ def main():
    frames.append(dict(file=name,ticks=ticks,chain=hex(chain),width=result.width,height=result.height,anchor=[-left,-top]))
    all_images.append(result)
   report['variants'].append(dict(variant=variant,animation=hex(anim),resource=origin,frames=frames,control=dict(kind=kind,pointer=hex(chain))))
- target=W/'Validation/BeldoPortraits';target.mkdir(parents=True,exist_ok=True)
+ target=W/'docs/validation/BeldoPortraits';target.mkdir(parents=True,exist_ok=True)
  (target/'manifest.json').write_text(json.dumps(report,indent=2))
  project_manifest=P/'Assets/AzureDreams/Data/Extracted/BeldoPortraits/manifest.json'
  project_manifest.parent.mkdir(parents=True,exist_ok=True)

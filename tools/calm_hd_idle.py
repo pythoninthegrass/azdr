@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 P = Path(__file__).resolve().parents[1]
-RES = P / "Assets/AzureDreams/Resources/Reimagined/Monsters/HD"; ORIG = P / "Validation/HdMove/Originals/Monsters/HD"
+RES = P / "Assets/AzureDreams/Resources/Reimagined/Monsters/HD"; ORIG = P / "docs/validation/HdMove/Originals/Monsters/HD"
 opts = dict(a.lstrip("-").split("=") for a in sys.argv[1:] if a.startswith("--"))
 LIMIT = float(opts.get("limit", 3500)); TICKS = int(opts.get("ticks", 16))
 for name in [a for a in sys.argv[1:] if not a.startswith("--")]:

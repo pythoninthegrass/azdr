@@ -81,7 +81,7 @@ def main():
     elif level>hi:lut[row,level]+=(255-lut[row,level])*(level-hi)/(255-hi)
   Image.fromarray(lut.clip(0,255).astype(np.uint8)).save(O/f'Volcano_Lut_{v}.png')
   preview.alpha_composite(variants.recolor(frames[0].resize((256,256)),mask.crop((0,0,384,384)).resize((256,256)),lut),(i*256,0))
- dest=P/'Validation/VolcanoHD';dest.mkdir(exist_ok=True);preview.save(dest/'variants-preview.png')
+ dest=P/'docs/validation/VolcanoHD';dest.mkdir(exist_ok=True);preview.save(dest/'variants-preview.png')
  gif=[]
  for name,rows in actions.items():
   for sample in range(12):

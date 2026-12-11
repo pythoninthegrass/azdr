@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 P=Path(__file__).resolve().parents[1]
 for name,bank in [('Barry','bary'),('KimBig','kimani'),('KimLittle','kimotouto')]:
- r=P/f'ArtExperiments/{name}HD/FullSheet-v1';v=P/f'Validation/{name}HD';n=P/f'Assets/AzureDreams/Resources/Town/Residents/Retail/{bank}';o=P/f'Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/{bank}'
+ r=P/f'ArtExperiments/{name}HD/FullSheet-v1';v=P/f'docs/validation/{name}HD';n=P/f'Assets/AzureDreams/Resources/Town/Residents/Retail/{bank}';o=P/f'Assets/AzureDreams/Resources/Reimagined/Town/Residents/Retail/{bank}'
  native=json.loads(n.with_suffix('.json').read_text());hd=json.loads(o.with_suffix('.json').read_text());scale=4 if bank=='gy' else 6;count=native['frameCount'];directions=len(native['clips'][0]['directions'])
  assert native['clips']==hd['clips'] and native['source']==hd['source']
  assert hd['cellSize']==432 and hd['pixelsPerUnitScale']==scale and hd['groundingPixels']==native['groundingPixels']*scale
@@ -26,10 +26,10 @@ for name,bank in [('Barry','bary'),('KimBig','kimani'),('KimLittle','kimotouto')
  print(name,count,'poses; native clips, hashes, alpha, runtime, GPU, spawn, ZIP passed')
 
 for name,bank in [('KimBig','kimani'),('KimLittle','kimotouto')]:
- n=P/'Assets/AzureDreams/Resources/Town/Residents';o=P/'Assets/AzureDreams/Resources/Reimagined/Town/Residents';v=P/f'Validation/{name}HD'
+ n=P/'Assets/AzureDreams/Resources/Town/Residents';o=P/'Assets/AzureDreams/Resources/Reimagined/Town/Residents';v=P/f'docs/validation/{name}HD'
  for ext in ['png','json']:assert (n/f'{name}.{ext}').read_bytes()==(n/f'Kim.{ext}').read_bytes()
  d=json.loads((o/f'{name}.json').read_text());native=json.loads((n/'Kim.json').read_text());assert d['clips']==native['clips'] and d['frameCount']==21
  assert (o/f'{name}.png').read_bytes()==(o/f'Retail/{bank}.png').read_bytes()
  a=json.loads((v/'gym-runtime-result.json').read_text());g=json.loads((v/'gym-gpu-result.json').read_text());assert a['weightedChecks']==96 and a['modeChecks']==4 and g['maxBoundsError']<=2,(name,a,g)
  print(name,'gym aliases, native clips,96 weighted,4 modes,8 GPU passed')
-assert json.loads((P/'Validation/BarryHD/gym-route-result.json').read_text())['actualGymRoutes']==4
+assert json.loads((P/'docs/validation/BarryHD/gym-route-result.json').read_text())['actualGymRoutes']==4

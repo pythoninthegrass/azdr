@@ -25,7 +25,7 @@ def main():
             cell=im.crop((f['x']*scale,f['y']*scale,(f['x']+art['width'])*scale,(f['y']+art['height'])*scale));ratio=min(135/art['width'],185/art['height']);cell=cell.resize((round(art['width']*ratio),round(art['height']*ratio)),Image.Resampling.NEAREST if style==0 else Image.Resampling.LANCZOS);x=i%4*300+style*150+(150-cell.width)//2;y=i//4*230+200-cell.height;sheet.paste(cell,(x,y),cell)
         draw.text((i%4*300+8,i//4*230+207),item['name']+'  Classic / HD',fill='white');i+=1
     assert frames==134
-    out=P/'Validation/GeneralStoreHD';out.mkdir(parents=True,exist_ok=True);sheet.save(out/'sprite-comparison.png')
+    out=P/'docs/validation/GeneralStoreHD';out.mkdir(parents=True,exist_ok=True);sheet.save(out/'sprite-comparison.png')
     report=dict(assets=len(data['assets']),spriteAtlases=i,frames=frames,nativeHashesUnchanged=True,meshAlphaUnchanged=True,packedFrameBoundsValid=True)
     (out/'offline-result.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))
 if __name__=='__main__':main()

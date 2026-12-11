@@ -1,12 +1,12 @@
 """Downscale the large HD atlases (Monsters/HD and Town/Residents) to 75% and update the JSON files.
 
 Phases (run in this order):
-  python tools/downscale_hd_atlases.py --backup          # copies the original PNGs and JSON to Validation/AtlasDownscale/Before
+  python tools/downscale_hd_atlases.py --backup          # copies the original PNGs and JSON to docs/validation/AtlasDownscale/Before
   python tools/downscale_hd_atlases.py --json            # scales the JSON (cellSize, frameRects, pixelsPerUnit / groundingPixels, pixelsPerUnitScale)
   python tools/downscale_hd_atlases.py --png [--worker N --workers M]   # downscales the PNGs in Originals and rewrites the .dxt5z + .info files
   python tools/downscale_hd_atlases.py --manifest        # regenerates hd_streamed.txt
   python tools/downscale_hd_atlases.py --verify          # checks the PNG x JSON x info dimensions
-Resumable: each processed PNG leaves a marker in Validation/AtlasDownscale/done.
+Resumable: each processed PNG leaves a marker in docs/validation/AtlasDownscale/done.
 """
 import argparse, gzip, json, math, shutil, sys
 from pathlib import Path
@@ -19,9 +19,9 @@ import build_streamed_hd_art as B
 
 F = 0.75
 RES = B.RES
-ORIG = ROOT / "Validation/HdMove/Originals"
-METAS = ROOT / "Validation/HdMove/Metas"
-WORK = ROOT / "Validation/AtlasDownscale"
+ORIG = ROOT / "docs/validation/HdMove/Originals"
+METAS = ROOT / "docs/validation/HdMove/Metas"
+WORK = ROOT / "docs/validation/AtlasDownscale"
 BEFORE = WORK / "Before"
 DONE = WORK / "done"
 JDONE = WORK / "json_done"

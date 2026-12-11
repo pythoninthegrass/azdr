@@ -7,7 +7,7 @@ Resources/Reimagined/hd_streamed.txt lists `path  width  height  mips  filter  w
 
 Sources (Assets/AzureDreams/Resources/Reimagined): Monsters/HD (atlases + *_VariantMask, masks are
 halved; *_Lut_* stay in Resources), Town/InteriorObjects, Town/BuildingExteriors.
-Sidecar infos live in Validation/HdMove/Info. Atlases get a colour bleed into transparent texels (what Unity's alphaIsTransparency did on import).
+Sidecar infos live in docs/validation/HdMove/Info. Atlases get a colour bleed into transparent texels (what Unity's alphaIsTransparency did on import).
 
   python tools/build_streamed_hd_art.py [--worker N --workers M] [--only substring] [--limit K]
   python tools/build_streamed_hd_art.py --manifest        # (re)writes hd_streamed.txt from existing blobs
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "Assets/AzureDreams/Resources/Reimagined"
 OUT = ROOT / "Assets/StreamingAssets/HdArt"
 MANIFEST = RES / "hd_streamed.txt"
-INFO = ROOT / "Validation/HdMove/Info"  # sidecar metadata kept out of StreamingAssets (it would ship in the build)
+INFO = ROOT / "docs/validation/HdMove/Info"  # sidecar metadata kept out of StreamingAssets (it would ship in the build)
 FOLDERS = ["Monsters/HD", "Town/InteriorObjects", "Town/BuildingExteriors", "Town/Residents", "Town/Minigames", "Town/AuraBike", "Town/Restaurant", "Town/InteriorProps"]
 EXT = ".dxt5z"
 

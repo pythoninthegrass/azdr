@@ -23,12 +23,12 @@ for a in layout['actions']:
   assert all(0<=f<75 for f in d['frames']);entries+=len(d['frames'])
 for name,offset in [('idle',96),('walk',96),('attack',104),('magic',112)]:
  for d,seq in enumerate(source['actions'][name]):assert [e['ticks']for e in seq]==[e['ticks']for e in native['animations'][offset+d]if e.get('frame')is not None]
-runtime=json.loads((P/'Validation/BeldoHD/runtime-result.json').read_text())
-gpu=json.loads((P/'Validation/BeldoHD/gpu-result.json').read_text())
-defeat=json.loads((P/'Validation/BeldoHD/defeat-result.json').read_text())
+runtime=json.loads((P/'docs/validation/BeldoHD/runtime-result.json').read_text())
+gpu=json.loads((P/'docs/validation/BeldoHD/gpu-result.json').read_text())
+defeat=json.loads((P/'docs/validation/BeldoHD/defeat-result.json').read_text())
 assert runtime['weightedChecks']==896 and runtime['modeChecks']==4
-assert json.loads((P/'Validation/BeldoHD/prefab-result.json').read_text())['bossAndVisionPrefab']
-spawn=json.loads((P/'Validation/BeldoHD/spawn-result.json').read_text())
+assert json.loads((P/'docs/validation/BeldoHD/prefab-result.json').read_text())['bossAndVisionPrefab']
+spawn=json.loads((P/'docs/validation/BeldoHD/spawn-result.json').read_text())
 assert spawn['actualSpawnActorChecks']==4 and spawn['controllerNeverActivated']
 assert all(row['mean']==gpu['rows'][1]['mean']for row in gpu['rows'][2:5]),'RGB boss must not gain elemental recolours'
 assert max(abs(a-b)for a,b in zip(gpu['rows'][0]['bounds'],gpu['rows'][1]['bounds']))<=1

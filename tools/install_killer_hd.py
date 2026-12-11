@@ -65,7 +65,7 @@ def main():
     mask=Image.fromarray(ma);mask.save(OUT/'Killer_VariantMask.png');preview=Image.new('RGBA',(1024,256),(37,41,49,255))
     for c,v in enumerate(variants.VARIANTS):
         lut=variants.build_lut(palette,ramps,v);Image.fromarray(lut.clip(0,255).astype(np.uint8)).save(OUT/f'Killer_Lut_{v}.png');im=frames[0].resize((256,256));ma=mask.crop((0,0,384,384)).resize((256,256));preview.alpha_composite(variants.recolor(im,ma,lut),(c*256,0))
-    dest=PROJECT/'Validation/KillerHD';dest.mkdir(exist_ok=True);preview.save(dest/'variants-preview.png')
+    dest=PROJECT/'docs/validation/KillerHD';dest.mkdir(exist_ok=True);preview.save(dest/'variants-preview.png')
     gif=[]
     for name,rows in source['actions'].items():
         for sample in range(12):

@@ -2,7 +2,7 @@
 
 Unity raw texture data has a bottom-left origin: flip the input rows before encoding.
 The shared Claude tool is read as a module without executing its CLI entry point.
-PNG/meta sources remain paired in Validation/HdMove after successful conversion.
+PNG/meta sources remain paired in docs/validation/HdMove after successful conversion.
 """
 from pathlib import Path
 import argparse, concurrent.futures, gzip, hashlib, json, shutil
@@ -21,9 +21,9 @@ def encoder():
 
 def convert(record):
     ns=encoder();rel=record['resource'];png=R/(rel+'.png')
-    original=P/'Validation/HdMove/Originals'/(rel+'.png')
+    original=P/'docs/validation/HdMove/Originals'/(rel+'.png')
     source=png if png.exists()else original
-    meta=Path(str(source)+'.meta') if png.exists()else P/'Validation/HdMove/Metas'/(rel+'.png.meta')
+    meta=Path(str(source)+'.meta') if png.exists()else P/'docs/validation/HdMove/Metas'/(rel+'.png.meta')
     if not source.exists()or not meta.exists():raise FileNotFoundError(str(source))
     # meta_settings expects the metadata beside its PNG; archived metas are separate.
     if png.exists():st=ns['meta_settings'](png)
@@ -40,7 +40,7 @@ def convert(record):
     backup=A/'BeforeBlobs'/(rel+'.dxt5z')
     if dest.exists()and not backup.exists():backup.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(dest,backup)
     dest.parent.mkdir(parents=True,exist_ok=True);tmp=dest.with_suffix('.remaining.tmp');tmp.write_bytes(data);tmp.replace(dest)
-    info=P/'Validation/HdMove/Info'/(rel+'.dxt5z.info');info.parent.mkdir(parents=True,exist_ok=True)
+    info=P/'docs/validation/HdMove/Info'/(rel+'.dxt5z.info');info.parent.mkdir(parents=True,exist_ok=True)
     info.write_text('%d\t%d\t%d\t%d\t%d\t%d'%(arr.shape[1],arr.shape[0],st['mip'],st['filter'],st['wrap'],0 if st['srgb']else 1))
     return dict(resource=rel,sha256=hashlib.sha256(data).hexdigest(),sourceSha256=hashlib.sha256(source.read_bytes()).hexdigest(),bytes=len(data),unityBottomUp=True)
 
@@ -55,7 +55,7 @@ def archive(rows):
         if not png.exists():continue
         for source,folder,suffix in ((png,'Originals','.png'),(meta,'Metas','.png.meta')):
             if not source.exists():raise FileNotFoundError(str(source))
-            dest=P/'Validation/HdMove'/folder/(rel+suffix)
+            dest=P/'docs/validation/HdMove'/folder/(rel+suffix)
             backup=A/'BeforeArchivedSources'/folder/(rel+suffix)
             if dest.exists()and not backup.exists():backup.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(dest,backup)
             dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,dest);source.unlink()

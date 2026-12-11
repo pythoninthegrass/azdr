@@ -7,7 +7,7 @@ No gameplay or redesigned artwork is changed.
 from pathlib import Path
 import json,sys,hashlib,struct,uuid
 P=Path(__file__).resolve().parents[1]; W=P.parent
-sys.path.insert(0,str(W/'Validation/python-packages'))
+sys.path.insert(0,str(W/'docs/validation/python-packages'))
 import extract_vivian_town_sprites as native
 from PIL import Image
 from psx_disc import disc_container

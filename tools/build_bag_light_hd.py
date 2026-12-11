@@ -44,7 +44,7 @@ for i, (h, alpha, width) in enumerate(STAGES):
 OUT.parent.mkdir(parents=True, exist_ok=True)
 out.save(OUT)
 preview = Image.new('RGBA', out.size, (40, 40, 60, 255)); preview.alpha_composite(out)
-prev = ROOT / 'Validation/BagLightHD/summoning-light-hd-preview.png'
+prev = ROOT / 'docs/validation/BagLightHD/summoning-light-hd-preview.png'
 prev.parent.mkdir(parents=True, exist_ok=True)
 preview.resize((out.width // 2, out.height // 2), Image.LANCZOS).save(prev)
 print('wrote', OUT, out.size)

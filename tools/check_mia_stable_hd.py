@@ -31,7 +31,7 @@ def verify(require_editor=False):
                 assert seq['ticks']==[80,80,8,80]
         else:assert a==b
     result=dict(poses=36,worldHeight=heights[0],heightSpread=max(heights)-min(heights),maxFootDrift=max(abs(x)for x in feet),maxCentreDrift=max(abs(x)for x in centres),nativeActionsPreserved=11,calmIdle=True,classicHashes=True,editorVerified=False)
-    editor=P/'Validation/MiaHD/StableAnimation/result.json'
+    editor=P/'docs/validation/MiaHD/StableAnimation/result.json'
     if require_editor:assert editor.exists(),'Pending isolated Editor verification outside Play Mode'
     if editor.exists():result['editorVerified']=True
     (R/'offline-result.json').write_text(json.dumps(result,indent=2))

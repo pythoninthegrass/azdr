@@ -60,7 +60,7 @@ def verify(require_editor=False):
     for path,digest in json.loads((R/'classic-hashes.json').read_text()).items():
         assert hashlib.sha256((P/path).read_bytes()).hexdigest()==digest
     if require_editor:
-        result=json.loads((P/'Validation/JordaHD/runtime-result.json').read_text())
+        result=json.loads((P/'docs/validation/JordaHD/runtime-result.json').read_text())
         assert result['poses']==37 and result['weightedChecks']==384 and result['browOnlyIdle']
     print('Jorda:37poses/4brow variants; fixed body/staff/feet; Classic and33previousposes unchanged.')
 

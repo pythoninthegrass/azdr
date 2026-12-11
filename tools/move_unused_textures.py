@@ -1,7 +1,7 @@
 import os,json,shutil,time
 t0=time.time();root="Assets/AzureDreams/Textures"
 D="../Old Files/Reimagined unused AzureDreams-Textures 2026-12-03"
-cand=json.load(open("Validation/ResourcesAudit/textures_move.json"));n=0;left=0
+cand=json.load(open("docs/validation/ResourcesAudit/textures_move.json"));n=0;left=0
 for p in cand:
     if not os.path.exists(p):continue
     if time.time()-t0>150:left+=1;continue

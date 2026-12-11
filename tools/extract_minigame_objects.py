@@ -98,6 +98,6 @@ def main():
     pixels.append(tuple((c>>shift&31)*255//31 for shift in (0,5,10))+(255 if c else 0,))
   image=Image.new('RGBA',(16,16));image.putdata(pixels);assert image.getbbox()
   path=OUT/f'Coin{denomination}.png';image.save(path);meta(path,True)
- (W/'Validation/MinigameGraphics').mkdir(parents=True,exist_ok=True)
- (W/'Validation/MinigameGraphics/models.json').write_text(json.dumps(report,indent=2));print([(x['name'],x['faces']) for x in report])
+ (W/'docs/validation/MinigameGraphics').mkdir(parents=True,exist_ok=True)
+ (W/'docs/validation/MinigameGraphics/models.json').write_text(json.dumps(report,indent=2));print([(x['name'],x['faces']) for x in report])
 if __name__=='__main__':main()

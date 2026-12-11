@@ -24,9 +24,9 @@ for a in layout['actions']:
   assert all(0<=f<75 for f in d['frames']);entries+=len(d['frames'])
 for name,offset in [('idle',0),('walk',5),('sleep',10)]:
  for d,seq in enumerate(source['actions'][name]):assert [e['ticks']for e in seq]==[e['ticks']for e in native['animations'][offset+d]if e.get('frame')is not None]
-runtime=json.loads((P/'Validation/HikewneHD/runtime-result.json').read_text())
-gpu=json.loads((P/'Validation/HikewneHD/gpu-result.json').read_text())
-defeat=json.loads((P/'Validation/HikewneHD/defeat-result.json').read_text())
+runtime=json.loads((P/'docs/validation/HikewneHD/runtime-result.json').read_text())
+gpu=json.loads((P/'docs/validation/HikewneHD/gpu-result.json').read_text())
+defeat=json.loads((P/'docs/validation/HikewneHD/defeat-result.json').read_text())
 assert runtime['weightedChecks']==896 and runtime['modeChecks']==4
 assert all(row['mean']==gpu['rows'][1]['mean']for row in gpu['rows'][2:5]),'RGB boss must not gain elemental recolours'
 assert max(abs(a-b)for a,b in zip(gpu['rows'][0]['bounds'],gpu['rows'][1]['bounds']))<=1

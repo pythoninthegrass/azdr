@@ -7,7 +7,7 @@ for r,d,fs in os.walk(base):
         if time.time()-t0>140:done=False;break
         t=open(p,"rb").read().decode("latin1")
         if "isReadable: 1" not in t:continue
-        bp=os.path.join("Validation/ReadWriteOff/Before",p);os.makedirs(os.path.dirname(bp),exist_ok=True)
+        bp=os.path.join("docs/validation/ReadWriteOff/Before",p);os.makedirs(os.path.dirname(bp),exist_ok=True)
         if not os.path.exists(bp):shutil.copyfile(p,bp)
         open(p,"wb").write(t.replace("isReadable: 1","isReadable: 0").encode("latin1"));n+=1
     if not done:break

@@ -30,7 +30,7 @@ def install_windmills():
    native=Image.open(source).convert('RGBA')
    if native.size!=(256,256):seen[digest]=None;continue
    target=R/'Town/BuildingExteriors'/(digest+'.png')
-   archived=P/'Validation/HdMove/Originals/Town/BuildingExteriors'/(digest+'.png')
+   archived=P/'docs/validation/HdMove/Originals/Town/BuildingExteriors'/(digest+'.png')
    previous=target if target.exists()else archived
    canvas=Image.open(previous).convert('RGBA')if previous.exists()else native.resize((1024,1024),Image.Resampling.NEAREST)
    old=np.asarray(canvas).copy();mask=np.zeros((1024,1024),bool);patches=[]
@@ -41,7 +41,7 @@ def install_windmills():
      art=palette_transfer(ref['art'],ref['native'],tile).convert('RGBA');art.putalpha(tile.getchannel('A').resize((128,128),Image.Resampling.NEAREST));canvas.paste(art,(x*4,y*4));mask[y*4:(y+32)*4,x*4:(x+32)*4]=True;patches.append(dict(x=x,y=y,reference='windmill-'+str(ref['id'])))
    if not patches:seen[digest]=None;continue
    assert np.array_equal(np.asarray(canvas)[~mask],old[~mask]);backup(target);target.parent.mkdir(parents=True,exist_ok=True)
-   archivedMeta=P/'Validation/HdMove/Metas/Town/BuildingExteriors'/(digest+'.png.meta')
+   archivedMeta=P/'docs/validation/HdMove/Metas/Town/BuildingExteriors'/(digest+'.png.meta')
    if archivedMeta.exists()and not Path(str(target)+'.meta').exists():shutil.copy2(archivedMeta,Path(str(target)+'.meta'))
    canvas.save(target)
    resource='Town/BuildingExteriors/'+digest;seen[digest]=resource

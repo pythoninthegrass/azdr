@@ -31,7 +31,7 @@ for name in ['Nyuel', 'NyuelMounted']:
             assert all(0 <= f < 75 for f in direction['frames'])
             assert all(t > 0 for t in direction['ticks'])
             entries += len(direction['frames'])
-    gpu = json.loads((P / 'Validation/NyuelHD' / ('gpu-result.json' if name == 'NyuelMounted' else 'bare-render-result.json')).read_text())
+    gpu = json.loads((P / 'docs/validation/NyuelHD' / ('gpu-result.json' if name == 'NyuelMounted' else 'bare-render-result.json')).read_text())
     bounds = [row['bounds'] for row in gpu['rows'][:2]]
     assert max(abs(a-b) for a, b in zip(*bounds)) <= 1, (name, bounds)
     report = dict(name=name, poses=75, rectangles=80, sequenceEntries=entries, alphaAndBounds=True, classicHdBounds=bounds)

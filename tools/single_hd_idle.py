@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 P = Path(__file__).resolve().parents[1]
-RES = P / "Assets/AzureDreams/Resources/Reimagined/Monsters/HD"; ORIG = P / "Validation/HdMove/Originals/Monsters/HD"
+RES = P / "Assets/AzureDreams/Resources/Reimagined/Monsters/HD"; ORIG = P / "docs/validation/HdMove/Originals/Monsters/HD"
 for name in sys.argv[1:]:
     js = RES / (name + ".json"); png = ORIG / (name + ".png")
     j = json.load(open(js)); im = Image.open(png).convert("RGBA"); H = im.height; cache = {}

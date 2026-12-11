@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Repoint GUID references of byte-identical PNGs (same importer settings, outside Resources/StreamingAssets) to one canonical copy.
 Duplicates stay on disk (mtl/paths untouched); unreferenced non-Resources textures are not built.
-Backups: Validation/DedupePng/Before/<relpath>; plan: Validation/DedupePng/plan.json. Revert: --revert."""
+Backups: docs/validation/DedupePng/Before/<relpath>; plan: docs/validation/DedupePng/plan.json. Revert: --revert."""
 import os, re, sys, json, hashlib, shutil, collections, time
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(root)
-BK = "Validation/DedupePng/Before"; PLAN = "Validation/DedupePng/plan.json"
+BK = "docs/validation/DedupePng/Before"; PLAN = "docs/validation/DedupePng/plan.json"
 if "--revert" in sys.argv:
     n = 0
     for r, d, fs in os.walk(BK):
@@ -16,7 +16,7 @@ SKIP = ("/Resources/", "/StreamingAssets/", "/Editor/", "/Tests/", "/_Recovery/"
 def norm(p):
     t = open(p + ".meta", errors="ignore").read().splitlines()
     return "\n".join(l for l in t if not re.match(r"\s*(guid|timeCreated|licenseType|userData|assetBundleName|assetBundleVariant):", l))
-CACHE = "Validation/DedupePng/groups.json"
+CACHE = "docs/validation/DedupePng/groups.json"
 by = collections.defaultdict(list)
 for r, d, fs in (os.walk("Assets") if not os.path.exists(CACHE) else []):
     for f in fs:
@@ -49,7 +49,7 @@ if not os.path.exists(CACHE): json.dump(groups, open(CACHE, "w"))
 print("groups", len(groups), "dup guids", len(mapping), "bytes freed in build (if all were shipped) MB", round(sum(g["bytes"] * len(g["dups"]) for g in groups) / 1e6, 1))
 EXTS = (".unity", ".prefab", ".mat", ".asset", ".anim", ".controller", ".overrideController", ".spriteatlas", ".playable", ".mixer", ".lighting", ".renderTexture", ".flare")
 rx = re.compile(r"guid: ([0-9a-f]{32})"); t0 = time.time(); skipped_bin = 0
-DONE = "Validation/DedupePng/done.json"
+DONE = "docs/validation/DedupePng/done.json"
 state = json.load(open(DONE)) if os.path.exists(DONE) else {"scanned": [], "changed": {}}
 scanned = set(state["scanned"]); changed = state["changed"]; finished = True
 for r, d, fs in os.walk("Assets"):

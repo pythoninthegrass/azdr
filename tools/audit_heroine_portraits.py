@@ -50,7 +50,7 @@ def main():
   rows=[e for e in entries if e['speaker']==speaker]
   summary.append(dict(speaker=speaker,variants=len({e['variant'] for e in rows}),frames=len(rows),redesigned_frames=sum((overlay/e['file']).exists() or (overlay/e['file'].replace('_variant','Retail_variant')).exists() for e in rows)))
  report=dict(summary=summary,added=added,missing_native=missing,invalid_native=invalid,repair=a.repair)
- target=PROJECT.parent/'Validation/PortraitAudit';target.mkdir(parents=True,exist_ok=True);(target/'coverage.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+ target=PROJECT.parent/'docs/validation/PortraitAudit';target.mkdir(parents=True,exist_ok=True);(target/'coverage.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
  print(json.dumps(report,indent=2))
  if missing or invalid:raise SystemExit(1)
 if __name__=='__main__':main()

@@ -30,9 +30,9 @@ for variant in ['enemy','fire','water','wind']:assert Image.open(O/f'Naplass_Lut
 offline='--offline' in sys.argv
 runtime={};gpu={};defeat={}
 if not offline:
- runtime=json.loads((P/'Validation/NaplassHD/runtime-result.json').read_text())
- gpu=json.loads((P/'Validation/NaplassHD/gpu-result.json').read_text())
- defeat=json.loads((P/'Validation/NaplassHD/defeat-result.json').read_text())
+ runtime=json.loads((P/'docs/validation/NaplassHD/runtime-result.json').read_text())
+ gpu=json.loads((P/'docs/validation/NaplassHD/gpu-result.json').read_text())
+ defeat=json.loads((P/'docs/validation/NaplassHD/defeat-result.json').read_text())
  assert runtime['weightedChecks']==896 and runtime['modeChecks']==4 and runtime['palettes']==4
  assert max(abs(a-b)for a,b in zip(gpu['rows'][0]['bounds'],gpu['rows'][1]['bounds']))<=1
  assert defeat['ticks']==16 and defeat['originalFade']

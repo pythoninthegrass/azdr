@@ -25,7 +25,7 @@ sys.path.insert(0,str(Path('tools').resolve()));import build_monster_hd_variants
 a=np.asarray(atlas).astype(np.float32);rgb=a[:,:,:3]/255;hi=rgb.max(-1);lo=rgb.min(-1);delta=np.maximum(hi-lo,1e-6);r,g,b=rgb[:,:,0],rgb[:,:,1],rgb[:,:,2];h=np.where(hi==r,((g-b)/delta)%6,np.where(hi==g,(b-r)/delta+2,(r-g)/delta+4))/6;s=(hi-lo)/np.maximum(hi,1e-6);weight=np.clip((h-.005)/.025,0,1)*np.clip((.19-h)/.04,0,1)*np.clip((s-.12)/.13,0,1);m=np.zeros_like(a);m[:,:,0]=weight*255;m[:,:,3]=a[:,:,3];mask=Image.fromarray(m.astype(np.uint8));mask.save(out/'Cyclone_VariantMask.png');pal=v.entry(29);preview=Image.new('RGBA',(1024,256),(37,41,49,255))
 for c,variant in enumerate(v.VARIANTS):
  lut=v.build_lut(pal,[list(range(2,16))],variant);Image.fromarray(lut.clip(0,255).astype(np.uint8)).save(out/f'Cyclone_Lut_{variant}.png');pic=atlas.crop((0,0,384,384)).resize((256,256));ma=mask.crop((0,0,384,384)).resize((256,256));preview.alpha_composite(v.recolor(pic,ma,lut),(c*256,0))
-dest=Path('Validation/CycloneHD');dest.mkdir(exist_ok=True);preview.save(dest/'variants-preview.png');gif=[]
+dest=Path('docs/validation/CycloneHD');dest.mkdir(exist_ok=True);preview.save(dest/'variants-preview.png');gif=[]
 for action in layout['actions']:
  for sample in range(12):
   image=Image.new('RGB',(1152,160),(37,41,49))

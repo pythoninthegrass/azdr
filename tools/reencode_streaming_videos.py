@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Re-encode StreamingAssets videos (H.264, slower preset, CRF) keeping resolution/fps/colour range.
-Originals are backed up to Validation/VideoReencode/Before; replaced only when smaller and SSIM >= 0.985."""
+Originals are backed up to docs/validation/VideoReencode/Before; replaced only when smaller and SSIM >= 0.985."""
 import os, re, shutil, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sa = os.path.join(root, "Assets/StreamingAssets")
 files = ["Title/KONAMI.mp4","Title/LOP1_WS.mp4","Media/Prologue/JO001_WS.mp4","Media/Prologue/JO002_WS.mp4",
          "Media/Prologue/JO003_WS.mp4","Media/Prologue/LOP2_WS.mp4","Media/Ending/Credits.mp4"]
-bk = os.path.join(root, "Validation/VideoReencode/Before"); wk = os.path.join(root, "Validation/VideoReencode/work")
+bk = os.path.join(root, "docs/validation/VideoReencode/Before"); wk = os.path.join(root, "docs/validation/VideoReencode/work")
 def probe(p, e):
     return subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream="+e,"-of","csv=p=0",p],capture_output=True,text=True).stdout.strip()
 CRF = dict(a.split("=") for a in sys.argv[1:])

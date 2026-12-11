@@ -43,5 +43,5 @@ def main():
    frame=v.render(chains[int(seqs[p]['entries'][0]['chain'],16)],vr,written);preview.alpha_composite(frame,(i*128,row*128))
   draw.text((515,row*128+40),name,fill='white')
   report.append(dict(name=name,stateTable=hex(table),directionTables=[hex(x) for x in state],clutOffset=clut_delta,frames=len(frames),sequences=len(seqs),sceneVram=scene))
- dest=W/'Validation/MinigameGraphics';dest.mkdir(exist_ok=True,parents=True);preview.save(dest/'residents.png');(dest/'residents.json').write_text(json.dumps(report,indent=2));print([(x['name'],x['frames']) for x in report])
+ dest=W/'docs/validation/MinigameGraphics';dest.mkdir(exist_ok=True,parents=True);preview.save(dest/'residents.png');(dest/'residents.json').write_text(json.dumps(report,indent=2));print([(x['name'],x['frames']) for x in report])
 if __name__=='__main__':main()

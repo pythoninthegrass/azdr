@@ -10,12 +10,12 @@ def backup(p):
     out=A/'Before'/p.relative_to(P)
     if p.exists()and not out.exists():out.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,out)
 def base(target,native):
-    rel=target.relative_to(R);archive=P/'Validation/HdMove/Originals'/rel
+    rel=target.relative_to(R);archive=P/'docs/validation/HdMove/Originals'/rel
     previous=target if target.exists()else archive
     if previous.exists():
         out=A/'Before'/target.relative_to(P)
         if not out.exists():out.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(previous,out)
-    meta=P/'Validation/HdMove/Metas'/(rel.as_posix()+'.meta')
+    meta=P/'docs/validation/HdMove/Metas'/(rel.as_posix()+'.meta')
     target.parent.mkdir(parents=True,exist_ok=True)
     if meta.exists()and not Path(str(target)+'.meta').exists():shutil.copy2(meta,Path(str(target)+'.meta'))
     return Image.open(previous).convert('RGBA').resize((1024,1024),Image.Resampling.NEAREST)if previous.exists()else native.resize((1024,1024),Image.Resampling.NEAREST)

@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image
 P = Path(__file__).resolve().parents[1]
 RES = P / "Assets/AzureDreams/Resources/Reimagined/Monsters/HD"
-ORIG = P / "Validation/HdMove/Originals/Monsters/HD"
-BK = P / "Validation/MonsterGround/Before"
+ORIG = P / "docs/validation/HdMove/Originals/Monsters/HD"
+BK = P / "docs/validation/MonsterGround/Before"
 dry = "--dry" in sys.argv
 opts = dict(a.lstrip("-").split("=") for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 EXTRA = float(opts.get("extra", 0))  # px: >0 sinks the sprite (feet-centre vs sole), <0 raises it

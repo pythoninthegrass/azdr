@@ -13,7 +13,7 @@ atlas=Image.open(O/'selfy_equipped.png');assert atlas.size==(3072,2304)
 for f in range(48):
  im=Image.open(R/'frames'/f'Selfi_pose{f:03d}.png');a=np.array(im)[:,:,3];b=Image.fromarray((a>=128).astype('uint8')*255).getbbox();assert b and min(b[:2])>0 and max(b[2:])<384,(f,b)
  assert np.array_equal(np.array(im),np.array(atlas.crop((f%8*384,f//8*384,f%8*384+384,f//8*384+384))))
-r=json.loads((P/'Validation/SelfiHD/runtime-result.json').read_text());g=json.loads((P/'Validation/SelfiHD/gpu-result.json').read_text());s=json.loads((P/'Validation/SelfiHD/spawn-result.json').read_text())
+r=json.loads((P/'docs/validation/SelfiHD/runtime-result.json').read_text());g=json.loads((P/'docs/validation/SelfiHD/gpu-result.json').read_text());s=json.loads((P/'docs/validation/SelfiHD/spawn-result.json').read_text())
 assert r['weightedChecks']==64 and r['modeChecks']==4 and r['legacyBankGuards']==3 and abs(r['ppu']-106.66667)<.001
 assert g['gpuRenders']==8 and g['maxBoundsError']<=2,g
 assert s['hdOnActualBankRoute']and s['legacyBodyRemoved']and s['idempotent']

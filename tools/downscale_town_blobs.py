@@ -1,9 +1,9 @@
 """Downscale the HD blobs of the chosen interiors to 75% (gym, arcade, racetrack, casino, library, generic buildings).
 
-Source: the original PNGs in Validation/HdMove/Originals/Town/InteriorObjects/<interior>/. Re-encodes from the PNG
+Source: the original PNGs in docs/validation/HdMove/Originals/Town/InteriorObjects/<interior>/. Re-encodes from the PNG
 (not from the blob), in the same format as the pipeline (DXT5, or DXT1 when 100% opaque), and updates the .info.
 page_134* textures (the casino roulette/slot atlas, read in pixels by CasinoHdArt) are left untouched.
-Resumable (markers in Validation/TownDownscale/done). Original blobs in Validation/TownDownscale/Before.
+Resumable (markers in docs/validation/TownDownscale/done). Original blobs in docs/validation/TownDownscale/Before.
 
   python tools/downscale_town_blobs.py [--budget SECONDS]
   python tools/downscale_town_blobs.py --manifest
@@ -22,9 +22,9 @@ SCALE = 0.75
 INTERIORS = ["06_casino_2", "2b_casino_1", "07_library", "08_gym", "09_arcade_1", "2a_arcade_2",
              "0a_racetrack_entrance", "37_racetrack_course",
              "19_generic_building", "1a_generic_building", "1b_generic_building", "1c_generic_building", "1d_generic_building"]
-ORIGINALS = ROOT / "Validation/HdMove/Originals"
-DONE = ROOT / "Validation/TownDownscale/done"
-BEFORE = ROOT / "Validation/TownDownscale/Before/HdArt"
+ORIGINALS = ROOT / "docs/validation/HdMove/Originals"
+DONE = ROOT / "docs/validation/TownDownscale/done"
+BEFORE = ROOT / "docs/validation/TownDownscale/Before/HdArt"
 SKIP_PREFIX = ("page_134",)
 
 
