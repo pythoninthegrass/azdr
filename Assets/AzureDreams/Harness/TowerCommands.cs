@@ -29,6 +29,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("key", Key);
             DevHarness.Register("art", Art);
             DevHarness.Register("play_cue", PlayCue);
+            DevHarness.Register("stop_audio", StopAudio);
             DevHarness.Register("new_game", _ => Start(game => game.StartGame(), "area becomes Town"));
             DevHarness.Register("enter_interior", EnterInterior);
             DevHarness.Register("hold", Hold);
@@ -121,6 +122,12 @@ namespace AzureDreams.Harness
             var cue = HarnessArgs.RequiredString(command, "cue");
             HarnessArgs.Refuse(HarnessGameLocator.Require().PlayCue(kind, cue));
             return new JObject { ["kind"] = kind, ["cue"] = cue };
+        }
+
+        private static JObject StopAudio(HarnessCommand command)
+        {
+            HarnessArgs.Refuse(HarnessGameLocator.Require().StopAudio());
+            return new JObject { ["stopped"] = true };
         }
 
         private static JObject Stairs(HarnessCommand command)

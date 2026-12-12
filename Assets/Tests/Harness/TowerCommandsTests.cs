@@ -569,6 +569,22 @@ namespace AzureDreams.Harness.Tests
             Assert.IsNull(_game.LastPlayCue);
         }
 
+        [Test]
+        public void StopAudioAsksTheGameToStopEverythingThatIsPlaying()
+        {
+            var result = Ok(Run("{\"command\":\"stop_audio\"}"));
+            Assert.AreEqual(1, _game.StopAudioCalls);
+            Assert.IsTrue(result.Value<bool>("stopped"));
+        }
+
+        [Test]
+        public void StopAudioRelaysTheGamesRefusal()
+        {
+            _game.StopAudioError = "the game is not running";
+            StringAssert.Contains("not running", Error(Run("{\"command\":\"stop_audio\"}")));
+            Assert.AreEqual(0, _game.StopAudioCalls);
+        }
+
         [TestCase("{\"command\":\"play_cue\",\"cue\":\"Fusion\"}")]
         [TestCase("{\"command\":\"play_cue\",\"kind\":\"sfx\"}")]
         [TestCase("{\"command\":\"play_cue\",\"kind\":\"\",\"cue\":\"Fusion\"}")]

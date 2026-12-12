@@ -84,6 +84,9 @@ namespace AzureDreamsReimagined
 
         // Plays a cue through the game's own play method, bypassing the gameplay trigger; HarnessCueRules lists the accepted kinds and cues. Returns null on success or a readable refusal; a silent skip (volume 0, clip missing) shows only in the [audio] log.
         string PlayCue(string kind, string cue);
+
+        // Stops everything audible: the area and level-up music, the prologue rain bed and every audio source the game started. Area music restarts on the next area change.
+        string StopAudio();
     }
 
     public enum HarnessCueTarget { Retail, Trap, Prologue, ClipByName, Fusion, RainLoop, TowerDoor, BeldoVoice, LevelUp, AreaMusic }

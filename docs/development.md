@@ -3866,6 +3866,7 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 | `stairs` | none | `{cell: [x, y]}`, the stairs elevator cell of the current floor; nothing moves | `command("stairs")` |
 | `art` | `style` (`classic` or `reimagined`) | `{style}` | `command("art", {"style": "classic"})` |
 | `play_cue` | `kind` (`sfx`, `music` or `voice`), `cue` (see below) | `{kind, cue}`; the cue goes through the game's own play method, so the `[audio]` lines follow as for a gameplay trigger | `command("play_cue", {"kind": "sfx", "cue": "Trap817"})` |
+| `stop_audio` | none | `{stopped}`; stops the area and level-up music, the prologue rain bed and every audio source the game started (the `[audio]` log shows a `stop` for each music and rain cue). Area music restarts on the next area change | `command("stop_audio")` |
 | `pref` | `key` (a PlayerPrefs key that starts with `ad_`) | `{key, value}`; `value` is null when unset | `command("pref", {"key": "ad_language"})` |
 | `new_game` | none; refused unless the title screen is up | `{requested, pollState}` | `command("new_game")` |
 | `enter_tower` | `generated` (bool, default false); refused unless the town is loaded and idle | `{requested, pollState}` | `command("enter_tower")` |

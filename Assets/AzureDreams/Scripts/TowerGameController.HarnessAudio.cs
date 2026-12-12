@@ -28,6 +28,16 @@ namespace AzureDreamsReimagined
             }
             return null;
         }
+
+        string IHarnessGame.StopAudio()
+        {
+            if (!Application.isPlaying) return "the game is not running";
+            SetPrologueRainBed(false);
+            StopLevelUpMusic(resumeBackground: false);
+            ReleaseAreaMusic();
+            foreach (var source in GetComponentsInChildren<AudioSource>(true)) source.Stop();
+            return null;
+        }
     }
 }
 #endif

@@ -7,11 +7,11 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError, PlayCueError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError, PlayCueError, StopAudioError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
-        public int StartCalls, EnterCalls;
+        public int StartCalls, EnterCalls, StopAudioCalls;
         public bool? LastEnterGenerated;
         public (string kind, string cue)? LastPlayCue;
         public string LastInterior, LastHold, LastGoods;
@@ -176,6 +176,13 @@ namespace AzureDreams.Harness.Tests
             owned = name.ToLowerInvariant();
             if (GoodsError != null) return GoodsError;
             LastGoods = name;
+            return null;
+        }
+
+        public string StopAudio()
+        {
+            if (StopAudioError != null) return StopAudioError;
+            StopAudioCalls++;
             return null;
         }
 
