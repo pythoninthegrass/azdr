@@ -255,6 +255,7 @@ namespace AzureDreamsReimagined
                 AzureDreams.Core.MonsterSpecies.BALOON => _baloonPrefab,
                 AzureDreams.Core.MonsterSpecies.FLAME => _flamePrefab,
                 AzureDreams.Core.MonsterSpecies.CYCLONE => _cyclonePrefab,
+                BeldoBossSpecies => AssetMode.Load<GameObject>(BeldoResources + "Beldo"),
                 _ => null
             };
             if (prefab) return prefab;

@@ -68,9 +68,11 @@ namespace AzureDreamsReimagined
             }
             // The story encounter takes precedence over procedural traps.
             _towerItemTraps.RemoveTrapAt(_beldoVisionCell);
-            // The vision uses Beldo's prefab without creating a combat actor.
+            // The vision uses Beldo's retail Human form without creating a combat actor.
             _beldoVision = SpawnActor(MonsterPrefab(BeldoBossSpecies), _beldoVisionCell,
                 "Beldo vision - 31F", species: (int)BeldoBossSpecies);
+            var view = _beldoVision.GetComponentInChildren<MonsterTurnSpriteView>();
+            if (view && view.UseRetailBeldo()) view.FaceDirection(_playerCell - _beldoVisionCell);
         }
 
         /// <summary>Runs whichever Beldo scene is open, or opens the floor 31 apparition.</summary>
