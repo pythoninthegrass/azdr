@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - pythoninthegrass
 created_date: '2026-12-06 00:46'
-updated_date: '2026-12-12 03:11'
+updated_date: '2026-12-12 03:34'
 labels:
   - verification
   - audio
@@ -27,16 +27,16 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 - [ ] #6 Covered HANDOFF.md [needs test] entries move to Done recently with a date
 <!-- DOD:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sfx/Retail fusion, traps and arcade and the Beldo voices each play once after the WAV to Vorbis conversions; the Q_GUY_M lines are confirmed absent from the build
+- [x] #1 Sfx/Retail fusion, traps and arcade and the Beldo voices each play once after the WAV to Vorbis conversions; the Q_GUY_M lines are confirmed absent from the build
 - [ ] #2 Trap SFX, the rain loop and the music OGGs are heard
 <!-- AC:END -->
 
@@ -62,3 +62,9 @@ Owner decisions 2026-12-12: (1) DoD #6 outcome is recorded in this backlog task 
 
 Approved 2026-12-12: plan steps 1-8 as recorded, plus a harness-only `play_cue` command (kind, cue) behind AZDR_HARNESS, added test-first, with HarnessGatingTests coverage and a command catalog entry in docs/development.md. Real gameplay triggers stay the primary path; play_cue covers the prologue, rain and other unreachable cues, and its evidence is labeled as a direct call that does not prove the trigger logic. Committed as its own atomic commit before the evidence commit.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-12 run on Build/WebGL-dev-audio-014 (commit f952601af plus evidence 642a1d905), details in docs/validation/TASK-014.01/README.md. AC 1 checked on direct play_cue calls: 65 retail ids, 14 trap clips, Fusion, Casino, Theater, Prologue, RainIntro/RainLoop, TowerDoor, Beldo Voice1-6 and LevelUp each logged exactly one start with len matching the decoded file; Q_GUY_M confirmed not loaded by any code. Gameplay triggers exercised only for Poison, Slam, Prison, Seal, Blinder, Reversal (Bomb from TASK-057). Not exercised by gameplay: floor 40 Beldo scene, elevator, aura bike, homecoming rain, arcade/theater interiors, skip reasons load-failed, autoplay-blocked, no-audio-track. Findings: cue 513 has no clip (arcade perfect hit falls back to 503); Crack logged no 818x4 on floors 1 and 3 and Trap818x4 is unreachable through play_cue; Fusion logs start without request. AC 2 stays open: owner listening list is in the README. DoD #1 not checked: the EditMode run had 0 failed and 2 Inconclusive, not the 13-item baseline the DoD names, and needs the owner to confirm the baseline wording. DoD #6 outcome: covered HANDOFF entries (trap sounds line 44, WAV to Vorbis line 124, music OGG bitrate line 167, rain loop line 75) are file-checked and start-verified as above but still need the owner's listening pass, so they are not moved to Done.
+<!-- SECTION:NOTES:END -->
