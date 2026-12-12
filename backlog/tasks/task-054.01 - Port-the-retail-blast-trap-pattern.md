@@ -1,10 +1,10 @@
 ---
 id: TASK-054.01
 title: Port the retail blast trap pattern
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-11 21:04'
-updated_date: '2026-12-11 23:13'
+updated_date: '2026-12-12 00:02'
 labels:
   - upstream-review
   - tower
@@ -57,13 +57,21 @@ Verification: BlastTrapTests 13 of 13 pass (red run first: 12 of 12 failed on th
 Not verified: the visual check. The harness command catalog cannot place a trap (trap_list and trap_info only describe them). The in-game debug trap picker (Num 2, DebugItems.cs) could place a disarmed Bomb trap, but it needs a rearm flow through the game UI and I did not attempt it; no task build:dev export was made. An owner confirmation session is needed: step on a Bomb trap with enemies, items and a trap on the arms, and check the five-part burst, the hit sound and the clearing. Also unverified: timing against retail arm ticks, and the Damage Guard status behavior (shown damage 0 but hp_delta still applied in retail).
 
 Visual check attempt (2026-12-11): built `task build:dev TAG=blast` (exit 0, no warning CS lines) and drove it through the harness to floor 1, but the Num 2 debug trap picker cannot be opened in a WebGL build: `DebugKeyboard` (`TowerGameController.cs:1737`) is `Application.isEditor ? Keyboard.current : null`, so all numpad debug shortcuts are dead outside the Editor. The `key` command with `Numpad2` (3 and 15 frames) had no effect. No blast was triggered and no visual pass is claimed. Evidence: `docs/validation/TASK-054.01/picker-not-opened-webgl.png` and the README section. Options for a confirmation: an owner session, or a harness command that places a trap (a change to `tools/azdr_harness` and `IHarnessGame`, not yet requested).
+
+Visual check (2026-12-11): the Num 2 picker could not be driven in a WebGL export (DebugKeyboard is editor-only), so a place_trap harness command was added test-first (feat(harness): add place_trap command; DebugTrapPlacementTests and TowerCommandsTests.PlaceTrap_*). A Web-Dev export was driven in the harness's headless profile: stepping onto an armed Bomb gave 'Koh took 12 damage from a Bomb trap', 'Kewne took 5 damage from a Bomb trap' for a Kewne on an arm tile, the burst covered the center and four arms including the wall-block column, the arm ground items and a second trap vanished, an off-pattern item stayed and the sprung Bomb stayed. Evidence: docs/validation/TASK-054.01/ (blast2-*.png, blast3-*.png, blast-run-state.txt, README.md). Not observed: the hit sound (nothing is logged), a full 8-tile arm (the floor 1 map is 10 by 10; the length is covered by BlastTrapTests) and arm-tick timing. Bundle restore needed 382 stale local art files moved to ~/edits/orig/azdr-bundle-20261211/; after it the unfiltered suite has 0 failed (611 tests at the blast commits, 623 with place_trap; 2 expected inconclusive audio tests), so the earlier 12 failures came from the missing bundle.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Ported the retail Bomb trap blast: center at power 12 plus four 8-tile arms at power 6, the player's level, Fire element, no wall stop, and arm-tile traps and ground items cleared; the sprung center trap stays. BlastTrapTests cover the cell set, power, level and clearing (13 of 13); the unfiltered suite is green with a restored bundle (0 failed, 2 expected inconclusive) and recompile reports 0 warnings. Verified visually in a Web-Dev export through a new place_trap harness command. Still unverified: the hit sound, retail arm-tick timing (all 33 cells resolve at once here) and the Damage Guard status interaction.
+<!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
+- [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
