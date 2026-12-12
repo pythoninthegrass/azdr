@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.5.0](https://github.com/pythoninthegrass/azdr/compare/v0.4.0...v0.5.0) (2026-12-12)
+
+
+### Features
+
+* **harness:** add audio_log and audio_wait tools to azdr-mcp ([7a99bdb](https://github.com/pythoninthegrass/azdr/commit/7a99bdbeddb07a1ca6009d285197845b76d22911))
+* **harness:** add leave_tower command ([8cd43e6](https://github.com/pythoninthegrass/azdr/commit/8cd43e62ff5185574d4c5f0c85930051ae886451))
+* **harness:** add place_trap command ([01bf1fb](https://github.com/pythoninthegrass/azdr/commit/01bf1fb7a04ea4758d8667dbe6ea7ce808ce9975))
+* **harness:** add play_cue command to play a named audio cue directly ([f952601](https://github.com/pythoninthegrass/azdr/commit/f952601afbffe07ee10e3b78ceecdbcb4d34f237))
+* **harness:** add stop_audio command to stop all audio the game started ([1ebf385](https://github.com/pythoninthegrass/azdr/commit/1ebf3850a704d7906d8d374309f1106d2bdf8857))
+* **harness:** log audio requests, starts, skips and ends under AZDR_HARNESS ([c015bbd](https://github.com/pythoninthegrass/azdr/commit/c015bbd7b5151a59b640d08f8f9a2f46f4b129e6))
+* **harness:** log WebGL music start, autoplay block and end from the page ([62a429e](https://github.com/pythoninthegrass/azdr/commit/62a429e9c2218c41154671135769eced2fbaf9f5))
+* **harness:** read CHROME_DEVTOOLS_AXI_HEADED from .env to open a visible browser ([501fac6](https://github.com/pythoninthegrass/azdr/commit/501fac694506dc98947c9a8db659f52bb2e80492))
+* **harness:** report the peak of a compressed clip once it is decoded ([60b5817](https://github.com/pythoninthegrass/azdr/commit/60b58177365dd83da47adb216435f91ed299f3d9))
+* **tools:** add audio_levels to check shipped clips for silence ([fd481ef](https://github.com/pythoninthegrass/azdr/commit/fd481ef623e9edf69f368e225c569cd6c72ea917))
+* **upstream-watch:** add triage table and constrain Copilot output ([1c6a16c](https://github.com/pythoninthegrass/azdr/commit/1c6a16c6e98ad301b05c48022c1abcfd2ebb1099))
+* **upstream-watch:** count and list .meta files separately in the triage table ([caaa168](https://github.com/pythoninthegrass/azdr/commit/caaa16891c0146172e776c5399b2eb9e012305eb))
+* **upstream-watch:** list changed scripts that have no Copilot summary ([312a3d0](https://github.com/pythoninthegrass/azdr/commit/312a3d02dad6c9d527a545058f8cf51eee417f64))
+
+
+### Bug Fixes
+
+* **harness:** read the whole console when the axi CLI cuts a page short ([fe1d9e4](https://github.com/pythoninthegrass/azdr/commit/fe1d9e4f73213c17ca27078aed30997bd0cee9aa))
+* **pulunpa:** test sleep resistance with ACTOR_RESIST_SLEEP (0x200) ([d2a1bd6](https://github.com/pythoninthegrass/azdr/commit/d2a1bd633f3b78492f317b503a560e817be9bbbd))
+* repair split glob for HFS+ private directory in recomp/.gitignore ([3e1bf48](https://github.com/pythoninthegrass/azdr/commit/3e1bf48b57ce13a92f7fb3ad8b1c9d1dd578e606))
+* repair split macOS ignore patterns ([10cf3af](https://github.com/pythoninthegrass/azdr/commit/10cf3af2caa43a8bcd2eab4eee34a25849154788))
+* repair split macOS ignore patterns ([4990313](https://github.com/pythoninthegrass/azdr/commit/49903131b3574fa059a32d6e8c5f0bcffd5557c9))
+* **tower:** use the retail five-part pattern for the Bomb trap blast ([61ce63f](https://github.com/pythoninthegrass/azdr/commit/61ce63fc37a2b956696621036a3863d4f39326ca))
+* **webgl:** decode the embedded second-floor fallback without managed gzip ([6d720a1](https://github.com/pythoninthegrass/azdr/commit/6d720a1e86c0f6d9b378d0fafdd388922eb714ab))
+
 ## [0.4.0](https://github.com/pythoninthegrass/azdr/compare/v0.3.0...v0.4.0) (2026-12-11)
 
 
