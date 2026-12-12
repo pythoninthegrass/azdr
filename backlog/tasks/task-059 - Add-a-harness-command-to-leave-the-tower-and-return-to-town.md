@@ -1,11 +1,11 @@
 ---
 id: TASK-059
 title: Add a harness command to leave the tower and return to town
-status: In Progress
+status: Done
 assignee:
   - pythoninthegrass
 created_date: '2026-12-12 05:13'
-updated_date: '2026-12-12 06:32'
+updated_date: '2026-12-12 06:33'
 labels:
   - harness
 dependencies: []
@@ -62,7 +62,7 @@ Web-Dev build task-059 completed with no C# warnings; linker warnings match audi
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Add the AZDR_HARNESS-only leave_tower command to end a survived run through ReturnToTown(true) and return a state polling hint. Cover command registration, guard refusals, and harness gating with tests written before implementation. Document the command in the catalog.
 
-Web-Dev task-059 confirmed same-session tower returns from floors 1, 2, and 40, Town and tower-arrival refusals, and tower re-entry. Floor 1 logged a Town request on return and the Town start after normal home exit; floor 2 logged both during the return; floor 40 logged a Town start with no corresponding request captured. Evidence: docs/validation/TASK-059/README.md. EditMode: 672 passed, zero failed, two expected inconclusive; Python: 216 passed. No new compiler warnings. Human listening and visual confirmation remain open. Keep the task In Progress pending owner approval to mark Done.
+Web-Dev task-059 confirmed same-session tower returns from floors 1, 2, and 40, Town and tower-arrival refusals, and tower re-entry. Floor 1 logged a Town request on return and the Town start after normal home exit; floor 2 logged both during the return; floor 40 logged a Town start with no corresponding request captured. Evidence: docs/validation/TASK-059/README.md. EditMode: 672 passed, zero failed, two expected inconclusive; Python: 216 passed. No new compiler warnings. Human listening and visual confirmation remain open.
 <!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Definition of Done
