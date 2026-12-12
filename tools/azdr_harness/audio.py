@@ -6,7 +6,7 @@ AUDIO_LINE = re.compile(
     r"\[audio\] kind=(?P<kind>\S+) event=(?P<event>\S+)(?P<rest>.*)$"
 )
 REASON = " reason="
-NUMERIC_FIELDS = ("gain", "len", "peak")
+NUMERIC_FIELDS = ("gain", "len")
 
 
 def parse_audio_line(line: str) -> dict | None:

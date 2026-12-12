@@ -13,7 +13,7 @@ from test_azdr_harness_session import FakeAxi, make_session, write_build
 
 def test_parse_reads_every_field_of_a_start_line():
     event = parse_audio_line(
-        "[log] [audio] kind=sfx event=start cue=601 clip=Sfx/Retail/601 gain=0.65 len=0.400 peak=0.800"
+        "[log] [audio] kind=sfx event=start cue=601 clip=Sfx/Retail/601 gain=0.65 len=0.400"
     )
 
     assert event == {
@@ -23,9 +23,8 @@ def test_parse_reads_every_field_of_a_start_line():
         "clip": "Sfx/Retail/601",
         "gain": 0.65,
         "len": 0.4,
-        "peak": 0.8,
         "reason": None,
-        "line": "[log] [audio] kind=sfx event=start cue=601 clip=Sfx/Retail/601 gain=0.65 len=0.400 peak=0.800",
+        "line": "[log] [audio] kind=sfx event=start cue=601 clip=Sfx/Retail/601 gain=0.65 len=0.400",
     }
 
 
@@ -55,7 +54,7 @@ LINES = [
     "[log] [audio] kind=sfx event=request cue=601",
     "[log] [audio] kind=sfx event=skip cue=601 reason=sfx-volume-0",
     "[log] [audio] kind=music event=start cue=Town clip=Media/Music/Town.ogg",
-    "[log] [audio] kind=sfx event=start cue=817 clip=Sfx/Retail/Trap817 peak=0.5",
+    "[log] [audio] kind=sfx event=start cue=817 clip=Sfx/Retail/Trap817",
 ]
 
 

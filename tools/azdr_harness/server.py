@@ -116,7 +116,7 @@ async def audio_log(
     since_launch: bool = True,
     max_events: int = 200,
 ) -> dict:
-    """Read the game's `[audio]` events as parsed fields (kind sfx|music|voice, event request|start|skip|stop|end, cue, clip, gain, len, peak, reason). Filter by kind, cue and event; `since_marker` takes the `marker` of an earlier call, so take a marker (any call), act in the game, then read only what the action caused. A start line proves the game began the clip, a skip names why it did not; neither proves it was audible (see docs/development.md, "Audio verification")."""
+    """Read the game's `[audio]` events as parsed fields (kind sfx|music|voice, event request|start|skip|stop|end, cue, clip, gain, len, reason). Filter by kind, cue and event; `since_marker` takes the `marker` of an earlier call, so take a marker (any call), act in the game, then read only what the action caused. A start line proves the game began the clip, a skip names why it did not; neither proves it was audible (see docs/development.md, "Audio verification")."""
     return await _run(
         _get_session().audio_log,
         kind,
