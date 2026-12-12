@@ -63,7 +63,12 @@ namespace AzureDreamsReimagined
 
         private void PlayAreaMusic(string cue, bool loop = true)
         {
-            if (_playingMusicCue == cue) return;
+            AudioTrace(AudioLog.Music, AudioLog.Request, cue);
+            if (_playingMusicCue == cue)
+            {
+                AudioTrace(AudioLog.Music, AudioLog.Skip, cue, reason: AudioLog.AlreadyPlaying);
+                return;
+            }
             StopLevelUpMusic(resumeBackground: false);
             _playingMusicCue = cue;
             _playingMusicLoop = loop;
@@ -99,10 +104,12 @@ namespace AzureDreamsReimagined
                 _backgroundMusic.loop = loop;
                 _backgroundMusic.clip = DownloadHandlerAudioClip.GetContent(request);
                 _backgroundMusic.Play();
+                AudioTrace(AudioLog.Music, AudioLog.Start, cue, null, _backgroundMusic.volume, _backgroundMusic.clip.length);
                 if (_levelUpMusicActive || _fusionPlaying) _backgroundMusic.Pause();
             }
             else
             {
+                AudioTrace(AudioLog.Music, AudioLog.Skip, cue, reason: $"{AudioLog.LoadFailed} {request.error}");
                 Debug.LogWarning($"Background music '{cue}' could not load: {request.error}", this);
                 _playingMusicCue = null;
             }
@@ -173,6 +180,7 @@ namespace AzureDreamsReimagined
             CancelMusicLoad();
             ReleaseMusicClip();
 #endif
+            if (_playingMusicCue != null) AudioTrace(AudioLog.Music, AudioLog.Stop, _playingMusicCue);
             _playingMusicCue = null;
         }
 
@@ -180,7 +188,11 @@ namespace AzureDreamsReimagined
         {
             if (_levelUpMusic) return;
             var clip = AssetMode.Load<AudioClip>("Music/LevelUp");
-            if (!clip) return;
+            if (!clip)
+            {
+                AudioTrace(AudioLog.Music, AudioLog.Skip, "LevelUp", "Music/LevelUp", reason: AudioLog.ClipMissing);
+                return;
+            }
             _levelUpMusic = gameObject.AddComponent<AudioSource>();
             _levelUpMusic.playOnAwake = false;
             _levelUpMusic.spatialBlend = 0f;
@@ -190,13 +202,23 @@ namespace AzureDreamsReimagined
 
         private void PlayLevelUpMusic()
         {
-            if (_area != Area.Tower || _levelUpMusicActive) return;
+            AudioTrace(AudioLog.Music, AudioLog.Request, "LevelUp");
+            if (_area != Area.Tower || _levelUpMusicActive)
+            {
+                AudioTrace(AudioLog.Music, AudioLog.Skip, "LevelUp", reason: _levelUpMusicActive ? AudioLog.AlreadyPlaying : AudioLog.NotInTower);
+                return;
+            }
             if (!_levelUpMusic) PrepareLevelUpMusic();
-            if (!_levelUpMusic || _levelUpMusic.clip.loadState != AudioDataLoadState.Loaded) return;
+            if (!_levelUpMusic || _levelUpMusic.clip.loadState != AudioDataLoadState.Loaded)
+            {
+                if (_levelUpMusic) AudioTrace(AudioLog.Music, AudioLog.Skip, "LevelUp", "Music/LevelUp", reason: AudioLog.ClipNotLoaded);
+                return;
+            }
             _levelUpMusic.volume = DefaultMusicVolume * _bgmVolume;
             SetAreaMusicPaused(true);
             _levelUpMusicActive = true;
             _levelUpMusic.Play();
+            AudioTraceStart(AudioLog.Music, "LevelUp", "Music/LevelUp", _levelUpMusic.clip, _levelUpMusic.volume);
         }
 
         private void TickLevelUpMusic()
@@ -211,6 +233,7 @@ namespace AzureDreamsReimagined
             if (!_levelUpMusicActive) return;
             _levelUpMusicActive = false;
             if (_levelUpMusic) _levelUpMusic.Stop();
+            AudioTrace(AudioLog.Music, resumeBackground ? AudioLog.End : AudioLog.Stop, "LevelUp");
             if (resumeBackground && !_fusionPlaying) SetAreaMusicPaused(false);
         }
     }

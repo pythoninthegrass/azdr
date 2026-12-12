@@ -116,9 +116,19 @@ namespace AzureDreamsReimagined
         /// <summary>Sound 0x818 restarts with every blink of the sword, as one retail voice does.</summary>
         private void PlayBeldoSealBlink()
         {
-            if (_sfxVolume <= 0f || _beldoSkipping) return;
-            var clip = AssetMode.Load<AudioClip>($"Sfx/Retail/{(int)RetailSfx.TerrainShift:X3}");
-            if (!clip) return;
+            string cue = $"{(int)RetailSfx.TerrainShift:X3}";
+            AudioTrace(AudioLog.Sfx, AudioLog.Request, cue);
+            if (_sfxVolume <= 0f || _beldoSkipping)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, cue, reason: _sfxVolume <= 0f ? AudioLog.SfxVolumeZero : AudioLog.BeldoSkipping);
+                return;
+            }
+            var clip = AssetMode.Load<AudioClip>($"Sfx/Retail/{cue}");
+            if (!clip)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, cue, $"Sfx/Retail/{cue}", reason: AudioLog.ClipMissing);
+                return;
+            }
             if (!_beldoSealAudio)
             {
                 _beldoSealAudio = gameObject.AddComponent<AudioSource>();
@@ -128,6 +138,7 @@ namespace AzureDreamsReimagined
             _beldoSealAudio.clip = clip;
             _beldoSealAudio.volume = _sfxVolume * 0.65f;
             _beldoSealAudio.Play();
+            AudioTraceStart(AudioLog.Sfx, cue, $"Sfx/Retail/{cue}", clip, _beldoSealAudio.volume);
         }
 
         // ------------------------------------------------------------------ script steps

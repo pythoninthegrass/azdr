@@ -381,8 +381,13 @@ namespace AzureDreamsReimagined
 
         private void PlayEntranceDoorSound()
         {
+            AudioTrace(AudioLog.Sfx, AudioLog.Request, "TowerDoor");
             LoadEntranceDoorSound();
-            if (!_entranceDoorSound) return;
+            if (!_entranceDoorSound)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, "TowerDoor", EntranceResources + "TowerDoor", reason: AudioLog.ClipMissing);
+                return;
+            }
             if (!_entranceAudio)
             {
                 _entranceAudio = gameObject.AddComponent<AudioSource>();
@@ -390,6 +395,7 @@ namespace AzureDreamsReimagined
                 _entranceAudio.volume = _sfxVolume;
             }
             _entranceAudio.PlayOneShot(_entranceDoorSound);
+            AudioTraceStart(AudioLog.Sfx, "TowerDoor", EntranceResources + "TowerDoor", _entranceDoorSound, 1f);
         }
 
         private void LoadEntranceDoorSound()

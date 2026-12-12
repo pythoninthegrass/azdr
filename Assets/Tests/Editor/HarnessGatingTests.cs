@@ -16,5 +16,18 @@ namespace AzureDreams.Reimagined.EditorTests
             Assert.IsFalse(found);
 #endif
         }
+
+        [Test]
+        public void AudioLog_HasNoWriter_UnlessTheDefineIsSet()
+        {
+            var type = Type.GetType("AzureDreamsReimagined.AudioLog, AzureDreams.Runtime");
+            Assert.IsNotNull(type, "the constants are compiled in every profile");
+            var writer = type.GetMethod("Emit");
+#if AZDR_HARNESS
+            Assert.IsNotNull(writer);
+#else
+            Assert.IsNull(writer);
+#endif
+        }
     }
 }

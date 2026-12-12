@@ -189,8 +189,13 @@ namespace AzureDreamsReimagined
             AddElevatorFamiliar(_blueCollarAlly?.View, 1, _blueCollarAlly?.Actor);
             PresentElevatorFamiliars(0f);
             if (_elevatorFamiliars.Count > 0) PlayRetailSound(RetailSfx.ReturnMagic);
+            AudioTrace(AudioLog.Sfx, AudioLog.Request, "ElevatorAscent");
             var sound = AssetMode.Load<AudioClip>("Tower/ElevatorAscent");
-            if (!sound) return;
+            if (!sound)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, "ElevatorAscent", "Tower/ElevatorAscent", reason: AudioLog.ClipMissing);
+                return;
+            }
             if (!_elevatorAudio)
             {
                 _elevatorAudio = gameObject.AddComponent<AudioSource>();
@@ -199,6 +204,7 @@ namespace AzureDreamsReimagined
                 _elevatorAudio.volume = _sfxVolume;
             }
             _elevatorAudio.PlayOneShot(sound, 0.65f);
+            AudioTraceStart(AudioLog.Sfx, "ElevatorAscent", "Tower/ElevatorAscent", sound, 0.65f);
         }
 
         private void TickElevatorAscent(float deltaTime)

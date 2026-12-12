@@ -93,21 +93,41 @@ namespace AzureDreamsReimagined
 
         private void PlayRetailSound(RetailSfx sound, float gain = 0.65f)
         {
+            if (!Application.isPlaying) return;
+            string cue = $"{(int)sound:X3}";
+            AudioTrace(AudioLog.Sfx, AudioLog.Request, cue, gain: gain);
             // A floor 40 fast-forward is silent.
-            if (!Application.isPlaying || _sfxVolume <= 0f || _beldoSkipping ||
-                (_retailSoundFrames.TryGetValue(sound, out int frame) && frame == Time.frameCount))
+            if (_sfxVolume <= 0f || _beldoSkipping)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, cue, reason: _sfxVolume <= 0f ? AudioLog.SfxVolumeZero : AudioLog.BeldoSkipping);
                 return;
+            }
+            if (_retailSoundFrames.TryGetValue(sound, out int frame) && frame == Time.frameCount)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, cue, reason: AudioLog.SameFrameDuplicate);
+                return;
+            }
 
             if (!_retailSounds.TryGetValue(sound, out var clip))
-                _retailSounds[sound] = clip = AssetMode.Load<AudioClip>($"Sfx/Retail/{(int)sound:X3}");
-            if (!clip) return;
+                _retailSounds[sound] = clip = AssetMode.Load<AudioClip>($"Sfx/Retail/{cue}");
+            if (!clip)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, cue, $"Sfx/Retail/{cue}", reason: AudioLog.ClipMissing);
+                return;
+            }
             _retailSoundFrames[sound] = Time.frameCount;
             PlayRetailClip(clip, gain);
         }
 
+        // Every retail one-shot (retail SFX, fusion and theater cues) ends up here; the clip name is its cue.
         private void PlayRetailClip(AudioClip clip, float gain)
         {
-            if (!Application.isPlaying || _sfxVolume <= 0f) return;
+            if (!Application.isPlaying) return;
+            if (_sfxVolume <= 0f)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, clip ? clip.name : null, gain: gain, reason: AudioLog.SfxVolumeZero);
+                return;
+            }
             if (!_gameplayAudio)
             {
                 _gameplayAudio = gameObject.AddComponent<AudioSource>();
@@ -116,6 +136,7 @@ namespace AzureDreamsReimagined
                 _gameplayAudio.volume = _sfxVolume;
             }
             _gameplayAudio.PlayOneShot(clip, gain);
+            AudioTraceStart(AudioLog.Sfx, clip.name, clip.name, clip, gain);
         }
     }
 }

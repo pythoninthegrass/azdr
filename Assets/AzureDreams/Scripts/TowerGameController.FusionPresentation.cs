@@ -124,7 +124,11 @@ namespace AzureDreamsReimagined
                 SetAreaMusicPaused(true);
                 musicPaused = true;
                 if (cue) PlayRetailClip(cue, 0.75f);
-                else PlayRetailSound(RetailSfx.Restore);
+                else
+                {
+                    AudioTrace(AudioLog.Sfx, AudioLog.Skip, "Fusion", "Sfx/Retail/Fusion", reason: AudioLog.ClipMissing);
+                    PlayRetailSound(RetailSfx.Restore);
+                }
 
                 // State 5: six lights gather around Koh.
                 for (int tick = 0; tick < 16; tick++) { if (!Alive()) yield break; yield return _fusionTickWait; }
@@ -553,6 +557,7 @@ namespace AzureDreamsReimagined
             var cue = AssetMode.Load<AudioClip>("Sfx/Retail/Fusion");
             if (!cue)
             {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, "Fusion", "Sfx/Retail/Fusion", reason: AudioLog.ClipMissing);
                 PlayRetailSound(RetailSfx.Restore);
                 return;
             }

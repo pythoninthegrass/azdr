@@ -567,6 +567,7 @@ namespace AzureDreamsReimagined
 #endif
             ExpireIdleMessageLog();
             TickLevelUpMusic();
+            AudioTraceTick();
             UpdateOutdoorSelfiMusic();
             if (_applicationUnfocused && Application.isFocused) OnApplicationFocus(true);
             if (_applicationUnfocused || _focusChangedFrame == Time.frameCount) return;

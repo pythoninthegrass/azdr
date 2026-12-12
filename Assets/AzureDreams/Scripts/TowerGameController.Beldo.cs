@@ -250,9 +250,19 @@ namespace AzureDreamsReimagined
 
         private void PlayBeldoVoice(int number)
         {
-            if (_beldoSkipping) return;
-            var clip = AssetMode.Load<AudioClip>(BeldoResources + "Voice" + number);
-            if (!clip) return;
+            string cue = "Voice" + number;
+            AudioTrace(AudioLog.Voice, AudioLog.Request, cue);
+            if (_beldoSkipping)
+            {
+                AudioTrace(AudioLog.Voice, AudioLog.Skip, cue, reason: AudioLog.BeldoSkipping);
+                return;
+            }
+            var clip = AssetMode.Load<AudioClip>(BeldoResources + cue);
+            if (!clip)
+            {
+                AudioTrace(AudioLog.Voice, AudioLog.Skip, cue, BeldoResources + cue, reason: AudioLog.ClipMissing);
+                return;
+            }
             if (!_beldoVoice)
             {
                 _beldoVoice = gameObject.AddComponent<AudioSource>();
@@ -263,6 +273,8 @@ namespace AzureDreamsReimagined
             _beldoVoice.clip = clip;
             _beldoVoice.volume = _sfxVolume;
             _beldoVoice.Play();
+            AudioTraceStart(AudioLog.Voice, cue, BeldoResources + cue, clip, _beldoVoice.volume);
+            AudioTraceWatch(AudioLog.Voice, cue, _beldoVoice);
             _beldoVoiceEnds = Time.unscaledTime + clip.length;
         }
 

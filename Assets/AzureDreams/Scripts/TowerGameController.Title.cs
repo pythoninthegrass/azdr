@@ -164,6 +164,10 @@ namespace AzureDreamsReimagined
                 _cinematicAudio.volume = _bgmVolume;
             else if (video.audioTrackCount > 0)
                 video.SetDirectAudioVolume(0, _bgmVolume);
+            string cinematic = video.clip ? video.clip.name : System.IO.Path.GetFileName(video.url ?? string.Empty);
+            AudioTrace(AudioLog.Music, AudioLog.Request, cinematic, gain: _bgmVolume);
+            if (video.audioTrackCount == 0) AudioTrace(AudioLog.Music, AudioLog.Skip, cinematic, reason: AudioLog.NoAudioTrack);
+            else AudioTrace(AudioLog.Music, AudioLog.Start, cinematic, gain: _bgmVolume);
             video.Play();
         }
 

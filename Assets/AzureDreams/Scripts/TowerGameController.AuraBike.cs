@@ -18,6 +18,8 @@ namespace AzureDreamsReimagined
             if (!moving || _sfxVolume <= 0f)
             {
                 if (_auraBikeAudio) _auraBikeAudio.Stop();
+                if (_auraBikeSoundLogged) AudioTrace(AudioLog.Sfx, AudioLog.Stop, "Town60A", reason: moving ? AudioLog.SfxVolumeZero : null);
+                _auraBikeSoundLogged=false;
                 _auraBikeSoundTime=0f;
                 return;
             }
@@ -26,7 +28,11 @@ namespace AzureDreamsReimagined
                 // Town player initialize_effect_and_adjust_value_g01140: SD_Call(0x60A).
                 // Town bank record 2 differs from the dungeon bank used by monsters.
                 var clip=AssetMode.Load<AudioClip>("Sfx/Retail/Town60A");
-                if (!clip) return;
+                if (!clip)
+                {
+                    AudioTrace(AudioLog.Sfx, AudioLog.Skip, "Town60A", "Sfx/Retail/Town60A", reason: AudioLog.ClipMissing);
+                    return;
+                }
                 _auraBikeAudio=_auraBike.AddComponent<AudioSource>();
                 _auraBikeAudio.playOnAwake=false;_auraBikeAudio.spatialBlend=0f;
                 _auraBikeAudio.clip=clip;
@@ -36,8 +42,12 @@ namespace AzureDreamsReimagined
             if (_auraBikeSoundTime>0f) return;
             // Retrigger a single voice, as on SPU; do not overlap 30 one-shots/sec.
             _auraBikeAudio.Stop();_auraBikeAudio.Play();
+            // Retriggers many times a second; only the first of a run is logged.
+            if (!_auraBikeSoundLogged) AudioTraceStart(AudioLog.Sfx, "Town60A", "Sfx/Retail/Town60A", _auraBikeAudio.clip, _auraBikeAudio.volume);
+            _auraBikeSoundLogged=true;
             _auraBikeSoundTime=(2f+7f*(1f-Mathf.Clamp01(Mathf.Abs(_auraBikeSpeed)/maximum)))/60f;
         }
+        private bool _auraBikeSoundLogged;
         private Vector2 _auraBikeRecoil;
         private float _auraBikeBumpRemaining, _auraBikeBumpHeight, _auraBikeBumpLength=AuraBikeBumpDuration, _auraBikeBumpStrength;
         private const float AuraBikeBumpDuration=.32f;

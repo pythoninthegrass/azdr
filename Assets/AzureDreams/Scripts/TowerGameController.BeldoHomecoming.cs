@@ -312,6 +312,7 @@ namespace AzureDreamsReimagined
             _homecomingRain.volume = _sfxVolume * .3f;
             if (_gameplayAudio) _homecomingRain.outputAudioMixerGroup = _gameplayAudio.outputAudioMixerGroup;
             _homecomingRain.Play();
+            AudioTraceStart(AudioLog.Sfx, "HomecomingRain", null, _homecomingRainClip, _homecomingRain.volume);
         }
 
         private void ClearHomecomingCast()
@@ -338,7 +339,7 @@ namespace AzureDreamsReimagined
 
         private void StopHomecomingRain()
         {
-            if (_homecomingRain) { _homecomingRain.Stop(); Destroy(_homecomingRain); }
+            if (_homecomingRain) { AudioTrace(AudioLog.Sfx, AudioLog.Stop, "HomecomingRain"); _homecomingRain.Stop(); Destroy(_homecomingRain); }
             if (_homecomingRainClip) Destroy(_homecomingRainClip);
             _homecomingRain = null;
             _homecomingRainClip = null;

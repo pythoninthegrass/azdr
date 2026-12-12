@@ -191,6 +191,7 @@ namespace AzureDreamsReimagined
             {
                 if (!_prologueBabyCry) _prologueBabyCry = AssetMode.Load<AudioClip>("Sfx/Prologue/BabyCry");
                 if (_prologueBabyCry) PlayPrologueClip(_prologueBabyCry, 0.85f);
+                else AudioTrace(AudioLog.Sfx, AudioLog.Skip, "BabyCry", "Sfx/Prologue/BabyCry", reason: AudioLog.ClipMissing);
             }
             if (phase is Prologue.Rain or Prologue.ReturnInRain)
             {

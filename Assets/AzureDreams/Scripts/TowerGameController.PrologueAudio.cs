@@ -64,11 +64,17 @@ namespace AzureDreamsReimagined
         {
             var clip = PrologueSceneSound(id);
             if (clip) PlayPrologueClip(clip, volume);
+            else AudioTrace(AudioLog.Sfx, AudioLog.Skip, $"Prologue{id:X3}", $"Sfx/Retail/Prologue{id:X3}", reason: AudioLog.ClipMissing);
         }
 
         private void PlayPrologueClip(AudioClip clip, float gain)
         {
-            if (!Application.isPlaying || _sfxVolume <= 0f) return;
+            if (!Application.isPlaying) return;
+            if (_sfxVolume <= 0f)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, clip ? clip.name : null, gain: gain, reason: AudioLog.SfxVolumeZero);
+                return;
+            }
             if (!_prologueEffects)
             {
                 _prologueEffects = gameObject.AddComponent<AudioSource>();
@@ -76,6 +82,7 @@ namespace AzureDreamsReimagined
             }
             _prologueEffects.volume = _sfxVolume;
             _prologueEffects.PlayOneShot(clip, gain);
+            AudioTraceStart(AudioLog.Sfx, clip.name, clip.name, clip, gain);
         }
 
         private void ReleasePrologueAudio()
@@ -118,17 +125,25 @@ namespace AzureDreamsReimagined
             if (on == _prologueRainOn) return;
             if (!on)
             {
+                AudioTrace(AudioLog.Sfx, AudioLog.Stop, "RainLoop");
                 _prologueRainOn = false;
                 _prologueRainIntro.Stop();
                 _prologueRainLoop.Stop(); // also cancels a loop that is still only scheduled
                 return;
             }
-            if (!_prologueRainLoop && !CreatePrologueRainBed()) return;
+            AudioTrace(AudioLog.Sfx, AudioLog.Request, "RainLoop");
+            if (!_prologueRainLoop && !CreatePrologueRainBed())
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, "RainLoop", PrologueRainData, reason: AudioLog.ClipMissing);
+                return;
+            }
             _prologueRainOn = true;
             double start = AudioSettings.dspTime + 0.05;
             var intro = _prologueRainIntro.clip;
             _prologueRainIntro.PlayScheduled(start);
             _prologueRainLoop.PlayScheduled(start + (double)intro.samples / intro.frequency);
+            AudioTraceStart(AudioLog.Sfx, "RainIntro", PrologueRainData, intro, _prologueRainIntro.volume);
+            AudioTraceStart(AudioLog.Sfx, "RainLoop", PrologueRainData, _prologueRainLoop.clip, _prologueRainLoop.volume);
         }
 
         /// <summary>Data: int32 sample rate, int32 loop start, int16 mono samples (intro followed by the loop).</summary>

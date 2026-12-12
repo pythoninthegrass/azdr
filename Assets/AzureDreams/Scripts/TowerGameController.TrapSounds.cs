@@ -47,11 +47,21 @@ namespace AzureDreamsReimagined
         // One voice per cue: the retail driver keys a repeated cue off before starting it again.
         private void PlayTrapSound(string cue)
         {
-            if (!Application.isPlaying || _sfxVolume <= 0f || cue == null) return;
+            if (!Application.isPlaying) return;
+            AudioTrace(AudioLog.Sfx, AudioLog.Request, cue);
+            if (_sfxVolume <= 0f || cue == null)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, cue, reason: cue == null ? AudioLog.NullCue : AudioLog.SfxVolumeZero);
+                return;
+            }
             if (!_trapVoices.TryGetValue(cue, out var voice) || !voice)
             {
                 var clip = AssetMode.Load<AudioClip>($"Sfx/Retail/Trap{cue}");
-                if (!clip) return;
+                if (!clip)
+                {
+                    AudioTrace(AudioLog.Sfx, AudioLog.Skip, cue, $"Sfx/Retail/Trap{cue}", reason: AudioLog.ClipMissing);
+                    return;
+                }
                 var holder = new GameObject($"Trap sound {cue}");
                 holder.transform.SetParent(transform, false);
                 voice = holder.AddComponent<AudioSource>();
@@ -62,6 +72,8 @@ namespace AzureDreamsReimagined
             }
             voice.volume = _sfxVolume * 0.65f; // same level as PlayRetailSound
             voice.Play();
+            AudioTraceStart(AudioLog.Sfx, cue, $"Sfx/Retail/Trap{cue}", voice.clip, voice.volume);
+            AudioTraceWatch(AudioLog.Sfx, cue, voice);
         }
 
         // Prison: 0x50D as the four bars appear, 0x701 while they fall, 0x612 when they land.

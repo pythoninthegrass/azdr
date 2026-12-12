@@ -214,9 +214,16 @@ namespace AzureDreamsReimagined
 
         private void PlayTheaterSound(string clipName, float gain = 0.75f)
         {
-            if (!Application.isPlaying || _sfxVolume <= 0f) return;
+            if (!Application.isPlaying) return;
+            AudioTrace(AudioLog.Sfx, AudioLog.Request, clipName, gain: gain);
+            if (_sfxVolume <= 0f)
+            {
+                AudioTrace(AudioLog.Sfx, AudioLog.Skip, clipName, reason: AudioLog.SfxVolumeZero);
+                return;
+            }
             var clip = AssetMode.Load<AudioClip>("Sfx/Retail/" + clipName);
             if (clip) PlayRetailClip(clip, gain);
+            else AudioTrace(AudioLog.Sfx, AudioLog.Skip, clipName, "Sfx/Retail/" + clipName, reason: AudioLog.ClipMissing);
         }
 
         private readonly System.Collections.Generic.List<(Transform View, Vector3 Base)> _comedyAudience = new();
