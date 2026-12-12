@@ -32,3 +32,15 @@ This is AC 2 and stays open until a person confirms it.
 - The rain loop: start a new game with the prologue and listen for the rain bed through the scenes, checking the loop has no seam or click.
 - Music: Town, a few tower floors, floor 40, and the level-up jingle in both art modes.
 - Fusion, an arcade run (hit and perfect hit; the perfect hit uses the 503 fallback), the Beldo voices, and the Theater and Casino sounds.
+
+## Owner confirmation (headed run, 2026-12-12)
+
+Lance listened in a headed Chrome driven by azdr-mcp (`CHROME_DEVTOOLS_AXI_HEADED=1`), build `Build/WebGL-dev-audio-014` for the traps, rain and first music cues and `Build/WebGL-dev-audio-014b` (adds `stop_audio`) for the rest. Each cue was announced, played, checked in the `[audio]` log, and then confirmed by ear.
+
+- Traps by real trigger: Poison (608), Slam (50D, 701, 601), Prison (50D, 701, 612), Seal (70A), Blinder (612), Reversal (818) and Bomb (817, 601) were heard and sounded right.
+- Rain loop (`RainIntro`, `RainLoop`): heard, loops cleanly with no seam.
+- Music: `Tower1` audible; `VeiledGenuine` on floor 40 heard and the music changed from the tower track; the level-up jingle heard in Reimagined art (5.88 s) and Classic art (4.84 s).
+- Fusion clip, arcade 50C and 510, and 503 as the perfect-hit fallback for the missing 513: heard and accepted.
+- Beldo `Voice1` to `Voice6`: all six played. Voice4 has audible clipping in its last 1 to 2 seconds; tracked as TASK-058. Voice5 and Voice4 were replayed on request.
+
+Not yet heard: Town music (started without autoplay block, no verdict recorded), the Theater and Casino sounds, the prologue scene sounds (`Prologue700` to `Prologue706`), `TowerDoor`, and the remaining retail ids that are not arcade or trap cues.
