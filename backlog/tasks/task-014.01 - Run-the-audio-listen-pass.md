@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - pythoninthegrass
 created_date: '2026-12-06 00:46'
-updated_date: '2026-12-12 03:34'
+updated_date: '2026-12-12 05:08'
 labels:
   - verification
   - audio
@@ -26,12 +26,12 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are exactly the 13-item main baseline and no new compiler warnings appear
-- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [x] #5 Changes are committed with conventional commits and no attribution trailer
-- [ ] #6 Covered HANDOFF.md [needs test] entries move to Done recently with a date
+- [x] #1 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #2 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #3 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #4 Changes are committed with conventional commits and no attribution trailer
+- [ ] #5 Covered HANDOFF.md [needs test] entries move to Done recently with a date
+- [x] #6 EditMode test run has no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
 <!-- DOD:END -->
 
 ## Acceptance Criteria
@@ -67,4 +67,8 @@ Approved 2026-12-12: plan steps 1-8 as recorded, plus a harness-only `play_cue` 
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-12 run on Build/WebGL-dev-audio-014 (commit f952601af plus evidence 642a1d905), details in docs/validation/TASK-014.01/README.md. AC 1 checked on direct play_cue calls: 65 retail ids, 14 trap clips, Fusion, Casino, Theater, Prologue, RainIntro/RainLoop, TowerDoor, Beldo Voice1-6 and LevelUp each logged exactly one start with len matching the decoded file; Q_GUY_M confirmed not loaded by any code. Gameplay triggers exercised only for Poison, Slam, Prison, Seal, Blinder, Reversal (Bomb from TASK-057). Not exercised by gameplay: floor 40 Beldo scene, elevator, aura bike, homecoming rain, arcade/theater interiors, skip reasons load-failed, autoplay-blocked, no-audio-track. Findings: cue 513 has no clip (arcade perfect hit falls back to 503); Crack logged no 818x4 on floors 1 and 3 and Trap818x4 is unreachable through play_cue; Fusion logs start without request. AC 2 stays open: owner listening list is in the README. DoD #1 not checked: the EditMode run had 0 failed and 2 Inconclusive, not the 13-item baseline the DoD names, and needs the owner to confirm the baseline wording. DoD #6 outcome: covered HANDOFF entries (trap sounds line 44, WAV to Vorbis line 124, music OGG bitrate line 167, rain loop line 75) are file-checked and start-verified as above but still need the owner's listening pass, so they are not moved to Done.
+
+2026-12-12 owner listening in a headed run (README section 'Owner confirmation'): traps Poison, Slam, Prison, Seal, Blinder, Reversal and Bomb, the rain loop, Tower1, VeiledGenuine, the level-up jingle in both art modes, Fusion, arcade 50C/510/503 and all six Beldo voices were heard. Voice4 has clipping in its last 1 to 2 seconds: TASK-058. Not yet heard: Town music verdict, Theater and Casino, Prologue scene sounds, TowerDoor, the other retail ids. Also added stop_audio (1ebf3850a) and headed-browser support through .env (501fac694). AC 2 stays unchecked until the remaining cues are heard.
+
+DoD reworded by the owner 2026-12-12: the 13-item baseline item is replaced by 'no failed tests, the two Inconclusive audio-import tests expected'. Checked against the run after stop_audio (task test TAG=stop-green: 662 run, 0 failed, 2 Inconclusive, no warning CS in the test log; Web-Dev builds audio-014 and audio-014b logged no warning CS).
 <!-- SECTION:NOTES:END -->
