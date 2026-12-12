@@ -12,6 +12,7 @@ dependencies = [
 dev = [
     "mcp>=2.3,<3",
     "pytest>=8.0",
+    "python-decouple>=3.8",
 ]
 
 [tool.pytest.ini_options]

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["mcp>=2.3,<3"]
+# dependencies = ["mcp>=2.3,<3", "python-decouple>=3.8"]
 # ///
 """Launcher for the azdr dev-harness MCP server: uv run --script tools/azdr_mcp.py"""
 

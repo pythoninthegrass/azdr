@@ -102,6 +102,30 @@ def test_axi_passes_its_session_and_port_in_the_environment():
     assert env["CHROME_DEVTOOLS_AXI_PORT"] == "9555"
 
 
+def run_with_config(values):
+    calls = []
+
+    def runner(args, env, timeout):
+        calls.append(env)
+        return 'result: "true"\n'
+
+    def config(key, default=""):
+        return values.get(key, default)
+
+    Axi(runner=runner, config=config).eval("1")
+    return calls[0]
+
+
+def test_axi_passes_the_headed_setting_from_the_config():
+    env = run_with_config({"CHROME_DEVTOOLS_AXI_HEADED": "1"})
+    assert env["CHROME_DEVTOOLS_AXI_HEADED"] == "1"
+
+
+def test_axi_leaves_headed_unset_when_the_config_has_none(monkeypatch):
+    monkeypatch.delenv("CHROME_DEVTOOLS_AXI_HEADED", raising=False)
+    assert "CHROME_DEVTOOLS_AXI_HEADED" not in run_with_config({})
+
+
 TRUNCATED_PAGE = """console:
 ## Console messages
 Showing 1-100 of 120 (Page 1 of 2).

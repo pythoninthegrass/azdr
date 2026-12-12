@@ -5,11 +5,18 @@ import os
 import re
 import subprocess
 from collections.abc import Callable
+from pathlib import Path
 from typing import NamedTuple
+
+from decouple import AutoConfig
 
 DEFAULT_SESSION = "azdr-harness"
 DEFAULT_PORT = 9335
 CALL_TIMEOUT = 60.0
+HEADED_KEY = "CHROME_DEVTOOLS_AXI_HEADED"
+
+# Reads the repo's .env too (shell variables win), so the setting survives an MCP server restart.
+repo_config = AutoConfig(search_path=Path(__file__).resolve().parents[2])
 MESSAGE_LINE = re.compile(r"^msgid=(\d+) \[(\w+)\] ?(.*)$")
 ARGS_SUFFIX = re.compile(r"\s*\(\d+ args\)$")
 NEXT_PAGE = re.compile(r"^Next page: (\d+)$")
@@ -98,6 +105,7 @@ class Axi:
         session: str = DEFAULT_SESSION,
         port: int = DEFAULT_PORT,
         runner: Callable[[list[str], dict[str, str], float], str] = run_cli,
+        config: Callable[..., str] = repo_config,
     ):
         self.runner = runner
         self.env = {
@@ -105,6 +113,9 @@ class Axi:
             "CHROME_DEVTOOLS_AXI_SESSION": session,
             "CHROME_DEVTOOLS_AXI_PORT": str(port),
         }
+        headed = config(HEADED_KEY, default="")
+        if headed:
+            self.env[HEADED_KEY] = headed
 
     def _run(self, *args: str) -> str:
         return self.runner(list(args), self.env, CALL_TIMEOUT)
