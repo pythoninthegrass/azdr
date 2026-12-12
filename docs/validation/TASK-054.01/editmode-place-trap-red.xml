@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Failed(Child)" total="12" passed="5" failed="7" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.1134613">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="623" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.113461" total="12" passed="5" failed="7" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1296" name="AzureDreams.Harness.Tests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Harness.Tests.dll" runstate="Runnable" testcasecount="252" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.035850" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26626" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1297" name="AzureDreams" fullname="AzureDreams" runstate="Runnable" testcasecount="252" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.034043" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1298" name="Harness" fullname="AzureDreams.Harness" runstate="Runnable" testcasecount="252" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.032439" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1299" name="Tests" fullname="AzureDreams.Harness.Tests" runstate="Runnable" testcasecount="252" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.030776" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1166" name="TowerCommandsTests" fullname="AzureDreams.Harness.Tests.TowerCommandsTests" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="102" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.028751" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1215" name="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.013888" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1210" name="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;}&quot;)" methodname="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="177810114" result="Passed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.010141" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1211" name="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;,\&quot;trap\&quot;:\&quot;\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;,\&quot;trap\&quot;:\&quot;\&quot;}&quot;)" methodname="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1388523227" result="Passed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000126" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1212" name="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;,\&quot;trap\&quot;:\&quot;bomb\&quot;,\&quot;cell\&quot;:[1]}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;,\&quot;trap\&quot;:\&quot;bomb\&quot;,\&quot;cell\&quot;:[1]}&quot;)" methodname="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="565657701" result="Passed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000719" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1213" name="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;,\&quot;trap\&quot;:\&quot;bomb\&quot;,\&quot;cell\&quot;:[1,\&quot;a\&quot;]}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;,\&quot;trap\&quot;:\&quot;bomb\&quot;,\&quot;cell\&quot;:[1,\&quot;a\&quot;]}&quot;)" methodname="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1466369113" result="Passed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000073" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1214" name="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;,\&quot;trap\&quot;:\&quot;bomb\&quot;,\&quot;armed\&quot;:\&quot;yes\&quot;}&quot;)" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame(&quot;{\&quot;command\&quot;:\&quot;place_trap\&quot;,\&quot;trap\&quot;:\&quot;bomb\&quot;,\&quot;armed\&quot;:\&quot;yes\&quot;}&quot;)" methodname="PlaceTrap_BadArguments_AreRejectedWithoutTouchingTheGame" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="2050931943" result="Passed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000067" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1207" name="PlaceTrap_DefaultsToAnArmedTrapUnderTheGameChosenCell" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_DefaultsToAnArmedTrapUnderTheGameChosenCell" methodname="PlaceTrap_DefaultsToAnArmedTrapUnderTheGameChosenCell" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="613521077" result="Failed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.002154" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  {
+  "command": "place_trap",
+  "ok": false,
+  "error": "unknown harness command: place_trap"
+}
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at AzureDreams.Harness.Tests.TowerCommandsTests.Ok (Newtonsoft.Json.Linq.JObject reply) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Harness/TowerCommandsTests.cs:30
+at AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_DefaultsToAnArmedTrapUnderTheGameChosenCell () [0x00000] in /Users/lance/git/azdr/Assets/Tests/Harness/TowerCommandsTests.cs:216
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1209" name="PlaceTrap_GameRejection_BecomesAnError" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_GameRejection_BecomesAnError" methodname="PlaceTrap_GameRejection_BecomesAnError" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1777080420" result="Failed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000356" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: String containing "not open floor"
+  But was:  "unknown harness command: place_trap"
+]]></message>
+                  <stack-trace><![CDATA[at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual, System.String message, System.Object[] args) [0x00008] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at NUnit.Framework.StringAssert.Contains (System.String expected, System.String actual) [0x00001] in <8b63e8ac0a4746599ed207982825ae6c>:0
+at AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_GameRejection_BecomesAnError () [0x00010] in /Users/lance/git/azdr/Assets/Tests/Harness/TowerCommandsTests.cs:240
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1208" name="PlaceTrap_PassesCellAndArmed" fullname="AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_PassesCellAndArmed" methodname="PlaceTrap_PassesCellAndArmed" classname="AzureDreams.Harness.Tests.TowerCommandsTests" runstate="Runnable" seed="1588165543" result="Failed" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000199" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  {
+  "command": "place_trap",
+  "ok": false,
+  "error": "unknown harness command: place_trap"
+}
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at AzureDreams.Harness.Tests.TowerCommandsTests.Ok (Newtonsoft.Json.Linq.JObject reply) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Harness/TowerCommandsTests.cs:30
+at AzureDreams.Harness.Tests.TowerCommandsTests.PlaceTrap_PassesCellAndArmed () [0x00000] in /Users/lance/git/azdr/Assets/Tests/Harness/TowerCommandsTests.cs:227
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1745" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="371" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.064498" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26626" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1746" name="AzureDreamsReimagined" fullname="AzureDreamsReimagined" runstate="Runnable" testcasecount="53" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.061223" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1747" name="Tests" fullname="AzureDreamsReimagined.Tests" runstate="Runnable" testcasecount="53" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.060864" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1460" name="DebugTrapPlacementTests" fullname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests" classname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.057048" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1461" name="ArmedTrapIsRevealedAndActive" fullname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests.ArmedTrapIsRevealedAndActive" methodname="ArmedTrapIsRevealedAndActive" classname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests" runstate="Runnable" seed="1100970930" result="Failed" label="Error" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.054349" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.DebugTrapPlacementTests.Place (UnityEngine.Vector2Int cell, System.Boolean armed) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/DebugTrapPlacementTests.cs:61 
+  at AzureDreamsReimagined.Tests.DebugTrapPlacementTests.ArmedTrapIsRevealedAndActive () [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/DebugTrapPlacementTests.cs:30 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1464" name="AWallCellRefusesTheTrap" fullname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests.AWallCellRefusesTheTrap" methodname="AWallCellRefusesTheTrap" classname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests" runstate="Runnable" seed="426496330" result="Failed" label="Error" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000703" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.DebugTrapPlacementTests.Place (UnityEngine.Vector2Int cell, System.Boolean armed) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/DebugTrapPlacementTests.cs:61 
+  at AzureDreamsReimagined.Tests.DebugTrapPlacementTests.AWallCellRefusesTheTrap () [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/DebugTrapPlacementTests.cs:57 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1462" name="DisarmedTrapIsRevealedAndInactive" fullname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests.DisarmedTrapIsRevealedAndInactive" methodname="DisarmedTrapIsRevealedAndInactive" classname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests" runstate="Runnable" seed="1895676632" result="Failed" label="Error" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000669" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.DebugTrapPlacementTests.Place (UnityEngine.Vector2Int cell, System.Boolean armed) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/DebugTrapPlacementTests.cs:61 
+  at AzureDreamsReimagined.Tests.DebugTrapPlacementTests.DisarmedTrapIsRevealedAndInactive () [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/DebugTrapPlacementTests.cs:40 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1463" name="PlacingOverAnExistingTrapReplacesIt" fullname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests.PlacingOverAnExistingTrapReplacesIt" methodname="PlacingOverAnExistingTrapReplacesIt" classname="AzureDreamsReimagined.Tests.DebugTrapPlacementTests" runstate="Runnable" seed="116455417" result="Failed" label="Error" start-time="2026-12-11 23:40:09Z" end-time="2026-12-11 23:40:09Z" duration="0.000673" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[System.NullReferenceException : Object reference not set to an instance of an object]]></message>
+                <stack-trace><![CDATA[  at AzureDreamsReimagined.Tests.DebugTrapPlacementTests.Place (UnityEngine.Vector2Int cell, System.Boolean armed) [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/DebugTrapPlacementTests.cs:61 
+  at AzureDreamsReimagined.Tests.DebugTrapPlacementTests.PlacingOverAnExistingTrapReplacesIt () [0x00000] in /Users/lance/git/azdr/Assets/Tests/Editor/DebugTrapPlacementTests.cs:49 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <b8620ca0238146d3931f0e57066b310c>:0 ]]></stack-trace>
+              </failure>
+              <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

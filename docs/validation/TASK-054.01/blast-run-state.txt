@@ -1,0 +1,14 @@
+Web-Dev export Build/WebGL-dev-blast (built after commit 01bf1fb7a), harness headless Chrome profile, floor 1, 2026-12-11.
+
+Run 2 (blast2-*): place_trap bomb [5,5] armed; place_trap poison [5,8] armed; kewne level 1 spawned off the arms ([6,4], [4,2]); Koh teleported to [5,6] at hp 26/26, then key Down.
+  HUD after the step: "Koh steps on a trap (Bomb)." / "Kewne hit Koh for 4 damage." / "Koh took 12 damage from a Bomb trap."
+  state after: cell [5,5], hp 10/26 (26 - 4 - 12).
+  The ground items on the row (left, right) and the center item are gone; the off-pattern cube is still there; the sprung Bomb marker stays.
+  The poison trap at [5,8] is behind wall blocks in this camera and cannot be judged from the screenshots.
+
+Run 3 (blast3-*): kill all; hp 26; teleport [5,6]; place_trap bomb [5,5] armed; place_trap poison [6,5] armed; kewne level 1 spawned at [4,5] (left arm); key Down.
+  HUD after the step: "Kewne hit Koh for 4 damage." / "Koh took 12 damage from a Bomb trap." / "Kewne took 5 damage from a Bomb trap." / "Koh steps on a trap (Bomb)."
+  state after: cell [5,5], hp 10/26. The Kewne on the left arm survived with 5 damage taken. The poison trap on the right arm is gone; the sprung Bomb marker stays.
+
+The burst puffs cover the center and the four arms, including the up column drawn over the wall blocks.
+The console has no line for the blast or the hit sound (log_tail with a bomb|blast|trap|damage|hit|sound filter shows only the unrelated "sound which is not loaded" lines), so the sound path was not observed.
