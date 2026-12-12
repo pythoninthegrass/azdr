@@ -1,0 +1,22 @@
+# [audio] lines from real trap triggers (place_trap, then key Down onto the trap), build WebGL-dev-audio-014, floors 1 and 3, art mode Reimagined.
+# Poison (floor 1)
+[audio] kind=sfx event=start cue=608 clip=Sfx/Retail/Trap608 gain=0.65 len=0.944
+[audio] kind=sfx event=end cue=608
+# Slam (floor 1): a null-cue request/skip comes first, then 50D, 701, 601
+[audio] kind=sfx event=skip reason=null-cue
+[audio] kind=sfx event=start cue=50D clip=Sfx/Retail/Trap50D gain=0.65 len=0.924
+[audio] kind=sfx event=start cue=701 clip=Sfx/Retail/Trap701 gain=0.65 len=0.270
+[audio] kind=sfx event=start cue=601 clip=Sfx/Retail/Trap601 gain=0.65 len=0.511
+# Prison (floor 1)
+[audio] kind=sfx event=start cue=50D clip=Sfx/Retail/Trap50D gain=0.65 len=0.924
+[audio] kind=sfx event=start cue=701 clip=Sfx/Retail/Trap701 gain=0.65 len=0.270
+[audio] kind=sfx event=start cue=612 clip=Sfx/Retail/Trap612 gain=0.65 len=0.554
+# Seal (floor 1)
+[audio] kind=sfx event=start cue=70A clip=Sfx/Retail/Trap70A gain=0.65 len=0.580
+# Blinder (floor 1)
+[audio] kind=sfx event=start cue=612 clip=Sfx/Retail/Trap612 gain=0.65 len=0.554
+# Reversal (floor 1): 818 on start; the end 818 line followed on the next trap
+[audio] kind=sfx event=start cue=818 clip=Sfx/Retail/Trap818 gain=0.65 len=4.753
+# Crack (floors 1 and 3): only the null-cue request/skip; no 818x4 line within 10 s
+[audio] kind=sfx event=skip reason=null-cue
+# Bomb (817 then 601): docs/validation/TASK-057/bomb-step-audio.txt
