@@ -1,15 +1,17 @@
 ---
 id: TASK-054.01
 title: Port the retail blast trap pattern
-status: Done
+status: In Progress
 assignee: []
 created_date: '2026-12-11 21:04'
-updated_date: '2026-12-12 00:02'
+updated_date: '2026-12-12 00:37'
 labels:
   - upstream-review
   - tower
   - combat
-dependencies: []
+dependencies:
+  - TASK-057
+  - TASK-014.01
 references:
   - >-
     https://github.com/tecbravin/azure-dreams-reimagined/compare/d180f0f92e86dc3b3cfabb4bed3837766960a02b...1f2d0266c842052ad8bb1aa0b295d52ad8d76e77
@@ -59,6 +61,8 @@ Not verified: the visual check. The harness command catalog cannot place a trap 
 Visual check attempt (2026-12-11): built `task build:dev TAG=blast` (exit 0, no warning CS lines) and drove it through the harness to floor 1, but the Num 2 debug trap picker cannot be opened in a WebGL build: `DebugKeyboard` (`TowerGameController.cs:1737`) is `Application.isEditor ? Keyboard.current : null`, so all numpad debug shortcuts are dead outside the Editor. The `key` command with `Numpad2` (3 and 15 frames) had no effect. No blast was triggered and no visual pass is claimed. Evidence: `docs/validation/TASK-054.01/picker-not-opened-webgl.png` and the README section. Options for a confirmation: an owner session, or a harness command that places a trap (a change to `tools/azdr_harness` and `IHarnessGame`, not yet requested).
 
 Visual check (2026-12-11): the Num 2 picker could not be driven in a WebGL export (DebugKeyboard is editor-only), so a place_trap harness command was added test-first (feat(harness): add place_trap command; DebugTrapPlacementTests and TowerCommandsTests.PlaceTrap_*). A Web-Dev export was driven in the harness's headless profile: stepping onto an armed Bomb gave 'Koh took 12 damage from a Bomb trap', 'Kewne took 5 damage from a Bomb trap' for a Kewne on an arm tile, the burst covered the center and four arms including the wall-block column, the arm ground items and a second trap vanished, an off-pattern item stayed and the sprung Bomb stayed. Evidence: docs/validation/TASK-054.01/ (blast2-*.png, blast3-*.png, blast-run-state.txt, README.md). Not observed: the hit sound (nothing is logged), a full 8-tile arm (the floor 1 map is 10 by 10; the length is covered by BlastTrapTests) and arm-tick timing. Bundle restore needed 382 stale local art files moved to ~/edits/orig/azdr-bundle-20261211/; after it the unfiltered suite has 0 failed (611 tests at the blast commits, 623 with place_trap; 2 expected inconclusive audio tests), so the earlier 12 failures came from the missing bundle.
+
+Reopened (2026-12-11): the Bomb trap hit sound (PlayTrapSound("601")) was never observed, so the task cannot close on the visual check alone. It now depends on TASK-057 (harness audio logging, to show the cue was requested and started) and TASK-014.01 (the listen pass, for what only a person can judge). Close it once the Bomb hit sound is cited from an audio_log excerpt and heard, then re-set Done.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
