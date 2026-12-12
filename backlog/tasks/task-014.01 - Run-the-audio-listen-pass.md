@@ -1,10 +1,11 @@
 ---
 id: TASK-014.01
 title: Run the audio listen pass
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - pythoninthegrass
 created_date: '2026-12-06 00:46'
-updated_date: '2026-12-06 00:46'
+updated_date: '2026-12-12 03:11'
 labels:
   - verification
   - audio
@@ -35,6 +36,29 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sfx/Retail fusion, traps and arcade, the Beldo voices and the Q_GUY_M lines each play once after the WAV to Vorbis conversions
+- [ ] #1 Sfx/Retail fusion, traps and arcade and the Beldo voices each play once after the WAV to Vorbis conversions; the Q_GUY_M lines are confirmed absent from the build
 - [ ] #2 Trap SFX, the rain loop and the music OGGs are heard
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+PROPOSED, awaiting owner approval. No code, builds or harness runs until approved.
+
+Evidence kinds kept apart: (A) file checks (tools/audio_levels.py on shipped clips), (B) harness `[audio]` lines (game requested and started the clip), (C) owner listening. Only C can say a sound was heard.
+
+1. Inventory: map each HANDOFF [needs test] audio entry (recovered from git: `git show 3a4452bd6^:HANDOFF.md`, lines 44, 124, 130-132, 167, plus the rain loop at line 75) to cue id, resource path and the trigger command. Output: a table in docs/validation/TASK-014.01/README.md.
+2. File check (A): run `uv run tools/audio_levels.py` over Sfx/Retail/*.ogg (92 files, ignoring the .bytes rain loop), Tower/Retail/Beldo/Voice1-6.ogg, Sfx/Prologue/BabyCry.ogg, Music/LevelUp.ogg, Tower/ElevatorAscent.ogg, TowerDoor.ogg, and the 71 StreamingAssets/Media music files. Any SILENT result or duration far from runtime `len=` is a conversion defect. Save output under docs/validation/TASK-014.01/.
+3. Build the Web-Dev export: `task build:dev TAG=audio-014`, check Logs for `warning CS`.
+4. Drive cues (B) from a session-scratchpad script using tools/azdr_harness/session.py: per cue, take marker, trigger, audio_wait for `start`, assert exactly one `start` and no `skip`. Groups: traps (all Trap* cues via place_trap), Fusion, arcade (Casino700/701), Beldo voices 1-6 + seal blink 818 (floor 40 via floor/teleport), prologue rain (Prologue704/704RainLoop) and scene sounds, theater, elevator, tower door, aura bike, homecoming rain, level-up music, area music. Report any skip or missing line as a finding; try to exercise clip-missing, load-failed, autoplay-blocked and no-audio-track where reachable.
+5. Save `[audio]` excerpts, audio_levels output and the run recipe under docs/validation/TASK-014.01/; README separates "proved by the run" from "owner must listen" (build tag, what to listen to).
+6. Update HANDOFF-equivalent: HANDOFF.md no longer exists (removed in 3a4452bd6), so see question to owner on where [needs test] entries are now tracked (DoD #6).
+7. Tests: no new code expected. If any harness code changes are needed, TDD first. Run `task test` for DoD #1 and `uv run pytest tools/tests` only if tools change.
+8. Commits: conventional, imperative, no attribution trailers, evidence in its own atomic commit. No push until the owner says so.
+
+Open items for the owner: (a) AC 1 names the Q_GUY_M lines but no code loads them (rg finds Q_GUY only in tools/docs; the Audio/sfx Q_GUY_M.STR OGGs were moved out of the build as unused on 2026-12-03), so the run cannot cover them; proposed rewording below. (b) AC 2 "heard" stays open as an owner listening list.
+
+Owner decisions 2026-12-12: (1) DoD #6 outcome is recorded in this backlog task only, not in a HANDOFF-style file. (2) AC 1 reworded as above (Q_GUY_M confirmed absent instead of played). (3) AC 2 'heard' stays an owner listening item. (4) Open: whether to add a harness-only command that plays a named cue directly, for cues that are hard to reach by gameplay.
+
+Approved 2026-12-12: plan steps 1-8 as recorded, plus a harness-only `play_cue` command (kind, cue) behind AZDR_HARNESS, added test-first, with HarnessGatingTests coverage and a command catalog entry in docs/development.md. Real gameplay triggers stay the primary path; play_cue covers the prologue, rain and other unreachable cues, and its evidence is labeled as a direct call that does not prove the trigger logic. Committed as its own atomic commit before the evidence commit.
+<!-- SECTION:PLAN:END -->
