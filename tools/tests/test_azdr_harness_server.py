@@ -16,6 +16,8 @@ EXPECTED_TOOLS = {
     "screenshot",
     "log_tail",
     "log_wait",
+    "audio_log",
+    "audio_wait",
     "oracle_item",
     "oracle_monster",
     "oracle_floor",

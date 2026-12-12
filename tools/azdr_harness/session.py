@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from . import serve
+from .audio import select_audio_events
 from .axi import Axi, AxiError
 
 READY_EXPR = "window.azdrHarnessReady === true"
@@ -197,5 +198,54 @@ class Session:
             if self.clock() >= deadline:
                 raise HarnessError(
                     f"log_wait: timeout after {timeout}s waiting for {pattern!r}"
+                )
+            self.sleep(LOG_POLL_SECONDS)
+
+    def _audio_events(
+        self,
+        kind: str | None,
+        cue: str | None,
+        event: str | None,
+        since_marker: int | None,
+        since_launch: bool,
+    ) -> list[dict]:
+        self.refresh_log()
+        start = max(since_marker or 0, self.launch_index if since_launch else 0)
+        return select_audio_events(self.lines, kind, cue, event, start)
+
+    def audio_log(
+        self,
+        kind: str | None = None,
+        cue: str | None = None,
+        event: str | None = None,
+        since_marker: int | None = None,
+        since_launch: bool = True,
+        max_events: int = 200,
+    ) -> dict:
+        events = self._audio_events(kind, cue, event, since_marker, since_launch)
+        return {"marker": len(self.lines), "events": events[-max_events:]}
+
+    def audio_wait(
+        self,
+        kind: str | None = None,
+        cue: str | None = None,
+        event: str | None = None,
+        timeout: float = 30.0,
+        since_marker: int | None = None,
+        since_launch: bool = True,
+    ) -> dict:
+        deadline = self.clock() + timeout
+        while True:
+            matches = self._audio_events(kind, cue, event, since_marker, since_launch)
+            if matches:
+                return matches[0]
+            if self.clock() >= deadline:
+                wanted = " ".join(
+                    f"{name}={value!r}"
+                    for name, value in (("kind", kind), ("cue", cue), ("event", event))
+                    if value is not None
+                )
+                raise HarnessError(
+                    f"audio_wait: timeout after {timeout}s waiting for {wanted or 'any [audio] line'}"
                 )
             self.sleep(LOG_POLL_SECONDS)

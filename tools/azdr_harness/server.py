@@ -108,6 +108,48 @@ async def log_wait(
 
 
 @mcp.tool()
+async def audio_log(
+    kind: str | None = None,
+    cue: str | None = None,
+    event: str | None = None,
+    since_marker: int | None = None,
+    since_launch: bool = True,
+    max_events: int = 200,
+) -> dict:
+    """Read the game's `[audio]` events as parsed fields (kind sfx|music|voice, event request|start|skip|stop|end, cue, clip, gain, len, peak, reason). Filter by kind, cue and event; `since_marker` takes the `marker` of an earlier call, so take a marker (any call), act in the game, then read only what the action caused. A start line proves the game began the clip, a skip names why it did not; neither proves it was audible (see docs/development.md, "Audio verification")."""
+    return await _run(
+        _get_session().audio_log,
+        kind,
+        cue,
+        event,
+        since_marker,
+        since_launch,
+        max_events,
+    )
+
+
+@mcp.tool()
+async def audio_wait(
+    kind: str | None = None,
+    cue: str | None = None,
+    event: str | None = None,
+    timeout: float = 30.0,
+    since_marker: int | None = None,
+    since_launch: bool = True,
+) -> dict:
+    """Block until an `[audio]` event matches kind, cue and event (after `since_marker` when given), then return it parsed; a tool error on timeout. Wait for `start` of a cue, or for `skip` to learn why it stayed silent."""
+    return await _run(
+        _get_session().audio_wait,
+        kind,
+        cue,
+        event,
+        timeout,
+        since_marker,
+        since_launch,
+    )
+
+
+@mcp.tool()
 async def oracle_item(name: str, category: str | None = None) -> dict:
     """Look up an item in the walkthrough's item tables (case-insensitive exact match, else a unique prefix). Returns every match with its table, source heading and line; pass a category such as Swords or Balls when a name appears in several tables. Provisional community data: a mismatch with the game means check the decomp (TASK-036), not a bug."""
     return oracle.oracle_item(_get_walkthrough(), name, category)
