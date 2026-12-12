@@ -1,0 +1,402 @@
+{
+  "first_start_after_step": {
+    "kind": "sfx",
+    "event": "start",
+    "cue": "817",
+    "clip": "Sfx/Retail/Trap817",
+    "reason": null,
+    "line": "[log] [audio] kind=sfx event=start cue=817 clip=Sfx/Retail/Trap817 gain=0.65 len=3.382",
+    "gain": 0.65,
+    "len": 3.382,
+    "peak": null
+  },
+  "events_since_step": [
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "817",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=817",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "start",
+      "cue": "817",
+      "clip": "Sfx/Retail/Trap817",
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=start cue=817 clip=Sfx/Retail/Trap817 gain=0.65 len=3.382",
+      "gain": 0.65,
+      "len": 3.382,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "601",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=601",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "start",
+      "cue": "601",
+      "clip": "Sfx/Retail/Trap601",
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=start cue=601 clip=Sfx/Retail/Trap601 gain=0.65 len=0.511",
+      "gain": 0.65,
+      "len": 0.511,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "peak",
+      "cue": "601",
+      "clip": "Sfx/Retail/Trap601",
+      "reason": "unreadable",
+      "line": "[log] [audio] kind=sfx event=peak cue=601 clip=Sfx/Retail/Trap601 reason=unreadable",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "peak",
+      "cue": "817",
+      "clip": "Sfx/Retail/Trap817",
+      "reason": "unreadable",
+      "line": "[log] [audio] kind=sfx event=peak cue=817 clip=Sfx/Retail/Trap817 reason=unreadable",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "end",
+      "cue": "601",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=end cue=601",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "end",
+      "cue": "817",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=end cue=817",
+      "gain": null,
+      "len": null,
+      "peak": null
+    }
+  ],
+  "all_events_since_launch": [
+    {
+      "kind": "music",
+      "event": "request",
+      "cue": "KONAMI.mp4",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=music event=request cue=KONAMI.mp4 gain=1",
+      "gain": 1.0,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "music",
+      "event": "start",
+      "cue": "KONAMI.mp4",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=music event=start cue=KONAMI.mp4 gain=1",
+      "gain": 1.0,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "music",
+      "event": "request",
+      "cue": "Town",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=music event=request cue=Town",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "music",
+      "event": "start",
+      "cue": "Town",
+      "clip": "StreamingAssets/Media/Reimagined/Music/Town.ogg",
+      "reason": null,
+      "line": "[log] [audio] kind=music event=start cue=Town clip=StreamingAssets/Media/Reimagined/Music/Town.ogg gain=0.32 len=148.803",
+      "gain": 0.32,
+      "len": 148.803,
+      "peak": null
+    },
+    {
+      "kind": "music",
+      "event": "request",
+      "cue": "Tower1",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=music event=request cue=Tower1",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "music",
+      "event": "start",
+      "cue": "Tower1",
+      "clip": "StreamingAssets/Media/Reimagined/Music/Tower1.ogg",
+      "reason": null,
+      "line": "[log] [audio] kind=music event=start cue=Tower1 clip=StreamingAssets/Media/Reimagined/Music/Tower1.ogg gain=0.32 len=184.420",
+      "gain": 0.32,
+      "len": 184.42,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "TowerDoor",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=TowerDoor",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "start",
+      "cue": "TowerDoor",
+      "clip": "Tower/Entrance/TowerDoor",
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=start cue=TowerDoor clip=Tower/Entrance/TowerDoor gain=1 len=1.600",
+      "gain": 1.0,
+      "len": 1.6,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "peak",
+      "cue": "TowerDoor",
+      "clip": "Tower/Entrance/TowerDoor",
+      "reason": "unreadable",
+      "line": "[log] [audio] kind=sfx event=peak cue=TowerDoor clip=Tower/Entrance/TowerDoor reason=unreadable",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "601",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=601 gain=0.65",
+      "gain": 0.65,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "start",
+      "cue": "601",
+      "clip": "601",
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532",
+      "gain": 0.65,
+      "len": 0.532,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "601",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=601 gain=0.65",
+      "gain": 0.65,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "skip",
+      "cue": "601",
+      "clip": null,
+      "reason": "same-frame-duplicate",
+      "line": "[log] [audio] kind=sfx event=skip cue=601 reason=same-frame-duplicate",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "805",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=805 gain=0.65",
+      "gain": 0.65,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "start",
+      "cue": "805",
+      "clip": "805",
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=start cue=805 clip=805 gain=0.65 len=0.667",
+      "gain": 0.65,
+      "len": 0.667,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "805",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=805 gain=0.65",
+      "gain": 0.65,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "skip",
+      "cue": "805",
+      "clip": null,
+      "reason": "same-frame-duplicate",
+      "line": "[log] [audio] kind=sfx event=skip cue=805 reason=same-frame-duplicate",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "peak",
+      "cue": "805",
+      "clip": "805",
+      "reason": "unreadable",
+      "line": "[log] [audio] kind=sfx event=peak cue=805 clip=805 reason=unreadable",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "peak",
+      "cue": "601",
+      "clip": "601",
+      "reason": "unreadable",
+      "line": "[log] [audio] kind=sfx event=peak cue=601 clip=601 reason=unreadable",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "817",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=817",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "start",
+      "cue": "817",
+      "clip": "Sfx/Retail/Trap817",
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=start cue=817 clip=Sfx/Retail/Trap817 gain=0.65 len=3.382",
+      "gain": 0.65,
+      "len": 3.382,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "request",
+      "cue": "601",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=request cue=601",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "start",
+      "cue": "601",
+      "clip": "Sfx/Retail/Trap601",
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=start cue=601 clip=Sfx/Retail/Trap601 gain=0.65 len=0.511",
+      "gain": 0.65,
+      "len": 0.511,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "peak",
+      "cue": "601",
+      "clip": "Sfx/Retail/Trap601",
+      "reason": "unreadable",
+      "line": "[log] [audio] kind=sfx event=peak cue=601 clip=Sfx/Retail/Trap601 reason=unreadable",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "peak",
+      "cue": "817",
+      "clip": "Sfx/Retail/Trap817",
+      "reason": "unreadable",
+      "line": "[log] [audio] kind=sfx event=peak cue=817 clip=Sfx/Retail/Trap817 reason=unreadable",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "end",
+      "cue": "601",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=end cue=601",
+      "gain": null,
+      "len": null,
+      "peak": null
+    },
+    {
+      "kind": "sfx",
+      "event": "end",
+      "cue": "817",
+      "clip": null,
+      "reason": null,
+      "line": "[log] [audio] kind=sfx event=end cue=817",
+      "gain": null,
+      "len": null,
+      "peak": null
+    }
+  ]
+}

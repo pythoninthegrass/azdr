@@ -1,0 +1,11 @@
+Occurrences in the decompressed Build/ files (data, framework, loader, wasm), counted with grep -a -c per file and summed.
+Release: `task build TAG=audio-release` (Web profile). Control: `task build:dev TAG=audio` (Web-Dev profile). Both from the TASK-057 commits, 2026-12-11.
+
+marker                 release  dev (control)
+[audio] kind=          0        2
+AzureBgmLog            0        2
+PollWatched            0        1
+HookMusic              0        1
+AudioTrace             0        1
+
+The release build log (Logs/webgl-audio-release.log) has no `warning CS` or `error CS` line.

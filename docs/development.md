@@ -3835,7 +3835,7 @@ How to drive a running build of the game from an agent. The per-task sections ab
 2. Server: `.mcp.json` registers `azdr-mcp` (`uv run --script tools/azdr_mcp.py`), started by the MCP client. Restart it after changing anything under `tools/azdr_harness/`: a running server keeps its old tool list.
 3. Open: `open_build("dev-<tag>")` (a bare name means `Build/WebGL-<name>`, so a dev build needs the `dev-` prefix) or pass the directory path. It serves the export on a free loopback port, boots it once and waits for `window.azdrHarnessReady`. Boot takes about a minute. To start with PlayerPrefs already stored, pass `prefs`, for example `open_build("dev-<tag>", {"ad_language": "pt-BR"})`: each entry becomes a `?pref=<key>%3D<value>` param on the page URL, `HarnessPrefs` writes only `ad_` keys to `PlayerPrefs` before the first scene loads (and logs `[harness] seeded N PlayerPrefs key(s) from the page URL`), and the `pref` command reads one back as proof. The browser is headless unless `CHROME_DEVTOOLS_AXI_HEADED=1` is in the environment of the process that starts the MCP server; the MCP client has to be started (or `azdr-mcp` reconnected) with it set.
 4. Drive: `ping`, `state`, and `command(name, args)` for everything in the catalog below. Calls are synchronous; the reply is the handler's `result`, and a refusal or bad argument is a tool error carrying the message.
-5. Observe: `screenshot(label)` returns the PNG inline and saves it under `Logs/harness/screenshots/` (gitignored); `log_tail(pattern, since_launch, max_lines)` and `log_wait(pattern, timeout)` read the page console. Copy anything worth keeping into `docs/validation/<TASK-ID>/`.
+5. Observe: `screenshot(label)` returns the PNG inline and saves it under `Logs/harness/screenshots/` (gitignored); `log_tail(pattern, since_launch, max_lines)` and `log_wait(pattern, timeout)` read the page console. `audio_log` and `audio_wait` read its `[audio]` lines (see "Audio verification" below). Copy anything worth keeping into `docs/validation/<TASK-ID>/`.
 6. Tear down: `close_build()`. If a session is left behind, stop it with `CHROME_DEVTOOLS_AXI_SESSION=azdr-harness CHROME_DEVTOOLS_AXI_PORT=9335 npx -y chrome-devtools-axi stop` (see the axi bridge notes above for the manual cleanup).
 
 A headless run starts on the title screen. Send `new_game` to reach the town, then `enter_tower` to start a tower run (both finish over later frames, so poll `state`). The tower commands below refuse with a clear error while the area is Town. TASK-050 ran teleport (cell), floor, spawn, kill, hp, mp, give, take and seed against a live Web-Dev export this way; evidence is in `docs/validation/TASK-050/`. Both start commands write `PlayerPrefs` (`new_game` clears the save stores, `enter_tower` saves the town variables), and in a WebGL export those land in the page's own storage inside the isolated headless Chrome profile, never in the Editor's `PlayerPrefs`. Run the harness tests with the normal `task test`: it activates the Web-Dev profile (`AZDR_HARNESS`) before the run and fails if the harness fixtures are missing from the results, and the failures must stay at the 13-item baseline.
@@ -3918,6 +3918,55 @@ Walking uses `key` with a direction and a frame count (about 40 frames per 2 uni
 - Table rows that follow a fence holding only the header: in 3.C, in the Fusion Trait Chart and in 4.E the code fence closes right after the header and the rows follow unfenced. One rule handles all of them (`_scan_tables`): after a fence whose only line is a header (`Name` or `Monster Name`), the rows are the contiguous lines that follow, up to the first blank line, heading or fence, and a later fence with no header of its own continues the previous table of the same section. That is how the two 4.E rows (Blue Collar, Guru's Pot) and the Meat row, which used to be mistaken for a header, now parse. In a table with a `Found From` column, a wrapped name (Octopus Dumplings, Seraphim Sword) or a name that overruns its column by a single space (Healing Herb, Ultimate Egg) cannot be split reliably, so those rows are listed under `unparsed` and no record is made.
 - Building blocks: 2.B has 16 fenced `Cost / Suggested by / Purpose` blocks, all parsed. Swimming Pool, Octopus Ball Stand and T-shirt Stand have no cost fence (they open on an event) and are listed under `unparsed`.
 - Why every result is labeled provisional: community values rank below the native values in `docs/Monsters-Familiars.md` and the decomp, and the walkthrough has known errors (its section 7 lists game bugs). A mismatch means check the decomp (TASK-036), not that the game has a bug. The native unit catalog's level-1 stats were themselves seeded from community sources, so agreement is not independent proof either. `check_floor` compares only the walkthrough's "most dangerous" monsters, so `live_extra` is informational.
+
+### Audio verification
+
+The Web-Dev build (`AZDR_HARNESS`) writes one console line per audio event, and `audio_log` / `audio_wait` read them. A release build has none of it: call sites go through `[Conditional("AZDR_HARNESS")]` methods in `TowerGameController.AudioTrace.cs`, `AudioLog.cs` holds only the vocabulary constants, and the formatter and writer (`AudioLog.Harness.cs`) plus the music hook plugin (`Assets/Plugins/WebGL/AzureBgmLog.jslib`, define-constrained like `AzureHarness.jslib`) exist only under the define. `HarnessGatingTests` and `HarnessBuildProfileTests` guard that split. Checked on 2026-12-11 against a `task build` (Web profile) export: none of `[audio] kind=`, `AzureBgmLog`, `PollWatched`, `HookMusic` or `AudioTrace` appear in its decompressed files while the Web-Dev export has them, and it compiled without a `warning CS` line (`docs/validation/TASK-057/release-build-markers.txt`).
+
+Line contract: `[audio] kind=<sfx|music|voice> event=<request|start|skip|stop|end> cue=<id> clip=<resource path> gain=<value> len=<seconds> reason=<text>`. Unset fields are left out, no field except `reason` contains a space (whitespace in a value becomes `_`), and `reason` is last because a load failure carries the request error.
+
+| Event | Means |
+| --- | --- |
+| `request` | The game code asked for the cue (every silent early return below it logs a `skip`) |
+| `start` | The clip was handed to the audio system (`Play`, `PlayOneShot`, `PlayScheduled`) or, for WebGL music, the page's audio element fired `playing`; `len` is the decoded clip length |
+| `skip` | The request ended without sound; `reason` says why |
+| `stop` | The game stopped a source or music cue (a cue change, a release, a scene reset) |
+| `end` | A source stopped playing by itself: trap and Beldo voices, level-up music, WebGL music (`ended` event) |
+
+Skip reasons: `sfx-volume-0`, `null-cue`, `clip-missing` (the resource did not load), `already-playing` (`PlayAreaMusic` with the cue that is playing, or level-up music running), `beldo-skipping` (the floor 40 fast-forward is silent), `same-frame-duplicate` (the same retail cue twice in one frame), `not-in-tower`, `clip-not-loaded`, `load-failed <error>` (the music request failed), `autoplay-blocked` (the browser refused to start music before a user gesture; the page retries on the next input and a `start` follows), `play-failed <name>`, `no-audio-track` (a cinematic without sound).
+
+Covered paths: trap cues, retail SFX, Beldo voices and seal blink, area and cinematic music, level-up music, the prologue rain bed and scene sounds, theater, fusion, elevator, tower door, aura bike and the homecoming rain. One-shot SFX (`PlayOneShot`) have no completion callback, so they log `request`, `start` and `skip` but no `end`; the aura bike retriggers many times a second and logs only the first start of a run.
+
+Reading it:
+
+- `audio_log(kind?, cue?, event?, since_marker?, since_launch?, max_events?)` returns `{marker, events}` with each line parsed into `kind, event, cue, clip, gain, len, reason, line`. Call it once before the action to get a `marker`, act, then call it with `since_marker` to read only what the action caused.
+- `audio_wait(kind?, cue?, event?, timeout?, since_marker?)` blocks until a matching event and returns it, or fails with the filters it waited for. Wait for `start` of the cue; if a `skip` arrives instead, `audio_log` shows its reason.
+- Restart `azdr-mcp` (or reconnect it) after pulling these tools; a running server keeps its old tool list. The console read behind them (`Axi.console_after`) handles the CLI cutting a page at about 2000 characters; before that fix `log_tail` and `log_wait` silently dropped every message past the cut.
+
+What a run can prove:
+
+- The cue was requested, which cue, and with which gain.
+- The clip resolved and decoded (`start` with a `len` that matches the file), or why it did not (`skip` with its reason). A missing or muted sound is no longer silent.
+- That it started once (count the `start` lines for the cue after a marker) and, for the sources listed above, that it ended.
+- That a music cue reached the page's audio element and was not blocked by autoplay.
+- That a converted clip carries signal: `uv run tools/audio_levels.py <file> ...` decodes the shipped file with ffmpeg and reports duration, peak and RMS, and exits 1 on a silent file. The player cannot report it: `AudioClip.GetData` returns nothing for compressed clips in a WebGL export (measured in the Web-Dev export, `docs/validation/TASK-057/getdata-unreadable-run.json`), so a level is checked on the file, not on the playing clip.
+
+What only a person listening can say: that it is the right sound, that it is audible at the right level over the music and effects, that a loop has no seam or click, that the music mix works, and that a sound lands on the right frame of the animation. A `start` line proves the game began the clip; it does not prove it reached the speakers. The log's own limits: the page's output is not measured, one-shot SFX have no `end`, and a clip played by something that does not go through these paths would not appear.
+
+Rule for tasks: when audio is a closing criterion, the task cites an `audio_log` excerpt saved under `docs/validation/<TASK-ID>/` (the `[audio]` lines of the run, with the build tag and what drove it) and, for the part only a listener can judge, records an owner confirmation (who heard it, on which build) or leaves that part open. Never write that a sound "was heard" on the strength of a log line.
+
+Worked example (TASK-054.01 Bomb hit sound, build `WebGL-dev-audio`, floor 1): after `new_game` and `enter_tower`, `kill all`, `hp 16`, `teleport [5, 6]`, take a marker, `place_trap {"trap": "bomb", "cell": [5, 5]}`, `key Down`, then `audio_wait(kind="sfx", event="start", since_marker=marker)`. The lines since the marker (`docs/validation/TASK-057/bomb-step-audio.txt`, the whole run with boot and music in `bomb-run.json`):
+
+```text
+[audio] kind=sfx event=request cue=817
+[audio] kind=sfx event=start cue=817 clip=Sfx/Retail/Trap817 gain=0.65 len=3.382
+[audio] kind=sfx event=request cue=601
+[audio] kind=sfx event=start cue=601 clip=Sfx/Retail/Trap601 gain=0.65 len=0.511
+[audio] kind=sfx event=end cue=601
+[audio] kind=sfx event=end cue=817
+```
+
+That proves the Bomb step requests and starts the blast rumble (`817`) and then the hit (`601`, `PlayTrapSound("601")`), with no skip, and that both ran to their end; `audio_levels.py` on `Trap601.ogg` and `Trap817.ogg` reports peaks of 0.76 and 1.26 (resampling overshoot). That the hit sounds like the retail Bomb hit stays an owner confirmation. The script that drove it is not kept in the repo; the sequence above is the whole recipe.
 
 ## 2026-12-11 — Bomb trap uses the retail five-part blast (TASK-054.01)
 Request: port the retail blast pattern from the upstream review (TASK-054).
