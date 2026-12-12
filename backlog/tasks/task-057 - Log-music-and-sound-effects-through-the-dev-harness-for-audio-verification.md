@@ -1,9 +1,11 @@
 ---
 id: TASK-057
 title: Log music and sound effects through the dev harness for audio verification
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - pythoninthegrass
 created_date: '2026-12-12 00:33'
+updated_date: '2026-12-12 01:39'
 labels:
   - harness
   - audio
@@ -27,26 +29,49 @@ Nothing the game does with audio reaches the page console, so a harness session 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every audio entry point (trap cues, retail SFX, voices, area music, level-up music, rain loop) writes one console line per event in the Web-Dev build, shaped like [audio] kind=sfx|music|voice event=request|start|skip|stop|end cue=<id> clip=<resource path> gain=<value> reason=<text on skip>
-- [ ] #2 Every silent early return (sfx volume 0, null cue, clip not found, load failure, music already playing) logs a skip with its reason, so a missing or muted sound is distinguishable from one that played
-- [ ] #3 The lines exist only under AZDR_HARNESS, and the release Web profile still has none of the harness code (HarnessBuildProfileTests passes)
-- [ ] #4 azdr-mcp has an audio_log tool (filter by kind, cue and event, since a marker) and an audio_wait tool (block until a matching event, with a timeout), both built on the page console and unit tested in tools/ without a browser
-- [ ] #5 docs/development.md has an audio verification section: the log contract, which claims a run can prove (cue requested, clip resolved, started, ended, no skip) and which only a listener can (right sound, level, loop seam, music mix), plus a rule that a task whose audio is a closing criterion cites an audio_log excerpt in docs/validation/<TASK-ID>/ and marks the listening part as an owner confirmation unless a person heard it
-- [ ] #6 A worked example replays the TASK-054.01 Bomb hit sound with place_trap and a Bomb step and saves the matching [audio] lines under docs/validation/
-- [ ] #7 EditMode tests cover the formatting, the skip reasons and the harness-only guard
+- [ ] #1 Every audio entry point (trap cues, retail SFX, Beldo and other voices, area music, level-up music, rain loop, prologue, theater, fusion, elevator, entrance, aura bike, title cinematic) writes one console line per event in the Web-Dev build, shaped like [audio] kind=sfx|music|voice event=request|start|skip|stop|end cue=<id> clip=<resource path> gain=<value> reason=<text on skip>
+- [ ] #2 Every silent early return (sfx volume 0, null cue, clip not found, load failure, music already playing, browser autoplay block) logs a skip with its reason, so a missing or muted sound is distinguishable from one that played
+- [x] #3 The lines exist only under AZDR_HARNESS, and the release Web profile still has none of the harness code (HarnessBuildProfileTests passes)
+- [x] #4 azdr-mcp has an audio_log tool (filter by kind, cue and event, since a marker) and an audio_wait tool (block until a matching event, with a timeout), both built on the page console and unit tested in tools/ without a browser
+- [x] #5 docs/development.md has an audio verification section: the log contract, which claims a run can prove (cue requested, clip resolved, started, ended where observable, no skip, clip not silent) and which only a listener can (right sound, level, loop seam, music mix), plus a rule that a task whose audio is a closing criterion cites an audio_log excerpt in docs/validation/<TASK-ID>/ and marks the listening part as an owner confirmation unless a person heard it
+- [x] #6 A worked example replays the TASK-054.01 Bomb hit sound with place_trap and a Bomb step and saves the matching [audio] lines under docs/validation/
+- [x] #7 EditMode tests cover the formatting, the skip reasons and the harness-only guard
+- [x] #8 Start lines carry the clip length (proof the clip decoded), and tools/audio_levels.py reports duration, peak and RMS of shipped clips from their files and fails on silence, because AudioClip.GetData is unreadable for compressed clips in a WebGL player (measured in the Web-Dev export); together they let TASK-014.01 check conversions without a listener
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Define the [audio] line format and a small AudioLog helper under AZDR_HARNESS with a failing EditMode test per skip reason. 2. Route PlayTrapSound, PlayRetailSound/PlayRetailClip, the area and level-up music paths and the rain loop through it. 3. Add parse helpers plus audio_log and audio_wait to tools/azdr_harness (session.log_tail based) with Python tests. 4. Write the docs section and the worked TASK-054.01 example against a task build:dev export. 5. Run the full suite, recompile for warnings and the release-profile guard test.
+1. Helper: TowerGameController.AudioLog.cs in AzureDreams.Runtime, wrapped in #if AZDR_HARNESS (the Harness asmdef cannot be called from Runtime). Pure formatter AudioLog.Format plus Emit via Debug.Log. Tests in Assets/Tests/Harness/AudioLogTests.cs written first and seen failing: line format, one test per skip reason, guard. HarnessGatingTests keeps proving the release side.
+2. Route every entry point through it: PlayTrapSound (sfx-volume-0, null-cue, clip-missing), PlayRetailSound (sfx-volume-0, beldo-skipping, same-frame-duplicate, clip-missing), PlayRetailClip, PreloadCommonSounds, Beldo voices, level-up music, PlayAreaMusic (already-playing), LoadAreaMusic (load failure with request error), rain loop and prologue clips, Theater, FusionPresentation, Elevator, Entrance, AuraBike, Title cinematic audio. end events only where observable (music via JS ended, Beldo voice via _beldoVoiceEnds, level-up via StopLevelUpMusic, looped sources on stop); one-shot SFX log request, start, skip with clip length. Start lines carry len= and peak= computed from the decoded clip.
+3. WebGL music: new harness-only AzureBgmLog.jslib (importer carries the AZDR_HARNESS define constraint like AzureHarness.jslib.meta) hooks $AzureBgm and logs start, skip reason=autoplay-blocked, end and error. AzureBgm.jslib stays untouched. Spike: a Web Audio analyser on the page audio output to log a master level, kept only if it works in headless Chrome; otherwise documented as a limit.
+4. Python: parse_audio_line, Session.audio_log (kind, cue, event, since marker) and Session.audio_wait on top of log_tail/log_wait, audio_log and audio_wait tools in tools/azdr_harness/server.py, tests in tools/tests/ with fake console lines.
+5. Docs: audio verification section in docs/development.md (contract, provable versus listener-only claims, evidence rule).
+6. Evidence: task build:dev export, replay the TASK-054.01 Bomb hit via place_trap, save [audio] lines under docs/validation/TASK-057/.
+7. Run the EditMode and harness suites, recompile for warnings, run HarnessBuildProfileTests. Separate conventional commits per layer, no attribution trailer.
+
+Plan as built (supersedes the filenames and the peak field above): AudioLog.cs (constants, all profiles), AudioLog.Harness.cs (formatter, writer, end watcher; AZDR_HARNESS only), TowerGameController.AudioTrace.cs ([Conditional] call sites), AzureBgmLog.jslib (harness-only), tools/azdr_harness/audio.py plus Session.audio_log/audio_wait and the two server tools, Axi.console_after (console truncation fix), tools/audio_levels.py (offline level check; runtime peak dropped because GetData is unreadable in WebGL), docs/development.md 'Audio verification', evidence in docs/validation/TASK-057/.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-11: committed c015bbd7b (C# logging: AudioLog constants and harness-only formatter, [Conditional] AudioTrace call sites, AudioLogTests, HarnessGatingTests guard), 7a99bdbed (audio_log and audio_wait, tools/azdr_harness/audio.py), 62a429e9c (harness-only AzureBgmLog.jslib). Full EditMode run after the C# layer: 634 run, 632 passed, 2 inconclusive, 0 failed, no warning CS. tools/tests: 205 passed. Remaining: Web-Dev build, Bomb replay evidence, docs section, release-profile checks, final suite.
+
+Design notes: the Runtime assembly has no define constraint, so call sites use [Conditional("AZDR_HARNESS")] methods and only string constants (AudioLog.cs) exist in a release build; Format, Emit, Peak and the end-of-playback watcher are in AudioLog.Harness.cs under #if AZDR_HARNESS. One-shot SFX (PlayOneShot) log request, start and skip only; end is logged for AudioSource.Play sources (trap voices, Beldo voices, level-up music) and for page music via the audio element. The Peak field depends on AudioClip.GetData working for the clip's load type (Sfx/Retail imports are CompressedInMemory); this is checked in the Web-Dev run.
+
+2026-12-11: runtime peak dropped. In the Web-Dev export every compressed clip reported reason=unreadable from GetData once loaded (evidence in docs/validation/TASK-057/), so AC #8 was reworded to clip length in the log plus tools/audio_levels.py on the files.
+
+2026-12-11: found and fixed a harness bug in fe1d9e4f7: the chrome-devtools-axi console listing truncates at about 2000 characters, so log_tail and log_wait had been dropping every message past the cut and appending the truncation notice to the last message kept. Session now reads the console with Axi.console_after, halving the page size while a page is truncated.
+
+2026-12-11 status: ACs #3-#8 and the Definition of Done are met. Full EditMode run: 631 tests, 629 passed, 2 inconclusive, 0 failed, no warning CS; tools/tests 214 passed; release `task build` compiled without warnings and carries none of the audio-log markers (docs/validation/TASK-057/release-build-markers.txt). Left open: AC #1 and #2 are verified in the Web-Dev run only for the Bomb path, retail hit and defeat, tower door, Town and Tower1 music, the title cinematic, level-up music and same-frame-duplicate; the Beldo voices and seal blink, rain bed, prologue sounds, theater, fusion, elevator, aura bike and homecoming rain, and the skip reasons clip-missing, load-failed, autoplay-blocked and no-audio-track, are instrumented in code but were not triggered in a run. The azdr-mcp server must be reconnected before audio_log and audio_wait appear as MCP tools; the evidence run used the same Session methods from a script.
+<!-- SECTION:NOTES:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
