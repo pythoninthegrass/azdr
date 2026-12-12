@@ -1,11 +1,11 @@
 ---
 id: TASK-014.01
 title: Run the audio listen pass
-status: In Progress
+status: Done
 assignee:
   - pythoninthegrass
 created_date: '2026-12-06 00:46'
-updated_date: '2026-12-12 05:22'
+updated_date: '2026-12-12 05:25'
 labels:
   - verification
   - audio
@@ -61,6 +61,8 @@ Open items for the owner: (a) AC 1 names the Q_GUY_M lines but no code loads the
 Owner decisions 2026-12-12: (1) DoD #6 outcome is recorded in this backlog task only, not in a HANDOFF-style file. (2) AC 1 reworded as above (Q_GUY_M confirmed absent instead of played). (3) AC 2 'heard' stays an owner listening item. (4) Open: whether to add a harness-only command that plays a named cue directly, for cues that are hard to reach by gameplay.
 
 Approved 2026-12-12: plan steps 1-8 as recorded, plus a harness-only `play_cue` command (kind, cue) behind AZDR_HARNESS, added test-first, with HarnessGatingTests coverage and a command catalog entry in docs/development.md. Real gameplay triggers stay the primary path; play_cue covers the prologue, rain and other unreachable cues, and its evidence is labeled as a direct call that does not prove the trigger logic. Committed as its own atomic commit before the evidence commit.
+
+Executed 2026-12-12 as approved, with these deviations: the run was driven through azdr-mcp in a headed Chrome instead of a scratchpad session.py script (CHROME_DEVTOOLS_AXI_HEADED through .env, 501fac694); stop_audio was added (1ebf3850a) to silence the rain and music between cues; the owner listened cue by cue; HANDOFF.md no longer exists, so the DoD #5 outcome lives in the task notes.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -76,3 +78,15 @@ DoD reworded by the owner 2026-12-12: the 13-item baseline item is replaced by '
 
 2026-12-12 owner decisions: AC 2 checked and DoD #5 closed at the owner's direction, task description reworded to match the DoD. The remaining 58 retail ids were played in batches in the headed run and each batch was confirmed fine (README 'Owner confirmation', 667d96bcc). Scope caveats for the record: of the 71 music files in StreamingAssets/Media only Town, Tower1, VeiledGenuine and the level-up jingle were heard by ear (all 71 pass the file check and decode with signal); Trap818x4, the floor 40 Beldo scene, the elevator, the aura bike and the homecoming rain were not exercised by gameplay. Voice4 tail clipping is TASK-058; the return-to-town command is TASK-059. DoD #5 outcome per the owner's earlier decision (recorded in this task only, no HANDOFF file): HANDOFF 2026-12-01 trap sounds (line 44) heard for Poison, Slam, Prison, Seal, Blinder, Reversal and Bomb, Crack and Upheaval 818x4 and Rust 615 in gameplay not covered; 2026-12-02 WAV to Vorbis (line 124) heard for Sfx/Retail, Fusion, arcade and the six Beldo voices (Voice4 tail clipping, TASK-058); 2026-12-02 music OGG re-encode (line 167) heard on four tracks; prologue rain loop (line 75) heard, loops cleanly.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Ran the audio listen pass for the inherited [needs test] audio entries.
+
+What changed: added two harness-only commands behind AZDR_HARNESS, play_cue (f952601af) to play a named sfx, voice or music cue through the game's own play methods, and stop_audio (1ebf3850a) to stop everything that is playing; both were written test-first (HarnessCueRulesTests, TowerCommandsTests) and are in the docs/development.md command catalog. Added headed-browser support: Axi reads CHROME_DEVTOOLS_AXI_HEADED through python-decouple so .env works (501fac694). Evidence is in docs/validation/TASK-014.01/ (audio_levels output for 101 Resources clips and 71 music files, [audio] excerpts, README with what the run proved and the owner confirmation).
+
+Verification: all 172 shipped clips decode with signal; runtime len matched the decoded duration for every cue played; the 58 non-trap retail ids, 14 trap clips, Fusion, Casino, Theater, Prologue700-706, TowerDoor, Beldo Voice1-6, the rain loop and the level-up jingle in both art modes started once with no skip (cue 513 has no clip and falls back to 503). The owner listened in a headed Chrome on builds audio-014 and audio-014b and confirmed traps by real trigger (Poison, Slam, Prison, Seal, Blinder, Reversal, Bomb), the rain loop, Town, Tower1, VeiledGenuine, the level-up jingle, Fusion, arcade, Theater, Casino, Prologue, TowerDoor and every retail id batch. task test: 662 run, 0 failed, 2 Inconclusive (expected), no warning CS; tools tests 216 passed.
+
+Risks and follow-ups: Voice4 clips in its last 1-2 seconds (TASK-058). No harness command returns to town (TASK-059). Only four of the 71 music files were heard by ear; Trap818x4 (Crack and Upheaval) and Rust 615, the floor 40 Beldo scene, elevator, aura bike and homecoming rain were not exercised by gameplay. Cue 513 has no clip, and the Fusion clip logs start without request.
+<!-- SECTION:FINAL_SUMMARY:END -->
