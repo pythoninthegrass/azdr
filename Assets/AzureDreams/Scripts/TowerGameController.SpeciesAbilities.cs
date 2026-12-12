@@ -658,9 +658,34 @@ namespace AzureDreamsReimagined
             _pendingIceBoulders.Clear();
         }
 
-        // apply_attack_power_and_element_effects: power (7 + level) * 2, damage (power - DEF) / 2.
-        // The elemental affinity of the original mask was not ported.
-        private void HitWithIceBoulder(ActorRecord caster, ActorRecord target) => HitWithProjectile(caster, target, Element.Water);
+        // Retail mask 10 is Water plus the flag that skips the item-record trigger.
+        private void HitWithIceBoulder(ActorRecord caster, ActorRecord target)
+        {
+            if (BlocksDamage(target)) return;
+
+            var shield = CombatGear(target, true);
+            int shieldDefense = shield == null
+                ? target.DefenseBonus()
+                : Inventory.EquipmentStat(shield, InventoryText.Find(shield));
+            int defense = target.CurrentDefense + Mathf.Clamp(shieldDefense, 0, 99);
+            if (IsFrog(target)) defense >>= 1;
+
+            int power = (7 + caster.Level) * 2;
+            if (Combat.HasStatus(target, StatusId.WIND_PROTECT)) power >>= 2;
+            else
+            {
+                int elements = target.Flags14 & 7;
+                if (elements == 0) elements = UnitElement(target);
+                elements |= GearElement(shield);
+                int affinity = ((elements & Element.Fire) != 0 ? 1 : 0) -
+                    ((elements & Element.Wind) != 0 ? 1 : 0);
+                int adjustment = power * affinity;
+                power += adjustment < 0 ? (adjustment + 3) >> 2 : adjustment;
+            }
+
+            int damage = Mathf.Max(1, (power - Mathf.Max(1, defense)) / 2);
+            HitWithProjectileDamage(caster, target, Element.Water, damage);
+        }
 
         private void HitWithProjectile(ActorRecord caster, ActorRecord target, int element)
         {
@@ -680,6 +705,11 @@ namespace AzureDreamsReimagined
                 target.Shield = oldShield;
             }
             int damage = Mathf.Max(1, ((7 + caster.Level) * 2 - defense) / 2);
+            HitWithProjectileDamage(caster, target, element, damage);
+        }
+
+        private void HitWithProjectileDamage(ActorRecord caster, ActorRecord target, int element, int damage)
+        {
             RevertManoevaDisguise(target);
             int enemy = CreatureIndexOf(target);
             if (enemy >= 0)

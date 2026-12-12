@@ -1,0 +1,9 @@
+loopback build: "http://127.0.0.1:52510/index.html"
+harness: {"pong": true}
+town: {"area": "Town", "floor": 0, "hp": {"current": 20, "max": 20}, "mp": {"current": 0, "max": 0}, "position": [64, 0.55, 43], "cell": [64, 43], "invulnerable": false, "frozen": false, "coordinates": false, "interior": null}
+tower: {"area": "Tower", "floor": 1, "hp": {"current": 16, "max": 16}, "mp": {"current": 100, "max": 100}, "position": [31, 0.55, 62.0051575], "cell": [31, 61], "invulnerable": false, "frozen": false, "coordinates": false, "interior": null}
+tower screenshot: "Logs/harness/task-054.08/20261212T031651-tower-entry.png"
+glacier: {"species": "Glacier", "level": 9, "cell": [31, 55]}
+turn 1: {"before": {"area": "Tower", "floor": 1, "hp": {"current": 16, "max": 16}, "mp": {"current": 100, "max": 100}, "position": [31, 0.55, 58], "cell": [31, 58], "invulnerable": false, "frozen": false, "coordinates": false, "interior": null}, "after": {"area": "Tower", "floor": 1, "hp": {"current": 2, "max": 16}, "mp": {"current": 100, "max": 100}, "position": [31, 0.55, 59], "cell": [31, 59], "invulnerable": false, "frozen": false, "coordinates": false, "interior": null}}
+glacier screenshot: "Logs/harness/task-054.08/20261212T031700-glacier-encounter.png"
+boulder audio: ["[log] [audio] kind=sfx event=request cue=80A gain=0.65", "[log] [audio] kind=sfx event=start cue=80A clip=80A gain=0.65 len=1.128", "[log] [audio] kind=sfx event=request cue=808 gain=0.65", "[log] [audio] kind=sfx event=start cue=808 clip=808 gain=0.65 len=0.371", "[log] [audio] kind=sfx event=request cue=80B gain=0.65", "[log] [audio] kind=sfx event=start cue=80B clip=80B gain=0.65 len=0.597"]
