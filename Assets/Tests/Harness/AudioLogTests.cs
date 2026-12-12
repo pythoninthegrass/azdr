@@ -88,6 +88,24 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void QueuedPeak_IsReportedOnceByThePoll()
+        {
+            var samples = new float[4410];
+            samples[10] = -0.5f;
+            var clip = AudioClip.Create("queued", samples.Length, 1, 44100, false);
+            clip.SetData(samples, 0);
+            try
+            {
+                AudioLog.QueuePeak(AudioLog.Sfx, "Q1", "Sfx/Retail/Q1", clip);
+                LogAssert.Expect(LogType.Log, "[audio] kind=sfx event=peak cue=Q1 clip=Sfx/Retail/Q1 peak=0.500");
+                AudioLog.PollWatched();
+                AudioLog.QueuePeak(AudioLog.Sfx, "Q1", "Sfx/Retail/Q1", clip);
+                AudioLog.PollWatched();
+            }
+            finally { Object.DestroyImmediate(clip); }
+        }
+
+        [Test]
         public void Peak_OfNoClipIsNull() => Assert.IsNull(AudioLog.Peak(null));
     }
 }
