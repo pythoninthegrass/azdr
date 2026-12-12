@@ -10,6 +10,7 @@ namespace AzureDreamsReimagined
             float? length = null, string reason = null)
         {
 #if AZDR_HARNESS
+            if (kind == AudioLog.Music) AudioLog.HookMusic();
             AudioLog.Emit(kind, ev, cue, clip, gain, length, reason: reason);
 #endif
         }

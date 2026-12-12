@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using UnityEngine;
+#if UNITY_WEBGL && !UNITY_EDITOR
+using System.Runtime.InteropServices;
+#endif
 
 namespace AzureDreamsReimagined
 {
@@ -10,6 +13,21 @@ namespace AzureDreamsReimagined
     public static partial class AudioLog
     {
         private static readonly Dictionary<EntityId, float?> PeakByClip = new();
+        private static bool _musicHooked;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal")] private static extern void AzureBgmLogEnable();
+#endif
+
+        // WebGL music plays in the page (AzureBgm.jslib); AzureBgmLog.jslib logs its start, autoplay block and end from there.
+        public static void HookMusic()
+        {
+            if (_musicHooked) return;
+            _musicHooked = true;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            AzureBgmLogEnable();
+#endif
+        }
 
         public static string Format(string kind, string ev, string cue, string clip = null, float? gain = null,
             float? length = null, float? peak = null, string reason = null)
