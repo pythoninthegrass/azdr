@@ -43,4 +43,6 @@ Lance listened in a headed Chrome driven by azdr-mcp (`CHROME_DEVTOOLS_AXI_HEADE
 - Fusion clip, arcade 50C and 510, and 503 as the perfect-hit fallback for the missing 513: heard and accepted.
 - Beldo `Voice1` to `Voice6`: all six played. Voice4 has audible clipping in its last 1 to 2 seconds; tracked as TASK-058. Voice5 and Voice4 were replayed on request.
 
-Not yet heard: Town music (started without autoplay block, no verdict recorded), the Theater and Casino sounds, the prologue scene sounds (`Prologue700` to `Prologue706`), `TowerDoor`, and the remaining retail ids that are not arcade or trap cues.
+Heard later in the same session (build `audio-014b`): Theater700 to Theater702, Casino700 and Casino701, Prologue700 to Prologue706 (the "Yes" after Prologue703 and Casino701 arrived mid-cue and is taken as confirming them), `TowerDoor`, and the Town music after a session restart (TASK-059 covers a command to return to town without one).
+
+Not yet heard: the remaining retail ids that are not arcade or trap cues (the menu, combat and misc cues).
