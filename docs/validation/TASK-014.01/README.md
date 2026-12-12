@@ -45,4 +45,6 @@ Lance listened in a headed Chrome driven by azdr-mcp (`CHROME_DEVTOOLS_AXI_HEADE
 
 Heard later in the same session (build `audio-014b`): Theater700 to Theater702, Casino700 and Casino701, Prologue700 to Prologue706 (the "Yes" after Prologue703 and Casino701 arrived mid-cue and is taken as confirming them), `TowerDoor`, and the Town music after a session restart (TASK-059 covers a command to return to town without one).
 
-Not yet heard: the remaining retail ids that are not arcade or trap cues (the menu, combat and misc cues).
+Retail ids (build `audio-014b`, played in batches by direct call with a pause after each clip, each batch confirmed fine by ear): 501, 502, 505, 506, 508, 509, 50A, 50D, 511, 512, 515, 516, 517, 519, 51A, 51E, 520, 522, 523, 524, 525, 526, 601, 602, 603, 605, 606, 608, 609, 60A, 60F, 611, 612, 613, 700, 701, 702, 704, 705, 707, 708, 70A, 802, 804, 805, 806, 807, 808, 80A, 80B, 80C, 80D, 80E, 812, 815, 816, 817, 818 and 819. Together with 503, 50C and 510 (arcade) that is every retail id file under `Sfx/Retail` except the `Trap*`, `Casino*`, `Theater*` and `Prologue*` clips, which were heard separately above. Each batch's `[audio]` log showed one `start` per cue and no `skip`.
+
+Not heard by ear: the 71 music files under `StreamingAssets/Media` other than `Town`, `Tower1` and `VeiledGenuine` (all 71 pass the file check), `Trap818x4` (unreachable, see Findings), the Beldo scene and elevator triggers, the aura bike, and the homecoming rain.
