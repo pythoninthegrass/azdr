@@ -3870,6 +3870,7 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 | `pref` | `key` (a PlayerPrefs key that starts with `ad_`) | `{key, value}`; `value` is null when unset | `command("pref", {"key": "ad_language"})` |
 | `new_game` | none; refused unless the title screen is up | `{requested, pollState}` | `command("new_game")` |
 | `enter_tower` | `generated` (bool, default false); refused unless the town is loaded and idle | `{requested, pollState}` | `command("enter_tower")` |
+| `leave_tower` | none; requires an idle tower run and refuses during transitions or a pending Beldo homecoming | `{requested, pollState}`; ends a survived run through the normal town return. Poll for `game.area` = `Town`, then wait for the home load and wake-up before continuing | `command("leave_tower")` |
 | `enter_interior` | `id` (an interior scene id, a unique prefix, or a unique part such as `monster_shop`); town only | `{requested, interior, pollState}` | `command("enter_interior", {"id": "monster_shop"})` |
 | `hold` | `item` (name); town only, refused while Koh already holds something | `{item}` | `command("hold", {"item": "gold sword"})` |
 | `town_progress` | `day` (0..99) and/or `highest_floor` (0..40); town only | the values set | `command("town_progress", {"day": 1, "highest_floor": 12})` |
