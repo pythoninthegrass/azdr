@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - pythoninthegrass
 created_date: '2026-12-12 00:33'
-updated_date: '2026-12-12 01:39'
+updated_date: '2026-12-12 01:41'
 labels:
   - harness
   - audio
@@ -65,6 +65,8 @@ Design notes: the Runtime assembly has no define constraint, so call sites use [
 2026-12-11: found and fixed a harness bug in fe1d9e4f7: the chrome-devtools-axi console listing truncates at about 2000 characters, so log_tail and log_wait had been dropping every message past the cut and appending the truncation notice to the last message kept. Session now reads the console with Axi.console_after, halving the page size while a page is truncated.
 
 2026-12-11 status: ACs #3-#8 and the Definition of Done are met. Full EditMode run: 631 tests, 629 passed, 2 inconclusive, 0 failed, no warning CS; tools/tests 214 passed; release `task build` compiled without warnings and carries none of the audio-log markers (docs/validation/TASK-057/release-build-markers.txt). Left open: AC #1 and #2 are verified in the Web-Dev run only for the Bomb path, retail hit and defeat, tower door, Town and Tower1 music, the title cinematic, level-up music and same-frame-duplicate; the Beldo voices and seal blink, rain bed, prologue sounds, theater, fusion, elevator, aura bike and homecoming rain, and the skip reasons clip-missing, load-failed, autoplay-blocked and no-audio-track, are instrumented in code but were not triggered in a run. The azdr-mcp server must be reconnected before audio_log and audio_wait appear as MCP tools; the evidence run used the same Session methods from a script.
+
+2026-12-11: owner accepted the unexercised paths listed above (AC #1 and #2 stay unchecked for them); no further harness runs planned for this task.
 <!-- SECTION:NOTES:END -->
 
 ## Definition of Done
