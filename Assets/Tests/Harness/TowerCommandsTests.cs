@@ -552,6 +552,32 @@ namespace AzureDreams.Harness.Tests
             Assert.IsNull(_game.LastGoods);
         }
 
+        [Test]
+        public void PlayCuePassesTheKindAndCueToTheGame()
+        {
+            var result = Ok(Run("{\"command\":\"play_cue\",\"kind\":\"sfx\",\"cue\":\"Trap817\"}"));
+            Assert.AreEqual(("sfx", "Trap817"), _game.LastPlayCue);
+            Assert.AreEqual("sfx", result.Value<string>("kind"));
+            Assert.AreEqual("Trap817", result.Value<string>("cue"));
+        }
+
+        [Test]
+        public void PlayCueRelaysTheGamesRefusal()
+        {
+            _game.PlayCueError = "unknown cue \"nope\"";
+            StringAssert.Contains("unknown cue", Error(Run("{\"command\":\"play_cue\",\"kind\":\"sfx\",\"cue\":\"nope\"}")));
+            Assert.IsNull(_game.LastPlayCue);
+        }
+
+        [TestCase("{\"command\":\"play_cue\",\"cue\":\"Fusion\"}")]
+        [TestCase("{\"command\":\"play_cue\",\"kind\":\"sfx\"}")]
+        [TestCase("{\"command\":\"play_cue\",\"kind\":\"\",\"cue\":\"Fusion\"}")]
+        public void PlayCueNeedsAKindAndACue(string json)
+        {
+            Error(Run(json));
+            Assert.IsNull(_game.LastPlayCue);
+        }
+
         [TestCase("classic", ArtStyle.Classic)]
         [TestCase("Reimagined", ArtStyle.Reimagined)]
         [TestCase("redesigned", ArtStyle.Reimagined)]

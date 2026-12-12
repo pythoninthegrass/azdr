@@ -3865,6 +3865,7 @@ Every command takes one JSON object; through MCP that is `command("<name>", {...
 | `key` | `key` (a `Key` name such as `Enter`, `Q`, `Space`, `Up`), `frames` (1..600, default 3) | `{key, frames}` | `command("key", {"key": "Q", "frames": 130})` |
 | `stairs` | none | `{cell: [x, y]}`, the stairs elevator cell of the current floor; nothing moves | `command("stairs")` |
 | `art` | `style` (`classic` or `reimagined`) | `{style}` | `command("art", {"style": "classic"})` |
+| `play_cue` | `kind` (`sfx`, `music` or `voice`), `cue` (see below) | `{kind, cue}`; the cue goes through the game's own play method, so the `[audio]` lines follow as for a gameplay trigger | `command("play_cue", {"kind": "sfx", "cue": "Trap817"})` |
 | `pref` | `key` (a PlayerPrefs key that starts with `ad_`) | `{key, value}`; `value` is null when unset | `command("pref", {"key": "ad_language"})` |
 | `new_game` | none; refused unless the title screen is up | `{requested, pollState}` | `command("new_game")` |
 | `enter_tower` | `generated` (bool, default false); refused unless the town is loaded and idle | `{requested, pollState}` | `command("enter_tower")` |
@@ -3936,6 +3937,8 @@ Line contract: `[audio] kind=<sfx|music|voice> event=<request|start|skip|stop|en
 Skip reasons: `sfx-volume-0`, `null-cue`, `clip-missing` (the resource did not load), `already-playing` (`PlayAreaMusic` with the cue that is playing, or level-up music running), `beldo-skipping` (the floor 40 fast-forward is silent), `same-frame-duplicate` (the same retail cue twice in one frame), `not-in-tower`, `clip-not-loaded`, `load-failed <error>` (the music request failed), `autoplay-blocked` (the browser refused to start music before a user gesture; the page retries on the next input and a `start` follows), `play-failed <name>`, `no-audio-track` (a cinematic without sound).
 
 Covered paths: trap cues, retail SFX, Beldo voices and seal blink, area and cinematic music, level-up music, the prologue rain bed and scene sounds, theater, fusion, elevator, tower door, aura bike and the homecoming rain. One-shot SFX (`PlayOneShot`) have no completion callback, so they log `request`, `start` and `skip` but no `end`; the aura bike retriggers many times a second and logs only the first start of a run.
+
+`play_cue` plays a cue directly, skipping the gameplay trigger, for cues a run cannot reach (the prologue and its rain). Accepted cues: sfx `Fusion`, `RainLoop`, `TowerDoor`, `Trap<hex>` (`Trap817`), `Prologue<hex>` (`Prologue704`), `Theater<n>` and `Casino<n>` (`Theater701`), a three digit retail id (`601`); voice `Voice1` to `Voice6`; music `LevelUp` or an area music cue. `ElevatorAscent` has no standalone play method, so it needs the real elevator. A `start` after `play_cue` proves the clip resolves and plays, not that the game triggers it at the right moment; say "direct call" in the evidence. The cue rules are in `HarnessCueRules` (`HarnessCueRulesTests`).
 
 Reading it:
 

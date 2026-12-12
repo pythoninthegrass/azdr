@@ -81,6 +81,97 @@ namespace AzureDreamsReimagined
         string BuildingList(out HarnessBuildingInfo[] buildings);
 
         string BuildingInfo(string name, out HarnessBuildingInfo info);
+
+        // Plays a cue through the game's own play method, bypassing the gameplay trigger; HarnessCueRules lists the accepted kinds and cues. Returns null on success or a readable refusal; a silent skip (volume 0, clip missing) shows only in the [audio] log.
+        string PlayCue(string kind, string cue);
+    }
+
+    public enum HarnessCueTarget { Retail, Trap, Prologue, ClipByName, Fusion, RainLoop, TowerDoor, BeldoVoice, LevelUp, AreaMusic }
+
+    public readonly struct HarnessCue
+    {
+        public HarnessCue(HarnessCueTarget target, int number, string name)
+        {
+            Target = target;
+            Number = number;
+            Name = name;
+        }
+
+        public HarnessCueTarget Target { get; }
+
+        // The hex id for Retail, Trap and Prologue cues and the voice number for BeldoVoice; 0 otherwise.
+        public int Number { get; }
+
+        // The cue as the [audio] log names it (hex ids upper case).
+        public string Name { get; }
+    }
+
+    public static class HarnessCueRules
+    {
+        public const string Supported = "sfx: Fusion, RainLoop, TowerDoor, Trap<hex> (Trap817), Prologue<hex> (Prologue704), Theater<n> and Casino<n> (Theater701), a three digit retail id (601); voice: Voice1..Voice6; music: LevelUp or an area music cue";
+
+        public static string Resolve(string kind, string cue, out HarnessCue resolved)
+        {
+            resolved = default;
+            if (string.IsNullOrWhiteSpace(cue)) return "cue must not be empty";
+            switch (kind?.ToLowerInvariant())
+            {
+                case AudioLog.Sfx: return ResolveSfx(cue, out resolved);
+                case AudioLog.Voice: return ResolveVoice(cue, out resolved);
+                case AudioLog.Music:
+                    resolved = string.Equals(cue, "LevelUp", StringComparison.OrdinalIgnoreCase)
+                        ? new HarnessCue(HarnessCueTarget.LevelUp, 0, "LevelUp")
+                        : new HarnessCue(HarnessCueTarget.AreaMusic, 0, cue);
+                    return null;
+                default: return $"unknown kind \"{kind}\" (sfx, music or voice)";
+            }
+        }
+
+        private static string ResolveSfx(string cue, out HarnessCue resolved)
+        {
+            resolved = default;
+            foreach (var (name, target) in new[] { ("Fusion", HarnessCueTarget.Fusion), ("RainLoop", HarnessCueTarget.RainLoop), ("TowerDoor", HarnessCueTarget.TowerDoor) })
+                if (string.Equals(cue, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    resolved = new HarnessCue(target, 0, name);
+                    return null;
+                }
+
+            if (TryHexSuffix(cue, "Trap", out var id)) resolved = new HarnessCue(HarnessCueTarget.Trap, id, $"{id:X3}");
+            else if (TryHexSuffix(cue, "Prologue", out id)) resolved = new HarnessCue(HarnessCueTarget.Prologue, id, $"{id:X3}");
+            else if (TryNumberSuffix(cue, "Theater", out var name) || TryNumberSuffix(cue, "Casino", out name)) resolved = new HarnessCue(HarnessCueTarget.ClipByName, 0, name);
+            else if (cue.Length == 3 && int.TryParse(cue, System.Globalization.NumberStyles.AllowHexSpecifier, null, out id)) resolved = new HarnessCue(HarnessCueTarget.Retail, id, $"{id:X3}");
+            else return $"unknown sfx cue \"{cue}\"; supported: {Supported}";
+            return null;
+        }
+
+        private static string ResolveVoice(string cue, out HarnessCue resolved)
+        {
+            resolved = default;
+            if (!cue.StartsWith("Voice", StringComparison.OrdinalIgnoreCase) || !int.TryParse(cue.Substring(5), out var number) || number < 1 || number > 6)
+                return $"unknown voice cue \"{cue}\"; supported: Voice1..Voice6";
+            resolved = new HarnessCue(HarnessCueTarget.BeldoVoice, number, "Voice" + number);
+            return null;
+        }
+
+        // A prefix (any case) followed by exactly three hex digits.
+        private static bool TryHexSuffix(string cue, string prefix, out int id)
+        {
+            id = 0;
+            return cue.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && cue.Length == prefix.Length + 3
+                && int.TryParse(cue.Substring(prefix.Length), System.Globalization.NumberStyles.AllowHexSpecifier, null, out id);
+        }
+
+        // A prefix (any case) followed by digits; name is the cue with the canonical prefix, the clip name the game loads.
+        private static bool TryNumberSuffix(string cue, string prefix, out string name)
+        {
+            name = null;
+            if (!cue.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) || cue.Length == prefix.Length) return false;
+            var digits = cue.Substring(prefix.Length);
+            if (!digits.All(char.IsDigit)) return false;
+            name = prefix + digits;
+            return true;
+        }
     }
 
     public sealed class HarnessTrapInfo

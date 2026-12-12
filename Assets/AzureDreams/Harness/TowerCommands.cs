@@ -28,6 +28,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("seed", Seed);
             DevHarness.Register("key", Key);
             DevHarness.Register("art", Art);
+            DevHarness.Register("play_cue", PlayCue);
             DevHarness.Register("new_game", _ => Start(game => game.StartGame(), "area becomes Town"));
             DevHarness.Register("enter_interior", EnterInterior);
             DevHarness.Register("hold", Hold);
@@ -112,6 +113,14 @@ namespace AzureDreams.Harness
             var all = HarnessArgs.OptionalBool(command, "all");
             HarnessArgs.Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
             return new JObject { ["killed"] = killed };
+        }
+
+        private static JObject PlayCue(HarnessCommand command)
+        {
+            var kind = HarnessArgs.RequiredString(command, "kind");
+            var cue = HarnessArgs.RequiredString(command, "cue");
+            HarnessArgs.Refuse(HarnessGameLocator.Require().PlayCue(kind, cue));
+            return new JObject { ["kind"] = kind, ["cue"] = cue };
         }
 
         private static JObject Stairs(HarnessCommand command)

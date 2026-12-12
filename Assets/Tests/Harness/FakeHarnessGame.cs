@@ -7,12 +7,13 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError, PlayCueError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
         public int StartCalls, EnterCalls;
         public bool? LastEnterGenerated;
+        public (string kind, string cue)? LastPlayCue;
         public string LastInterior, LastHold, LastGoods;
         public string InteriorId;
         public (int? day, int? highestFloor)? LastProgress;
@@ -175,6 +176,13 @@ namespace AzureDreams.Harness.Tests
             owned = name.ToLowerInvariant();
             if (GoodsError != null) return GoodsError;
             LastGoods = name;
+            return null;
+        }
+
+        public string PlayCue(string kind, string cue)
+        {
+            if (PlayCueError != null) return PlayCueError;
+            LastPlayCue = (kind, cue);
             return null;
         }
 
