@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using NUnit.Framework;
 using UnityEngine;
 using AzureDreamsReimagined;
@@ -220,6 +221,64 @@ namespace AzureDreams.Reimagined.EditorTests
             _m.Generate(1, 5);
             Assert.AreEqual(64, _m.Heights.GetLength(0));
             Assert.AreEqual(64, _m.Heights.GetLength(1));
+        }
+
+        // --- TASK-009: the missing-floor_02 fallback must stay compression-free on WebGL ---
+        // Unity 6 compiles DeflateStreamNative_CreateZStream to an unconditional unreachable on
+        // WebGL (TASK-008), so the ReadEmbeddedSecondFloor fallback shares that trap with
+        // floor_02.bytes whenever the asset import is incomplete. It therefore has to decode
+        // plain base64 on every platform, the same path EditMode exercises.
+
+        private static readonly int[] SecondFloorEntranceExit = { 31, 56, 55, 9 };
+
+        [Test]
+        public void MissingFloorAssetFallsBackToTheEmbeddedTerrainAndBuildsAValidSecondFloor()
+        {
+            // The shipped floor_02.bytes is identical to the decoded embedded payload, so the
+            // fallback must preserve the original terrain and produce the same floor.
+            var shipped = Resources.Load<TextAsset>("Town/Retail/floor_02");
+            Assert.IsNotNull(shipped, "the retail floor_02 asset must be present for this comparison");
+
+            var fallback = ReadEmbeddedSecondFloor();
+            CollectionAssert.AreEqual(shipped.bytes, fallback, "the embedded fallback must preserve the shipped terrain bytes");
+
+            var m2 = new TowerFloorManager();
+            typeof(TowerFloorManager).GetMethod("LoadFixedTerrain",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .Invoke(m2, new object[] { fallback, 2, 123,
+                    new Vector2Int(SecondFloorEntranceExit[0], SecondFloorEntranceExit[1]),
+                    new Vector2Int(SecondFloorEntranceExit[2], SecondFloorEntranceExit[3]) });
+            Assert.AreEqual(2, m2.CurrentFloor);
+            Assert.AreEqual(new Vector2Int(31, 56), m2.StairsDownCell);
+            Assert.AreEqual(new Vector2Int(55, 9), m2.StairsUpCell);
+            Assert.IsTrue(m2.IsWalkable(31, 56));
+            Assert.IsTrue(m2.IsWalkable(55, 9));
+            Assert.Greater(m2.OpenCells.Count, 0);
+            Assert.IsTrue(m2.HasReachableExit, "the fallback floor must stay traversable from entrance to exit");
+        }
+
+        // Reflection helper so the no-compression guard and the terrain test call the same
+        // entry point the production fallback uses.
+        private static byte[] ReadEmbeddedSecondFloor()
+        {
+            var method = typeof(TowerFloorManager).GetMethod("ReadEmbeddedSecondFloor",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(method, "ReadEmbeddedSecondFloor must remain the missing-asset fallback entry point");
+            return (byte[])method.Invoke(null, null);
+        }
+
+        [Test]
+        public void SecondFloorFallbackNeverTouchesManagedCompression()
+        {
+            // Regression guard for TASK-008's WebGL trap: GZipStream inflates through
+            // DeflateStreamNative_CreateZStream, which Unity 6 compiles to an unconditional
+            // unreachable on WebGL. The fallback is the same code on every platform, so this
+            // source check is what proves the WebGL path stays compression-free.
+            string source = File.ReadAllText("Assets/AzureDreams/Scripts/TowerFloorManager.cs");
+            Assert.That(source, Does.Not.Contain("GZipStream"),
+                "the embedded second-floor fallback must decode plain base64, not inflate gzip (TASK-009)");
+            Assert.That(source, Does.Not.Contain("System.IO.Compression"),
+                "TowerFloorManager must not reference System.IO.Compression on any platform (TASK-009)");
         }
     }
 }
