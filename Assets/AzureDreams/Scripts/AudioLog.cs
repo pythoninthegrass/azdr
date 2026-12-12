@@ -6,8 +6,6 @@ namespace AzureDreamsReimagined
     {
         public const string Sfx = "sfx", Music = "music", Voice = "voice";
         public const string Request = "request", Start = "start", Skip = "skip", Stop = "stop", End = "end";
-        // Sent once per compressed clip when its decoded data first becomes readable (a start line cannot carry it yet).
-        public const string Measured = "peak";
 
         public const string SfxVolumeZero = "sfx-volume-0";
         public const string NullCue = "null-cue";
@@ -18,7 +16,6 @@ namespace AzureDreamsReimagined
         public const string NotInTower = "not-in-tower";
         public const string ClipNotLoaded = "clip-not-loaded";
         public const string NoAudioTrack = "no-audio-track";
-        public const string Unreadable = "unreadable";
         public const string LoadFailed = "load-failed";
         public const string AutoplayBlocked = "autoplay-blocked";
     }
