@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - pythoninthegrass
 created_date: '2026-12-06 00:46'
-updated_date: '2026-12-12 05:08'
+updated_date: '2026-12-12 05:13'
 labels:
   - verification
   - audio
@@ -71,4 +71,6 @@ Approved 2026-12-12: plan steps 1-8 as recorded, plus a harness-only `play_cue` 
 2026-12-12 owner listening in a headed run (README section 'Owner confirmation'): traps Poison, Slam, Prison, Seal, Blinder, Reversal and Bomb, the rain loop, Tower1, VeiledGenuine, the level-up jingle in both art modes, Fusion, arcade 50C/510/503 and all six Beldo voices were heard. Voice4 has clipping in its last 1 to 2 seconds: TASK-058. Not yet heard: Town music verdict, Theater and Casino, Prologue scene sounds, TowerDoor, the other retail ids. Also added stop_audio (1ebf3850a) and headed-browser support through .env (501fac694). AC 2 stays unchecked until the remaining cues are heard.
 
 DoD reworded by the owner 2026-12-12: the 13-item baseline item is replaced by 'no failed tests, the two Inconclusive audio-import tests expected'. Checked against the run after stop_audio (task test TAG=stop-green: 662 run, 0 failed, 2 Inconclusive, no warning CS in the test log; Web-Dev builds audio-014 and audio-014b logged no warning CS).
+
+2026-12-12 later in the headed run (build audio-014b): Theater700-702, Casino700/701, Prologue700-706, TowerDoor and the Town music were heard (README 'Owner confirmation'). Only the remaining retail ids (menu, combat and misc cues that are not traps or arcade) are unheard; AC 2 names the trap SFX, the rain loop and the music OGGs, all of which are now confirmed, pending the owner's call on checking AC 2. TASK-059 filed for a harness command to return to town.
 <!-- SECTION:NOTES:END -->
