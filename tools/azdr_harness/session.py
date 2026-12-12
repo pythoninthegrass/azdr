@@ -13,7 +13,6 @@ from .audio import select_audio_events
 from .axi import Axi, AxiError
 
 READY_EXPR = "window.azdrHarnessReady === true"
-CONSOLE_PAGE_SIZE = 100
 READY_POLL_SECONDS = 1.0
 LOG_POLL_SECONDS = 0.5
 DEV_PROFILE = "Web-Dev.asset"
@@ -165,16 +164,13 @@ class Session:
     def _refresh_log(self) -> None:
         if not self.is_open:
             return
-        page = self.last_message_id // CONSOLE_PAGE_SIZE
-        while page is not None:
-            try:
-                messages, page = self.axi.console(CONSOLE_PAGE_SIZE, page)
-            except AxiError as error:
-                raise HarnessError(f"console: {error}") from error
-            for message in messages:
-                if message.id > self.last_message_id:
-                    self.lines.append(f"[{message.kind}] {message.text}")
-                    self.last_message_id = message.id
+        try:
+            messages = self.axi.console_after(self.last_message_id)
+        except AxiError as error:
+            raise HarnessError(f"console: {error}") from error
+        for message in messages:
+            self.lines.append(f"[{message.kind}] {message.text}")
+            self.last_message_id = message.id
 
     def log_tail(
         self, pattern: str | None = None, since_launch: bool = True, max_lines: int = 50

@@ -56,6 +56,10 @@ class FakeAxi:
         more = (page + 1) * limit < len(self.messages)
         return chunk, (page + 1 if more else None)
 
+    def console_after(self, last_id):
+        self.calls.append(("console_after", last_id))
+        return [message for message in self.messages if message.id > last_id]
+
     def stop(self):
         self.calls.append(("stop",))
 

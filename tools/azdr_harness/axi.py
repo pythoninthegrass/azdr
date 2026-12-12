@@ -13,6 +13,9 @@ CALL_TIMEOUT = 60.0
 MESSAGE_LINE = re.compile(r"^msgid=(\d+) \[(\w+)\] ?(.*)$")
 ARGS_SUFFIX = re.compile(r"\s*\(\d+ args\)$")
 NEXT_PAGE = re.compile(r"^Next page: (\d+)$")
+# The CLI cuts a listing at about 2000 characters and says so on a line of its own.
+TRUNCATION_NOTICE = re.compile(r"^\s*\.\.\. \(truncated, \d+ chars total\)$")
+CONSOLE_PAGE_SIZE = 32
 
 
 class AxiError(Exception):
@@ -39,6 +42,10 @@ def parse_eval(stdout: str) -> object:
     raise AxiError(f"eval printed no result line: {stdout.strip()[:200]!r}")
 
 
+def console_truncated(stdout: str) -> bool:
+    return any(TRUNCATION_NOTICE.match(line) for line in stdout.splitlines())
+
+
 def parse_console(stdout: str) -> tuple[list[Message], int | None]:
     """Read one page of the console listing: its messages and the next page index, if any."""
     messages: list[Message] = []
@@ -49,6 +56,8 @@ def parse_console(stdout: str) -> tuple[list[Message], int | None]:
         match = NEXT_PAGE.match(line)
         if match:
             next_page = int(match.group(1))
+            continue
+        if TRUNCATION_NOTICE.match(line):
             continue
         match = MESSAGE_LINE.match(line)
         if match:
@@ -113,6 +122,28 @@ class Axi:
         return parse_console(
             self._run("console", "--limit", str(limit), "--page", str(page))
         )
+
+    def console_after(
+        self, last_id: int, limit: int = CONSOLE_PAGE_SIZE
+    ) -> list[Message]:
+        """Every message with an id above `last_id`. The CLI cuts a page at about 2000 characters, so a cut page is read again in halves down to one message."""
+        found: list[Message] = []
+        while True:
+            size = limit
+            while True:
+                stdout = self._run(
+                    "console", "--limit", str(size), "--page", str(last_id // size)
+                )
+                truncated = console_truncated(stdout)
+                if not truncated or size == 1:
+                    break
+                size //= 2
+            messages, next_page = parse_console(stdout)
+            fresh = [message for message in messages if message.id > last_id]
+            found += fresh
+            if not fresh or (next_page is None and not truncated):
+                return found
+            last_id = fresh[-1].id
 
     def stop(self) -> None:
         self._run("stop")
