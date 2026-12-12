@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - pythoninthegrass
 created_date: '2026-12-06 00:46'
-updated_date: '2026-12-12 05:13'
+updated_date: '2026-12-12 05:22'
 labels:
   - verification
   - audio
@@ -21,7 +21,7 @@ ordinal: 14100
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 through 2026-12-04): upstream wrote the code but nobody verified it before the fork. Rules: no gameplay in Editor Play on the owner machine; visual checks run against a CLI-built WebGL export on a throwaway port (docs/development.md, 'Driving the WebGL build in a browser') or an owner confirmation session; EditMode failures must be exactly the 13-item baseline; evidence saved under docs/validation/. Scope: the ~4 HANDOFF [needs test] entries covering the WAV to Vorbis conversions, trap SFX, the rain loop and the music OGGs.
+Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 through 2026-12-04): upstream wrote the code but nobody verified it before the fork. Rules: no gameplay in Editor Play on the owner machine; visual checks run against a CLI-built WebGL export on a throwaway port (docs/development.md, 'Driving the WebGL build in a browser') or an owner confirmation session; the EditMode run must have no failed tests (the two Inconclusive audio-import tests are expected); evidence saved under docs/validation/. Scope: the ~4 HANDOFF [needs test] entries covering the WAV to Vorbis conversions, trap SFX, the rain loop and the music OGGs.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Definition of Done
@@ -30,14 +30,14 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 - [x] #2 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #3 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #4 Changes are committed with conventional commits and no attribution trailer
-- [ ] #5 Covered HANDOFF.md [needs test] entries move to Done recently with a date
+- [x] #5 Covered HANDOFF.md [needs test] entries move to Done recently with a date
 - [x] #6 EditMode test run has no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
 <!-- DOD:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Sfx/Retail fusion, traps and arcade and the Beldo voices each play once after the WAV to Vorbis conversions; the Q_GUY_M lines are confirmed absent from the build
-- [ ] #2 Trap SFX, the rain loop and the music OGGs are heard
+- [x] #2 Trap SFX, the rain loop and the music OGGs are heard
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -73,4 +73,6 @@ Approved 2026-12-12: plan steps 1-8 as recorded, plus a harness-only `play_cue` 
 DoD reworded by the owner 2026-12-12: the 13-item baseline item is replaced by 'no failed tests, the two Inconclusive audio-import tests expected'. Checked against the run after stop_audio (task test TAG=stop-green: 662 run, 0 failed, 2 Inconclusive, no warning CS in the test log; Web-Dev builds audio-014 and audio-014b logged no warning CS).
 
 2026-12-12 later in the headed run (build audio-014b): Theater700-702, Casino700/701, Prologue700-706, TowerDoor and the Town music were heard (README 'Owner confirmation'). Only the remaining retail ids (menu, combat and misc cues that are not traps or arcade) are unheard; AC 2 names the trap SFX, the rain loop and the music OGGs, all of which are now confirmed, pending the owner's call on checking AC 2. TASK-059 filed for a harness command to return to town.
+
+2026-12-12 owner decisions: AC 2 checked and DoD #5 closed at the owner's direction, task description reworded to match the DoD. The remaining 58 retail ids were played in batches in the headed run and each batch was confirmed fine (README 'Owner confirmation', 667d96bcc). Scope caveats for the record: of the 71 music files in StreamingAssets/Media only Town, Tower1, VeiledGenuine and the level-up jingle were heard by ear (all 71 pass the file check and decode with signal); Trap818x4, the floor 40 Beldo scene, the elevator, the aura bike and the homecoming rain were not exercised by gameplay. Voice4 tail clipping is TASK-058; the return-to-town command is TASK-059. DoD #5 outcome per the owner's earlier decision (recorded in this task only, no HANDOFF file): HANDOFF 2026-12-01 trap sounds (line 44) heard for Poison, Slam, Prison, Seal, Blinder, Reversal and Bomb, Crack and Upheaval 818x4 and Rust 615 in gameplay not covered; 2026-12-02 WAV to Vorbis (line 124) heard for Sfx/Retail, Fusion, arcade and the six Beldo voices (Voice4 tail clipping, TASK-058); 2026-12-02 music OGG re-encode (line 167) heard on four tracks; prologue rain loop (line 75) heard, loops cleanly.
 <!-- SECTION:NOTES:END -->
