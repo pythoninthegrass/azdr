@@ -433,6 +433,25 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void LeaveTowerRequestsAReturnAndTellsTheCallerToPollForTown()
+        {
+            var result = Ok(Run("{\"command\":\"leave_tower\"}"));
+
+            Assert.AreEqual(1, _game.LeaveCalls);
+            Assert.IsTrue(result.Value<bool>("requested"));
+            Assert.AreEqual("game.area becomes Town", result.Value<string>("pollState"));
+        }
+
+        [Test]
+        public void LeaveTowerRelaysTheGamesRefusal()
+        {
+            _game.LeaveError = "a turn is resolving; try again";
+
+            Assert.AreEqual(_game.LeaveError, Error(Run("{\"command\":\"leave_tower\"}")));
+            Assert.AreEqual(0, _game.LeaveCalls);
+        }
+
+        [Test]
         public void EnterInteriorLoadsTheNamedRoom()
         {
             var result = Ok(Run("{\"command\":\"enter_interior\",\"id\":\"Interior_14_monster_shop\"}"));

@@ -54,6 +54,9 @@ namespace AzureDreamsReimagined
         // generated: false keeps the retail floor layouts (floor 40 then has the seal, egg and planted sword); true is the Kewne-meeting layout.
         string EnterTowerRun(bool generated);
 
+        // Tower only. Ends a survived run through the game's normal town return.
+        string LeaveTower();
+
         // Town only. EnterInterior starts loading the named interior scene (poll state for the new room); HoldItem puts a new item in Koh's hands, as picking one up off the ground does, so talking to a heroine offers it as a gift.
         string EnterInterior(string id, out string interior);
 

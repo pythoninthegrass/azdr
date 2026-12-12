@@ -36,6 +36,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("town_progress", TownProgress);
             DevHarness.Register("own_goods", OwnGoods);
             DevHarness.Register("enter_tower", command => Start(game => game.EnterTowerRun(HarnessArgs.OptionalBool(command, "generated")), "area becomes Tower"));
+            DevHarness.Register("leave_tower", _ => Start(game => game.LeaveTower(), "game.area becomes Town"));
         }
 
         private delegate string ItemCall(IHarnessGame game, string name, int amount, out string item);

@@ -156,6 +156,16 @@ namespace AzureDreams.Harness.Tests
             return null;
         }
 
+        public string LeaveError;
+        public int LeaveCalls;
+
+        public string LeaveTower()
+        {
+            if (LeaveError != null) return LeaveError;
+            LeaveCalls++;
+            return null;
+        }
+
         public string EnterInterior(string id, out string interior)
         {
             interior = id;
