@@ -1,0 +1,28 @@
+Before production change:
+task test TAG=054.13-red -- --filter CasinoRampTests.MovementCrossesRouletteRimWhereCasinoGridIsSolid
+Logs/editmode-054.13-red.xml: 1 run, 0 passed, 1 failed.
+
+AzureDreamsReimagined.Tests.CasinoRampTests.MovementCrossesRouletteRimWhereCasinoGridIsSolid
+  Koh should cross the solid grid sample onto the supported rim.
+  Expected: greater than 11.3000002f
+  But was:  10.972003f
+
+After production change:
+task test TAG=054.13
+Logs/editmode-054.13.xml: Passed; 681 total, 679 passed, 0 failed, 2 inconclusive, 0 skipped.
+AzureDreams.Harness.Tests.dll: 292 passed.
+CasinoRampTests.MovementCrossesRouletteRimWhereCasinoGridIsSolid: Passed.
+Expected inconclusives:
+  AssetImportValidationTests.AudioCliffs_Exist_InExpectedFolders
+  AssetImportValidationTests.AudioClips_ImportSettings_AreWebGLCompatible
+The Unity test process reported exit code 2 with these inconclusives; the XML reports zero failures.
+No C# compiler warnings in the profile activation or EditMode runner logs.
+The Unity IL postprocessor reported the same duplicate hint paths as the preceding task's profile activation.
+
+WebGL build:
+task build:dev TAG=054.13
+Logs/webgl-dev-054.13.log: Build Finished, Result: Success.
+No C# compiler warnings. The distinct compiler and IL postprocessor warnings match Logs/webgl-dev-054.12.log:
+  Unity IL postprocessor duplicate assembly hint paths
+  IL2CPP large-method notices for TextMeshPro and TowerGameController
+  WebGPU Firefox compatibility warnings and Emscripten's JS library and $stackTrace warnings

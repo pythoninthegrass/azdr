@@ -451,6 +451,9 @@ namespace AzureDreamsReimagined
             // A bridge deck is a valid walking surface even when that grid cell
             // is underwater; its own triangle bounds keep Koh on the walkway.
             if (!_interior && TownBridgeTop(position) > float.NegativeInfinity) return true;
+            // The casino grid marks cells under the wheel as solid. Use the wheel's
+            // support here; the obstacle check still requires feet high enough to cross.
+            if (_interior && !float.IsNegativeInfinity(RouletteWalkSurface(position))) return true;
             float height = RetailTownGround(position);
             float maxGroundHeight = _interior && _interior.interiorId == FortuneHouseInterior ? 2f :
                 _interior && (_interior.interiorId==PoolOpenRoom || _interior.interiorId==PoolClosedRoom) ? 1.51f : .65f; // pool: deck 1.0, curb 1.25, deck chairs 1.5

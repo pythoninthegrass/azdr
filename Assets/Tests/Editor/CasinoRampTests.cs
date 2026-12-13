@@ -91,6 +91,47 @@ namespace AzureDreamsReimagined.Tests
             Assert.That(collider.sharedMesh.vertexCount, Is.GreaterThan(0));
         }
 
+        [Test]
+        public void MovementCrossesRouletteRimWhereCasinoGridIsSolid()
+        {
+            var wheel = new GameObject("Roulette wheel support");
+            try
+            {
+                wheel.transform.position = new Vector3(13.5f, 0f, 13.5f);
+                Set(_controller, "_wheel", wheel);
+                var ramp = new Vector3(13.4f, 4.55f, 9.5f);
+                var rim = new Vector3(13.4f, 0f, 11.1f);
+                var outsideWheel = new Vector3(12.9f, 0f, 10.54f);
+                var solidNeighbor = new Vector3(12f, 0f, 10f);
+                MethodInfo height = typeof(TowerGameController).GetMethod("RetailTownHeight", PrivateInstance);
+                MethodInfo positionOpen = typeof(TowerGameController).GetMethod("TownPlayerPositionOpen", PrivateInstance);
+
+                // Both destinations round to (13, 11), but only one is supported by the wheel.
+                Assert.That(height.Invoke(_controller, new object[] { rim }), Is.EqualTo(-128f));
+                Assert.That(height.Invoke(_controller, new object[] { outsideWheel }), Is.EqualTo(-128f));
+                Assert.That(positionOpen.Invoke(_controller, new object[] { outsideWheel, ramp, 4f }), Is.False);
+                Assert.That(height.Invoke(_controller, new object[] { solidNeighbor }), Is.EqualTo(-128f));
+                Assert.That(positionOpen.Invoke(_controller, new object[] { solidNeighbor, ramp, 4f }), Is.False);
+                Assert.That(positionOpen.Invoke(_controller, new object[] { rim, Vector3.left, 0f }), Is.False,
+                    "Floor-level feet must still be blocked by the raised wheel.");
+
+                _playerObject.transform.position = ramp;
+                for (int i = 0; i < 120 && _playerObject.transform.position.z < 11.4f; i++)
+                    _controller.MoveInTown(Vector2.up, .016f);
+
+                Assert.That(_playerObject.transform.position.z, Is.GreaterThan(11.3f),
+                    "Koh should cross the solid grid sample onto the supported rim.");
+                for (int i = 0; i < 120; i++)
+                    _controller.MoveInTown(Vector2.zero, .016f);
+                Assert.That(_playerObject.transform.position.y, Is.InRange(1.54f, 2.56f),
+                    "Koh should land on the wheel.");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(wheel);
+            }
+        }
+
         private static object Get(object target, string name) => target.GetType().GetField(name, PrivateInstance).GetValue(target);
         private static void Set(object target, string name, object value) => target.GetType().GetField(name, PrivateInstance).SetValue(target, value);
     }

@@ -1,0 +1,21 @@
+Baseline: dev-054.12, isolated headless harness, port 64916
+[log] [audio] kind=music event=request cue=Casino.mp3
+[log] [audio] kind=music event=start cue=Casino clip=StreamingAssets/Media/Reimagined/Music/Casino.ogg gain=0.32 len=169.020
+
+Harness state excerpts (x, y, z):
+after teleport (13.4, 9.5): position [13.4,4.55,9.5], cell [13,10]
+after first Down (45 frames): position [13.4,4.55,10.9975958], cell [13,11]
+after second Down (45 frames): position [13.4,4.55,10.9975958], cell [13,11]
+
+Fixed: dev-054.13, isolated headless harness, port 63164
+[log] [audio] kind=music event=request cue=Casino.mp3
+[log] [audio] kind=music event=start cue=Casino clip=StreamingAssets/Media/Reimagined/Music/Casino.ogg gain=0.32 len=169.020
+
+Harness state and refusal excerpts:
+after teleport (13.4, 9.5): position [13.4,4.55,9.5], cell [13,10]
+after first Down (45 frames): position [13.4,2.424414,13.2695932], cell [13,13]
+after second Down (45 frames): position [13.4,0.55,18.7960129], cell [13,19]
+on-wheel screenshot, one Down hold (40 frames): position [13.4,2.237178,12.8824], cell [13,13]
+teleport: position (12.9, 10.54) is not open ground
+after Up (40 frames) from (11.8, 11): position [11.8,0.55,10.5200014], cell [12,11]
+after Down (40 frames) from (12, 10.84): position [12,0.55,10.8912], cell [12,11]
