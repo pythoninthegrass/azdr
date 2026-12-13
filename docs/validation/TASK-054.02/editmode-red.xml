@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Failed(Child)" total="7" passed="2" failed="5" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.1982202">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="689" result="Failed" site="Child" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.198220" total="7" passed="2" failed="5" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1823" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="397" result="Failed" site="Child" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.190935" total="7" passed="2" failed="5" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5242" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1824" name="AzureDreamsReimagined" fullname="AzureDreamsReimagined" runstate="Runnable" testcasecount="65" result="Failed" site="Child" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.181683" total="7" passed="2" failed="5" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1825" name="Tests" fullname="AzureDreamsReimagined.Tests" runstate="Runnable" testcasecount="65" result="Failed" site="Child" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.181263" total="7" passed="2" failed="5" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1538" name="TerrainTrapTests" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.180004" total="7" passed="2" failed="5" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="ParameterizedMethod" id="1542" name="EachCellUsesItsOwnOneToThreeStepRoll" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.EachCellUsesItsOwnOneToThreeStepRoll" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.106351" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1540" name="EachCellUsesItsOwnOneToThreeStepRoll(32)" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.EachCellUsesItsOwnOneToThreeStepRoll(32)" methodname="EachCellUsesItsOwnOneToThreeStepRoll" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" seed="334530512" result="Failed" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.091466" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Cell (6, 6)
+  Expected: 96
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at AzureDreamsReimagined.Tests.TerrainTrapTests.EachCellUsesItsOwnOneToThreeStepRoll (System.Int32 direction) [0x000b4] in /Users/lance/git/azdr/Assets/Tests/Editor/TerrainTrapTests.cs:78
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1541" name="EachCellUsesItsOwnOneToThreeStepRoll(-32)" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.EachCellUsesItsOwnOneToThreeStepRoll(-32)" methodname="EachCellUsesItsOwnOneToThreeStepRoll" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" seed="1324536373" result="Failed" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.010564" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Cell (6, 6)
+  Expected: -96
+  But was:  0
+]]></message>
+                  <stack-trace><![CDATA[at AzureDreamsReimagined.Tests.TerrainTrapTests.EachCellUsesItsOwnOneToThreeStepRoll (System.Int32 direction) [0x000b4] in /Users/lance/git/azdr/Assets/Tests/Editor/TerrainTrapTests.cs:78
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-case id="1547" name="FloorCleanupClearsTheLockoutAndPendingRestoration" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.FloorCleanupClearsTheLockoutAndPendingRestoration" methodname="FloorCleanupClearsTheLockoutAndPendingRestoration" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" seed="2080709419" result="Passed" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.026266" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1545" name="OtherTerrainTrapCannotChangeOrExtendTheActivePatch" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.OtherTerrainTrapCannotChangeOrExtendTheActivePatch" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.019796" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1543" name="OtherTerrainTrapCannotChangeOrExtendTheActivePatch(32)" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.OtherTerrainTrapCannotChangeOrExtendTheActivePatch(32)" methodname="OtherTerrainTrapCannotChangeOrExtendTheActivePatch" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" seed="711074108" result="Failed" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.012049" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: equivalent to < [(5, 5), -64], [(6, 5), -64], [(7, 5), -64], [(8, 5), -64], [(9, 5), -64], [(10, 5), -64], [(5, 6), -64], [(6, 6), 0], [(7, 6), 32], [(8, 6), 64]... >
+  But was:  < [(5, 5), -64], [(6, 5), -64], [(7, 5), -64], [(8, 5), -64], [(9, 5), -64], [(10, 5), -64], [(5, 6), -64], [(6, 6), 0], [(7, 6), 32], [(8, 6), 64]... >
+]]></message>
+                  <stack-trace><![CDATA[at AzureDreamsReimagined.Tests.TerrainTrapTests.OtherTerrainTrapCannotChangeOrExtendTheActivePatch (System.Int32 direction) [0x0004c] in /Users/lance/git/azdr/Assets/Tests/Editor/TerrainTrapTests.cs:93
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1544" name="OtherTerrainTrapCannotChangeOrExtendTheActivePatch(-32)" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.OtherTerrainTrapCannotChangeOrExtendTheActivePatch(-32)" methodname="OtherTerrainTrapCannotChangeOrExtendTheActivePatch" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" seed="25418548" result="Failed" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.006859" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: equivalent to < [(5, 5), -64], [(6, 5), -64], [(7, 5), -64], [(8, 5), -64], [(9, 5), -64], [(10, 5), -64], [(5, 6), -64], [(6, 6), 0], [(7, 6), 32], [(8, 6), 64]... >
+  But was:  < [(5, 5), -64], [(6, 5), -64], [(7, 5), -64], [(8, 5), -64], [(9, 5), -64], [(10, 5), -64], [(5, 6), -64], [(6, 6), 0], [(7, 6), 32], [(8, 6), 64]... >
+]]></message>
+                  <stack-trace><![CDATA[at AzureDreamsReimagined.Tests.TerrainTrapTests.OtherTerrainTrapCannotChangeOrExtendTheActivePatch (System.Int32 direction) [0x0004c] in /Users/lance/git/azdr/Assets/Tests/Editor/TerrainTrapTests.cs:93
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-case id="1539" name="PatchIsFiveByFiveAndLeavesWallsAndElevatorFixed" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.PatchIsFiveByFiveAndLeavesWallsAndElevatorFixed" methodname="PatchIsFiveByFiveAndLeavesWallsAndElevatorFixed" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" seed="1817159520" result="Failed" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.004485" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: equivalent to < (6, 6), (7, 6), (8, 6), (9, 6), (10, 6), (6, 7), (7, 7), (8, 7), (9, 7), (10, 7)... >
+  But was:  < (8, 7), (8, 8), (8, 9) >
+]]></message>
+                <stack-trace><![CDATA[at AzureDreamsReimagined.Tests.TerrainTrapTests.PatchIsFiveByFiveAndLeavesWallsAndElevatorFixed () [0x0009c] in /Users/lance/git/azdr/Assets/Tests/Editor/TerrainTrapTests.cs:62
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1546" name="RestoresUnevenHeightsAndMovesKohAndGroundItemsWithTheFloor" fullname="AzureDreamsReimagined.Tests.TerrainTrapTests.RestoresUnevenHeightsAndMovesKohAndGroundItemsWithTheFloor" methodname="RestoresUnevenHeightsAndMovesKohAndGroundItemsWithTheFloor" classname="AzureDreamsReimagined.Tests.TerrainTrapTests" runstate="Runnable" seed="395390385" result="Passed" start-time="2026-12-13 20:51:58Z" end-time="2026-12-13 20:51:58Z" duration="0.017972" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

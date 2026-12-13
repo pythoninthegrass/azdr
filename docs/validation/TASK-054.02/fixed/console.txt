@@ -1,0 +1,24 @@
+[error] Failed to load resource: the server responded with a status of 404 (File not found)
+[log] [audio] kind=sfx event=skip reason=null-cue
+[log] [audio] kind=sfx event=request cue=818x4
+[log] [audio] kind=sfx event=start cue=818x4 clip=Sfx/Retail/Trap818x4 gain=0.65 len=5.553
+[log] [audio] kind=sfx event=end cue=818x4
+[log] [audio] kind=sfx event=skip reason=null-cue
+[log] [audio] kind=sfx event=request cue=818x4
+[log] [audio] kind=sfx event=start cue=818x4 clip=Sfx/Retail/Trap818x4 gain=0.65 len=5.553
+[log] [audio] kind=sfx event=end cue=818x4
+[log] [audio] kind=sfx event=skip reason=null-cue
+[log] [audio] kind=sfx event=request cue=818x4
+[log] [audio] kind=sfx event=start cue=818x4 clip=Sfx/Retail/Trap818x4 gain=0.65 len=5.553
+[log] [audio] kind=sfx event=end cue=818x4
+[log] [audio] kind=sfx event=request cue=818x4
+[log] [audio] kind=sfx event=start cue=818x4 clip=Sfx/Retail/Trap818x4 gain=0.65 len=5.553
+[log] [audio] kind=sfx event=end cue=818x4
+[log] [audio] kind=sfx event=skip reason=null-cue
+[log] [audio] kind=sfx event=request cue=818x4
+[log] [audio] kind=sfx event=start cue=818x4 clip=Sfx/Retail/Trap818x4 gain=0.65 len=5.553
+[log] [audio] kind=sfx event=end cue=818x4
+[log] [audio] kind=sfx event=skip reason=null-cue
+[log] [audio] kind=sfx event=request cue=818x4
+[log] [audio] kind=sfx event=start cue=818x4 clip=Sfx/Retail/Trap818x4 gain=0.65 len=5.553
+[log] [audio] kind=sfx event=end cue=818x4

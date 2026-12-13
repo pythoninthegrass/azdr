@@ -116,13 +116,11 @@ namespace AzureDreamsReimagined
             AddKewneFloorHint();
         }
         private float _trapAnimationSpeed = TowerAnimationSpeed;
+        // Retail's hold counts gated effect callbacks; keep AZDR's turn-based duration.
         private const int TerrainTrapTurns = 20;
+        private const int TerrainTrapRadius = 2;
         private const float TrapVisualScale = 0.8f;
         private const float TrapMarkerWidth = 1.10f * TrapVisualScale;
-        private static readonly Vector2Int[] TrapCross =
-        {
-            Vector2Int.zero, Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left
-        };
 
         private Sprite TrapSprite(TowerTrapEffect effect)
         {
@@ -470,18 +468,24 @@ namespace AzureDreamsReimagined
             }
         }
 
-        private void ChangeTrapTerrain(Vector2Int center, int heightDelta)
+        private void ChangeTrapTerrain(Vector2Int center, int heightStep)
         {
             if (_towerFloorLayout?.Heights == null || !UsesManagedTowerLayout || InTowerTutorial) return;
+            // Both retail handlers share the active patch lock (dungeon_floor_flags & 0xC0000000).
+            if (_trapTerrainChanges.Count != 0) return;
+
+            int restoreTurn = _completedTowerTurns + TerrainTrapTurns + 1;
             var changes = new Dictionary<Vector2Int, int>();
-            foreach (var offset in TrapCross)
+            for (int dy = -TerrainTrapRadius; dy <= TerrainTrapRadius; dy++)
+            for (int dx = -TerrainTrapRadius; dx <= TerrainTrapRadius; dx++)
             {
-                var cell = center + offset;
+                var cell = center + new Vector2Int(dx, dy);
+                // AZDR keeps walls and the elevator fixed.
                 if (!_towerFloorLayout.IsWalkable(cell.x, cell.y) || cell == _stairCell) continue;
-                int current = TowerTileHeight(cell);
-                int original = _trapTerrainChanges.TryGetValue(cell, out var active) ? active.Original : current;
-                _trapTerrainChanges[cell] = (original, _completedTowerTurns + TerrainTrapTurns + 1);
-                changes[cell] = original + heightDelta;
+                int original = TowerTileHeight(cell);
+                int steps = RollActorRange(3) + 1;
+                _trapTerrainChanges.Add(cell, (original, restoreTurn));
+                changes.Add(cell, original + heightStep * steps);
             }
             if (changes.Count == 0) return;
             ApplyTowerHeightChanges(cell => changes.TryGetValue(cell, out int height) ? height : TowerTileHeight(cell));
@@ -499,8 +503,8 @@ namespace AzureDreamsReimagined
                 expired.Add(pair.Key, pair.Value.Original);
             }
             if (expired == null) return;
-            foreach (var cell in expired.Keys) _trapTerrainChanges.Remove(cell);
             ApplyTowerHeightChanges(cell => expired.TryGetValue(cell, out int height) ? height : TowerTileHeight(cell));
+            foreach (var cell in expired.Keys) _trapTerrainChanges.Remove(cell);
             PlayTrapSound("818x4"); // and again while it moves back
         }
 
