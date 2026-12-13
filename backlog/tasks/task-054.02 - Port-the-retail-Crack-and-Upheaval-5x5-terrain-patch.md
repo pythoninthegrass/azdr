@@ -1,9 +1,11 @@
 ---
 id: TASK-054.02
 title: Port the retail Crack and Upheaval 5x5 terrain patch
-status: To Do
-assignee: []
-created_date: '2026-12-11 21:04'
+status: Done
+assignee:
+  - pythoninthegrass
+created_date: '2026-12-11T21:04:00Z'
+updated_date: '2026-12-13T21:06:58Z'
 labels:
   - upstream-review
   - tower
@@ -13,6 +15,7 @@ references:
     https://github.com/tecbravin/azure-dreams-reimagined/compare/d180f0f92e86dc3b3cfabb4bed3837766960a02b...1f2d0266c842052ad8bb1aa0b295d52ad8d76e77
 documentation:
   - docs/validation/TASK-054/dispositions.md
+  - docs/validation/TASK-054.02/README.md
 parent_task_id: TASK-054
 priority: medium
 ordinal: 90600
@@ -26,24 +29,45 @@ AZDR's Crack and Upheaval traps change a five-tile cross by one fixed step for 2
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A Crack or Upheaval trap changes a 5x5 patch with an independent 1 to 3 step roll per tile (steps of TerrainBlockHeight)
-- [ ] #2 A second terrain trap triggered while a patch is active has no effect
-- [ ] #3 The Crack and Upheaval sign mapping is confirmed against the decomp or recorded as an inference
-- [ ] #4 The hold duration is either derived from the decomp or kept as a documented deviation, not copied from upstream's 16 turns
-- [ ] #5 EditMode tests cover the patch size, the roll range, the lockout and the restore
+- [x] #1 A Crack or Upheaval trap changes a 5x5 patch with an independent 1 to 3 step roll per tile (steps of TerrainBlockHeight)
+- [x] #2 A second terrain trap triggered while a patch is active has no effect
+- [x] #3 The Crack and Upheaval sign mapping is confirmed against the decomp or recorded as an inference
+- [x] #4 The hold duration is either derived from the decomp or kept as a documented deviation, not copied from upstream's 16 turns
+- [x] #5 EditMode tests cover the patch size, the roll range, the lockout and the restore
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
+<!-- DOD:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Write failing tests for the 5x5 cell set, the per-tile roll bounds and the lockout. 2. Trace trap.c:1528-1700 to settle the sign mapping and what the hold counts. 3. Replace TrapCross and the fixed delta in ChangeTrapTerrain. 4. Keep walls and the elevator fixed and document that as an adaptation. 5. Run the EditMode suite; no Play mode.
+1. Trace retail dispatch, height sign and gated hold against the decomp and extracted NTSC-U container; compare upstream.
+2. Run terrain EditMode tests against the current code for footprint, per-cell RNG, shared lockout, restoration, view movement and floor reset.
+3. Expand the existing managed-floor terrain path, using the stored originals as the shared lock; preserve the current 20-turn schedule unless retail timing can be derived.
+4. Validate baseline and fixed exports via isolated headless harness and run the full EditMode suite. Save evidence, finalize and commit locally.
 <!-- SECTION:PLAN:END -->
 
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
-<!-- DOD:END -->
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Retail NTSC-U DUNGEON.BIN dispatch slots 15/16 resolve to 0x800CE6F0 / 0x800CE69C, confirming Crack lowers and Upheaval raises. The 0x10 delay counts callbacks gated by activity flag 0x10; the player turn counter uses a separate condition. Preserve the existing 20-turn AZDR hold. Trace is in docs/validation/TASK-054.02/README.md.
+
+TDD: on unchanged production code, TerrainTrapTests gave five expected failures and two passes. The full post-change EditMode run gave 689 total, 687 passed, 0 failed and the two expected audio-import inconclusives; all seven terrain tests passed. No C# warnings in profile activation or the test runner. The WebGL baseline and fixed export checks are in progress.
+
+Baseline and fresh TAG=054.02 headless Web-Dev runs passed their expected-behavior comparisons on floor 4, seed 173. Baseline: five cells per trap and a second patch started during Crack. Fixed: 25 cells per trap, all three step sizes, no second patch during Crack, all 50 sampled heights restored, and a new Upheaval worked after the hold and after a floor change. Both builds had zero C# warnings and identical preexisting duplicate assembly hint warnings.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Ported to AZDR in 297c18ce. Crack lowers and Upheaval raises a centered 5×5 patch by an independent 1–3 TerrainBlockHeight steps per eligible cell. The shared lockout lasts until restoration; the floor rebuild clears it. Walls and the elevator remain fixed, and the existing 20-turn hold is retained because the retail delay counts gated callbacks rather than a verified number of completed turns.
+
+Five targeted tests failed as expected before the fix. The full EditMode suite passed 687 tests, with zero failures and two expected audio-import inconclusives. The isolated baseline and fixed WebGL captures confirm activation, lockout and restoration at the same coordinates; EditMode also verifies that ground items move with the terrain. Reproduction, decomp findings, captures, console excerpts and XML results are under docs/validation/TASK-054.02/.
+<!-- SECTION:FINAL_SUMMARY:END -->
