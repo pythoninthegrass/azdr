@@ -56,7 +56,7 @@ namespace AzureDreamsReimagined
         private Color _awakeColor;
         private float _ghost = 1f;
         private bool _ghostApplied;
-        // Stealth invisibility: translucent instead of hidden (retail fades the colour, +0xA6 flag).
+        // Stealth invisibility: translucent instead of hidden (retail fades the color, +0xA6 flag).
         public void SetGhost(float alpha) => _ghost = Mathf.Clamp01(alpha);
         private float _sleepStartedAt;
         private float _defeatStartedAt;
@@ -704,9 +704,10 @@ namespace AzureDreamsReimagined
 
         private void OnDestroy()
         {
-            AssetMode.Changed -= RefreshReimaginedPresentation;
+            AssetMode.Changed -= RefreshArtStyle;
             ReleaseReimaginedFrames();
             ReleaseRetailBeldo();
+            ReleaseSprite(_beldoPlantedSword);
             if (_whirlSprite) ReleaseSprite(_whirlSprite);
             ClearFrames();
             ClearCommunityFrames();

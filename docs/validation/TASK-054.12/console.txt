@@ -1,0 +1,32 @@
+Pre-fix control: WebGL-dev-053, isolated headless Chrome, floor 40 at (32,38).
+Filtered for Beldo, errors, and exceptions after Classic → Redesigned → Classic.
+
+[error] Can't add component because class 'SphereCollider' doesn't exist!
+ (1 args) [3 times]
+[error] Failed to load resource: the server responded with a status of 404 (File not found)
+[log] [audio] kind=music event=request cue=BeldoDuel.mp3
+[log] [audio] kind=music event=start cue=BeldoDuel clip=StreamingAssets/Media/Music/BeldoDuel.ogg gain=0.32 len=92.706
+[log] [audio] kind=music event=request cue=BeldoDuel.mp3
+[log] [audio] kind=music event=start cue=BeldoDuel clip=StreamingAssets/Media/Reimagined/Music/BeldoDuel.ogg gain=0.32 len=192.916
+[log] [audio] kind=music event=request cue=BeldoDuel.mp3
+[log] [audio] kind=music event=start cue=BeldoDuel clip=StreamingAssets/Media/Music/BeldoDuel.ogg gain=0.32 len=92.706
+
+Fixed export: WebGL-dev-054.12, isolated headless Chrome, 127.0.0.1:63654.
+Floor 1 before entering the arena:
+
+[error] Can't add component because class 'SphereCollider' doesn't exist!
+ (1 args) [3 times]
+
+Filtered for Beldo, errors, and exceptions after both round trips:
+
+[error] Can't add component because class 'SphereCollider' doesn't exist!
+ (1 args) [3 times]
+[error] Failed to load resource: the server responded with a status of 404 (File not found)
+[log] [audio] kind=music event=request cue=BeldoDuel.mp3
+[log] [audio] kind=music event=start cue=BeldoDuel clip=StreamingAssets/Media/Music/BeldoDuel.ogg gain=0.32 len=92.706
+[log] [audio] kind=music event=request cue=BeldoDuel.mp3
+[log] [audio] kind=music event=start cue=BeldoDuel clip=StreamingAssets/Media/Reimagined/Music/BeldoDuel.ogg gain=0.32 len=192.916
+[log] [audio] kind=music event=request cue=BeldoDuel.mp3
+[log] [audio] kind=music event=start cue=BeldoDuel clip=StreamingAssets/Media/Music/BeldoDuel.ogg gain=0.32 len=92.706
+
+The separate exception search (NullReferenceException, MissingReferenceException, RuntimeError, or Exception) returned zero lines.

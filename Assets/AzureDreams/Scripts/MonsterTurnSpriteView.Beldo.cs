@@ -44,8 +44,9 @@ namespace AzureDreamsReimagined
 
         private Sprite[] _beldoSprites;
         private Dictionary<string, BeldoSequence[]> _beldoClips;
+        private Sprite _beldoPlantedSword;
         private BeldoForm _beldoForm, _beldoFormAfter;
-        private BeldoSequence[] _beldoAction;
+        private string _beldoAction;
         private float _beldoActionStarted, _beldoActionSeconds;
         private float _beldoNextLaugh = -1f, _beldoLaughStarted = -1f;
         private bool _beldoShaking;
@@ -58,7 +59,18 @@ namespace AzureDreamsReimagined
         /// <summary>Switches this view to the retail fight art. False leaves the current presentation.</summary>
         internal bool UseRetailBeldo()
         {
-            if (_beldoSprites != null) return true;
+            if (_beldoSprites != null) return _beldoClips != null || RebuildRetailBeldo();
+            if (!RebuildRetailBeldo()) return false;
+            var position = transform.localPosition;
+            position.y = -0.55f;
+            transform.localPosition = position;
+            _baseLocalY = position.y;
+            BeldoStand(BeldoForm.Human);
+            return true;
+        }
+
+        private bool RebuildRetailBeldo()
+        {
             var atlas = AssetMode.Load<Texture2D>("Tower/Retail/Beldo/Boss");
             var json = AssetMode.Load<TextAsset>("Tower/Retail/Beldo/Boss");
             if (!atlas || !json) return false;
@@ -81,20 +93,19 @@ namespace AzureDreamsReimagined
             _renderer = GetComponent<SpriteRenderer>();
             ReleaseReimaginedFrames();
             SetHdPaletteProperties(false);
+            ReleaseRetailBeldo();
             _beldoSprites = sprites;
             _beldoClips = clips;
-            var position = transform.localPosition;
-            position.y = -0.55f;
-            transform.localPosition = position;
-            _baseLocalY = position.y;
-            BeldoStand(BeldoForm.Human);
             return true;
         }
 
         /// <summary>The planted sword of Guy, a pose of the same retail bank (animation 158).</summary>
         internal bool TryGetBeldoSword(out Sprite sword)
         {
-            sword = _beldoSprites != null ? _beldoSprites[_beldoClips["sword"][0].frames[0]] : null;
+            // The seal's renderers keep this sprite even when the actor rebuilds its bank.
+            if (!_beldoPlantedSword && _beldoSprites != null && _beldoClips != null)
+                _beldoPlantedSword = Instantiate(_beldoSprites[_beldoClips["sword"][0].frames[0]]);
+            sword = _beldoPlantedSword;
             return sword;
         }
 
@@ -122,7 +133,7 @@ namespace AzureDreamsReimagined
         private void PlayBeldoAction(string clip, int frames, BeldoForm formAfter)
         {
             if (_beldoSprites == null) return;
-            _beldoAction = _beldoClips[clip];
+            _beldoAction = clip;
             _beldoActionStarted = Time.unscaledTime;
             _beldoActionSeconds = frames / BeldoFramesPerSecond;
             _beldoFormAfter = formAfter;
@@ -147,7 +158,8 @@ namespace AzureDreamsReimagined
                 if (elapsed < _beldoActionSeconds)
                 {
                     _beldoNextLaugh = _beldoLaughStarted = -1f;
-                    ShowBeldoFrame(_beldoAction[_beldoAction.Length == 1 ? 0 : direction], elapsed * BeldoTicksPerSecond);
+                    var sequences = _beldoClips[_beldoAction];
+                    ShowBeldoFrame(sequences[sequences.Length == 1 ? 0 : direction], elapsed * BeldoTicksPerSecond);
                     return;
                 }
                 _beldoAction = null;
@@ -229,9 +241,10 @@ namespace AzureDreamsReimagined
 
         private void ReleaseRetailBeldo()
         {
-            if (_beldoSprites == null) return;
-            foreach (var sprite in _beldoSprites) ReleaseSprite(sprite);
+            if (_beldoSprites != null)
+                foreach (var sprite in _beldoSprites) ReleaseSprite(sprite);
             _beldoSprites = null;
+            _beldoClips = null;
         }
     }
 }

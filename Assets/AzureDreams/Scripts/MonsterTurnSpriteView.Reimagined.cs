@@ -41,7 +41,7 @@ namespace AzureDreamsReimagined
         private static readonly int HdVariantLutId = Shader.PropertyToID("_HdVariantLut");
         private static readonly Dictionary<string, Texture2D> HdVariantTextures = new();
 
-        // Exact genus colours: Resources/Reimagined/Monsters/HD/<Name>_VariantMask + <Name>_Lut_<variant>
+        // Exact genus colors: Resources/Reimagined/Monsters/HD/<Name>_VariantMask + <Name>_Lut_<variant>
         // (tools/build_monster_hd_variants.py). Missing files fall back to the old hue shift.
         /// <summary>
         /// Drops the static mask/LUT references (an HD mask is as large as its atlas) so
@@ -69,16 +69,22 @@ namespace AzureDreamsReimagined
 
         private void OnEnable()
         {
-            AssetMode.Changed += RefreshReimaginedPresentation;
+            AssetMode.Changed += RefreshArtStyle;
             StreamedTextures.Ready += OnStreamedTextureReady;
-            RefreshReimaginedPresentation();
+            RefreshArtStyle();
         }
 
         private void OnDisable()
         {
-            AssetMode.Changed -= RefreshReimaginedPresentation;
+            AssetMode.Changed -= RefreshArtStyle;
             StreamedTextures.Ready -= OnStreamedTextureReady;
             HideFlameFire();
+        }
+
+        private void RefreshArtStyle()
+        {
+            if (_beldoSprites == null) RefreshReimaginedPresentation();
+            else if (RebuildRetailBeldo()) LateUpdate();
         }
 
         // A streamed HD atlas or variant mask finished downloading: switch from the Classic art.
@@ -177,7 +183,7 @@ namespace AzureDreamsReimagined
                 var texture = AssetMode.Load<Texture2D>("Monsters/HD/" + speciesName);
                 var json = AssetMode.Load<TextAsset>("Monsters/HD/" + speciesName);
                 if (!texture || !json) return; // Existing presentation remains the fallback.
-                // The genus mask streams too: wait for it so the monster never flashes the wrong colours.
+                // The genus mask streams too: wait for it so the monster never flashes the wrong colors.
                 string maskPath = "Monsters/HD/" + speciesName + "_VariantMask";
                 if (StreamedTextures.Handles(maskPath) && !HdVariantTexture(maskPath)) return;
                 var layout = JsonUtility.FromJson<HdLayout>(json.text);
