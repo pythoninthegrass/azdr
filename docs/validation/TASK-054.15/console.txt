@@ -1,0 +1,51 @@
+Control: task build:dev TAG=054.15-upstream-base-frog
+http://127.0.0.1:64310/index.html?pref=ad_language%3Den-US
+art {'style': 'reimagined'} {"style": "Reimagined"}
+area Tower {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 16, "max": 16}, "mp": {"current": 100, "max": 100}, "position": [1, 0.55, 0.893626153], "cell": [1, 1], "invulnerable": false, "frozen": false, "coordinates": false, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+teleport {'cell': [6, 6]} {"teleported": true, "cell": [6, 6]}
+spawn {'species': 'Noise', 'level': 6, 'cell': [7, 6]} {"species": "Noise", "level": 6, "cell": [7, 6]}
+state {} {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 16, "max": 16}, "mp": {"current": 100, "max": 100}, "position": [6, 0.55, 6], "cell": [6, 6], "invulnerable": false, "frozen": false, "coordinates": true, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+state {} {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 4, "max": 16}, "mp": {"current": 100, "max": 100}, "position": [6, 0.55, 6], "cell": [6, 6], "invulnerable": false, "frozen": false, "coordinates": true, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+teleport {'cell': [6, 6]} {"teleported": true, "cell": [6, 6]}
+spawn {'species': 'Frog', 'level': 1, 'cell': [5, 6]} {"species": "Frog", "level": 1, "cell": [5, 6]}
+state {} {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 18, "max": 30}, "mp": {"current": 100, "max": 100}, "position": [6, 0.55, 6], "cell": [6, 6], "invulnerable": true, "frozen": false, "coordinates": true, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+teleport {'cell': [6, 6]} {"teleported": true, "cell": [6, 6]}
+place_trap {'trap': 'Frog', 'cell': [6, 7], 'armed': True} {"trap": "Frog", "armed": true, "cell": [6, 7]}
+key {'key': 'Up', 'frames': 2} {"key": "UpArrow", "frames": 2}
+state {} {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 18, "max": 30}, "mp": {"current": 100, "max": 100}, "position": [6, 0.55, 7], "cell": [6, 7], "invulnerable": true, "frozen": false, "coordinates": true, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+[log] Creating WebGL 2.0 context.
+[warn] Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior.
+[log] [harness] seeded 1 PlayerPrefs key(s) from the page URL
+[error] Can't add component because class 'SphereCollider' doesn't exist!
+[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532
+[log] TASK-054.15 wait: {"command":"key","ok":true,"result":{"key":"Space","frames":2}}
+[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532
+[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532
+[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532
+[log] [audio] kind=sfx event=start cue=613 clip=Sfx/Retail/Trap613 gain=0.65 len=0.763
+
+Patched: task build:dev TAG=054.15
+http://127.0.0.1:49883/index.html?pref=ad_language%3Den-US
+art {'style': 'reimagined'} {"style": "Reimagined"}
+area Tower {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 16, "max": 16}, "mp": {"current": 100, "max": 100}, "position": [1, 0.55, 0.8591412], "cell": [1, 1], "invulnerable": false, "frozen": false, "coordinates": false, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+teleport {'cell': [6, 6]} {"teleported": true, "cell": [6, 6]}
+spawn {'species': 'Noise', 'level': 6, 'cell': [7, 6]} {"species": "Noise", "level": 6, "cell": [7, 6]}
+state {} {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 26, "max": 26}, "mp": {"current": 100, "max": 100}, "position": [6, 0.55, 6], "cell": [6, 6], "invulnerable": false, "frozen": false, "coordinates": true, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+state {} {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 14, "max": 26}, "mp": {"current": 100, "max": 100}, "position": [6, 0.55, 6], "cell": [6, 6], "invulnerable": false, "frozen": false, "coordinates": true, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+teleport {'cell': [6, 6]} {"teleported": true, "cell": [6, 6]}
+spawn {'species': 'Frog', 'level': 1, 'cell': [5, 6]} {"species": "Frog", "level": 1, "cell": [5, 6]}
+state {} {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 18, "max": 30}, "mp": {"current": 100, "max": 100}, "position": [6, 0.55, 6], "cell": [6, 6], "invulnerable": true, "frozen": false, "coordinates": true, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+teleport {'cell': [6, 6]} {"teleported": true, "cell": [6, 6]}
+place_trap {'trap': 'Frog', 'cell': [6, 7], 'armed': True} {"trap": "Frog", "armed": true, "cell": [6, 7]}
+key {'key': 'Up', 'frames': 2} {"key": "UpArrow", "frames": 2}
+state {} {"harnessVersion": 1, "scene": "ReimaginedDemo", "game": {"area": "Tower", "floor": 1, "hp": {"current": 18, "max": 30}, "mp": {"current": 100, "max": 100}, "position": [6, 0.55, 7], "cell": [6, 7], "invulnerable": true, "frozen": false, "coordinates": true, "interior": null}, "build": {"appVersion": "1.0", "unityVersion": "6000.6.7f1", "platform": "WebGLPlayer", "debug": false}}
+[log] Creating WebGL 2.0 context.
+[warn] Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior.
+[log] [harness] seeded 1 PlayerPrefs key(s) from the page URL
+[error] Can't add component because class 'SphereCollider' doesn't exist!
+[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532
+[log] TASK-054.15 wait: {"command":"key","ok":true,"result":{"key":"Space","frames":2}}
+[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532
+[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532
+[log] [audio] kind=sfx event=start cue=601 clip=601 gain=0.65 len=0.532
+[log] [audio] kind=sfx event=start cue=613 clip=Sfx/Retail/Trap613 gain=0.65 len=0.763

@@ -1,0 +1,28 @@
+Frog registry regression:
+task test TAG=054.15-red -- --filter AssetImportValidationTests.FrogPrefabIsAvailableThroughTheFamiliarRegistry
+Logs/editmode-054.15-red.xml: 1 total, 0 passed, 1 failed.
+  The Frog prefab loaded; the subsequent registry assertion failed: Expected: not null; But was: null.
+
+task test TAG=054.15-registry -- --filter AssetImportValidationTests.FrogPrefabIsAvailableThroughTheFamiliarRegistry
+Logs/editmode-054.15-registry.xml: 1 total, 1 passed, 0 failed.
+  The registry's Frog slot resolves to the existing Frog prefab.
+
+Full suite after bundle install:
+task test TAG=054.15
+editmode-full.xml: Passed; 682 total, 680 passed, 0 failed, 2 inconclusive, 0 skipped.
+AzureDreams.Harness.Tests.dll: 292 passed.
+AssetImportValidationTests.FrogPrefabIsAvailableThroughTheFamiliarRegistry: Passed.
+Expected inconclusives:
+  AssetImportValidationTests.AudioCliffs_Exist_InExpectedFolders
+  AssetImportValidationTests.AudioClips_ImportSettings_AreWebGLCompatible
+The Unity test process exits 2 with these inconclusives; the XML has zero failures.
+
+Compiler checks:
+task build:dev TAG=054.15-upstream-base-frog — Build Finished, Result: Success.
+task build:dev TAG=054.15 — Build Finished, Result: Success.
+Both unity-build.provenance.json files name Assets/Settings/Build Profiles/Web-Dev.asset.
+Zero warning CS lines in the two WebGL build logs, profile activation, and EditMode runner.
+The distinct compiler/IL postprocessor warning lines from the two WebGL logs are identical.
+Both list the existing duplicate assembly hint paths for system.componentmodel.composition
+and system.runtime.interopservices.windowsruntime. Profile activation and the EditMode runner
+reported the same duplicate hint paths.

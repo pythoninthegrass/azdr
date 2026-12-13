@@ -2,11 +2,24 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEditor;
 using System.IO;
+using AzureDreams.Core;
+using AzureDreamsReimagined;
 
 public class AssetImportValidationTests
 {
     private const string TextureFolder = "Assets/AzureDreams/Textures";
     private const string AudioFolder = "Assets/AzureDreams/Audio";
+
+    [Test]
+    public void FrogPrefabIsAvailableThroughTheFamiliarRegistry()
+    {
+        var frog = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/AzureDreams/Prefabs/Monsters/Frog.prefab");
+        Assert.That(frog, Is.Not.Null);
+
+        var registry = AssetMode.Load<EggFamiliarPrefabs>("Town/Retail/EggFamiliarPrefabs");
+        Assert.That(registry, Is.Not.Null);
+        Assert.That(registry.Find((int)MonsterSpecies.FROG), Is.SameAs(frog));
+    }
 
     [Test]
     public void AlbedoTextures_Exist_AndAreReadableOnlyWhenReadAtRuntime()

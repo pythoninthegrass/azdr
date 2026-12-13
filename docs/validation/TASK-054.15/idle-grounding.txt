@@ -1,0 +1,25 @@
+Frog and Noise share the same streamed atlases across both WebGL exports. The table uses the level-0 alpha channel of each installed DXT5 atlas, with rows counted upward from the bottom of each JSON frameRect. For every distinct idle cel, the first row containing alpha >= 128 is compared to pivotY * height in atlas texels.
+
+Species  Cel  First alpha row  Control pivot  Patched pivot
+Frog       0               28          0.500         28.000
+Frog       5               28          0.500         28.000
+Frog      10               25          0.875         25.000
+Frog      15               28          0.500         28.000
+Frog      20               32          1.125         32.000
+Noise      0                4          4.125          4.000
+Noise      1                4          4.125          4.000
+Noise      2                4          4.125          4.000
+Noise      3                3         13.125          3.000
+Noise      4                4          7.125          4.000
+Noise      5                4         20.125          4.000
+Noise      6                4         10.125          4.000
+Noise      7                4          7.125          4.000
+Noise      8                3         13.125          3.000
+Noise      9                4          4.125          4.000
+Noise     10                5          1.125          1.125
+Noise     11                4          4.125          4.000
+Noise     12                4          4.125          4.000
+Noise     13                4          4.125          4.000
+Noise     14                4          4.125          4.000
+
+The upstream comparison leaves Noise cel 10 unchanged. Its residual 3.875 atlas texels of clearance are approximately 0.018 game units at 216 pixels per unit before any view scaling.
