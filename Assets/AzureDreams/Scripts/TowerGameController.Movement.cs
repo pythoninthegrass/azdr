@@ -877,9 +877,20 @@ namespace AzureDreamsReimagined
             var vertical = new Vector2Int(0, step.y);
             // Side cells are clearance checks, not destinations. Height changes,
             // residents and empty terrain beside a diagonal do not block its landing.
-            return !IsDiagonalSideWall(from + horizontal) && !IsDiagonalSideWall(from + vertical) &&
+            return !IsDiagonalSideBlocked(from, step) &&
                 !CrossesClosedTowerDoor(from, horizontal) && !CrossesClosedTowerDoor(from, vertical) &&
                 !CrossesClosedTowerDoor(from + horizontal, vertical) && !CrossesClosedTowerDoor(from + vertical, horizontal);
+        }
+
+        // check_diagonal_side_height: on a retail floor a diagonal is blocked when a cardinal side tile
+        // is nonempty and its centre surface exceeds the 0x200 threshold; otherwise fall back to the
+        // binary wall test for fixed layouts and non-retail floors.
+        private bool IsDiagonalSideBlocked(Vector2Int from, Vector2Int step)
+        {
+            if (step.x == 0 || step.y == 0) return false;
+            if (UsesManagedTowerLayout && _towerFloorLayout?.Retail is { Geometry: not null } retail)
+                return retail.DiagonalSideHeightBlocks(step.x, step.y, from.x, from.y, TowerTileHeight(from));
+            return IsDiagonalSideWall(from + new Vector2Int(step.x, 0)) || IsDiagonalSideWall(from + new Vector2Int(0, step.y));
         }
 
         private bool IsDiagonalSideWall(Vector2Int cell)

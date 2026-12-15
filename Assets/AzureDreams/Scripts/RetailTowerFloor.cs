@@ -298,6 +298,34 @@ namespace AzureDreamsReimagined
             return WalkSurface(x,y) < 0x200;
         }
 
+        /// <summary>
+        /// check_diagonal_side_height (tile.c:357): a diagonal step or strike from (tileX,tileY) in
+        /// direction (stepX,stepY) is blocked when either cardinal side neighbour is a nonempty tile
+        /// whose surface height at that side tile's centre exceeds 0x200. Cardinal moves are ignored.
+        /// height is the actor's tile height; the sampler minimum is height minus 0x20, matching the
+        /// retail movement (classify probe = current - 0x20) and strike (unk_88 - 0x20) callers.
+        /// </summary>
+        public bool DiagonalSideHeightBlocks(int stepX, int stepY, int tileX, int tileY, int height) =>
+            DiagonalSideHeightBlocks(stepX, stepY, tileX, tileY, height, (cx, cy, minimum) =>
+                Geometry != null ? Geometry.SampleSurface(Kind, Value, cx, cy, minimum, SideLength) : 0x400);
+
+        // Surface-query seam so the rule is unit-testable without loading floor geometry: surface is
+        // called with the side tile centre in world units and the sampler minimum.
+        public bool DiagonalSideHeightBlocks(int stepX, int stepY, int tileX, int tileY, int height,
+            Func<int, int, int, int> surface)
+        {
+            if (stepX == 0 || stepY == 0) return false;
+            int minimum = (short)(height - 0x20);
+            for (int s = 0; s < 2; s++)
+            {
+                int sx = s == 0 ? stepX : 0;
+                int sy = s == 0 ? 0 : stepY;
+                if (Kind[Index(tileX + sx, tileY + sy)] == 0) continue;
+                if (surface(((tileX + sx) << 6) + 0x20, ((tileY + sy) << 6) + 0x20, minimum) > 0x200) return true;
+            }
+            return false;
+        }
+
         public bool InRoom(int x, int y)
         {
             foreach (var room in Rooms)

@@ -7,7 +7,7 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError, PlayCueError, StopAudioError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, StepError, AttackError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError, PlayCueError, StopAudioError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
@@ -23,6 +23,9 @@ namespace AzureDreams.Harness.Tests
         public (string trap, (int x, int y)? cell, bool armed)? LastPlaceTrap;
         public bool? LastKillAll;
         public int KilledCount = 1;
+        public (int dx, int dy)? LastStep, LastAttack;
+        public HarnessStepResult StepResult = new HarnessStepResult { FromX = 4, FromY = 6, ToX = 5, ToY = 7, Diagonal = true };
+        public HarnessAttackResult AttackResult = new HarnessAttackResult { TargetX = 5, TargetY = 7, Diagonal = true, SideBlocked = true };
         public string[] FloorSpecies = { "NOISE", "TROLL" };
         public (string species, int level)? LastMonsterInfo;
         public string LastItemInfo;
@@ -139,6 +142,20 @@ namespace AzureDreams.Harness.Tests
             LastKillAll = all;
             killed = KilledCount;
             return KillError;
+        }
+
+        public string TowerStep(int dx, int dy, out HarnessStepResult result)
+        {
+            LastStep = (dx, dy);
+            result = StepResult;
+            return StepError;
+        }
+
+        public string TowerAttack(int dx, int dy, out HarnessAttackResult result)
+        {
+            LastAttack = (dx, dy);
+            result = AttackResult;
+            return AttackError;
         }
 
         public string StartGame()

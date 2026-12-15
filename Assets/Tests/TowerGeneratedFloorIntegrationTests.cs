@@ -110,6 +110,46 @@ public class TowerGeneratedFloorIntegrationTests
         _controller.TickTurnPresentation(1f);
     }
 
+    // TASK-054.03: on a real managed retail floor, CanTowerStep must reject a diagonal whenever the
+    // retail side-height rule (RetailTowerFloor.DiagonalSideHeightBlocks) says blocked, and still
+    // allow open diagonals. CanTowerStep = HasTowerPassage && CanClimb && !IsDiagonalSideBlocked &&
+    // door checks; on a managed floor IsDiagonalSideBlocked IS DiagonalSideHeightBlocks, so blocked
+    // implies rejection (the door/npc terms can only add more rejections). Player and monsters share
+    // CanTowerStep (Movement.cs:863).
+    [UnityTest]
+    public IEnumerator GeneratedFloor_DiagonalStepFollowsRetailSideHeightRule()
+    {
+        Call("ConfigureGeneratedTowerFloors", true);
+        Call("EnterTower");
+        yield return null;
+        var layout = Get<TowerFloorManager>("_towerFloorLayout");
+        var retail = layout.Retail;
+        Assert.That(retail, Is.Not.Null, "managed retail floor expected");
+        Assert.That(retail.Geometry, Is.Not.Null, "retail geometry expected");
+        var diagonals = new[] { new Vector2Int(1, 1), new Vector2Int(1, -1), new Vector2Int(-1, 1), new Vector2Int(-1, -1) };
+        int blockedByRule = 0, allowedPassable = 0;
+        foreach (var from in layout.OpenCells)
+        {
+            foreach (var step in diagonals)
+            {
+                var to = from + step;
+                if (to == layout.StairsUpCell || !layout.IsWalkable(to.x, to.y)) continue;
+                if (!(bool)Call("HasTowerPassage", from, step) || !(bool)Call("CanClimbTowerHeight", from, to)) continue;
+                int height = (int)Call("TowerTileHeight", from);
+                bool blocked = retail.DiagonalSideHeightBlocks(step.x, step.y, from.x, from.y, height);
+                bool stepOk = (bool)Call("CanTowerStep", from, step);
+                if (blocked)
+                {
+                    Assert.That(stepOk, Is.False, $"CanTowerStep({from},{step}) must reject a rule-blocked diagonal");
+                    blockedByRule++;
+                }
+                else if (stepOk) allowedPassable++;
+            }
+        }
+        Assert.That(blockedByRule, Is.GreaterThan(0), "floor must contain at least one rule-blocked wall-corner diagonal");
+        Assert.That(allowedPassable, Is.GreaterThan(0), "floor must allow at least one open diagonal (not over-blocking)");
+    }
+
     [UnityTest]
     public IEnumerator GeneratedFloor_CameraFollowStopsAfterReturningToTown()
     {

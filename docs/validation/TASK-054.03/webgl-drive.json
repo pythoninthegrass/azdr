@@ -1,0 +1,129 @@
+{
+  "build": "WebGL-dev-t05403-diag",
+  "url": "http://127.0.0.1:52819/index.html",
+  "boot_state": {
+    "harnessVersion": 1,
+    "scene": "ReimaginedDemo",
+    "game": {
+      "area": "Town",
+      "floor": 0,
+      "hp": {
+        "current": 0,
+        "max": 20
+      },
+      "mp": {
+        "current": 0,
+        "max": 0
+      },
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "cell": [
+        0,
+        0
+      ],
+      "invulnerable": false,
+      "frozen": false,
+      "coordinates": false,
+      "interior": null
+    },
+    "build": {
+      "appVersion": "1.0",
+      "unityVersion": "6000.6.7f1",
+      "platform": "WebGLPlayer",
+      "debug": false
+    }
+  },
+  "tower_state": {
+    "harnessVersion": 1,
+    "scene": "ReimaginedDemo",
+    "game": {
+      "area": "Tower",
+      "floor": 1,
+      "hp": {
+        "current": 16,
+        "max": 16
+      },
+      "mp": {
+        "current": 100,
+        "max": 100
+      },
+      "position": [
+        31,
+        0.55,
+        61
+      ],
+      "cell": [
+        31,
+        61
+      ],
+      "invulnerable": false,
+      "frozen": false,
+      "coordinates": false,
+      "interior": null
+    },
+    "build": {
+      "appVersion": "1.0",
+      "unityVersion": "6000.6.7f1",
+      "platform": "WebGLPlayer",
+      "debug": false
+    }
+  },
+  "entry_snapshot": [
+    {
+      "dir": "ur",
+      "sideBlocked": false,
+      "consumed": true
+    },
+    {
+      "dir": "ul",
+      "sideBlocked": false,
+      "consumed": true
+    },
+    {
+      "dir": "dl",
+      "sideBlocked": false,
+      "consumed": true
+    },
+    {
+      "dir": "dr",
+      "sideBlocked": false,
+      "consumed": true
+    }
+  ],
+  "floor_reports": [
+    {
+      "floor": 1,
+      "cells": 46,
+      "diagonal_steps": 62
+    }
+  ],
+  "diagonal_probes": 62,
+  "blocked_example": {
+    "floor": 1,
+    "dir": "dr",
+    "from": [
+      34,
+      53
+    ],
+    "diagonal": true,
+    "sideBlocked": true,
+    "canStep": false,
+    "moved": false
+  },
+  "allowed_example": {
+    "floor": 1,
+    "dir": "dr",
+    "from": [
+      31,
+      61
+    ],
+    "diagonal": true,
+    "sideBlocked": false,
+    "canStep": true,
+    "moved": true
+  },
+  "both_observed": true
+}

@@ -83,7 +83,7 @@ namespace AzureDreamsReimagined
             if (step.x == 0 || step.y == 0) return !CrossesClosedTowerDoor(from, step);
             var horizontal = new Vector2Int(step.x, 0);
             var vertical = new Vector2Int(0, step.y);
-            return !IsDiagonalSideWall(from + horizontal) && !IsDiagonalSideWall(from + vertical) &&
+            return !IsDiagonalSideBlocked(from, step) &&
                 !CrossesClosedTowerDoor(from, horizontal) && !CrossesClosedTowerDoor(from, vertical) &&
                 !CrossesClosedTowerDoor(from + horizontal, vertical) && !CrossesClosedTowerDoor(from + vertical, horizontal);
         }

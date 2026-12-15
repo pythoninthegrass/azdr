@@ -24,6 +24,8 @@ namespace AzureDreams.Harness
             DevHarness.Register("place_trap", PlaceTrap);
             DevHarness.Register("familiar", Familiar);
             DevHarness.Register("kill", Kill);
+            DevHarness.Register("step", Step);
+            DevHarness.Register("attack", Attack);
             DevHarness.Register("stairs", Stairs);
             DevHarness.Register("seed", Seed);
             DevHarness.Register("key", Key);
@@ -115,6 +117,67 @@ namespace AzureDreams.Harness
             var all = HarnessArgs.OptionalBool(command, "all");
             HarnessArgs.Refuse(HarnessGameLocator.Require().KillEnemies(all, out var killed));
             return new JObject { ["killed"] = killed };
+        }
+
+        // Drives one real tower action so a run can exercise any of the eight directions and observe the retail diagonal side-height gate.
+        private static JObject Step(HarnessCommand command)
+        {
+            ResolveStep(command, out var dx, out var dy);
+            HarnessArgs.Refuse(HarnessGameLocator.Require().TowerStep(dx, dy, out var step));
+            return new JObject
+            {
+                ["dir"] = new JArray(dx, dy),
+                ["from"] = new JArray(step.FromX, step.FromY),
+                ["to"] = new JArray(step.ToX, step.ToY),
+                ["diagonal"] = step.Diagonal,
+                ["sideBlocked"] = step.SideBlocked,
+                ["canStep"] = step.CanStep,
+                ["moved"] = step.Moved
+            };
+        }
+
+        private static JObject Attack(HarnessCommand command)
+        {
+            ResolveStep(command, out var dx, out var dy);
+            HarnessArgs.Refuse(HarnessGameLocator.Require().TowerAttack(dx, dy, out var strike));
+            return new JObject
+            {
+                ["dir"] = new JArray(dx, dy),
+                ["target"] = new JArray(strike.TargetX, strike.TargetY),
+                ["diagonal"] = strike.Diagonal,
+                ["sideBlocked"] = strike.SideBlocked,
+                ["creaturePresent"] = strike.CreaturePresent,
+                ["targetFound"] = strike.TargetFound,
+                ["consumed"] = strike.Consumed
+            };
+        }
+
+        // Accepts dx/dy integers or a dir alias (up, down, left, right, ul, ur, dl, dr); +y is up. Diagonals exercise the side-height rule.
+        private static void ResolveStep(HarnessCommand command, out int dx, out int dy)
+        {
+            var dir = command.Args["dir"];
+            if (dir != null)
+            {
+                if (dir.Type != JTokenType.String) throw new ArgumentException($"{command.Name}: \"dir\" must be a string");
+                switch (dir.Value<string>().Trim().ToLowerInvariant())
+                {
+                    case "up": dx = 0; dy = 1; return;
+                    case "down": dx = 0; dy = -1; return;
+                    case "left": dx = -1; dy = 0; return;
+                    case "right": dx = 1; dy = 0; return;
+                    case "ul": case "upleft": dx = -1; dy = 1; return;
+                    case "ur": case "upright": dx = 1; dy = 1; return;
+                    case "dl": case "downleft": dx = -1; dy = -1; return;
+                    case "dr": case "downright": dx = 1; dy = -1; return;
+                    default: throw new ArgumentException($"{command.Name}: unknown dir \"{dir}\"");
+                }
+            }
+
+            var x = HarnessArgs.OptionalInt(command, "dx");
+            var y = HarnessArgs.OptionalInt(command, "dy");
+            if (!x.HasValue || !y.HasValue) throw new ArgumentException($"{command.Name} needs \"dir\" or both \"dx\" and \"dy\"");
+            dx = x.Value;
+            dy = y.Value;
         }
 
         private static JObject PlayCue(HarnessCommand command)

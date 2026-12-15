@@ -352,6 +352,61 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void Step_DirectionInts_ReachTheGameAndEchoTheGate()
+        {
+            _game.StepResult = new HarnessStepResult { FromX = 3, FromY = 3, ToX = 4, ToY = 4, Diagonal = true, SideBlocked = true, CanStep = false, Moved = false };
+
+            var result = Ok(Run("{\"command\":\"step\",\"dx\":1,\"dy\":1}"));
+
+            Assert.AreEqual((1, 1), _game.LastStep);
+            Assert.AreEqual(true, result.Value<bool>("diagonal"));
+            Assert.AreEqual(true, result.Value<bool>("sideBlocked"));
+            Assert.AreEqual(false, result.Value<bool>("canStep"));
+            Assert.AreEqual(false, result.Value<bool>("moved"));
+            Assert.AreEqual(3, (int)result["from"][0]);
+            Assert.AreEqual(3, (int)result["from"][1]);
+            Assert.AreEqual(4, (int)result["to"][0]);
+            Assert.AreEqual(4, (int)result["to"][1]);
+        }
+
+        [Test]
+        public void Step_DirAlias_MapsToADiagonalVector()
+        {
+            Ok(Run("{\"command\":\"step\",\"dir\":\"downright\"}"));
+
+            Assert.AreEqual((1, -1), _game.LastStep);
+        }
+
+        [Test]
+        public void Step_MissingDirection_IsRejectedWithoutTouchingTheGame()
+        {
+            Assert.IsNotEmpty(Error(Run("{\"command\":\"step\",\"dx\":1}")));
+            Assert.IsNull(_game.LastStep);
+        }
+
+        [Test]
+        public void Step_GameRejection_BecomesAnError()
+        {
+            _game.StepError = "not in a tower run";
+
+            StringAssert.Contains("tower", Error(Run("{\"command\":\"step\",\"dir\":\"up\"}")));
+        }
+
+        [Test]
+        public void Attack_DiagonalStrike_ReportsBlockedTargetAndConsumed()
+        {
+            _game.AttackResult = new HarnessAttackResult { TargetX = 4, TargetY = 4, Diagonal = true, SideBlocked = true, CreaturePresent = true, TargetFound = false, Consumed = true };
+
+            var result = Ok(Run("{\"command\":\"attack\",\"dir\":\"ur\"}"));
+
+            Assert.AreEqual((1, 1), _game.LastAttack);
+            Assert.AreEqual(true, result.Value<bool>("sideBlocked"));
+            Assert.AreEqual(true, result.Value<bool>("creaturePresent"));
+            Assert.AreEqual(false, result.Value<bool>("targetFound"));
+            Assert.AreEqual(true, result.Value<bool>("consumed"));
+        }
+
+        [Test]
         public void Seed_SetsTheSeedAndEchoesIt()
         {
             var result = Ok(Run("{\"command\":\"seed\",\"seed\":173}"));

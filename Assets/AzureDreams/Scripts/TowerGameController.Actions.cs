@@ -88,9 +88,12 @@ namespace AzureDreamsReimagined
                 step = new Vector2Int(sx, sy);
             }
             Vector2Int targetCell = _playerCell + step;
+            // check_diagonal_side_height gates only the target find (begin_front_tile_attack.c:48): a
+            // diagonal past a raised side tile finds no target, but the swing still consumes the turn.
             int targetCreatureIndex = -1;
-            for (int i = 0; i < _creatures.Count; i++)
-                if (_creatures[i].Cell == targetCell) { targetCreatureIndex = i; break; }
+            if (!IsDiagonalSideBlocked(_playerCell, step))
+                for (int i = 0; i < _creatures.Count; i++)
+                    if (_creatures[i].Cell == targetCell) { targetCreatureIndex = i; break; }
             TryTowerFace(direction);
             if (!CommitTowerTurn(Vector2Int.zero, null, Vector2Int.zero, kohAttacks: true)) return false;
             if (_kohMixingThisTurn) return true;

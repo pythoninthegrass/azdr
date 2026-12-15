@@ -553,6 +553,36 @@ public class TowerActorActionsIntegrationTests
         yield break;
     }
 
+    // TASK-054.03: a diagonal front-tile attack past a blocked corner finds no target but still
+    // consumes the turn (begin_front_tile_attack gates only the target find). Uses the _walls fallback
+    // of the same IsDiagonalSideBlocked gate so the corner is forced deterministically; the retail
+    // surface branch of the gate is covered by RetailDiagonalSideHeightTests and the managed-floor
+    // CanTowerStep test.
+    [UnityTest]
+    public IEnumerator Player_DiagonalAttackPastBlockedCornerFindsNoTargetButConsumesTheTurn()
+    {
+        var walls = Get<HashSet<Vector2Int>>("_walls");
+        walls.Remove(new Vector2Int(2, 1));
+        SetCreatureField("Cell", new Vector2Int(2, 2));
+        SetCreatureField("Health", 10);
+        FirstCreatureField<GameObject>("View").transform.position = new Vector3(2, 0.55f, 2);
+
+        walls.Add(new Vector2Int(2, 1)); // side (step.x,0) of the (1,1) diagonal blocks the corner
+        Assert.That((bool)Call("TryTowerAttack", Vector2Int.one), Is.True, "the swing still consumes a turn");
+        Assert.That(Get<bool>("_kohAttacking"), Is.True);
+        Assert.That((bool)Call("CanTowerStep", new Vector2Int(1, 1), Vector2Int.one), Is.False, "the diagonal step is blocked too");
+        _controller.TickTurnPresentation(1f);
+        Assert.That(FirstCreatureField<int>("Health"), Is.EqualTo(10), "no target found past the blocked corner");
+
+        walls.Remove(new Vector2Int(2, 1)); // control: same attack with the corner open hits the creature
+        SetCreatureField("Cell", new Vector2Int(2, 2));
+        SetCreatureField("Health", 10);
+        Assert.That((bool)Call("TryTowerAttack", Vector2Int.one), Is.True);
+        _controller.TickTurnPresentation(1f);
+        Assert.That(FirstCreatureField<int>("Health"), Is.LessThan(10), "the open diagonal strikes the target");
+        yield break;
+    }
+
     [UnityTest]
     public IEnumerator Player_AttackDoesNotHitAMonsterThatMovesIntoTheFrontCellLater()
     {

@@ -42,6 +42,17 @@ namespace AzureDreamsReimagined
 
         string KillEnemies(bool all, out int killed);
 
+        // Tower only. Attempts a Koh tower movement step in direction (dx,dy) (one of the eight, -1..1).
+        // Reports the from/to cells, whether the diagonal side-height rule blocks it, whether the step
+        // is passable, and whether Koh actually moved. Used to drive 8-directional movement in a run.
+        string TowerStep(int dx, int dy, out HarnessStepResult result);
+
+        // Tower only. Attempts a Koh front-tile attack in direction (dx,dy). Reports the target cell,
+        // whether a creature was there, whether the diagonal side-height rule blocks finding it, and
+        // whether the swing still consumed a turn (begin_front_tile_attack: the gate clears the target
+        // but the action still runs).
+        string TowerAttack(int dx, int dy, out HarnessAttackResult result);
+
         // Tower only. Reports the cell of the stairs elevator on the current floor without moving anyone.
         string StairsCell(out int x, out int y);
 
@@ -197,6 +208,18 @@ namespace AzureDreamsReimagined
     {
         public string Id, Name;
         public int Price;
+    }
+
+    public sealed class HarnessStepResult
+    {
+        public int FromX, FromY, ToX, ToY;
+        public bool Diagonal, SideBlocked, CanStep, Moved;
+    }
+
+    public sealed class HarnessAttackResult
+    {
+        public int TargetX, TargetY;
+        public bool Diagonal, SideBlocked, CreaturePresent, TargetFound, Consumed;
     }
 
     public sealed class HarnessItemInfo

@@ -354,6 +354,49 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        // Attempts a real Koh movement step so a run can drive any of the eight directions and observe
+        // the diagonal side-height gate. SideBlocked and CanStep are the synchronous decision; Moved is
+        // best-effort (the turn resolves over frames, so poll state to confirm the landing cell).
+        string IHarnessGame.TowerStep(int dx, int dy, out HarnessStepResult result)
+        {
+            result = new HarnessStepResult();
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            if (System.Math.Abs(dx) > 1 || System.Math.Abs(dy) > 1 || (dx == 0 && dy == 0))
+                return "dx and dy must each be -1, 0 or 1, and not both 0";
+            var from = _playerCell;
+            var step = new Vector2Int(dx, dy);
+            result.FromX = from.x;
+            result.FromY = from.y;
+            result.Diagonal = dx != 0 && dy != 0;
+            result.SideBlocked = result.Diagonal && IsDiagonalSideBlocked(from, step);
+            result.CanStep = CanTowerStep(from, step);
+            TryTowerAction(step);
+            result.Moved = _playerCell != from;
+            result.ToX = _playerCell.x;
+            result.ToY = _playerCell.y;
+            return null;
+        }
+
+        string IHarnessGame.TowerAttack(int dx, int dy, out HarnessAttackResult result)
+        {
+            result = new HarnessAttackResult();
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            if (System.Math.Abs(dx) > 1 || System.Math.Abs(dy) > 1 || (dx == 0 && dy == 0))
+                return "dx and dy must each be -1, 0 or 1, and not both 0";
+            var step = new Vector2Int(dx, dy);
+            var target = _playerCell + step;
+            result.TargetX = target.x;
+            result.TargetY = target.y;
+            result.Diagonal = dx != 0 && dy != 0;
+            result.SideBlocked = result.Diagonal && IsDiagonalSideBlocked(_playerCell, step);
+            result.CreaturePresent = Enumerable.Range(0, _creatures.Count).Any(i => _creatures[i].Cell == target && _creatures[i].Health > 0);
+            result.TargetFound = !result.SideBlocked && result.CreaturePresent;
+            result.Consumed = TryTowerAttack(step);
+            return null;
+        }
+
         string IHarnessGame.SetSeed(int seed)
         {
             var guard = HarnessTowerGuard();
