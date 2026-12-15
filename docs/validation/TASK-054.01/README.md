@@ -37,3 +37,20 @@ The Num 2 picker is unreachable in a WebGL export, so a `place_trap` harness com
 `blast2-*.png`: the burst covers the center tile and spreads left, right, up (over the wall blocks of that column) and down; the ground items on the row and the center item disappear while the off-pattern item stays; the sprung Bomb marker stays; Koh took 12 (hp 26 to 10 with a 4-point Kewne hit). `blast3-*.png`: a Poison trap on the right arm is gone after the blast, a level 1 Kewne on the left arm took 5 ("Kewne took 5 damage from a Bomb trap") and survived, and Koh took 12 from the center.
 
 Not observed: the hit sound (the console logs nothing for it), the full length of an arm (the floor 1 map is 10 by 10, so an arm is cut at the map edge; the 8-tile length is covered by `BlastTrapTests`), and the arm-tick timing, since all 33 cells resolve at once. The Damage Guard interaction was not exercised.
+
+## Audio check of the hit (2026-12-15)
+
+Closes the "hit sound not observed" gap left by the visual check. `task build:dev TAG=054.01-audio` exported `Build/WebGL-dev-054.01-audio` from `89d1b2c1` with exit 0 and no `warning CS` lines; the build was opened in the harness's own headless Chrome profile (isolated `azdr-harness` session, never the owner's browser). The Bomb step `new_game` → `enter_tower` → `kill all` → `hp 16` → `teleport [5, 6]` → `place_trap {"trap":"bomb","cell":[5, 5]}` → `key Down` produced these `[audio]` console lines (`bomb-hit-audio.txt`, the whole run in `bomb-hit-run.json`):
+
+```text
+[audio] kind=sfx event=request cue=817
+[audio] kind=sfx event=start cue=817 clip=Sfx/Retail/Trap817 gain=0.65 len=3.382
+[audio] kind=sfx event=request cue=601
+[audio] kind=sfx event=start cue=601 clip=Sfx/Retail/Trap601 gain=0.65 len=0.511
+[audio] kind=sfx event=end cue=601
+[audio] kind=sfx event=end cue=817
+```
+
+The Blast rumble (`817`) and then the hit (`601`, `PlayTrapSound("601")`) are requested and started with no `skip`, and both run to their `end`; the `len` values prove the clips decoded. `tools/audio_levels.py` on the shipped files reports Trap601 peak 0.76 / rms 0.17 (0.508s) and Trap817 peak 1.26 / rms 0.16 (3.382s), both non-silent, and the durations match the `len=` in the log. That the hit is the right sound at the right level is an owner confirmation: the owner listened on this build and confirmed it.
+
+Still not verified here (unchanged, documented deviations): the full 8-tile arm length in a live run (floor 1 is 10 by 10; length covered by `BlastTrapTests`), the retail per-tick arm timing (all 33 cells resolve at once), and the Damage Guard status interaction.
