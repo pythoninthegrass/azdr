@@ -1,10 +1,10 @@
 ---
 id: TASK-054.01
 title: Port the retail blast trap pattern
-status: In Progress
+status: Done
 assignee: []
-created_date: '2026-12-11 21:04'
-updated_date: '2026-12-12 00:37'
+created_date: '2026-12-11T21:04:00Z'
+updated_date: '2026-12-15T18:02:34Z'
 labels:
   - upstream-review
   - tower
@@ -37,6 +37,15 @@ AZDR's ExplodeTrap (TowerGameController.Traps.cs:446-471) hits a five-tile cross
 - [x] #5 EditMode tests cover the cell set, the per-tile power and level, and the clearing
 <!-- AC:END -->
 
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
+<!-- DOD:END -->
+
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
@@ -63,19 +72,12 @@ Visual check attempt (2026-12-11): built `task build:dev TAG=blast` (exit 0, no 
 Visual check (2026-12-11): the Num 2 picker could not be driven in a WebGL export (DebugKeyboard is editor-only), so a place_trap harness command was added test-first (feat(harness): add place_trap command; DebugTrapPlacementTests and TowerCommandsTests.PlaceTrap_*). A Web-Dev export was driven in the harness's headless profile: stepping onto an armed Bomb gave 'Koh took 12 damage from a Bomb trap', 'Kewne took 5 damage from a Bomb trap' for a Kewne on an arm tile, the burst covered the center and four arms including the wall-block column, the arm ground items and a second trap vanished, an off-pattern item stayed and the sprung Bomb stayed. Evidence: docs/validation/TASK-054.01/ (blast2-*.png, blast3-*.png, blast-run-state.txt, README.md). Not observed: the hit sound (nothing is logged), a full 8-tile arm (the floor 1 map is 10 by 10; the length is covered by BlastTrapTests) and arm-tick timing. Bundle restore needed 382 stale local art files moved to ~/edits/orig/azdr-bundle-20261211/; after it the unfiltered suite has 0 failed (611 tests at the blast commits, 623 with place_trap; 2 expected inconclusive audio tests), so the earlier 12 failures came from the missing bundle.
 
 Reopened (2026-12-11): the Bomb trap hit sound (PlayTrapSound("601")) was never observed, so the task cannot close on the visual check alone. It now depends on TASK-057 (harness audio logging, to show the cue was requested and started) and TASK-014.01 (the listen pass, for what only a person can judge). Close it once the Bomb hit sound is cited from an audio_log excerpt and heard, then re-set Done.
+
+Audio check (2026-12-15): closes the hit-sound gap. Built `Build/WebGL-dev-054.01-audio` from 89d1b2c1 (Web-Dev profile, exit 0, no warnings, no .meta churn) and drove it in the isolated azdr-harness headless session: new_game → enter_tower → kill all → hp 16 → teleport [5,6] → place_trap bomb [5,5] → key Down. The console shows cue=817 (blast) then cue=601 (PlayTrapSound("601")) request→start (clip=Sfx/Retail/Trap601 len=0.511)→end with no skip, i.e. the hit is requested, resolved, started and finished. tools/audio_levels.py on the shipped files: Trap601 peak 0.76 rms 0.17 (0.508s), Trap817 peak 1.26 rms 0.16 (3.382s), both non-silent, durations match the log len=. Owner listened on this build and confirmed the hit is correct. Evidence: docs/validation/TASK-054.01/bomb-hit-audio.txt and bomb-hit-run.json, README audio section. The log proves the cue started, not that it is audible or correct; the correctness is the owner confirmation. Remaining unverified items are unchanged documented deviations: full 8-tile arm length live (floor 1 is 10x10, covered by BlastTrapTests), retail per-tick arm timing (all 33 cells resolve at once), and the Damage Guard interaction.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Ported the retail Bomb trap blast: center at power 12 plus four 8-tile arms at power 6, the player's level, Fire element, no wall stop, and arm-tile traps and ground items cleared; the sprung center trap stays. BlastTrapTests cover the cell set, power, level and clearing (13 of 13); the unfiltered suite is green with a restored bundle (0 failed, 2 expected inconclusive) and recompile reports 0 warnings. Verified visually in a Web-Dev export through a new place_trap harness command. Still unverified: the hit sound, retail arm-tick timing (all 33 cells resolve at once here) and the Damage Guard status interaction.
+Ported the retail Bomb trap blast: center at power 12 plus four 8-tile arms at power 6, the player's level, Fire element, no wall stop, and arm-tile traps and ground items cleared; the sprung center trap stays. BlastTrapTests cover the cell set, power, level and clearing (13 of 13); the unfiltered suite is green with a restored bundle (0 failed, 2 expected inconclusive) and recompile reports 0 warnings. Verified visually in a Web-Dev export through a new place_trap harness command. Verified the hit sound in a Web-Dev export (Build/WebGL-dev-054.01-audio): the Bomb step logs cue=601 (PlayTrapSound("601")) request→start (len=0.511)→end with no skip, the shipped clip is non-silent (peak 0.76), and the owner confirmed by ear on this build; excerpt in docs/validation/TASK-054.01/bomb-hit-audio.txt. Remaining open items are documented deviations, not blockers: retail per-tick arm timing (all 33 cells resolve at once here), the full 8-tile arm in a live 10x10 floor (covered by BlastTrapTests), and the Damage Guard status interaction.
 <!-- SECTION:FINAL_SUMMARY:END -->
-
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
-- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [x] #5 Changes are committed with conventional commits and no attribution trailer
-<!-- DOD:END -->
