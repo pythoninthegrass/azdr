@@ -166,6 +166,28 @@ First real C# slice of the Pulunpa spawn factory (`create_actor_grid_object`, `s
 - Sleep resistance is `Flags14 & PulunpaSpawn.ResistSleepMask` (`0x200`), matching `ACTOR_RESIST_SLEEP` in the decomp's `include/shared/actor_property_flags.h` as read by `spawn_pulunpa_in_slot_g` in `src/dungeon/monster/pulunpa/spawn_pulunpa.c`. An earlier revision of the port tested `0x4000`, which is `ACTOR_PARTY_MEMBER` (the bit kind 1 sets); that was wrong. Checked against decomp commit `84b169752`.
 - Limitations: a fresh record starts with `Flags14 = 0`, so the sleep-resistance branch is represented but unreachable in practice; `unk_8C` callback pointers and frame tables are choices, not engine addresses; the unpublished status-slot algorithm is not replaced; visual binding is unresolved and no proxy prefab exists.
 
+## Level-up value popup
+
+`TowerGameController.LevelUpPopup.cs` shows a flashing `LEVEL UP!!` popup over a unit when it gains a
+level. Retail `raise_entity_level` (`../azure-dreams-decomp/src/dungeon/player/object/can_entity_gain_level.c:387`)
+calls `create_actor_value_popup(0x8003, actor, -2, 1)` (0x8002 when `actor->flags14 & 0x2000`). In
+`create_actor_value_popup` the `0x8000` flag flashes, a negative value selects
+`value_popup_label_texts[~value]` (so `-2` is label index 1) and an index above 0 sets `start_delay`
+0x18; callback mode 1 attaches the popup to the actor via `update_attached_fading_effect`.
+
+- Inference: the label text is not in the decomp and the `value_popup_label_texts` table (0x800DF24C)
+  is not in `SLUS_006.14`; "LEVEL UP!!" at index 1 is upstream's reading of retail data and stays an
+  inference. Only the index mapping is confirmed.
+- Remake choices: world scale (1.35x), tint (pale gold `1, .92, .3`), and the flash blink cadence
+  (0.1s on/off, since only the flash flag is in the decomp).
+- The popup reuses the damage-number presenter (`ShowCombatPopup`, `TowerGameController.DamageNumbers.cs`)
+  with a start delay (`0x18` frames at 60fps = 0.4s) and flashing. Simplification: it is drawn at the
+  unit's head at trigger time, not re-attached to a unit that moves over the popup's ~2s lifetime.
+- Scope: a level **loss** shows no popup (retail `lower_entity_level` uses value `-3`, out of scope).
+  The hook is `SetActorLevel` (`level > oldLevel && _area == Area.Tower`), so it fires for Koh, the
+  active familiar, reserve familiars and tower monsters on a real level gain, not on level set at
+  spawn.
+
 ## Tower HD art
 
 Redesigned-only unless noted; Classic always keeps the original extracted pixels and geometry. All assets live under `Assets/AzureDreams/Resources/Reimagined/Tower/Retail/`.

@@ -11,6 +11,9 @@ namespace AzureDreamsReimagined
         private const float DamageNumberFadeSeconds = .15f;
         private const float DamageNumberSeconds = DamageNumberFlightSeconds + DamageNumberBounceSeconds +
             DamageNumberHoldSeconds + DamageNumberFadeSeconds;
+        // Retail flags a value popup as flashing (create_actor_value_popup flag 0x8000) but the blink
+        // cadence is not in the decomp; 0.1s on/off is the remake's choice.
+        private const float ValuePopupFlashSeconds = 0.1f;
         private sealed class DamageNumber
         {
             internal Vector3 Head, Feet;
@@ -18,6 +21,9 @@ namespace AzureDreamsReimagined
             internal GUIContent Label;
             internal Color Color = new(1f, .12f, .12f);
             internal float Scale = 1f;
+            // Retail value popups (create_actor_value_popup) can wait before appearing and blink.
+            internal float StartDelay;
+            internal bool Flashing;
         }
         private readonly List<DamageNumber> _damageNumbers = new();
         private readonly List<SpriteRenderer> _damageNumberSprites = new();
@@ -32,7 +38,7 @@ namespace AzureDreamsReimagined
         }
 
         /// <summary>Text popup over a unit with the damage-number motion (numbers, the original "MISS!!").</summary>
-        private void ShowCombatPopup(GameObject unit, string text, Color color, float scale)
+        private void ShowCombatPopup(GameObject unit, string text, Color color, float scale, float startDelay = 0f, bool flash = false)
         {
             if (!unit || !_gameCamera) return;
             var feet = unit.transform.position - Vector3.up * TownActorFootOffset;
@@ -67,7 +73,8 @@ namespace AzureDreamsReimagined
             {
                 Head = head, Feet = feet, Started = Time.unscaledTime,
                 Side = simultaneous == 0 ? 0f : (simultaneous % 2 == 0 ? -1f : 1f) * .25f,
-                Label = new GUIContent(text), Color = color, Scale = scale
+                Label = new GUIContent(text), Color = color, Scale = scale,
+                StartDelay = startDelay, Flashing = flash
             });
         }
 
@@ -93,7 +100,7 @@ namespace AzureDreamsReimagined
             if (Event.current.type != EventType.Repaint) return;
             float now = Time.unscaledTime;
             for (int i = _damageNumbers.Count - 1; i >= 0; i--)
-                if (now - _damageNumbers[i].Started >= DamageNumberSeconds) _damageNumbers.RemoveAt(i);
+                if (now - _damageNumbers[i].Started >= _damageNumbers[i].StartDelay + DamageNumberSeconds) _damageNumbers.RemoveAt(i);
             DrawCriticalFlash();
             if (_area != Area.Tower || !_gameCamera || _damageNumbers.Count == 0) return;
             // Do not inherit the window label's background or draw a black outline.
@@ -113,12 +120,14 @@ namespace AzureDreamsReimagined
             GUI.color = Color.white;
             foreach (var number in _damageNumbers)
             {
-                float progress = (now - number.Started) / DamageNumberSeconds;
+                float elapsed = now - number.Started - number.StartDelay;
+                if (elapsed < 0f) continue;
+                if (number.Flashing && (int)(elapsed / ValuePopupFlashSeconds) % 2 != 0) continue;
+                float progress = elapsed / DamageNumberSeconds;
                 var point = DamageNumberPosition(number.Head, number.Feet,
                     _gameCamera.transform.up, _gameCamera.transform.right, number.Side, progress);
                 var screen = _gameCamera.WorldToScreenPoint(point);
                 if (screen.z <= 0f) continue;
-                float elapsed = now - number.Started;
                 float alpha = 1f - Mathf.InverseLerp(DamageNumberSeconds - DamageNumberFadeSeconds, DamageNumberSeconds, elapsed);
                 _damageNumberStyle.fontSize = Mathf.RoundToInt(baseFontSize * number.Scale);
                 var size = _damageNumberStyle.CalcSize(number.Label);

@@ -324,8 +324,11 @@ namespace AzureDreamsReimagined
                 }
             }
             ApplyActorLevelGrowth(actor, level, ref health);
-            if (actor == _playerActor && level > oldLevel && _area == Area.Tower)
-                _levelUpCelebrationPending = true;
+            if (level > oldLevel && _area == Area.Tower)
+            {
+                ShowLevelUpPopup(actor);
+                if (actor == _playerActor) _levelUpCelebrationPending = true;
+            }
         }
 
         private void EvolveFamiliar(ActorRecord actor, BagFamiliar reserve, ActorDefinition definition, byte species, int luckDelta)
