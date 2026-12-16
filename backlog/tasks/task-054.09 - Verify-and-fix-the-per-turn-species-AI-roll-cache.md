@@ -3,7 +3,8 @@ id: TASK-054.09
 title: Verify and fix the per-turn species AI roll cache
 status: To Do
 assignee: []
-created_date: '2026-12-11 21:04'
+created_date: '2026-12-11T21:04:00Z'
+updated_date: '2026-12-16T22:12:11Z'
 labels:
   - upstream-review
   - tower
@@ -27,11 +28,20 @@ Retail roll_actor_flag_once (../azure-dreams-decomp/src/dungeon/actor/state/roll
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The per-turn reset of flags14 & 0x8000 is traced to its caller, or the question is recorded as unresolved
-- [ ] #2 If per turn is confirmed, the species roll cache is redrawn or cleared every monster turn
-- [ ] #3 EditMode tests show a failed roll can succeed on a later turn
-- [ ] #4 Species that depend on the cache (Tyrant, Stealth, U-Boat) are checked against the new behavior
+- [x] #1 The per-turn reset of flags14 & 0x8000 is traced to its caller, or the question is recorded as unresolved
+- [x] #2 If per turn is confirmed, the species roll cache is redrawn or cleared every monster turn
+- [x] #3 EditMode tests show a failed roll can succeed on a later turn
+- [x] #4 Species that depend on the cache (Tyrant, Stealth, U-Boat) are checked against the new behavior
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
+<!-- DOD:END -->
 
 ## Implementation Plan
 
@@ -39,11 +49,8 @@ Retail roll_actor_flag_once (../azure-dreams-decomp/src/dungeon/actor/state/roll
 1. Trace the per-turn reset in the decomp. 2. Write a failing test that a failed roll can succeed on a later turn. 3. Change RollSpeciesAiOnce and the floor reset. 4. Run the EditMode suite; no Play mode.
 <!-- SECTION:PLAN:END -->
 
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
-<!-- DOD:END -->
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Per-turn reset traced: process_unflagged_linked_entries[_alt] (level/tile.c) walks the whole ring from every player turn-committing path and clears flags14 & 0x8000, so the roll is once per actor per player turn. The caller at update_player_and_actor_turns.c:362 only resets the player's own actor. Fix: CommitTowerTurn clears _speciesAiRolls (e68e996e). Only Picket theft and the Manoeva disguise use the cache; Tyrant, Stealth and U-Boat roll directly once per creature per turn and were already correct. Evidence in docs/validation/TASK-054.09 (d1d1ba5b). EditMode: 748 total, 0 failed, 2 expected Inconclusive; recompile 0 errors 0 warnings. Status left for the owner to close.
+<!-- SECTION:NOTES:END -->
