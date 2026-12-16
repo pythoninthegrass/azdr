@@ -211,8 +211,8 @@ namespace AzureDreamsReimagined
                 {
                     case 1: _seeElevator = true; break;
                     case 2: RevealTowerTraps(); break;
-                    case 3: RevealTowerTraps(); _seeMonsters = true; ActivateSeeAllLoupe(); break;
-                    case 4: _seeMonsters = true; break;
+                    case 3: RevealTowerTraps(); RevealMonsters(); ActivateSeeAllLoupe(); break;
+                    case 4: RevealMonsters(); break;
                     case 5: ActivateSeeAllLoupe(); break;
                 }
             }

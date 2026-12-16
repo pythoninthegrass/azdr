@@ -53,7 +53,14 @@ namespace AzureDreamsReimagined
             return front == kohCell || (front != _playerCell && TryActorAt(front, self, out _));
         }
 
-        private bool IsInvisible(ActorRecord actor) => actor != null && _invisibleActors.Contains(actor);
+        // The monster-reveal flag (dungeon_floor_flags & 4, _seeMonsters here) fades every invisible Stealth in.
+        private bool IsInvisible(ActorRecord actor) => actor != null && !_seeMonsters && _invisibleActors.Contains(actor);
+
+        private void RevealMonsters()
+        {
+            _seeMonsters = true;
+            foreach (var actor in new List<ActorRecord>(_invisibleActors)) SetInvisible(actor, false);
+        }
 
         private GameObject ActorView(ActorRecord actor)
         {
@@ -79,13 +86,13 @@ namespace AzureDreamsReimagined
 
         private void MaybeSpawnInvisible(CreatureState creature)
         {
-            if ((MonsterSpecies)creature.Actor.Species == MonsterSpecies.STEALTH && RollSpawnRange(4) == 0)
+            if ((MonsterSpecies)creature.Actor.Species == MonsterSpecies.STEALTH && !_seeMonsters && RollSpawnRange(4) == 0)
                 SetInvisible(creature.Actor, true);
         }
 
         private bool TryVanish(ActorRecord actor, GameObject view, Vector2Int direction)
         {
-            if (IsInvisible(actor) || !SpendMonsterMp(actor, VanishMp * 256)) return false;
+            if (IsInvisible(actor) || _seeMonsters || !SpendMonsterMp(actor, VanishMp * 256)) return false;
             RevertManoevaDisguise(actor);
             QueueMonsterSpriteAction(view, direction, casting: true);
             SetInvisible(actor, true);
@@ -94,7 +101,7 @@ namespace AzureDreamsReimagined
         }
 
         // Wild plain attack: a berserk Tyrant strikes for 8 MP, a Killer psyches up 1/64 per turn for 16 MP, otherwise 1 MP.
-        // A Stealth that strikes is revealed. Returns the MP, sound and psyched-up state for this strike.
+        // Returns the MP, sound and psyched-up state for this strike.
         private (int Mp, int Sound, bool Psyched) PrepareWildStrike(CreatureState creature, bool berserk, bool confused)
         {
             var actor = creature.Actor;
@@ -109,11 +116,6 @@ namespace AzureDreamsReimagined
                         AddSpeciesMessage($"{name} revealed its true power!");
                         return (PsychedMp * 256, 0x606, true);
                 }
-            }
-            if (IsInvisible(actor))
-            {
-                RevealActor(actor);
-                AddSpeciesMessage($"{name} struck from the shadows!");
             }
             return (256, 0, false);
         }

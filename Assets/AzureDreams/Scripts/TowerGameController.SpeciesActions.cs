@@ -109,7 +109,7 @@ namespace AzureDreamsReimagined
                 case MonsterSpecies.GLACIER when aware && distance is >= 2 and <= 8 && IsAligned(from, kohCell) &&
                     !IsSacredTile(kohCell) && IceBoulderPathClear(from, kohCell) && RollSpawnRange(4) == 0:
                     return QueueIceBoulder(actor, creature.View, from, toKoh);
-                case MonsterSpecies.STEALTH when aware && !IsInvisible(actor) && RollSpawnRange(4) == 0:
+                case MonsterSpecies.STEALTH when aware && !IsInvisible(actor) && !_seeMonsters && RollSpeciesAiOnce(actor, 4):
                     return TryVanish(actor, creature.View, toKoh);
                 case MonsterSpecies.TYRANT when aware && !IsBerserk(actor) && RollSpeciesAiOnce(actor, 32):
                     return TryBeginBerserk(actor, creature.View, toKoh);
@@ -387,7 +387,8 @@ namespace AzureDreamsReimagined
 
         private void RevealStarGlassesTargets()
         {
-            _seeMonsters = _seeElevator = true;
+            RevealMonsters();
+            _seeElevator = true;
             ActivateSeeAllLoupe();
             RevealTowerTraps();
         }

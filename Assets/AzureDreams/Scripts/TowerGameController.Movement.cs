@@ -1385,7 +1385,6 @@ namespace AzureDreamsReimagined
             int? element = null, bool shock = false)
         {
             if (damage <= 0) return;
-            RevealActor(target);
             string source = TowerCombatName(attacker);
             string name = TowerCombatName(target);
             string amount = DamageLogSpan(damage);

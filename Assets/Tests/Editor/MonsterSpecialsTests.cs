@@ -293,6 +293,91 @@ namespace AzureDreamsReimagined.Tests
             SetUp();
         }
 
+        // ----- Stealth -------------------------------------------------------------------------
+
+        // Retail: select_creature_action_and_target.c MONSTER_STEALTH needs the 1/4 roll, awareness, +0xA6 == 0 and
+        // dungeon_floor_flags & 4 clear. update_entity_callbacks_and_floor.c: with flag 4 set an invisible Stealth
+        // fades in. Nothing else writes +0xA6 for a Stealth, so attacks, damage and spells never reveal it.
+        [Test]
+        public void AStealthVanishesWhenTheOneInFourRollPasses()
+        {
+            var stealth = SpawnSpecies(MonsterSpecies.STEALTH, Origin);
+            SetField("_playerCell", Origin + Vector2Int.right);
+            PinRoll(4, passes: true);
+
+            TakeTurn();
+
+            Assert.That(Invisible(stealth), Is.True);
+            Assert.That(stealth.MpRaw, Is.EqualTo(FullMpRaw - 8 * 256), "vanishing costs 8 MP");
+        }
+
+        [Test]
+        public void AnInvisibleStealthStaysInvisibleAfterItAttacks()
+        {
+            var stealth = SpawnSpecies(MonsterSpecies.STEALTH, Origin);
+            SetField("_playerCell", Origin + Vector2Int.right);
+            Call("SetInvisible", stealth, true);
+            PinRoll(4, passes: false);
+
+            TakeTurn();
+
+            Assert.That(PendingPlayerDamage(), Is.GreaterThan(0), "the fixture must make the invisible Stealth strike");
+            Assert.That(Invisible(stealth), Is.True, "the plain attack never writes +0xA6");
+        }
+
+        [Test]
+        public void AnInvisibleStealthStaysInvisibleWhenItTakesDamage()
+        {
+            var stealth = SpawnSpecies(MonsterSpecies.STEALTH, Origin);
+            Call("SetInvisible", stealth, true);
+            var player = (CoreActor)Field("_playerActor").GetValue(_controller);
+
+            Call("RecordTowerHit", player, stealth, 5, false, null, false);
+
+            Assert.That(Invisible(stealth), Is.True, "no code path clears +0xA6 on damage");
+        }
+
+        [Test]
+        public void TheMonsterRevealFlagMakesAnInvisibleStealthVisible()
+        {
+            var stealth = SpawnSpecies(MonsterSpecies.STEALTH, Origin);
+            Call("SetInvisible", stealth, true);
+            Assert.That(Invisible(stealth), Is.True);
+
+            Call("RevealMonsters");
+
+            Assert.That(Invisible(stealth), Is.False, "floor flag 4 fades an invisible Stealth in");
+            Assert.That(Field("_seeMonsters").GetValue(_controller), Is.True);
+        }
+
+        [Test]
+        public void AStealthDoesNotVanishWhileTheRevealFlagIsSet()
+        {
+            var stealth = SpawnSpecies(MonsterSpecies.STEALTH, Origin);
+            SetField("_playerCell", Origin + Vector2Int.right);
+            SetField("_seeMonsters", true);
+            PinRoll(4, passes: true);
+
+            TakeTurn();
+
+            Assert.That(Invisible(stealth), Is.False, "floor flag 4 set blocks the wild vanish selection");
+            Assert.That(stealth.MpRaw, Is.GreaterThan(FullMpRaw - 8 * 256).And.LessThan(FullMpRaw + 1));
+        }
+
+        [Test]
+        public void ANewStealthDoesNotSpawnInvisibleWhileTheRevealFlagIsSet()
+        {
+            var stealth = SpawnSpecies(MonsterSpecies.STEALTH, TwoAway + Vector2Int.right);
+            SetField("_seeMonsters", true);
+            PinRoll(4, passes: true);
+
+            Call("MaybeSpawnInvisible", Creatures[Creatures.Count - 1]);
+
+            Assert.That(Invisible(stealth), Is.False);
+        }
+
+        private bool Invisible(CoreActor actor) => (bool)Call("IsInvisible", actor);
+
         // Finds the first seed whose probe lands a hit, then rewinds the RNG so the code under test draws the same rolls.
         private int PinSeedForDamage(Func<int> probe)
         {
