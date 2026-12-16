@@ -1,10 +1,10 @@
 ---
 id: TASK-054.07
 title: Align the U-Boat dive and surface rules with the decomp
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-11T21:04:00Z'
-updated_date: '2026-12-16T20:22:23Z'
+updated_date: '2026-12-16T22:01:41Z'
 labels:
   - upstream-review
   - tower
@@ -40,9 +40,9 @@ Retail ../azure-dreams-decomp/src/dungeon/monster/u_boat/update_actor_turn_and_a
 <!-- DOD:BEGIN -->
 - [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -75,9 +75,11 @@ Known deviation to document: the fork's canAct also excludes blind/confused/flee
 <!-- SECTION:NOTES:BEGIN -->
 Implemented: TryEnemySpeciesAction gained an engageCell param (caller passes targetCell); submerged branch is now IsFrog||MonsterExhausted -> Surface + turn spent (mode 0); canAct && hasEngageTarget && !IsSacredTile(engageCell) && CanStrike(from, engageCell) -> Surface + return false so the caller's attack planning strikes the same turn (mode 1); otherwise stay submerged and walk (retail command 0xB). Dive gate unchanged (already matched retail conditions). Deviations documented in docs/validation/TASK-054.07/README.md: per-turn RollSpawnRange(8) vs the flags14 0x8000 latch (TASK-054.09), spell/reaction surfacing has no fork equivalent, fork canAct also excludes blind/confused/fleeing, 0x19 callback identity remains an inference (AC #4 gap documented).
 
-Verified EditMode: Assets/Tests/Editor/UBoatDiveSurfaceTests.cs, 7 tests (red confirmed first: the two behavior tests failed on the exact acceptance assertions). task test TAG=t05407-green3 7/7 pass; task test TAG=t05407-full 737 passed 0 failed 2 Inconclusive (known audio-import baseline); task recompile no warnings.
+Verified EditMode: Assets/Tests/Editor/UBoatDiveSurfaceTests.cs (red confirmed first on the acceptance assertions), 737 passed 0 failed 2 Inconclusive baseline. Harness fixture tests added later (see below): full run 743 passed 0 failed 2 Inconclusive.
 
-Verified Web-Dev (task build:dev TAG=t05407, harness port 65053, demo floor 1, kill-all + seed-pinned turns; seed 9 pins the 1-in-8 dive roll to pass as the round's first RetailRng draw): dive at distance 2 and 3 with the 'U-Boat dives underground.' HUD message; submerged state shows the black puddle + periscope with the boat renderers off; adjacent full-MP surface case resolved 'U-Boat surfaces.' plus one 10-damage hit in the SAME turn (HP 30->20, single strike, not swallowed nor doubled). Screenshots + repro in docs/validation/TASK-054.07/README.md.
+Verified Web-Dev (task build:dev TAG=t05407, harness, demo floor 1, seed 9 pins the 1-in-8 dive roll as the round's first RetailRng draw): dive at distance 2 and 3 with the 'U-Boat dives underground.' HUD message; submerged puddle + periscope visual; adjacent full-MP surface resolved 'U-Boat surfaces.' plus one 10-damage hit in the SAME turn (HP 30->20, single strike).
 
-Live gap (DoD #3 kept open): the zero-MP mode-0 surface cannot be staged live - no harness command sets a wild monster's MP. EditMode covers it (WithNoMpLeftTheSurfaceTakesTheWholeTurnAndNoStrikeFollows). Closing the live gap needs a set_monster_mp-style harness fixture - ask before adding.
+Gap closed (DoD #3): added harness command set_monster_mp (raw MpRaw on the living monster at a cell, reports mpBefore/mpAfter, takes no turn; commit 12c39810 with command + controller tests). On task build:dev TAG=t05407b: dive reproduced with seed 9, set_monster_mp mpBefore 20735 -> 0, Koh adjacent full MP, one step -> 'U-Boat surfaces.' with HP 26 -> 26 (no strike): mode-0 surface consumed the turn. Evidence: docs/validation/TASK-054.07/surface-zero-mp-no-strike.png + README section.
+
+Harness fact learned: a fresh open_build sits at the title; run new_game before enter_tower ('this command needs the town' otherwise).
 <!-- SECTION:NOTES:END -->
