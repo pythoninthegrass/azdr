@@ -138,6 +138,35 @@ namespace AzureDreamsReimagined.Tests
                 "Retail returns before the action dispatch when MP is 0, so an out-of-MP boat idles instead of diving.");
         }
 
+#if AZDR_HARNESS
+        // The live zero-MP scenario needs exhaustion staged without draining MP through real attacks;
+        // set_monster_mp writes the raw MpRaw word that MonsterExhausted (MaxMp > 0, MpRaw 0) reads.
+        [Test]
+        public void SetMonsterMp_ChangesOnlyTheRawMpAndTakesNoTurn()
+        {
+            var boat = SpawnBoat(submerged: false, mpRaw: FullMpRaw / 8);
+            var harness = (IHarnessGame)_controller;
+
+            Assert.That(harness.SetMonsterMp(Origin.x, Origin.y, 0, out var before, out var after), Is.Null);
+            Assert.That(before, Is.EqualTo(FullMpRaw / 8));
+            Assert.That(after, Is.EqualTo(0));
+            Assert.That(boat.MpRaw, Is.EqualTo(0));
+            Assert.That(Field("_turnBusy").GetValue(_controller), Is.False, "the fixture takes no turn");
+            Assert.That(DamageQueuedThisTurn(), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void SetMonsterMp_RefusesACellWithoutALivingMonster()
+        {
+            var boat = SpawnBoat(submerged: false, mpRaw: FullMpRaw / 8);
+            var harness = (IHarnessGame)_controller;
+
+            StringAssert.Contains("no living hostile monster",
+                harness.SetMonsterMp(TwoAway.x, TwoAway.y, 0, out _, out _));
+            Assert.That(boat.MpRaw, Is.EqualTo(FullMpRaw / 8), "a refused call leaves the words untouched");
+        }
+#endif
+
         private CoreActor SpawnBoat(bool submerged, int mpRaw = FullMpRaw)
         {
             Call("SpawnManagedCreature", Origin, MonsterSpecies.U_BOAT, false, 10, false, null);

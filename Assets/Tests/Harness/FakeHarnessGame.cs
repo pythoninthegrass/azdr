@@ -7,7 +7,7 @@ namespace AzureDreams.Harness.Tests
     internal sealed class FakeHarnessGame : IHarnessGame
     {
         public bool Invulnerable, Frozen, Coordinates;
-        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, StepError, AttackError, LevelUpError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError, PlayCueError, StopAudioError;
+        public string CellError, PositionError, FloorError, HpError, MpError, GiveError, TakeError, SpawnError, FamiliarError, KillError, StepError, AttackError, LevelUpError, SeedError, StartError, EnterError, InteriorError, HoldError, ProgressError, GoodsError, ItemInfoError, MonsterInfoError, FloorInfoError, TrapListError, TrapInfoError, FusionTraitError, BuildingListError, BuildingInfoError, StairsError, PlaceTrapError, MonsterMpError, PlayCueError, StopAudioError;
         public (int x, int y)? LastCell;
         public (float x, float z)? LastPosition;
         public int? LastFloor, LastHp, LastMp, LastSeed;
@@ -20,6 +20,7 @@ namespace AzureDreams.Harness.Tests
         public (string name, int amount)? LastGive, LastTake;
         public (string species, int level, (int x, int y)? near)? LastSpawn;
         public (int x, int y)? LastManoevaFlags14Cell;
+        public (int x, int y, int mp)? LastMonsterMp;
         public (string species, int level)? LastFamiliar;
         public (string trap, (int x, int y)? cell, bool armed)? LastPlaceTrap;
         public bool? LastKillAll;
@@ -123,6 +124,14 @@ namespace AzureDreams.Harness.Tests
             before = 0x4001;
             after = 0x20004001;
             return null;
+        }
+
+        public string SetMonsterMp(int x, int y, int mp, out int before, out int after)
+        {
+            LastMonsterMp = (x, y, mp);
+            before = 32;
+            after = mp;
+            return MonsterMpError;
         }
 
         public string PlaceTrap(string name, (int x, int y)? cell, bool armed, out string placed, out int cellX, out int cellY)

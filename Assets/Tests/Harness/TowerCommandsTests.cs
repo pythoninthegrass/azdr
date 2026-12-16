@@ -58,6 +58,27 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void SetMonsterMp_ReportsTheRawWords()
+        {
+            var result = Ok(Run("{\"command\":\"set_monster_mp\",\"cell\":[31,54],\"mp\":0}"));
+
+            Assert.AreEqual((31, 54, 0), _game.LastMonsterMp);
+            Assert.AreEqual(31, result["cell"][0].Value<int>());
+            Assert.AreEqual(54, result["cell"][1].Value<int>());
+            Assert.AreEqual(32, result.Value<int>("mpBefore"));
+            Assert.AreEqual(0, result.Value<int>("mpAfter"));
+        }
+
+        [TestCase("{\"command\":\"set_monster_mp\",\"cell\":[31,54]}", "mp")]
+        [TestCase("{\"command\":\"set_monster_mp\",\"mp\":0}", "cell")]
+        [TestCase("{\"command\":\"set_monster_mp\",\"cell\":[31.5,54],\"mp\":0}", "cell")]
+        public void SetMonsterMp_RequiresAnIntegerCellAndMp(string json, string missing)
+        {
+            StringAssert.Contains(missing, Error(Run(json)));
+            Assert.IsNull(_game.LastMonsterMp);
+        }
+
+        [Test]
         public void Floor_SetsTheFloorAndReportsBeforeAndAfter()
         {
             var result = Ok(Run("{\"command\":\"floor\",\"floor\":12}"));

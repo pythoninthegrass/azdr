@@ -301,6 +301,23 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.SetMonsterMp(int x, int y, int mp, out int before, out int after)
+        {
+            before = after = 0;
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            if (mp < 0 || mp > ushort.MaxValue) return "mp must be an integer 0..65535";
+
+            int index = CreatureAt(new Vector2Int(x, y));
+            var actor = index >= 0 ? _creatures[index].Actor : null;
+            if (actor == null || actor.Hp == 0) return $"no living hostile monster at cell ({x}, {y})";
+
+            before = actor.MpRaw;
+            actor.MpRaw = (ushort)mp;
+            after = actor.MpRaw;
+            return null;
+        }
+
         string IHarnessGame.PlaceTrap(string name, (int x, int y)? cell, bool armed, out string placed, out int cellX, out int cellY)
         {
             placed = null;
