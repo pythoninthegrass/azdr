@@ -1,10 +1,10 @@
 ---
 id: TASK-054.04
 title: Add the retail level-up value popup over units that gain a level
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-11T21:04:00Z'
-updated_date: '2026-12-15T23:33:29Z'
+updated_date: '2026-12-16T02:44:01Z'
 labels:
   - upstream-review
   - tower
@@ -28,19 +28,19 @@ Retail raise_entity_level (../azure-dreams-decomp/src/dungeon/player/object/can_
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A flashing 'LEVEL UP!!' popup appears over a unit when it gains a level, with the 0x18-frame start delay
-- [ ] #2 No popup appears for a level-down
-- [ ] #3 The label text is documented as an upstream inference and the scale and tint as remake choices
-- [ ] #4 EditMode tests cover popup creation on level-up for the player side and the absence on level-down
+- [x] #1 A flashing 'LEVEL UP!!' popup appears over a unit when it gains a level, with the 0x18-frame start delay
+- [x] #2 No popup appears for a level-down
+- [x] #3 The label text is documented as an upstream inference and the scale and tint as remake choices
+- [x] #4 EditMode tests cover popup creation on level-up for the player side and the absence on level-down
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
+- [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -57,4 +57,20 @@ RESUME STATE (2026-12-15, owner asleep; stopped at a clean point). Implementatio
 PENDING OWNER DECISION (asked, no answer before sleep): WebGL live evidence for the transient (~2s IMGUI) popup. Cannot self-verify screenshot pixels; natural kill-to-levelup path has uncertain XP crediting + tight timing. Options given: (1 RECOMMENDED) add a dev-only harness 'levelup' command (AZDR_HARNESS gated, never ships) to deterministically trigger a level gain, capture screenshot + level-up state change - matches the 054.03 step/attack precedent; (2) no new command, spawn+kill bursts + screenshots for owner to eyeball in a confirmation session; (3) skip live WebGL, rely on EditMode + code, record DoD#3 owner-confirmation-only. Build Build/WebGL-dev-t05404-lvl already exists (0 CS warn/err). To resume: get the owner's option, then drive that build (azdr-mcp not connected as MCP tools -> reuse Session/Axi directly, see memory task05403_harness_commands), capture evidence into docs/validation/TASK-054.04/, check ACs+DoD, finalSummary, status Done, commit backlog. ACs #1-#4 are met by the EditMode test + code; only DoD#3 live-visual is outstanding.
 
 Do NOT push (owner away). Commits so far for 054.04: 444777b2 (feat). No azdr-harness chrome / uv driver processes running (clean).
+
+COMPLETED (2026-12-15). Owner chose Option 1: added dev-only harness levelup command (AZDR_HARNESS gated, never ships). Commits (local): 444777b2 feat(popup), 367ae89f feat(harness levelup cmd). Full EditMode suite 707 total/705 passed/0 failed/2 expected-inconclusive, 0 CS warnings.
+
+WebGL live proof (Build/WebGL-dev-t05404-lvl2, 0 CS warn/err; isolated headless azdr-harness Chrome, throwaway port, no Play mode): new_game -> enter_tower generated (floor 1, hp 16/16) -> levelup {who:koh,delta:1} -> oldLevel 1->2, oldMaxHp 16->newMaxHp 26, popupShown=true. state confirms hp.max 16->26. Screenshots 01-before vs 02/03-popup (0.7s/1.3s after gain, inside the 0.4s-delay ~2.1s window). azdr-mcp not connected as MCP tools -> reused Session/Axi directly (Logs/t05404_drive.py); needed CHROME_DEVTOOLS_AXI_MCP_PATH -> on-disk chrome-devtools-mcp + raised axi.CALL_TIMEOUT/BRIDGE_TIMEOUT (cold npx start, degraded network).
+
+Evidence: docs/validation/TASK-054.04/ (README + 3 screenshots). Inference + remake choices in docs/Tower.md. ACs #1-4 and DoD #1-5 met. Honest limits recorded: popup creation machine-verified (popupShown), glyph pixels not OCR-checked here (eyeball 02/03 vs 01); flash cadence + exact 0x18 delay are code-level.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Added the retail level-up value popup. Retail raise_entity_level (can_entity_gain_level.c:387) calls create_actor_value_popup(0x8003, actor, -2, 1): 0x8000 flashes, value -2 selects value_popup_label_texts[1] with a 0x18-frame start delay, callback mode 1 attaches it. ShowLevelUpPopup (new TowerGameController.LevelUpPopup.cs) reuses the damage-number presenter (extended with StartDelay + Flashing) to draw a flashing LEVEL UP!! over the unit after a 0.4s (0x18/60) delay. Hooked into SetActorLevel (level > oldLevel && area == Tower), so it fires for Koh, the active/reserve familiars and tower monsters on a real level gain, not on level set at spawn. A level loss shows no popup (lower_entity_level value -3, out of scope). "LEVEL UP!!" text is an upstream inference (the label table 0x800DF24C is not in the decomp/SLUS_006.14); scale/tint/flash cadence are remake choices, documented in docs/Tower.md.
+
+Verification: LevelUpPopupTests (one popup on gain, none on loss); 3 TowerCommandsTests for the levelup harness command; full EditMode suite 707/0 failed/2 expected-inconclusive, 0 CS warnings. Added a dev-only (AZDR_HARNESS-gated, never ships) levelup command (owner Option 1) and drove it live in Build/WebGL-dev-t05404-lvl2: koh 1->2, maxHp 16->26, popupShown=true, screenshots captured.
+
+Commits (local, no attribution): 444777b2 feat(popup), 367ae89f feat(harness levelup). Evidence docs/validation/TASK-054.04/. ACs #1-4 and DoD #1-5 met.
+<!-- SECTION:FINAL_SUMMARY:END -->
