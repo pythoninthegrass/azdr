@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - pythoninthegrass
 created_date: '2026-12-11T21:04:00Z'
-updated_date: '2026-12-16T04:22:36Z'
+updated_date: '2026-12-16T04:38:20Z'
 labels:
   - upstream-review
   - tower
@@ -68,4 +68,10 @@ Implementation and tests committed locally as 6dffa9f8. Remaining gate: isolated
 Web-Dev t05406 built successfully, without new compiler warnings. The isolated headless run confirmed all three spawn tiers, the front-tile item fallback, off-heading rejection, engage-target precedence, and copy-mode retention when Malicious Bell raised level 9→10 and 19→20. Evidence and reproduction steps: docs/validation/TASK-054.06/README.md (9fddd079).
 
 Leave DoD #3 open and TASK-054.06 In Progress: the existing harness cannot set Flags14 0x20000000 on a hostile unit, and simultaneous monster/item priority on the same tile was not staged through the harness (spawn avoids item cells). Both cases passed EditMode.
+
+Live same-tile priority verified in the isolated Web-Dev t05406 export: discarded a Gold Sword at [31,55], then let Pulunpa walk there from [32,56]. Teleport to the previously walkable tile was refused after Pulunpa arrived, and the pre-turn screenshot shows Pulunpa and the sword together. From sacred [32,54] with Kewne in the bag, an empty swing triggered level-20 Manoeva at [31,54] to copy Pulunpa while the sword remained visible. Captures and reproduction steps: docs/validation/TASK-054.06/README.md. The browser session was closed.
+
+DoD #3 remains open for the raw ActorRecord.Flags14 & 0x20000000 exclusion. Existing spawn has no raw flag input or readback. The fork records disguises independently, and the existing item-effect writer is restricted to party familiars. No gameplay or harness path was found that sets the bit on a hostile Manoeva. A Web-Dev-only fixture that sets and reports that raw bit on a selected hostile Manoeva needs approval; no code was changed.
+
+Repeated the same-tile check on the fresh CLI build `task build:dev TAG=t05406-priority` (zero C# warnings). Level 20 copied Pulunpa; after a floor rebuild, the same setup with a level-19 spawn disguised as the item. The level-19 control confirms the sword remained a valid target even while Pulunpa occupied its tile. The fresh isolated session was closed. Only the raw flag live check remains open.
 <!-- SECTION:NOTES:END -->

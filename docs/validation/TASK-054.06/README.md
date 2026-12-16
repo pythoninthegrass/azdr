@@ -43,4 +43,21 @@ Each case starts on a fresh floor layout. `spawn` returned the requested levels 
 | Engage target present, Pulunpa ahead | In the control without the Holy Scroll, Manoeva [hits Koh for 30 damage](engage-target.png) instead of copying Pulunpa. |
 | Koh far from Manoeva | With Koh at the far staircase `[55,9]`, the HUD still reports [Manoeva copies Pulunpa](out-of-sight.png). |
 
-The existing harness cannot set the raw `Flags14` bit on a hostile unit. EditMode verifies that exclusion. The monster-over-item priority with both occupying the same tile is also verified in EditMode; the `spawn` command relocates a spawn requested on a ground item. The live visual checklist remains open for those gaps.
+### Monster and item on the same facing tile — verified
+
+The initial run could not stage this with `spawn`, which avoids tiles with ground items. Normal enemy movement put Pulunpa on the sword tile. The setup worked in a fresh isolated headless session with `Build/WebGL-dev-t05406` (port 61983) and was repeated for the captures below with `task build:dev TAG=t05406-priority` (port 62525). The fresh build succeeded with no C# warnings.
+
+1. Rebuild floor 2 with seed 173, bag Kewne, and use a Holy Scroll on `[32,54]`. Teleport to `[31,55]` and [discard a Gold Sword under Koh](priority-sword-drop.png).
+2. Teleport Koh to `[31,54]`, spawn level-1 Pulunpa at `[32,56]`, and use `attack {"dir":"down"}`. The empty swing at `[31,53]` returned `consumed: true`. Pulunpa walked to `[31,55]` to approach Koh. A teleport to `[31,55]` now returned `teleport: cell (31, 55) is not walkable`; it had succeeded on the same tile before Pulunpa moved there.
+3. Teleport Koh back to the sacred tile `[32,54]` and spawn level-20 Manoeva at `[31,54]`. The [pre-turn capture](priority-level20-before.png) shows Pulunpa and the sword together on `[31,55]`. Send `seed {"seed":8}` immediately before Manoeva's first turn to select its initial heading toward `[31,55]`.
+4. Use `attack {"dir":"down"}` from the sacred tile. The swing at `[32,53]` returned `creaturePresent: false` and `consumed: true`. The HUD reported [“Manoeva copies Pulunpa!”](priority-level20-result.png) while the sword was still visible on Pulunpa's tile.
+
+After rebuilding floor 2, the same setup with a level-19 spawn produced [“Manoeva disguises as the item!”](priority-level19-control.png), confirming the sword was a valid copy target even with Pulunpa on it.
+
+Both sessions were closed after capture. Each console reported the known demo-floor `SphereCollider` error and one resource 404.
+
+### Raw `Flags14` exclusion — live check open
+
+EditMode verifies that a hostile Manoeva with `ActorRecord.Flags14 & 0x20000000` skips copying. The Web-Dev `spawn` command accepts species, level, and a requested cell; it has no raw flag input or readback. The fork's disguise path records state in `_manoevaDisguised` without setting the bit. The item-effect path that writes this mask is restricted to party familiars, and brainwash does not move one into the wild creature list that runs hostile copy logic. No existing harness command or gameplay sequence was found that can stage a hostile Manoeva with this bit set.
+
+To verify this live, the harness needs a Web-Dev-only way to set and report the raw bit on a selected hostile Manoeva without applying a disguise or advancing a turn. The same eligible facing tile can then be tested with and without the bit. This fixture requires approval; Definition of Done #3 remains open.
