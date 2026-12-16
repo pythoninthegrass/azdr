@@ -397,6 +397,8 @@ namespace AzureDreamsReimagined
             _finishingBlows.Clear();
             _turnDamageMessages.Clear();
             _speciesActionMessages = null;
+            // Retail clears flags14 & 0x8000 on every ring actor each player turn (process_unflagged_linked_entries).
+            _speciesAiRolls.Clear();
             _pendingSpeciesEffects.Clear();
             _pendingIceBoulders.Clear();
             _pendingEnemyThefts.Clear();

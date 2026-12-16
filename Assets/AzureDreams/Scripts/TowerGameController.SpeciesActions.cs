@@ -57,6 +57,7 @@ namespace AzureDreamsReimagined
         private static int SpeciesDistance(Vector2Int from, Vector2Int to) =>
             Mathf.Max(Mathf.Abs(from.x - to.x), Mathf.Abs(from.y - to.y));
 
+        // One roll per actor per player turn; CommitTowerTurn clears the cache.
         private bool RollSpeciesAiOnce(ActorRecord actor, int divisor)
         {
             if (_speciesAiRolls.TryGetValue(actor, out bool enabled)) return enabled;
