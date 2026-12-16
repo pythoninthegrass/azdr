@@ -53,6 +53,10 @@ namespace AzureDreamsReimagined
         // but the action still runs).
         string TowerAttack(int dx, int dy, out HarnessAttackResult result);
 
+        // Applies a real level change (retail raise_entity_level / lower_entity_level) so a run can drive
+        // the level-up value popup; reports the before/after level, max HP, and whether the popup appeared.
+        string LevelUp(string who, int delta, out HarnessLevelResult result);
+
         // Tower only. Reports the cell of the stairs elevator on the current floor without moving anyone.
         string StairsCell(out int x, out int y);
 
@@ -220,6 +224,13 @@ namespace AzureDreamsReimagined
     {
         public int TargetX, TargetY;
         public bool Diagonal, SideBlocked, CreaturePresent, TargetFound, Consumed;
+    }
+
+    public sealed class HarnessLevelResult
+    {
+        public string Who;
+        public int OldLevel, NewLevel, OldMaxHp, NewMaxHp;
+        public bool PopupShown;
     }
 
     public sealed class HarnessItemInfo

@@ -407,6 +407,33 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void LevelUp_DefaultsToKohUpOneLevel_AndReportsThePopup()
+        {
+            var result = Ok(Run("{\"command\":\"levelup\"}"));
+
+            Assert.AreEqual(("koh", 1), _game.LastLevelUp);
+            Assert.AreEqual(1, result.Value<int>("oldLevel"));
+            Assert.AreEqual(2, result.Value<int>("newLevel"));
+            Assert.AreEqual(true, result.Value<bool>("popupShown"));
+        }
+
+        [Test]
+        public void LevelUp_HonoursWhoAndDeltaArgs()
+        {
+            Ok(Run("{\"command\":\"levelup\",\"who\":\"familiar\",\"delta\":-1}"));
+
+            Assert.AreEqual(("familiar", -1), _game.LastLevelUp);
+        }
+
+        [Test]
+        public void LevelUp_GameRejection_BecomesAnError()
+        {
+            _game.LevelUpError = "a turn is resolving; try again";
+
+            StringAssert.Contains("try again", Error(Run("{\"command\":\"levelup\"}")));
+        }
+
+        [Test]
         public void Seed_SetsTheSeedAndEchoesIt()
         {
             var result = Ok(Run("{\"command\":\"seed\",\"seed\":173}"));

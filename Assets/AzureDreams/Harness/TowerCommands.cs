@@ -26,6 +26,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("kill", Kill);
             DevHarness.Register("step", Step);
             DevHarness.Register("attack", Attack);
+            DevHarness.Register("levelup", LevelUp);
             DevHarness.Register("stairs", Stairs);
             DevHarness.Register("seed", Seed);
             DevHarness.Register("key", Key);
@@ -149,6 +150,23 @@ namespace AzureDreams.Harness
                 ["creaturePresent"] = strike.CreaturePresent,
                 ["targetFound"] = strike.TargetFound,
                 ["consumed"] = strike.Consumed
+            };
+        }
+
+        // Applies a real level change so a run can drive the level-up value popup (default Koh, +1 level).
+        private static JObject LevelUp(HarnessCommand command)
+        {
+            var who = command.Args["who"]?.Value<string>() ?? "koh";
+            var delta = HarnessArgs.OptionalInt(command, "delta") ?? 1;
+            HarnessArgs.Refuse(HarnessGameLocator.Require().LevelUp(who, delta, out var r));
+            return new JObject
+            {
+                ["who"] = r.Who,
+                ["oldLevel"] = r.OldLevel,
+                ["newLevel"] = r.NewLevel,
+                ["oldMaxHp"] = r.OldMaxHp,
+                ["newMaxHp"] = r.NewMaxHp,
+                ["popupShown"] = r.PopupShown
             };
         }
 

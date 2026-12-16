@@ -397,6 +397,25 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.LevelUp(string who, int delta, out HarnessLevelResult result)
+        {
+            result = new HarnessLevelResult();
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+            if (delta == 0) return "delta must not be 0";
+            if (delta < -10 || delta > 10) return "delta must be between -10 and 10";
+            var actor = who != null && who.Equals("familiar", System.StringComparison.OrdinalIgnoreCase) ? _familiarActor : _playerActor;
+            result.Who = actor == _familiarActor ? "familiar" : "koh";
+            result.OldLevel = actor.Level;
+            result.OldMaxHp = actor.MaxHp;
+            int popupsBefore = CountLevelUpPopups();
+            ChangeActorLevel(actor, delta);
+            result.NewLevel = actor.Level;
+            result.NewMaxHp = actor.MaxHp;
+            result.PopupShown = CountLevelUpPopups() > popupsBefore;
+            return null;
+        }
+
         string IHarnessGame.SetSeed(int seed)
         {
             var guard = HarnessTowerGuard();

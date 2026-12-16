@@ -28,5 +28,13 @@ namespace AzureDreamsReimagined
                 ShowCombatPopup(view, LevelUpPopupText, LevelUpPopupColor, LevelUpPopupScale,
                     LevelUpPopupStartDelaySeconds, flash: true);
         }
+
+        private int CountLevelUpPopups()
+        {
+            int count = 0;
+            foreach (var popup in _damageNumbers)
+                if (popup.Label != null && popup.Label.text == LevelUpPopupText) count++;
+            return count;
+        }
     }
 }
