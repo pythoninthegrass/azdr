@@ -4,7 +4,7 @@ title: Replace the provisional monster special values with the native rules
 status: To Do
 assignee: []
 created_date: '2026-12-07T00:42:00Z'
-updated_date: '2026-12-16T22:57:44Z'
+updated_date: '2026-12-16T23:08:27Z'
 labels:
   - tower
   - monsters
@@ -28,7 +28,7 @@ TASK-006 found that the values owner-approved on 2026-12-01 are not in the decom
 <!-- AC:BEGIN -->
 - [x] #1 Tyrant berserk, Killer psych-up, Golem punch and Stealth follow the native rules in the TASK-006 section, and the x1.3 and x1.5 multipliers are gone
 - [x] #2 EditMode tests cover the Killer crit chance with and without Anger, the Tyrant target rule, and the Stealth reveal rule
-- [ ] #3 The Stealth damage-reveal question is either traced (every write to actor byte +0xA6 across the dungeon overlay images, and the meaning of floor flag 4) or kept as a documented deviation
+- [x] #3 The Stealth damage-reveal question is either traced (every write to actor byte +0xA6 across the dungeon overlay images, and the meaning of floor flag 4) or kept as a documented deviation
 - [x] #4 docs/Monsters-Familiars.md no longer lists the old provisional values as in force
 - [x] #5 Stealth follows the corrected rule in the 2026-12-11 notes: visible when the monster-reveal flag is set, no re-vanish while it is set, and neither attacks, damage nor spells reveal it
 <!-- AC:END -->
@@ -56,4 +56,8 @@ Findings: (1) RollSpeciesAiOnce was used only by Picket and Manoeva, so TASK-054
 Live: Stealth stayed ghosted while attacking and being hit (two turns, screenshots). Tyrant berserk was not reproduced live because the harness seed command applies to the next floor built; it is covered by EditMode only. No end-to-end EditMode test of a berserk strike on an ally: the fixture floor has no rooms, so the front-tile rule is pinned through TryBerserkFront instead.
 
 Definition of Done #1 says exactly the 13-item main baseline; main has 0 failed tests and 2 expected Inconclusive audio-import tests, so the wording should change to zero failures.
+
+2026-12-16, follow-up after the owner's decisions (1 A keep Appear, 2 B scan overlays, 3 B real familiar berserk, 4 A leave Anger as is). Commit 3fc3636f: the familiar Tyrant Berserk command now starts the same timed state at no MP with no aim, and a berserk familiar strikes whoever stands in front (Koh and monsters included) for 8 MP; FamiliarBerserkTests, 5 tests, full run 773 total, 771 passed, 0 failed, 2 Inconclusive. Not run live. Retail side effect not ported: berserk end (end_status_effect_message.c case 25) restores ACTOR_PLAYER_SIDE from action_state_flags 0x4000 and the palette, which suggests retail berserk also flips the actor's side; the begin handler was not traced.
+
+AC #3 scan (details in docs/Monsters-Familiars.md and docs/validation/TASK-029/README.md): DUNGEON.BIN scanned for stores at actor offsets 0xA4 to 0xA7; the nine in the Stealth overlay all map to known sites, the Stealth callback table (0xF2C590) never reaches the generic writers, and prepare_actor_directional_action writes the ring anchor (player). AC #3 is checked on the strength of that plus the documented limits: no per-instruction base-register proof for the other stores and the resident dungeon module's file offset was not located. Uncheck it if that is not enough.
 <!-- SECTION:NOTES:END -->
