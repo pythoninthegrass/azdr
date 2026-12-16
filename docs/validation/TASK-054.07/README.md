@@ -47,12 +47,15 @@ The fixture (`Assets/Tests/Editor/UBoatDiveSurfaceTests.cs`) drives real enemy t
 `task build:dev TAG=t05407` succeeded with zero C# warnings (`Logs/webgl-dev-t05407.log`). The harness
 served `Build/WebGL-dev-t05407` in its isolated headless Chrome profile at `http://127.0.0.1:65053/` and
 `close_build` returned `{"closed":true}` after capture. Console noise was the known demo-floor
-`SphereCollider` error and one resource 404.
+`SphereCollider` error and one resource 404. The zero-MP case below needed the `set_monster_mp` fixture, so
+it was validated on `task build:dev TAG=t05407b` (`Logs/webgl-dev-t05407b.log`, zero C# warnings;
+`Build/WebGL-dev-t05407b`, harness at `http://127.0.0.1:55081/`, also closed after capture).
 
 The dive roll is the retail LCG (`RetailRng`: `seed = seed * 1103515245 + 12345; value = (seed >> 16) & 0x7FFF`)
 with the fork's rejection sampler (`32768 - 32768 % 8 = 32768`, so exactly one draw). With no earlier draw in
 the round, seed 9 is the smallest seed whose first draw is divisible by 8, so `seed {"seed":9}` before the
-turn pins the 1-in-8 dive roll to pass. Scenario: `enter_tower {"generated":false}` (demo floor 1),
+turn pins the 1-in-8 dive roll to pass. Scenario: `new_game` (a fresh boot sits at the title until a run is
+started), `enter_tower {"generated":false}` (demo floor 1),
 `kill {"all":true}` to clear the floor, `spawn {"species":"U-Boat","level":5,...}` (the label comes from
 egg catalog id 24), `seed`, then one `step`; teleports and spawns between attempts consume no turn.
 
@@ -62,9 +65,15 @@ egg catalog id 24), `seed`, then one `step`; teleports and spawns between attemp
 | Submerged state | After the dive the boat's renderers are off and the tile shows the [black puddle with periscope](submerged-puddle.png) (boat at `[2,5]`, Koh at `[4,5]`); the minimap keeps the red creature pixel. |
 | Surface + strike, same turn (mode 1) | Koh adjacent (`[6,4]`, boat submerged at `[7,4]`), full MP, one `step {"dir":"down"}` to `[6,3]` keeping Chebyshev 1: the same turn showed [“U-Boat surfaces.” and one hit](surface-attack-same-turn.png), HP 30 → 20 — a single 10-damage strike, so the attack was neither swallowed nor executed twice. |
 
-### Zero-MP mode-0 surfacing — EditMode only
+### Zero-MP mode-0 surfacing — live-verified with the `set_monster_mp` fixture
 
-No harness command sets a wild monster's MP, and the L5 boat's MP never drains on the demo floor, so the
-live zero-MP case cannot be staged. It is covered by the EditMode test
-`WithNoMpLeftTheSurfaceTakesTheWholeTurnAndNoStrikeFollows` (surface, zero damage, cell unchanged).
-A `set_monster_mp`-style fixture would close the live gap; that is a harness addition outside this task.
+The earlier gap (no harness command could set a wild monster's MP) is closed: `set_monster_mp` writes the
+raw `MpRaw` word on the living monster at a cell and reports `mpBefore`/`mpAfter` without taking a turn
+(`IHarnessGame.SetMonsterMp`, covered by `SetMonsterMp_ChangesOnlyTheRawMpAndTakesNoTurn` and
+`SetMonsterMp_RefusesACellWithoutALivingMonster`). Same build, same turn: after the dive reproduced with
+seed 9 ("U-Boat dives underground."), `set_monster_mp {"cell":[7,4],"mp":0}` returned
+`mpBefore 20735 → mpAfter 0`; Koh teleported to `[6,4]` (Chebyshev 1, full MP) and one
+`step {"dir":"down"}` resolved [“U-Boat surfaces.” with the boat at `[7,4]` and HP 26 → 26](surface-zero-mp-no-strike.png)
+— the surface consumed the turn and no strike followed, matching retail mode 0. The EditMode test
+`WithNoMpLeftTheSurfaceTakesTheWholeTurnAndNoStrikeFollows` covers the same rule with the cell-unchanged
+assertion the live staging cannot pin (the harness gives no read of the monster's turn budget).
