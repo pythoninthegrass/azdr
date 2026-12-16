@@ -149,8 +149,8 @@ namespace AzureDreamsReimagined
                         "went berserk!");
                     break;
                 case MonsterSpecies.KILLER:
-                    used = QueueHeavyStrike(actor, view, from, direction, PsychedMp, 0x606, PsychedNum, PsychedDen,
-                        "revealed its true power!");
+                    used = QueueHeavyStrike(actor, view, from, direction, PsychedMp, 0x606, 1, 1,
+                        "revealed its true power!", psychedUp: true);
                     break;
                 case MonsterSpecies.VIPER:
                     used = TryFamiliarBite(actor, view, from, direction);
@@ -515,7 +515,7 @@ namespace AzureDreamsReimagined
 
         // Saber/Snowman familiar against a monster: a hit with 1.5x the strength (4 MP).
         private bool QueueHeavyStrike(ActorRecord actor, GameObject view, Vector2Int from, Vector2Int direction,
-            int mp = 4, int sound = 0x606, int num = 3, int den = 2, string message = null)
+            int mp = 4, int sound = 0x606, int num = 3, int den = 2, string message = null, bool psychedUp = false)
         {
             var cell = from + direction;
             int enemy = CreatureAt(cell);
@@ -524,7 +524,7 @@ namespace AzureDreamsReimagined
             if (message != null) AddSpeciesMessage($"{TowerCombatName(actor)} {message}");
             int attack = actor == _familiarActor ? FamiliarWeaponDamage() : actor.CurrentAttack;
             QueueCreatureDamage(actor, enemy, WithItemCombatEffects(actor, Mathf.Max(1, attack * num / den), _creatures[enemy].Actor,
-                from, cell), contact: true);
+                from, cell, psychedUp: psychedUp), contact: true);
             return true;
         }
 

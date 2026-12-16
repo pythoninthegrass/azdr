@@ -614,7 +614,7 @@ namespace AzureDreamsReimagined
                     int enemyAttack = cs.Actor.CurrentAttack > 0 ? cs.Actor.CurrentAttack : (_creatureDefinition ? _creatureDefinition.AttackDamage : 2);
                     int damage = Mathf.Max(1, enemyAttack * strike.Num / strike.Den);
                     var target = targetBlue ? _blueCollarAlly.Actor : targetFamiliar ? _familiarActor : _playerActor;
-                    damage = WithItemCombatEffects(cs.Actor, damage, target, cs.Cell, targetCell);
+                    damage = WithItemCombatEffects(cs.Actor, damage, target, cs.Cell, targetCell, psychedUp: strike.Psyched);
                     if (targetBlue) _pendingBlueCollarDamage += damage;
                     else if (targetFamiliar) _pendingFamiliarDamage += damage;
                     else _pendingPlayerDamage += damage;

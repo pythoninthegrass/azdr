@@ -12,7 +12,6 @@ namespace AzureDreamsReimagined
     public sealed partial class TowerGameController
     {
         private const int BerserkNum = 13, BerserkDen = 10;
-        private const int PsychedNum = 3, PsychedDen = 2;
         private const int GolemPunchRange = 8;
         private const int BerserkMp = 8, PsychedMp = 16, GolemPunchMp = 8, VanishMp = 8;
         private readonly HashSet<ActorRecord> _invisibleActors = new();
@@ -58,8 +57,8 @@ namespace AzureDreamsReimagined
         }
 
         // Wild plain attack: Tyrant 1/32 berserk strike (8 MP), Killer 1/64 psyched-up strike (16 MP), otherwise 1 MP.
-        // A Stealth that strikes is revealed. Returns the damage ratio, MP and sound for this strike.
-        private (int Num, int Den, int Mp, int Sound) PrepareWildStrike(CreatureState creature, bool aware, bool confused)
+        // A Stealth that strikes is revealed. Returns the damage ratio, MP, sound and psyched-up state for this strike.
+        private (int Num, int Den, int Mp, int Sound, bool Psyched) PrepareWildStrike(CreatureState creature, bool aware, bool confused)
         {
             var actor = creature.Actor;
             string name = TowerCombatName(actor);
@@ -69,11 +68,11 @@ namespace AzureDreamsReimagined
                 {
                     case MonsterSpecies.TYRANT when aware && RollSpawnRange(32) == 0:
                         AddSpeciesMessage($"{name} went berserk!");
-                        return (BerserkNum, BerserkDen, BerserkMp * 256, 0x809);
-                    case MonsterSpecies.KILLER when RollSpawnRange(64) == 0:
+                        return (BerserkNum, BerserkDen, BerserkMp * 256, 0x809, false);
+                    case MonsterSpecies.KILLER when RollSpeciesAiOnce(actor, 64):
                         AddSpeciesMessage($"{name} is psyched up!");
                         AddSpeciesMessage($"{name} revealed its true power!");
-                        return (PsychedNum, PsychedDen, PsychedMp * 256, 0x606);
+                        return (1, 1, PsychedMp * 256, 0x606, true);
                 }
             }
             if (IsInvisible(actor))
@@ -81,7 +80,7 @@ namespace AzureDreamsReimagined
                 RevealActor(actor);
                 AddSpeciesMessage($"{name} struck from the shadows!");
             }
-            return (1, 1, 256, 0);
+            return (1, 1, 256, 0, false);
         }
 
         // ----- Golem rocket punch -------------------------------------------------------------

@@ -842,7 +842,7 @@ namespace AzureDreamsReimagined
             };
 
         private int WithItemCombatEffects(ActorRecord actor, int attack, ActorRecord target,
-            Vector2Int attackerCell, Vector2Int targetCell, int mixElement = 0, int mixLevel = 0)
+            Vector2Int attackerCell, Vector2Int targetCell, int mixElement = 0, int mixLevel = 0, bool psychedUp = false)
         {
             if (BlocksDamage(target)) return 0;
             var weapon = CombatGear(actor, false);
@@ -862,11 +862,12 @@ namespace AzureDreamsReimagined
                 if (Combat.HasStatus(target, StatusId.SLEEP)) target.Flags1C |= ActorFlag.ASLEEP;
                 if (Combat.HasStatus(target, StatusId.PARALYSIS)) target.Flags1C |= ActorFlag.PARALYZED;
                 if (Combat.HasStatus(target, StatusId.BLIND)) target.Flags1C |= ActorFlag.BLIND;
-                byte weaponAccuracy = PhysicalWeaponAccuracy(actor, weapon, attackerCell, targetCell);
+                // begin_killer_attack_action.c: the psyched-up lift attack has accuracy 0x7E, the plain strike 0x7C.
+                byte weaponAccuracy = psychedUp ? PsychedKillerAccuracy : PhysicalWeaponAccuracy(actor, weapon, attackerCell, targetCell);
                 actor.HitBaseline = Combat.HasStatus(actor, StatusId.BLIND)
                     ? StatByte(weaponAccuracy - 32)
                     : weaponAccuracy;
-                actor.Luck = AttackLuck(actor);
+                actor.Luck = psychedUp ? PsychedKillerLuck : AttackLuck(actor);
                 target.Shield = trollSword ? null : shield;
 
                 int weaponModifier = IsTroll(actor) && IsTrollWeapon(weapon) ? ItemSystem.GetEquipmentModifier(weapon) : 0;
@@ -888,12 +889,15 @@ namespace AzureDreamsReimagined
                         HasHolySwordProtection(actor) ? 10 : 0;
                     if (HasHolySwordProtection(target)) critAdjustment -= 20;
                     // Atrocious talent (Killer): flat +10% crit chance, independent of weapon.
-                    if (HasTalent(actor, AtrociousTalent)) critAdjustment += 10;
+                    // A Killer's own critical rate is the psyched-up luck, so the talent adds nothing on top of it.
+                    if (HasTalent(actor, AtrociousTalent) && !IsKiller(actor)) critAdjustment += 10;
                     if (actor == _playerActor && KohHasSet(EquipmentSet.IronFist)) critAdjustment += 5;
 
                     // The fruit adds half the base critical rate. Gear adds percentage points.
                     int adjustment = critAdjustment * 256 + (Combat.HasStatus(actor, StatusId.ANGER) ? baseCritOutcomes * 100 : 0);
                     critical = AdjustRolledChance(prepared.Critical, baseCritOutcomes * 2, 256, adjustment);
+                    // begin_killer_attack_action.c clears the critical flag on every strike that is not psyched up.
+                    if (IsKiller(actor) && !psychedUp) critical = false;
                     if (critical) NoteTowerCritical(actor, target);
                 }
 
@@ -923,6 +927,10 @@ namespace AzureDreamsReimagined
                 actor.Luck = oldLuck;
             }
         }
+
+        private const byte PsychedKillerLuck = 0xFF, PsychedKillerAccuracy = 0x7E;
+
+        private static bool IsKiller(ActorRecord actor) => (MonsterSpecies)actor.Species == MonsterSpecies.KILLER;
 
         private byte AttackLuck(ActorRecord actor)
         {
