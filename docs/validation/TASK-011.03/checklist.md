@@ -23,8 +23,8 @@ Status values: observed, not observed, defective (possible).
 | 14 floor 31 lines | observed (Classic 14 of 14, Redesigned partial) | as AC1 |
 | "3 original lines" | not observed: unmapped. Neither the task, `docs/Story-Events.md` nor `TowerGameController.BeldoScript.cs` identifies them | none |
 | 18 sepia flashback pictures | observed in Classic (all 18, in script order 0 1 2 3 2 4 5 16 6 7 8 9 10 17 6 11 12 13 14 15). Redesigned: several pictures (Guy kick, Beldo arms raised, tower, rune circle, Beldo portraits) | `*f40-classic-*.png`, `*f40-redesigned-intro-c.png` to `*-intro-h.png` |
-| 6 voices | not observed: no audio headless. The console shows "Trying to get length of sound which is not loaded yet" lines, so the voice-page wait ran on a missing clip length in WebGL; this does not prove a voice played or did not | `run-log.md` |
-| SFX 601 / 602 / 605 | not observed | none. The 999 strike frame is visible in `*f40-classic-rescue-next.png`, which is visual only |
+| 6 voices | started per `audio_log` (2026-12-16, Classic): Voice1 to Voice4 in the Introduction, Voice5 and Voice6 in the Rescue, no `skip`. Audibility not proven | `audio-rerun.md` |
+| SFX 601 / 602 / 605 | started per `audio_log` (2026-12-16, Classic): 601 once, 602 three times, 605 once, no `skip`. Audibility not proven | `audio-rerun.md` |
 
 ## AC3: seal, egg, blink, duel sprites
 
@@ -33,7 +33,7 @@ Status values: observed, not observed, defective (possible).
 | Seal circle alignment | both | not observed: the camera follows Koh, who must stay within the 8-cell trigger radius (y 45 or less) and the seal is at cell 32,32, outside the frame during the cutscene. After the break the seal is gone | `*f40-classic-arena-seal-view.png`, `*f40-redesigned-duel-view.png` |
 | Egg ground icon height | both | not observed, same reason | same |
 | Planted sword (Redesigned only) | Redesigned | not observed, same reason | same |
-| Blink with sound 0x818 | both | not observed (visual window passes off camera; sound not observable) | none |
+| Blink with sound 0x818 | both | sound: 11 `start` events for cue 818 in the Classic Introduction (`audio-rerun.md`); the visual window is still not observed | `audio-rerun.md` |
 | Duel sprites, Beldo human and arm and sword forms | Classic | defective (possible): in the duel Beldo is a large teal swirling gourd-shaped mesh, not the retail combat-bank sprite. During the first Introduction pages a retail Beldo sprite shows behind the dialog, then the gourd takes its place | `*f40-classic-duel-beldo-view*.png`, `*f40-classic-rescue-start.png` |
 | Duel sprites | Redesigned | defective (possible): same gourd mesh | `*f40-redesigned-duel-view.png`, `*f40-redesigned-rescue-start.png` |
 | Floor 31 apparition sprite | both | defective (possible): same gourd mesh behind the portrait | `*f31-classic-*.png`, `*f31-redesigned-vision-*.png` |
