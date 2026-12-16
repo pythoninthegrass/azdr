@@ -111,6 +111,8 @@ namespace AzureDreamsReimagined
                     return QueueIceBoulder(actor, creature.View, from, toKoh);
                 case MonsterSpecies.STEALTH when aware && !IsInvisible(actor) && RollSpawnRange(4) == 0:
                     return TryVanish(actor, creature.View, toKoh);
+                case MonsterSpecies.TYRANT when aware && !IsBerserk(actor) && RollSpeciesAiOnce(actor, 32):
+                    return TryBeginBerserk(actor, creature.View, toKoh);
                 case MonsterSpecies.GOLEM when aware && distance is >= 2 and <= GolemPunchRange && IsAligned(from, kohCell) &&
                     !IsSacredTile(kohCell) && GolemPunchPathClear(from, kohCell) && RollSpawnRange(4) == 0:
                     return QueueGolemPunch(actor, creature.View, from, toKoh);
@@ -480,6 +482,7 @@ namespace AzureDreamsReimagined
             _pendingIceBoulders.Clear();
             _manoevaDisguised.Clear();
             _invisibleActors.Clear();
+            _berserkTurns.Clear();
             _viperCarriedEgg.Clear();
             _enemyStolenItems.Clear();
             _picketCarriedItems.Clear();

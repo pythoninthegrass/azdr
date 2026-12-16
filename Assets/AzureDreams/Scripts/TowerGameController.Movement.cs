@@ -468,6 +468,7 @@ namespace AzureDreamsReimagined
                 bool confused = Combat.HasStatus(cs.Actor, StatusId.CONFUSION);
                 bool blind = Combat.HasStatus(cs.Actor, StatusId.BLIND);
                 bool fleeing = _holyBellTurns > 0;
+                bool berserk = BeginBerserkTurn(cs.Actor);
                 bool canAct = !skipsAction && !IsFrog(cs.Actor) && !fleeing && !confused && !blind;
                 bool carryingStolenItem = _enemyStolenItems.ContainsKey(cs.Actor);
                 // Original order: with low MP and meat in the room the monster goes to it; then
@@ -539,12 +540,21 @@ namespace AzureDreamsReimagined
                     FamiliarHasSight(cs.Cell, targetCell, clearShot: true);
                 // A thief never starts a fight: only a cornered one attacks, in any of the eight directions.
                 // Confused: strikes a randomly chosen direction whenever anyone is adjacent, even another monster.
-                bool attack = confused
+                var berserkFront = Vector2Int.zero;
+                bool berserkStrike = berserk && canAttack && !confused && hasTarget &&
+                    TryBerserkFront(cs.Cell, targetCell, cs.Actor, kohActedCell, out berserkFront);
+                if (berserkStrike)
+                {
+                    targetCell = berserkFront;
+                    targetFamiliar = _familiar && targetCell == _familiarCell;
+                    targetBlue = _blueCollarAlly != null && _blueCollarAlly.Actor.Hp > 0 && targetCell == _blueCollarAlly.Cell;
+                }
+                bool attack = berserkStrike || (confused
                     ? !skipsAction && !IsFrog(cs.Actor) && !IsSubmerged(cs.Actor) && !fleeing && !blind &&
                         !carryingStolenItem && HasAdjacentOther(cs.Actor, cs.Cell, kohActedCell)
                     : canAttack && (carryingStolenItem
                         ? thiefCornered && ThiefIsWithinReach(cs.Cell, targetCell)
-                        : (hasTarget && CanStrike(cs.Cell, targetCell)) || trollRangedAttack);
+                        : (hasTarget && CanStrike(cs.Cell, targetCell)) || trollRangedAttack));
                 var (spellPower, spellStatus, spellId) = canAttack && hasTarget && !carryingStolenItem && !confused && !attack
                     ? PrepareMonsterSpell(cs.Actor, cs.Cell, targetCell) : default;
                 if (attack && !confused && !blind)
@@ -596,10 +606,10 @@ namespace AzureDreamsReimagined
                     var direction = confused ? RollTowerDirection(allowDiagonals: true) : targetCell - cs.Cell;
                     if (cs.Actor.Species == (byte)MonsterSpecies.MANOEVA)
                         MindOf(cs.Actor).Heading = RoundedHeading(cs.Cell, cs.Cell + direction).Heading;
-                    var strike = PrepareWildStrike(cs, aware, confused);
+                    var strike = PrepareWildStrike(cs, berserkStrike, confused);
                     QueueMonsterSpriteAction(cs.View, direction, sound: strike.Sound != 0 ? (RetailSfx)strike.Sound : null);
                     SpendMonsterMp(cs.Actor, strike.Mp);
-                    if (confused)
+                    if (confused || berserkStrike)
                     {
                         targetCell = cs.Cell + direction;
                         if (!CanStrike(cs.Cell, targetCell) || IsSacredTile(targetCell)) continue;
@@ -612,7 +622,7 @@ namespace AzureDreamsReimagined
                         }
                     }
                     int enemyAttack = cs.Actor.CurrentAttack > 0 ? cs.Actor.CurrentAttack : (_creatureDefinition ? _creatureDefinition.AttackDamage : 2);
-                    int damage = Mathf.Max(1, enemyAttack * strike.Num / strike.Den);
+                    int damage = Mathf.Max(1, enemyAttack);
                     var target = targetBlue ? _blueCollarAlly.Actor : targetFamiliar ? _familiarActor : _playerActor;
                     damage = WithItemCombatEffects(cs.Actor, damage, target, cs.Cell, targetCell, psychedUp: strike.Psyched);
                     if (targetBlue) _pendingBlueCollarDamage += damage;

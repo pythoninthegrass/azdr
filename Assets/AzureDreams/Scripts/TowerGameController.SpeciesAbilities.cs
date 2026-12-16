@@ -145,7 +145,7 @@ namespace AzureDreamsReimagined
                     used = QueueGolemPunch(actor, view, from, direction);
                     break;
                 case MonsterSpecies.TYRANT:
-                    used = QueueHeavyStrike(actor, view, from, direction, BerserkMp, 0x809, BerserkNum, BerserkDen,
+                    used = QueueHeavyStrike(actor, view, from, direction, BerserkMp, 0x809, 1, 1,
                         "went berserk!");
                     break;
                 case MonsterSpecies.KILLER:

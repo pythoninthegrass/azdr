@@ -11,10 +11,47 @@ namespace AzureDreamsReimagined
     // or takes damage, berserk x1.3, psyched-up x1.5, rocket punch power = ice-boulder formula, no projectile art.
     public sealed partial class TowerGameController
     {
-        private const int BerserkNum = 13, BerserkDen = 10;
         private const int GolemPunchRange = 8;
         private const int BerserkMp = 8, PsychedMp = 16, GolemPunchMp = 8, VanishMp = 8;
         private readonly HashSet<ActorRecord> _invisibleActors = new();
+        private readonly Dictionary<ActorRecord, int> _berserkTurns = new();
+
+        private bool IsBerserk(ActorRecord actor) => actor != null && _berserkTurns.ContainsKey(actor);
+
+        // advance_tyrant_hop_sequence.c: status slot 0x1A lasts (rand & 7) + 8 turns.
+        private void StartBerserk(ActorRecord actor) => _berserkTurns[actor] = RollSpawnRange(8) + 8;
+
+        // The timer runs down on each of the Tyrant's turns (advance_status_timers); MP 0 ends berserk at once
+        // (tyrant/update_dungeon_actor_behavior.c clears status slot 0x1A). Returns whether this turn is berserk.
+        private bool BeginBerserkTurn(ActorRecord actor)
+        {
+            if (!_berserkTurns.TryGetValue(actor, out int turns)) return false;
+            if (MonsterExhausted(actor))
+            {
+                _berserkTurns.Remove(actor);
+                return false;
+            }
+            if (turns <= 1) _berserkTurns.Remove(actor); else _berserkTurns[actor] = turns - 1;
+            return true;
+        }
+
+        // Retail action 0x17 hop: costs the turn but no MP, then sets the berserk state.
+        private bool TryBeginBerserk(ActorRecord actor, GameObject view, Vector2Int direction)
+        {
+            StartBerserk(actor);
+            QueueMonsterSpriteAction(view, direction, casting: true, sound: (RetailSfx)0x51C);
+            AddSpeciesMessage($"{TowerCombatName(actor)} went berserk!");
+            return true;
+        }
+
+        // try_begin_tyrant_attack.c: a berserk Tyrant skips check_entity_interaction_compatibility, so it strikes
+        // whoever occupies the one tile in front of it, allies included.
+        private bool TryBerserkFront(Vector2Int from, Vector2Int toward, ActorRecord self, Vector2Int kohCell, out Vector2Int front)
+        {
+            front = from + HeadingStep(RoundedHeading(from, toward).Heading);
+            if (front == from || !CanStrike(from, front) || IsSacredTile(front)) return false;
+            return front == kohCell || (front != _playerCell && TryActorAt(front, self, out _));
+        }
 
         private bool IsInvisible(ActorRecord actor) => actor != null && _invisibleActors.Contains(actor);
 
@@ -56,23 +93,21 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // Wild plain attack: Tyrant 1/32 berserk strike (8 MP), Killer 1/64 psyched-up strike (16 MP), otherwise 1 MP.
-        // A Stealth that strikes is revealed. Returns the damage ratio, MP, sound and psyched-up state for this strike.
-        private (int Num, int Den, int Mp, int Sound, bool Psyched) PrepareWildStrike(CreatureState creature, bool aware, bool confused)
+        // Wild plain attack: a berserk Tyrant strikes for 8 MP, a Killer psyches up 1/64 per turn for 16 MP, otherwise 1 MP.
+        // A Stealth that strikes is revealed. Returns the MP, sound and psyched-up state for this strike.
+        private (int Mp, int Sound, bool Psyched) PrepareWildStrike(CreatureState creature, bool berserk, bool confused)
         {
             var actor = creature.Actor;
             string name = TowerCombatName(actor);
+            if (berserk) return (BerserkMp * 256, 0x809, false);
             if (!confused && actor.MpRaw > 0)
             {
                 switch ((MonsterSpecies)actor.Species)
                 {
-                    case MonsterSpecies.TYRANT when aware && RollSpawnRange(32) == 0:
-                        AddSpeciesMessage($"{name} went berserk!");
-                        return (BerserkNum, BerserkDen, BerserkMp * 256, 0x809, false);
                     case MonsterSpecies.KILLER when RollSpeciesAiOnce(actor, 64):
                         AddSpeciesMessage($"{name} is psyched up!");
                         AddSpeciesMessage($"{name} revealed its true power!");
-                        return (1, 1, PsychedMp * 256, 0x606, true);
+                        return (PsychedMp * 256, 0x606, true);
                 }
             }
             if (IsInvisible(actor))
@@ -80,7 +115,7 @@ namespace AzureDreamsReimagined
                 RevealActor(actor);
                 AddSpeciesMessage($"{name} struck from the shadows!");
             }
-            return (1, 1, 256, 0, false);
+            return (256, 0, false);
         }
 
         // ----- Golem rocket punch -------------------------------------------------------------

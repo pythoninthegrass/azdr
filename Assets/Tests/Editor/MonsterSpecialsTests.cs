@@ -115,17 +115,15 @@ namespace AzureDreamsReimagined.Tests
         }
 
         [Test]
-        public void ThePsychedUpWildStrikeCarriesNoDamageMultiplier()
+        public void TheOneInSixtyFourRollPsychesAWildKillerUp()
         {
             SpawnSpecies(MonsterSpecies.KILLER, Origin);
             PinRoll(64, passes: true);
 
-            var strike = Call("PrepareWildStrike", Creatures[0], true, false);
+            var strike = Call("PrepareWildStrike", Creatures[0], false, false);
 
-            Assert.That(strike.GetType().GetField("Item5").GetValue(strike), Is.True, "the 1/64 roll psyches the Killer up");
-            Assert.That(strike.GetType().GetField("Item1").GetValue(strike), Is.EqualTo(strike.GetType().GetField("Item2").GetValue(strike)),
-                "retail has no x1.5 on the strike");
-            Assert.That(strike.GetType().GetField("Item3").GetValue(strike), Is.EqualTo(16 * 256));
+            Assert.That(strike.GetType().GetField("Item3").GetValue(strike), Is.True, "the 1/64 roll psyches the Killer up");
+            Assert.That(strike.GetType().GetField("Item1").GetValue(strike), Is.EqualTo(16 * 256), "a psyched-up strike costs 16 MP");
         }
 
         // Strikes the player with the same actor under seeds 1..N and counts landed hits and criticals.
@@ -156,6 +154,143 @@ namespace AzureDreamsReimagined.Tests
                 _run.Rng.Seed = seed;
                 return;
             }
+        }
+
+        // ----- Tyrant --------------------------------------------------------------------------
+
+        // Retail: select_creature_action_and_target.c MONSTER_TYRANT (1/32, aware, not berserk) starts the hop
+        // action 0x17; advance_tyrant_hop_sequence.c sets action_state_flags 0x8000 and status slot 0x1A for
+        // (rand & 7) + 8 turns, costing no MP. try_begin_tyrant_attack.c: berserk hits any occupant of the one tile
+        // in front; advance_tyrant_attack_animation.c: 10 ticks and 8 MP berserk, 4 ticks and 1 MP plain.
+        // Berserk ends with the status timer, at MP 0 (update_dungeon_actor_behavior.c) and on level change.
+        [Test]
+        public void TheOneInThirtyTwoRollStartsBerserkForEightToFifteenTurnsAtNoMpCost()
+        {
+            var tyrant = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            SetField("_playerCell", Origin + Vector2Int.right);
+            PinRoll(32, passes: true);
+
+            TakeTurn();
+
+            Assert.That(IsBerserk(tyrant), Is.True, "the roll passes, the Tyrant is aware: it goes berserk");
+            Assert.That(tyrant.MpRaw, Is.EqualTo(FullMpRaw), "entering berserk costs no MP");
+            Assert.That(PendingPlayerDamage(), Is.EqualTo(0), "the hop is the whole turn, no strike follows");
+            Assert.That(Turns(tyrant), Is.InRange(8, 15));
+        }
+
+        [Test]
+        public void TheBerserkTimerIsTheLowThreeBitsOfARandomDrawPlusEight()
+        {
+            var tyrant = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            _run.Rng.Seed = 77;
+            int expected = (int)Call("RollSpawnRange", 8) + 8;
+            _run.Rng.Seed = 77;
+
+            Call("StartBerserk", tyrant);
+
+            Assert.That(Turns(tyrant), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void ABerserkStrikeCostsEightMpAndAPlainStrikeOne()
+        {
+            var plain = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            SetField("_playerCell", Origin + Vector2Int.right);
+            TakeTurn();
+            int plainCost = FullMpRaw - plain.MpRaw;
+            Assert.That(PendingPlayerDamage(), Is.GreaterThan(0), "the fixture must make the plain strike land");
+
+            Reset();
+            var berserk = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            SetField("_playerCell", Origin + Vector2Int.right);
+            Call("StartBerserk", berserk);
+            TakeTurn();
+
+            Assert.That(plainCost, Is.EqualTo(256));
+            Assert.That(FullMpRaw - berserk.MpRaw, Is.EqualTo(8 * 256));
+            Assert.That(PendingPlayerDamage(), Is.GreaterThan(0));
+        }
+
+        // The fixture floor has no rooms, so a far Koh never becomes a wild target in a full turn; the front-tile
+        // rule is pinned directly.
+        [Test]
+        public void ABerserkStrikeTargetsWhoeverStandsInTheTileInFront()
+        {
+            var tyrant = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            SpawnSpecies(MonsterSpecies.ZU, Origin + Vector2Int.right);
+            var farKoh = Origin + new Vector2Int(3, 0);
+
+            var (found, front) = BerserkFront(tyrant, farKoh);
+
+            Assert.That(found, Is.True, "berserk skips the ally check: the monster in front is struck");
+            Assert.That(front, Is.EqualTo(Origin + Vector2Int.right));
+        }
+
+        [Test]
+        public void ABerserkStrikeNeedsSomeoneInTheTileInFront()
+        {
+            var tyrant = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            var farKoh = Origin + new Vector2Int(3, 0);
+
+            Assert.That(BerserkFront(tyrant, farKoh).Found, Is.False);
+        }
+
+        private (bool Found, Vector2Int Front) BerserkFront(CoreActor tyrant, Vector2Int kohCell)
+        {
+            var args = new object[] { Origin, kohCell, tyrant, kohCell, default(Vector2Int) };
+            bool found = (bool)Call("TryBerserkFront", args);
+            return (found, (Vector2Int)args[4]);
+        }
+
+        [Test]
+        public void BerserkEndsWhenTheTimerRunsOut()
+        {
+            var tyrant = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            SetField("_playerCell", Origin + Vector2Int.right);
+            Call("StartBerserk", tyrant);
+            _berserkTurns()[tyrant] = 1;
+
+            TakeTurn();
+            Assert.That(FullMpRaw - tyrant.MpRaw, Is.EqualTo(8 * 256), "the last berserk turn still strikes hard");
+            Assert.That(IsBerserk(tyrant), Is.False, "the status timer reached zero");
+        }
+
+        [Test]
+        public void BerserkEndsAtZeroMp()
+        {
+            var tyrant = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            SetField("_playerCell", Origin + Vector2Int.right);
+            Call("StartBerserk", tyrant);
+            Assert.That(IsBerserk(tyrant), Is.True, "the fixture starts berserk");
+            tyrant.MpRaw = 0;
+
+            TakeTurn();
+
+            Assert.That(IsBerserk(tyrant), Is.False);
+        }
+
+        [Test]
+        public void BerserkEndsOnLevelChange()
+        {
+            var tyrant = SpawnSpecies(MonsterSpecies.TYRANT, Origin);
+            Call("StartBerserk", tyrant);
+            Assert.That(IsBerserk(tyrant), Is.True, "the fixture starts berserk");
+
+            Call("ResetSpeciesActions");
+
+            Assert.That(IsBerserk(tyrant), Is.False);
+        }
+
+        private bool IsBerserk(CoreActor actor) => (bool)Call("IsBerserk", actor);
+        private System.Collections.Generic.Dictionary<CoreActor, int> _berserkTurns() =>
+            (System.Collections.Generic.Dictionary<CoreActor, int>)Field("_berserkTurns").GetValue(_controller);
+        private int Turns(CoreActor actor) => _berserkTurns().TryGetValue(actor, out int turns) ? turns : 0;
+        private void TakeTurn() => Assert.That(_controller.TryTowerAction(Vector2Int.zero), Is.True);
+
+        private void Reset()
+        {
+            TearDown();
+            SetUp();
         }
 
         // Finds the first seed whose probe lands a hit, then rewinds the RNG so the code under test draws the same rolls.
