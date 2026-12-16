@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - pythoninthegrass
 created_date: '2026-12-11T21:04:00Z'
-updated_date: '2026-12-16T04:38:20Z'
+updated_date: '2026-12-16T04:45:16Z'
 labels:
   - upstream-review
   - tower
@@ -52,6 +52,8 @@ Retail check_forward_target (../azure-dreams-decomp/src/dungeon/actor/select_cre
 2. Carry the resolved spawn-table/override level in CreatureState from enemy creation. Both floor builders initialize it; lift/drop transfers the full state, and checkpoint loading rebuilds the floor rather than deserializing wild actors.
 3. In Movement.cs, pass the existing target-selection result to the enemy species dispatch. In SpeciesActions.cs, use the actor's heading and spawn level for the hostile copy branch. Keep the allied scan and roll unchanged and describe them only as fork behavior.
 4. Run the full EditMode suite and recompile. Build Web-Dev and exercise the scenarios the isolated harness can set up, capture evidence, and document unresolved checks before local commits.
+
+5. With approval, add a Web-Dev-only command that selects an exact hostile Manoeva cell, ORs only raw Flags14 0x20000000, and returns before/after words without taking a turn. Drive the command contract red first, then verify the controller mutation and refusals in EditMode. Run the full EditMode suite and recompile before building a fresh Web-Dev export. Compare bit-clear and bit-set copies on the same protected setup, capture evidence, close the session, and finish DoD #3 only if both runs prove the exclusion.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -74,4 +76,12 @@ Live same-tile priority verified in the isolated Web-Dev t05406 export: discarde
 DoD #3 remains open for the raw ActorRecord.Flags14 & 0x20000000 exclusion. Existing spawn has no raw flag input or readback. The fork records disguises independently, and the existing item-effect writer is restricted to party familiars. No gameplay or harness path was found that sets the bit on a hostile Manoeva. A Web-Dev-only fixture that sets and reports that raw bit on a selected hostile Manoeva needs approval; no code was changed.
 
 Repeated the same-tile check on the fresh CLI build `task build:dev TAG=t05406-priority` (zero C# warnings). Level 20 copied Pulunpa; after a floor rebuild, the same setup with a level-19 spawn disguised as the item. The level-19 control confirms the sword remained a valid target even while Pulunpa occupied its tile. The fresh isolated session was closed. Only the raw flag live check remains open.
+
+Owner approved the narrow Web-Dev fixture for the remaining raw-bit check.
+
+Harness command TDD: Logs/editmode-t05406-flags-red.xml recorded three expected failures (unknown command). Logs/editmode-t05406-flags-green.xml recorded 5 passed, zero failed, including the controller tests for the exact raw change, no turn advance, and refusals.
+
+Harness fixture and tests committed as c700ee6e. Full task test TAG=t05406-flags-full: 730 passed, zero failed, two expected audio-import inconclusives (Logs/editmode-t05406-flags-full.xml). task recompile reported zero errors and warnings (Logs/recompile-t05406-flags.log).
+
+Sleep checkpoint: the fixture is committed and all EditMode/recompile checks are complete. Started `task build:dev TAG=t05406-flags`; it was still running at the checkpoint, and no browser session was opened. On resume, confirm build success before using the export. Run matched level-20 Web-Dev cases from sacred [32,54] with Manoeva at [31,54], an eligible front target at [31,55], and seed 8 before the evaluation turn. Set the bit only in the second run and capture the before/after raw word and HUD results. DoD #3 remains open.
 <!-- SECTION:NOTES:END -->

@@ -24,6 +24,10 @@ Counts are from `Logs/editmode-t05406-{red,green,full}.xml`. The red failures ar
 
 `task recompile` reported zero errors and zero warnings (`Logs/recompile-t05406.log`).
 
+The Web-Dev flag fixture's targeted TDD run (`--filter SetManoevaFlags14Bit`) went from three expected missing-command failures to five passes, with zero failures (`Logs/editmode-t05406-flags-{red,green}.xml`). The green run also verifies the live controller changes only the raw bit without taking a turn and refuses empty cells and other species.
+
+`task test TAG=t05406-flags-full`: 732 total, 730 passed, zero failed, and the same two expected audio-import inconclusives (`Logs/editmode-t05406-flags-full.xml`). `task recompile` reported zero errors and zero warnings (`Logs/recompile-t05406-flags.log`).
+
 ## Web-Dev validation
 
 `task build:dev TAG=t05406` succeeded with zero C# warnings. The distinct WebGL toolchain warnings matched `t05405`. The harness opened `Build/WebGL-dev-t05406` in its isolated headless Chrome profile at `http://127.0.0.1:56091/`. The only console error was the existing demo-floor `SphereCollider` message ([TASK-053](../TASK-053/README.md)), reported three times. The session was closed after capture.
@@ -56,8 +60,8 @@ After rebuilding floor 2, the same setup with a level-19 spawn produced [“Mano
 
 Both sessions were closed after capture. Each console reported the known demo-floor `SphereCollider` error and one resource 404.
 
-### Raw `Flags14` exclusion — live check open
+### Raw `Flags14` exclusion
 
-EditMode verifies that a hostile Manoeva with `ActorRecord.Flags14 & 0x20000000` skips copying. The Web-Dev `spawn` command accepts species, level, and a requested cell; it has no raw flag input or readback. The fork's disguise path records state in `_manoevaDisguised` without setting the bit. The item-effect path that writes this mask is restricted to party familiars, and brainwash does not move one into the wild creature list that runs hostile copy logic. No existing harness command or gameplay sequence was found that can stage a hostile Manoeva with this bit set.
+EditMode verifies that a hostile Manoeva with `ActorRecord.Flags14 & 0x20000000` skips copying. The fork's disguise path records state in `_manoevaDisguised` without setting the bit. The item-effect path that writes this mask is restricted to party familiars, and brainwash does not move one into the wild creature list that runs hostile copy logic.
 
-To verify this live, the harness needs a Web-Dev-only way to set and report the raw bit on a selected hostile Manoeva without applying a disguise or advancing a turn. The same eligible facing tile can then be tested with and without the bit. This fixture requires approval; Definition of Done #3 remains open.
+In Web-Dev, `set_manoeva_flags14_bit {"cell":[31,54]}` finds the living hostile Manoeva at that exact cell, sets only `0x20000000`, and returns `cell`, `flags14Before`, and `flags14After`. It does not advance a turn. The command refuses a cell without a living hostile Manoeva. Run the control on a fresh floor with the same positions and seed, omitting the command.
