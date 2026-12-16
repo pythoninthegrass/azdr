@@ -7,8 +7,7 @@ namespace AzureDreamsReimagined
 {
     // Golem rocket punch, Tyrant berserk, Killer psyched-up strike and Stealth invisibility.
     // Odds, costs and conditions come from the decomp (docs/Monsters-Familiars.md).
-    // NOT CONFIRMED in the C (provisional, owner-approved 2026-12-01): invisibility lasts until the Stealth attacks
-    // or takes damage, berserk x1.3, psyched-up x1.5, rocket punch power = ice-boulder formula, no projectile art.
+    // Not ported: the rocket punch has no projectile art, and the berserk strike has no 10-tick animation.
     public sealed partial class TowerGameController
     {
         private const int GolemPunchRange = 8;
