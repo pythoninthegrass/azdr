@@ -19,6 +19,7 @@ namespace AzureDreams.Harness.Tests
         public (int? day, int? highestFloor)? LastProgress;
         public (string name, int amount)? LastGive, LastTake;
         public (string species, int level, (int x, int y)? near)? LastSpawn;
+        public (int x, int y)? LastManoevaFlags14Cell;
         public (string species, int level)? LastFamiliar;
         public (string trap, (int x, int y)? cell, bool armed)? LastPlaceTrap;
         public bool? LastKillAll;
@@ -114,6 +115,14 @@ namespace AzureDreams.Harness.Tests
             cellX = near?.x ?? 6;
             cellY = near?.y ?? 6;
             return SpawnError;
+        }
+
+        public string SetManoevaFlags14Bit(int x, int y, out int before, out int after)
+        {
+            LastManoevaFlags14Cell = (x, y);
+            before = 0x4001;
+            after = 0x20004001;
+            return null;
         }
 
         public string PlaceTrap(string name, (int x, int y)? cell, bool armed, out string placed, out int cellX, out int cellY)

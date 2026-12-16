@@ -105,6 +105,37 @@ namespace AzureDreamsReimagined.Tests
             Assert.That(TakeTurn(mano, oldRollPasses: true), Is.Null);
         }
 
+#if AZDR_HARNESS
+        [Test]
+        public void SetManoevaFlags14Bit_ChangesOnlyTheRawBitBeforeTheCopyTurn()
+        {
+            var mano = SpawnManoeva(20);
+            mano.Flags14 = 0x4001;
+            AddMonster(Front, 1);
+            var harness = (IHarnessGame)_controller;
+
+            Assert.That(harness.SetManoevaFlags14Bit(Origin.x, Origin.y, out var before, out var after), Is.Null);
+            Assert.That(before, Is.EqualTo(0x4001));
+            Assert.That(after, Is.EqualTo(0x20004001));
+            Assert.That(mano.Flags14, Is.EqualTo(after));
+            Assert.That(Field("_turnBusy").GetValue(_controller), Is.False);
+            Assert.That(TakeTurn(mano), Is.Null);
+        }
+
+        [Test]
+        public void SetManoevaFlags14Bit_RefusesACellWithoutAHostileManoeva()
+        {
+            var mano = SpawnManoeva(20);
+            int flags = mano.Flags14;
+            AddMonster(Front, 1);
+
+            var harness = (IHarnessGame)_controller;
+            StringAssert.Contains("no living hostile Manoeva", harness.SetManoevaFlags14Bit(Front.x, Front.y, out _, out _));
+            StringAssert.Contains("no living hostile Manoeva", harness.SetManoevaFlags14Bit(Side.x, Side.y, out _, out _));
+            Assert.That(mano.Flags14, Is.EqualTo(flags));
+        }
+#endif
+
         [TestCase(9, 10, null)]
         [TestCase(19, 20, true)]
         [TestCase(20, 19, false)]

@@ -284,6 +284,23 @@ namespace AzureDreamsReimagined
             return null;
         }
 
+        string IHarnessGame.SetManoevaFlags14Bit(int x, int y, out int before, out int after)
+        {
+            before = after = 0;
+            var guard = HarnessTowerGuard();
+            if (guard != null) return guard;
+
+            int index = CreatureAt(new Vector2Int(x, y));
+            var actor = index >= 0 ? _creatures[index].Actor : null;
+            if (actor == null || actor.Hp == 0 || actor.Species != (byte)AzureDreams.Core.MonsterSpecies.MANOEVA)
+                return $"no living hostile Manoeva at cell ({x}, {y})";
+
+            before = actor.Flags14;
+            actor.Flags14 |= 0x20000000;
+            after = actor.Flags14;
+            return null;
+        }
+
         string IHarnessGame.PlaceTrap(string name, (int x, int y)? cell, bool armed, out string placed, out int cellX, out int cellY)
         {
             placed = null;

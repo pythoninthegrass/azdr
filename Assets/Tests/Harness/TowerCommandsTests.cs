@@ -38,6 +38,26 @@ namespace AzureDreams.Harness.Tests
         }
 
         [Test]
+        public void SetManoevaFlags14Bit_ReportsTheRawWords()
+        {
+            var result = Ok(Run("{\"command\":\"set_manoeva_flags14_bit\",\"cell\":[31,54]}"));
+
+            Assert.AreEqual((31, 54), _game.LastManoevaFlags14Cell);
+            Assert.AreEqual(31, result["cell"][0].Value<int>());
+            Assert.AreEqual(54, result["cell"][1].Value<int>());
+            Assert.AreEqual(0x4001, result.Value<int>("flags14Before"));
+            Assert.AreEqual(0x20004001, result.Value<int>("flags14After"));
+        }
+
+        [TestCase("{\"command\":\"set_manoeva_flags14_bit\"}")]
+        [TestCase("{\"command\":\"set_manoeva_flags14_bit\",\"cell\":[31.5,54]}")]
+        public void SetManoevaFlags14Bit_RequiresAnIntegerCell(string json)
+        {
+            StringAssert.Contains("cell", Error(Run(json)));
+            Assert.IsNull(_game.LastManoevaFlags14Cell);
+        }
+
+        [Test]
         public void Floor_SetsTheFloorAndReportsBeforeAndAfter()
         {
             var result = Ok(Run("{\"command\":\"floor\",\"floor\":12}"));

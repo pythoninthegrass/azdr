@@ -21,6 +21,7 @@ namespace AzureDreams.Harness
             DevHarness.Register("give", command => Item(command, (IHarnessGame game, string name, int amount, out string item) => game.GiveItem(name, amount, out item)));
             DevHarness.Register("take", command => Item(command, (IHarnessGame game, string name, int amount, out string item) => game.TakeItem(name, amount, out item)));
             DevHarness.Register("spawn", Spawn);
+            DevHarness.Register("set_manoeva_flags14_bit", SetManoevaFlags14Bit);
             DevHarness.Register("place_trap", PlaceTrap);
             DevHarness.Register("familiar", Familiar);
             DevHarness.Register("kill", Kill);
@@ -87,6 +88,15 @@ namespace AzureDreams.Harness
 
             HarnessArgs.Refuse(HarnessGameLocator.Require().SpawnMonster(species, level, near, out var spawned, out var cellX, out var cellY));
             return new JObject { ["species"] = spawned, ["level"] = level, ["cell"] = new JArray(cellX, cellY) };
+        }
+
+        private static JObject SetManoevaFlags14Bit(HarnessCommand command)
+        {
+            var cell = HarnessArgs.Numbers(command.Args["cell"], command.Name, "cell", integersOnly: true);
+            int x = checked((int)cell[0]);
+            int y = checked((int)cell[1]);
+            HarnessArgs.Refuse(HarnessGameLocator.Require().SetManoevaFlags14Bit(x, y, out var before, out var after));
+            return new JObject { ["cell"] = new JArray(x, y), ["flags14Before"] = before, ["flags14After"] = after };
         }
 
         private static JObject PlaceTrap(HarnessCommand command)

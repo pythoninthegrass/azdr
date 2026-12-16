@@ -34,6 +34,9 @@ namespace AzureDreamsReimagined
 
         string SpawnMonster(string species, int level, (int x, int y)? near, out string spawned, out int cellX, out int cellY);
 
+        // Sets only raw Flags14 bit 0x20000000 on the hostile Manoeva at the exact cell, without taking a turn.
+        string SetManoevaFlags14Bit(int x, int y, out int before, out int after);
+
         // Tower only. Puts a revealed trap of the named effect on an open floor cell (null: Koh's cell), armed or disarmed, replacing any trap there. placed is the resolved trap name.
         string PlaceTrap(string name, (int x, int y)? cell, bool armed, out string placed, out int cellX, out int cellY);
 
