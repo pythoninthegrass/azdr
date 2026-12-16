@@ -244,7 +244,7 @@ namespace AzureDreamsReimagined
             }
             if (UsingRetailTown && TownBridgeTop(destination) > Mathf.Max(feetHeight, TownBridgeTop(origin)) + 0.81f)
                 return false;
-            // Roulette's raised centre is a walkable slope, not a vertical step.
+            // Roulette's raised center is a walkable slope, not a vertical step.
             // Never use this allowance to climb onto the wheel from the floor.
             float wheelOrigin = RouletteWalkSurface(origin), wheelNext = RouletteWalkSurface(destination);
             if (!float.IsNegativeInfinity(wheelOrigin) && !float.IsNegativeInfinity(wheelNext) &&
@@ -518,7 +518,7 @@ namespace AzureDreamsReimagined
                     AddIntent(cs.Actor, Vector2Int.zero, CoreTurns.PriorityMonster);
                     continue;
                 }
-                if (!carryingStolenItem && (TryEnemySpeciesAction(cs, canAct, aware, kohActedCell) ||
+                if (!carryingStolenItem && (TryEnemySpeciesAction(cs, canAct, aware, hasTarget, kohActedCell) ||
                     (canAct && TryWildSpeciesAbility(cs, aware, hasTarget ? chosen : null, targetCell, kohActedCell))))
                 {
                     AddIntent(cs.Actor, Vector2Int.zero, CoreTurns.PriorityMonster);
@@ -563,6 +563,8 @@ namespace AzureDreamsReimagined
                 if (cast)
                 {
                     var target = targetBlue ? _blueCollarAlly.Actor : targetFamiliar ? _familiarActor : _playerActor;
+                    if (cs.Actor.Species == (byte)MonsterSpecies.MANOEVA)
+                        MindOf(cs.Actor).Heading = RoundedHeading(cs.Cell, targetCell).Heading;
                     QueueMonsterSpriteAction(cs.View, targetCell - cs.Cell, casting: true);
                     bool spinning = spellId == 0;
                     SpendMonsterMp(cs.Actor, spinning ? 256 : NativeSpellCost(spellId));
@@ -590,6 +592,8 @@ namespace AzureDreamsReimagined
                 else if (attack)
                 {
                     var direction = confused ? RollTowerDirection(allowDiagonals: true) : targetCell - cs.Cell;
+                    if (cs.Actor.Species == (byte)MonsterSpecies.MANOEVA)
+                        MindOf(cs.Actor).Heading = RoundedHeading(cs.Cell, cs.Cell + direction).Heading;
                     var strike = PrepareWildStrike(cs, aware, confused);
                     QueueMonsterSpriteAction(cs.View, direction, sound: strike.Sound != 0 ? (RetailSfx)strike.Sound : null);
                     SpendMonsterMp(cs.Actor, strike.Mp);
@@ -883,7 +887,7 @@ namespace AzureDreamsReimagined
         }
 
         // check_diagonal_side_height: on a retail floor a diagonal is blocked when a cardinal side tile
-        // is nonempty and its centre surface exceeds the 0x200 threshold; otherwise fall back to the
+        // is nonempty and its center surface exceeds the 0x200 threshold; otherwise fall back to the
         // binary wall test for fixed layouts and non-retail floors.
         private bool IsDiagonalSideBlocked(Vector2Int from, Vector2Int step)
         {

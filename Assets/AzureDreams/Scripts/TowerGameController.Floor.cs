@@ -285,7 +285,7 @@ namespace AzureDreamsReimagined
             string label = carriesWaterMedal ? "Blue Picket" : species == BeldoBossSpecies ? "Beldo" : species.ToString();
             string name = $"Tower creature: {label} - generated floor";
             var palette = carriesWaterMedal ? MonsterPaletteVariant.Water : MonsterPaletteVariant.Enemy;
-            var actor = CreateTowerEnemy(species, levelOverride, allowSpawnSleep);
+            var actor = CreateTowerEnemy(species, out int spawnLevel, levelOverride, allowSpawnSleep);
             var view = SpawnActor(visual ? visual : MonsterPrefab(species), cell, name, species: (int)species, palette: palette,
                 actionAtlas: EnemyTrollActionAtlas(actor));
             SetActorCell(actor, cell);
@@ -293,6 +293,7 @@ namespace AzureDreamsReimagined
             {
                 Cell = cell,
                 Actor = actor,
+                SpawnLevel = spawnLevel,
                 CarriesWaterMedal = carriesWaterMedal,
                 Health = actor.MaxHp,
                 View = view,

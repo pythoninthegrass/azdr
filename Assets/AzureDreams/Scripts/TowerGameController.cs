@@ -48,6 +48,7 @@ namespace AzureDreamsReimagined
             public GameObject View;
             public Vector2Int Cell;
             public int Health;
+            public int SpawnLevel;
             public bool CarriesWaterMedal;
             public AzureDreams.Core.ActorRecord Actor;
             public AzureDreamsReimagined.Rendering.PsxSpriteRenderer Animation;
@@ -1080,11 +1081,12 @@ namespace AzureDreamsReimagined
                 if (candidates.Count == 0) break;
                 Vector2Int cc = candidates[_random.Next(candidates.Count)];
                 var species = TowerEncounterTable.Roll(_floor, _towerRun.Rng);
-                var actor = CreateTowerEnemy(species);
+                var actor = CreateTowerEnemy(species, out int spawnLevel);
                 var cs = new CreatureState
                 {
                     Cell = cc,
                     Actor = actor,
+                    SpawnLevel = spawnLevel,
                     Health = actor.MaxHp,
                     View = SpawnActor(MonsterPrefab(species), cc, $"Tower creature {c + 1}: {species} - editable prefab",
                         species: (int)species, actionAtlas: EnemyTrollActionAtlas(actor)),

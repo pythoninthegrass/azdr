@@ -67,7 +67,7 @@ namespace AzureDreamsReimagined
 
         // roll_actor_flag_once chances per turn. VOLCANO and GLACIER require the monster to have
         // noticed Koh (aware); U_BOAT, NAPLASS and GARUDA do not.
-        private bool TryEnemySpeciesAction(CreatureState creature, bool canAct, bool aware, Vector2Int kohCell)
+        private bool TryEnemySpeciesAction(CreatureState creature, bool canAct, bool aware, bool hasEngageTarget, Vector2Int kohCell)
         {
             var actor = creature.Actor;
             var from = creature.Cell;
@@ -104,9 +104,8 @@ namespace AzureDreamsReimagined
                     return true;
                 case MonsterSpecies.GARUDA when RollSpawnRange(16) == 0 && TryGarudaAbduct(actor, from):
                     return true;
-                case MonsterSpecies.MANOEVA when ManoevaCanDisguise && !_manoevaDisguised.ContainsKey(actor) &&
-                    FamiliarHasSight(from, kohCell) && RollSpeciesAiOnce(actor, 16) && TryManoevaDisguise(actor, from):
-                    return true;
+                case MonsterSpecies.MANOEVA when !hasEngageTarget:
+                    return TryHostileManoevaDisguise(creature);
                 default:
                     return false;
             }
@@ -140,15 +139,32 @@ namespace AzureDreamsReimagined
             return true;
         }
 
-        // Manoeva only uses the copy ability from floor 16 on (or in the second tower) -
-        // on the low floors (5-8) it never appears, as requested. The exact threshold is not
-        // in the extracted data, so it stays a design choice.
+        // The familiar's floor gate and scan are remake behavior.
         private bool ManoevaCanDisguise => _floor >= 16 || InSecondTower;
 
-        // Manoeva aims at the target in front of it (a monster or an item on the floor, like
-        // the decomp's check_forward_target) and disguises itself as it. While disguised it stays
-        // still, but attacks the first target that comes within reach; attacking or taking damage
-        // drops the disguise (see RevertManoevaDisguise).
+        // Retail check_forward_target runs after engage-target selection and uses the variant set by spawn_manoeva.
+        private bool TryHostileManoevaDisguise(CreatureState creature)
+        {
+            var actor = creature.Actor;
+            if (creature.SpawnLevel < 10 || (actor.Flags14 & 0x20000000) != 0 ||
+                _manoevaDisguised.ContainsKey(actor)) return false;
+
+            var direction = HeadingStep(CurrentHeading(actor));
+            var front = creature.Cell + direction;
+            if (Mathf.Abs(TowerTileHeight(front) - TowerTileHeight(creature.Cell)) >= TowerFloorManager.TerrainBlockHeight * 2)
+                return false;
+
+            if (creature.SpawnLevel >= 20 && TryActorAt(front, actor, out var target) &&
+                target.Hp > 0 && !IsSubmerged(target) &&
+                target.Species is >= 1 and <= 45 && target.Species != (byte)MonsterSpecies.MANOEVA)
+                CopyManoevaMonster(actor, target);
+            else if (!TryCopyManoevaItem(actor, front)) return false;
+
+            if (creature.View) creature.View.GetComponentInChildren<MonsterTurnSpriteView>()?.Face(direction);
+            return true;
+        }
+
+        // While disguised, Manoeva stays put; attacking or taking damage drops the disguise.
         private bool TryManoevaDisguise(ActorRecord actor, Vector2Int cell)
         {
             foreach (var step in BellSteps)
@@ -158,12 +174,21 @@ namespace AzureDreamsReimagined
                 if (enemy >= 0 && _creatures[enemy].Actor != actor &&
                     _creatures[enemy].Actor.Species != (byte)MonsterSpecies.MANOEVA)
                 {
-                    _manoevaDisguised[actor] = false;
-                    var copiedName = TowerCombatName(_creatures[enemy].Actor);
-                    AddSpeciesMessage($"{TowerCombatName(actor)} copies {copiedName}!");
+                    CopyManoevaMonster(actor, _creatures[enemy].Actor);
                     return true;
                 }
             }
+            return TryCopyManoevaItem(actor, cell);
+        }
+
+        private void CopyManoevaMonster(ActorRecord actor, ActorRecord target)
+        {
+            _manoevaDisguised[actor] = false;
+            AddSpeciesMessage($"{TowerCombatName(actor)} copies {TowerCombatName(target)}!");
+        }
+
+        private bool TryCopyManoevaItem(ActorRecord actor, Vector2Int cell)
+        {
             if (_towerItemTraps?.GetItemAt(cell) == null) return false;
             _manoevaDisguised[actor] = true;
             AddSpeciesMessage($"{TowerCombatName(actor)} disguises as the item!");
@@ -214,7 +239,8 @@ namespace AzureDreamsReimagined
             int cellIndex = CreatureIndexOf(target);
             if (cellIndex < 0) return damage; // tamed Manoeva (familiar/ally) - does not multiply
             if (RollSpawnRange(2) != 0) return damage;
-            Vector2Int cell = _creatures[cellIndex].Cell;
+            var original = _creatures[cellIndex];
+            Vector2Int cell = original.Cell;
             Vector2Int? openCell = null;
             foreach (var step in BellSteps)
             {
@@ -231,6 +257,7 @@ namespace AzureDreamsReimagined
                 levelOverride: target.Level, allowSpawnSleep: false);
             int cloneIndex = _creatures.Count - 1;
             var clone = _creatures[cloneIndex];
+            clone.SpawnLevel = original.SpawnLevel;
             clone.Actor.Hp = StatByte(half);
             clone.Health = half;
             _creatures[cloneIndex] = clone;
@@ -304,7 +331,7 @@ namespace AzureDreamsReimagined
                 if (_creatures.Count + _thrownEggs.Count >= SpeciesSpawnLimit ||
                     !SpendMonsterMp(caster, RockMpCost)) continue;
                 var name = TowerCombatName(caster);
-                var actor = CreateTowerEnemy((MonsterSpecies)RockSpecies, 1, allowSpawnSleep: false);
+                var actor = CreateTowerEnemy((MonsterSpecies)RockSpecies, out _, 1, allowSpawnSleep: false);
                 actor.MaxHp = actor.Hp = StatByte(actor.MaxHp + caster.Level * 2 + RollSpawnRange(4));
                 SetActorCell(actor, cell);
                 var view = CreateMarker(cell, "Volcano Rock", _wallMaterial, PrimitiveType.Sphere, 0.78f, 0.39f);

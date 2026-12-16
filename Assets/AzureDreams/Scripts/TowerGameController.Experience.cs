@@ -212,7 +212,8 @@ namespace AzureDreamsReimagined
         private int FamiliarMaxHealth => _familiarActor.MaxHp > 0 ? _familiarActor.MaxHp :
             _familiarDefinition ? _familiarDefinition.MaxHealth : 10;
 
-        private ActorRecord CreateTowerEnemy(MonsterSpecies species, int? levelOverride = null, bool allowSpawnSleep = true)
+        private ActorRecord CreateTowerEnemy(MonsterSpecies species, out int spawnLevel,
+            int? levelOverride = null, bool allowSpawnSleep = true)
         {
             // Beldo is in the enemy progression catalog, outside the familiar table.
             var actor = species == BeldoBossSpecies
@@ -221,7 +222,8 @@ namespace AzureDreamsReimagined
             var floors = GetProgression()?.floors;
             var floor = floors == null ? null : Array.Find(floors, data => data.floor == _floor);
             var entry = floor?.entries == null ? null : Array.Find(floor.entries, data => data.unitId == (int)species);
-            if (TryGetLevelStats((int)species, levelOverride ?? SecondTowerMonsterLevel(species) ?? entry?.level ?? 1, out var stats))
+            spawnLevel = levelOverride ?? SecondTowerMonsterLevel(species) ?? entry?.level ?? 1;
+            if (TryGetLevelStats((int)species, spawnLevel, out var stats))
                 ApplyFreshStats(actor, stats);
             else actor.MaxHp = actor.Hp = StatByte(_creatureDefinition ? _creatureDefinition.MaxHealth : 10);
             if (allowSpawnSleep && !InTowerTutorial && species != BeldoBossSpecies && !levelOverride.HasValue && _towerRun?.Rng is { } rng)
