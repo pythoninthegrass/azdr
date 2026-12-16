@@ -1,0 +1,258 @@
+[
+  {
+    "build": "WebGL-dev-t05405",
+    "style": "Reimagined",
+    "captures": {
+      "before": "20261215T215540-t05405-reimagined-before.png",
+      "hop": "20261215T215543-t05405-reimagined-hop.png",
+      "landed": "20261215T215546-t05405-reimagined-landed.png",
+      "after": "20261215T215551-t05405-reimagined-after.png"
+    },
+    "url": "http://127.0.0.1:50652/index.html",
+    "art": {
+      "style": "Reimagined"
+    },
+    "face_right": {
+      "dir": [
+        1,
+        0
+      ],
+      "target": [
+        32,
+        61
+      ],
+      "diagonal": false,
+      "sideBlocked": false,
+      "creaturePresent": false,
+      "targetFound": false,
+      "consumed": true
+    },
+    "warmup": {
+      "who": "koh",
+      "oldLevel": 1,
+      "newLevel": 2,
+      "oldMaxHp": 16,
+      "newMaxHp": 26,
+      "popupShown": true
+    },
+    "state_before": {
+      "area": "Tower",
+      "floor": 1,
+      "hp": {
+        "current": 26,
+        "max": 26
+      },
+      "mp": {
+        "current": 100,
+        "max": 100
+      },
+      "position": [
+        31,
+        0.55,
+        61
+      ],
+      "cell": [
+        31,
+        61
+      ],
+      "invulnerable": true,
+      "frozen": false,
+      "coordinates": false,
+      "interior": null
+    },
+    "hop_sample": {
+      "command": {
+        "command": "levelup",
+        "ok": true,
+        "result": {
+          "who": "koh",
+          "oldLevel": 2,
+          "newLevel": 3,
+          "oldMaxHp": 26,
+          "newMaxHp": 30,
+          "popupShown": true
+        }
+      },
+      "freeze": {
+        "command": "freeze",
+        "ok": true,
+        "result": {
+          "frozen": true
+        }
+      },
+      "elapsedMs": 353.164999961853
+    },
+    "landed_sample": {
+      "command": {
+        "command": "resume",
+        "ok": true,
+        "result": {
+          "frozen": false
+        }
+      },
+      "freeze": {
+        "command": "freeze",
+        "ok": true,
+        "result": {
+          "frozen": true
+        }
+      },
+      "elapsedMs": 402.1599999666214
+    },
+    "state_after": {
+      "area": "Tower",
+      "floor": 1,
+      "hp": {
+        "current": 30,
+        "max": 30
+      },
+      "mp": {
+        "current": 100,
+        "max": 100
+      },
+      "position": [
+        31,
+        0.55,
+        61
+      ],
+      "cell": [
+        31,
+        61
+      ],
+      "invulnerable": true,
+      "frozen": false,
+      "coordinates": false,
+      "interior": null
+    },
+    "console_errors": [],
+    "contactSheet": "reimagined-level-up.png"
+  },
+  {
+    "build": "WebGL-dev-t05405",
+    "style": "Classic",
+    "captures": {
+      "before": "20261215T215649-t05405-classic-before.png",
+      "hop": "20261215T215652-t05405-classic-hop.png",
+      "landed": "20261215T215655-t05405-classic-landed.png",
+      "after": "20261215T215700-t05405-classic-after.png"
+    },
+    "url": "http://127.0.0.1:51687/index.html",
+    "art": {
+      "style": "Classic"
+    },
+    "face_right": {
+      "dir": [
+        1,
+        0
+      ],
+      "target": [
+        32,
+        61
+      ],
+      "diagonal": false,
+      "sideBlocked": false,
+      "creaturePresent": false,
+      "targetFound": false,
+      "consumed": true
+    },
+    "warmup": {
+      "who": "koh",
+      "oldLevel": 1,
+      "newLevel": 2,
+      "oldMaxHp": 16,
+      "newMaxHp": 26,
+      "popupShown": true
+    },
+    "state_before": {
+      "area": "Tower",
+      "floor": 1,
+      "hp": {
+        "current": 26,
+        "max": 26
+      },
+      "mp": {
+        "current": 100,
+        "max": 100
+      },
+      "position": [
+        31,
+        0.55,
+        61
+      ],
+      "cell": [
+        31,
+        61
+      ],
+      "invulnerable": true,
+      "frozen": false,
+      "coordinates": false,
+      "interior": null
+    },
+    "hop_sample": {
+      "command": {
+        "command": "levelup",
+        "ok": true,
+        "result": {
+          "who": "koh",
+          "oldLevel": 2,
+          "newLevel": 3,
+          "oldMaxHp": 26,
+          "newMaxHp": 30,
+          "popupShown": true
+        }
+      },
+      "freeze": {
+        "command": "freeze",
+        "ok": true,
+        "result": {
+          "frozen": true
+        }
+      },
+      "elapsedMs": 354.8700000047684
+    },
+    "landed_sample": {
+      "command": {
+        "command": "resume",
+        "ok": true,
+        "result": {
+          "frozen": false
+        }
+      },
+      "freeze": {
+        "command": "freeze",
+        "ok": true,
+        "result": {
+          "frozen": true
+        }
+      },
+      "elapsedMs": 403.41999995708466
+    },
+    "state_after": {
+      "area": "Tower",
+      "floor": 1,
+      "hp": {
+        "current": 30,
+        "max": 30
+      },
+      "mp": {
+        "current": 100,
+        "max": 100
+      },
+      "position": [
+        31,
+        0.55,
+        61
+      ],
+      "cell": [
+        31,
+        61
+      ],
+      "invulnerable": true,
+      "frozen": false,
+      "coordinates": false,
+      "interior": null
+    },
+    "console_errors": [],
+    "contactSheet": "classic-level-up.png"
+  }
+]
