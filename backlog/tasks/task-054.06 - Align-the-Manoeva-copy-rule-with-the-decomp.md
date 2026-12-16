@@ -1,9 +1,11 @@
 ---
 id: TASK-054.06
 title: Align the Manoeva copy rule with the decomp
-status: To Do
-assignee: []
-created_date: '2026-12-11 21:04'
+status: In Progress
+assignee:
+  - pythoninthegrass
+created_date: '2026-12-11T21:04:00Z'
+updated_date: '2026-12-16T04:22:36Z'
 labels:
   - upstream-review
   - tower
@@ -14,6 +16,7 @@ references:
     https://github.com/tecbravin/azure-dreams-reimagined/compare/d180f0f92e86dc3b3cfabb4bed3837766960a02b...1f2d0266c842052ad8bb1aa0b295d52ad8d76e77
 documentation:
   - docs/validation/TASK-054/dispositions.md
+  - docs/validation/TASK-054.06/README.md
 parent_task_id: TASK-054
 priority: medium
 ordinal: 94600
@@ -27,23 +30,42 @@ Retail check_forward_target (../azure-dreams-decomp/src/dungeon/actor/select_cre
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A hostile Manoeva copies only from the facing tile, and only when it has no engage target
-- [ ] #2 The copy mode follows the spawn-time level tiers (below 10 none, 10 to 19 items, 20 and up monsters and items)
-- [ ] #3 The allied Manoeva behavior is either left as is or marked as an inference
-- [ ] #4 EditMode tests cover each mode and the facing-tile restriction
+- [x] #1 A hostile Manoeva copies only from the facing tile, and only when it has no engage target
+- [x] #2 The copy mode follows the spawn-time level tiers (below 10 none, 10 to 19 items, 20 and up monsters and items)
+- [x] #3 The allied Manoeva behavior is either left as is or marked as an inference
+- [x] #4 EditMode tests cover each mode and the facing-tile restriction
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
+- [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
+- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
+- [x] #5 Changes are committed with conventional commits and no attribution trailer
+<!-- DOD:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-1. Write failing tests for the three modes and the facing-tile rule. 2. Store the spawn level at spawn and add the tier. 3. Replace the BellSteps scan and the roll in SpeciesActions.cs; update FamiliarOrders.cs:535. 4. Run the EditMode suite; no Play mode.
+1. Add EditMode tests that spawn Manoeva through SpawnManagedCreature and commit a real tower turn. Cover threshold edges, facing and fallback, engage-target precedence, the raw flags14 exclusion, and live level changes. Run the fixture red before changing production code.
+2. Carry the resolved spawn-table/override level in CreatureState from enemy creation. Both floor builders initialize it; lift/drop transfers the full state, and checkpoint loading rebuilds the floor rather than deserializing wild actors.
+3. In Movement.cs, pass the existing target-selection result to the enemy species dispatch. In SpeciesActions.cs, use the actor's heading and spawn level for the hostile copy branch. Keep the allied scan and roll unchanged and describe them only as fork behavior.
+4. Run the full EditMode suite and recompile. Build Web-Dev and exercise the scenarios the isolated harness can set up, capture evidence, and document unresolved checks before local commits.
 <!-- SECTION:PLAN:END -->
 
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [ ] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
-- [ ] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
-- [ ] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
-- [ ] #5 Changes are committed with conventional commits and no attribution trailer
-<!-- DOD:END -->
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Verified decomp: spawn_entry[1] becomes entity_spawn_variant_code before calling the factory; spawn_manoeva stores mode 2/1/0 at 10 and 20. Normal engage-target selection returns before the fallback. The fork exposes the correct word as ActorRecord.Flags14 (distinct from the poison mask in StatusFlags); it tracks current disguises in _manoevaDisguised rather than creating the replacement actor that gets the raw bit in spawn_manoeva_from_record.c. No semantic name for the bit is established.
+
+Red run: Logs/editmode-t05406-red.xml executed all 15 cases; 14 assertion failures exposed the old floor gate, RNG/sight, scan, engage and flag behavior. Implemented explicit hasEngageTarget from Movement.cs (the actual dispatch in this fork), facing-only selection, and spawn-level state initialized from the same input as stats. Allied copy retains the original floor gate, roll, scan and item lookup.
+
+Focused green: 15/15. Full EditMode: 727 total, 725 passed, zero failed, two expected audio-import inconclusive. task recompile reported zero errors and zero warnings. Web-Dev verification remains in progress.
+
+Implementation and tests committed locally as 6dffa9f8. Remaining gate: isolated Web-Dev validation and evidence; no Editor Play mode was used.
+
+Web-Dev t05406 built successfully, without new compiler warnings. The isolated headless run confirmed all three spawn tiers, the front-tile item fallback, off-heading rejection, engage-target precedence, and copy-mode retention when Malicious Bell raised level 9→10 and 19→20. Evidence and reproduction steps: docs/validation/TASK-054.06/README.md (9fddd079).
+
+Leave DoD #3 open and TASK-054.06 In Progress: the existing harness cannot set Flags14 0x20000000 on a hostile unit, and simultaneous monster/item priority on the same tile was not staged through the harness (spawn avoids item cells). Both cases passed EditMode.
+<!-- SECTION:NOTES:END -->
