@@ -1,11 +1,11 @@
 ---
 id: TASK-054.06
 title: Align the Manoeva copy rule with the decomp
-status: In Progress
+status: Done
 assignee:
   - pythoninthegrass
 created_date: '2026-12-11T21:04:00Z'
-updated_date: '2026-12-16T04:45:16Z'
+updated_date: '2026-12-16T15:47:35Z'
 labels:
   - upstream-review
   - tower
@@ -40,7 +40,7 @@ Retail check_forward_target (../azure-dreams-decomp/src/dungeon/actor/select_cre
 <!-- DOD:BEGIN -->
 - [x] #1 EditMode test run failures are no failed tests (the two Inconclusive audio-import tests are expected) and no new compiler warnings appear
 - [x] #2 Gameplay is never driven in Editor Play mode on the owner machine because it writes the PlayerPrefs saves
-- [ ] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
+- [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
 <!-- DOD:END -->
@@ -84,4 +84,12 @@ Harness command TDD: Logs/editmode-t05406-flags-red.xml recorded three expected 
 Harness fixture and tests committed as c700ee6e. Full task test TAG=t05406-flags-full: 730 passed, zero failed, two expected audio-import inconclusives (Logs/editmode-t05406-flags-full.xml). task recompile reported zero errors and warnings (Logs/recompile-t05406-flags.log).
 
 Sleep checkpoint: the fixture is committed and all EditMode/recompile checks are complete. Started `task build:dev TAG=t05406-flags`; it was still running at the checkpoint, and no browser session was opened. On resume, confirm build success before using the export. Run matched level-20 Web-Dev cases from sacred [32,54] with Manoeva at [31,54], an eligible front target at [31,55], and seed 8 before the evaluation turn. Set the bit only in the second run and capture the before/after raw word and HUD results. DoD #3 remains open.
+
+Final live check passed on CLI export `task build:dev TAG=t05406-flags` (zero C# warnings). With the bit clear, level-20 Manoeva copied facing Pulunpa. On the matched floor after setting only 0x20000000 (raw 0x00004000 → 0x20004000), the consumed turn produced no copy; the fixture also refused Pulunpa's cell. The isolated headless session was closed. Evidence: docs/validation/TASK-054.06/README.md (b8c83c4a).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Align hostile Manoeva copy with the retail spawn-level tiers, facing tile, engage-target precedence, monster-before-item priority, and raw Flags14 exclusion while preserving allied behavior. The full EditMode run had 730 passes, zero failures, and two expected audio-import inconclusives; recompile reported zero errors and warnings. Isolated CLI-built WebGL runs verified the copy rules, including same-tile priority and the matched raw-bit comparison. Evidence is in docs/validation/TASK-054.06/README.md.
+<!-- SECTION:FINAL_SUMMARY:END -->
