@@ -67,18 +67,32 @@ namespace AzureDreamsReimagined
 
         // roll_actor_flag_once chances per turn. VOLCANO and GLACIER require the monster to have
         // noticed Koh (aware); U_BOAT, NAPLASS and GARUDA do not.
-        private bool TryEnemySpeciesAction(CreatureState creature, bool canAct, bool aware, bool hasEngageTarget, Vector2Int kohCell)
+        private bool TryEnemySpeciesAction(CreatureState creature, bool canAct, bool aware, bool hasEngageTarget,
+            Vector2Int engageCell, Vector2Int kohCell)
         {
             var actor = creature.Actor;
             var from = creature.Cell;
             int distance = SpeciesDistance(from, kohCell);
             if (IsSubmerged(actor))
             {
-                if (IsFrog(actor) || MonsterExhausted(actor) || (canAct && distance <= 1))
+                // Retail mode 0 surfacing (begin_actor_exclusive_action mode 0, update_actor_turn_and_action.c):
+                // spent out of MP, the turn goes to surfacing and no strike follows. A frog cannot stay under.
+                if (IsFrog(actor) || MonsterExhausted(actor))
                 {
                     Surface(actor, from);
                     return true;
                 }
+                // Retail mode 1: an engage target it can actually strike leaves action 8 pending, and
+                // begin_u_boat_attack_action surfaces for free so the attack resolves the same turn
+                // (leave_actor_aura_mode only clears the pending action for mode 0). Returning false lets the
+                // caller's canAttack/attack planning land the single strike; the attack is neither swallowed
+                // nor doubled.
+                if (canAct && hasEngageTarget && !IsSacredTile(engageCell) && CanStrike(from, engageCell))
+                {
+                    Surface(actor, from);
+                    return false;
+                }
+                // Retail command 0xB: still submerged, the caller plans a walk.
                 return false;
             }
             if (!canAct) return false;

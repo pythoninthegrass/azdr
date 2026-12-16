@@ -518,7 +518,7 @@ namespace AzureDreamsReimagined
                     AddIntent(cs.Actor, Vector2Int.zero, CoreTurns.PriorityMonster);
                     continue;
                 }
-                if (!carryingStolenItem && (TryEnemySpeciesAction(cs, canAct, aware, hasTarget, kohActedCell) ||
+                if (!carryingStolenItem && (TryEnemySpeciesAction(cs, canAct, aware, hasTarget, targetCell, kohActedCell) ||
                     (canAct && TryWildSpeciesAbility(cs, aware, hasTarget ? chosen : null, targetCell, kohActedCell))))
                 {
                     AddIntent(cs.Actor, Vector2Int.zero, CoreTurns.PriorityMonster);
