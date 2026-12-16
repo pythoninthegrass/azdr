@@ -92,7 +92,7 @@ namespace AzureDreamsReimagined
             actor != null && (MonsterSpecies)actor.Species is MonsterSpecies.VOLCANO or MonsterSpecies.GLACIER or
                 MonsterSpecies.DREAMIN or MonsterSpecies.ZU or MonsterSpecies.MANDARA or MonsterSpecies.NOISE or
                 MonsterSpecies.CYCLONE or MonsterSpecies.SABER or MonsterSpecies.SNOWMAN or MonsterSpecies.WEADOG or
-                MonsterSpecies.GOLEM or MonsterSpecies.TYRANT or MonsterSpecies.KILLER;
+                MonsterSpecies.GOLEM or MonsterSpecies.KILLER;
 
         private bool CanAimSpecies(ActorRecord actor, Vector2Int from, Vector2Int direction)
         {
@@ -145,8 +145,7 @@ namespace AzureDreamsReimagined
                     used = QueueGolemPunch(actor, view, from, direction);
                     break;
                 case MonsterSpecies.TYRANT:
-                    used = QueueHeavyStrike(actor, view, from, direction, BerserkMp, 0x809, 1, 1,
-                        "went berserk!");
+                    used = !IsBerserk(actor) && TryBeginBerserk(actor, view, direction == Vector2Int.zero ? _towerFacing : direction);
                     break;
                 case MonsterSpecies.KILLER:
                     used = QueueHeavyStrike(actor, view, from, direction, PsychedMp, 0x606, 1, 1,
@@ -446,13 +445,23 @@ namespace AzureDreamsReimagined
             }
         }
 
-        // Confused familiar hitting Koh or another ally.
+        // Confused or berserk familiar hitting Koh, another ally or a monster.
         private void QueueConfusedFriendlyStrike(ActorRecord actor, Vector2Int from, Vector2Int cell,
-            Vector2Int kohCell)
+            Vector2Int kohCell, int mpRaw = 256, int sound = 0)
         {
             var view = actor == _familiarActor ? _familiar : _blueCollarAlly?.View;
-            QueueMonsterSpriteAction(view, cell - from, targetHeight: TowerTileHeight(cell) - TowerTileHeight(from));
-            SpendMonsterMp(actor, 256);
+            QueueMonsterSpriteAction(view, cell - from, targetHeight: TowerTileHeight(cell) - TowerTileHeight(from),
+                sound: sound != 0 ? (RetailSfx)sound : null);
+            SpendMonsterMp(actor, mpRaw);
+            int enemy = CreatureAt(cell);
+            if (enemy >= 0)
+            {
+                int enemyAttack = actor == _familiarActor ? FamiliarWeaponDamage() : actor.CurrentAttack;
+                QueueCreatureDamage(actor, enemy, WithItemCombatEffects(actor, enemyAttack, _creatures[enemy].Actor, from, cell),
+                    contact: true);
+                RevertManoevaDisguise(actor);
+                return;
+            }
             var ally = _thrownEggs.Find(other => other.Actor != actor && other.View && other.Turns > 0 && other.Cell == cell);
             var target = cell == kohCell ? _playerActor :
                 _familiar && actor != _familiarActor && cell == _familiarCell ? _familiarActor : ally?.Actor;

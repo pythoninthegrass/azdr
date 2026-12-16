@@ -467,6 +467,13 @@ namespace AzureDreamsReimagined
                     return PlanManualFamiliarOrder(actor, view, from, manual.Direction, manual.Order, kohDestination, reserved, otherDestination);
                 _pendingFamiliarCommands.Remove(actor);
             }
+            // A berserk Tyrant strikes whoever stands in front, Koh included (try_begin_tyrant_attack.c).
+            if (BeginBerserkTurn(actor) && !IsFrog(actor) && !IsSubmerged(actor) &&
+                TryBerserkFront(from, from + HeadingStep(CurrentHeading(actor)), actor, kohDestination, out var berserkFront))
+            {
+                QueueConfusedFriendlyStrike(actor, from, berserkFront, kohDestination, BerserkMp * 256, 0x809);
+                return (Vector2Int.zero, -1);
+            }
             var orders = OrdersFor(actor);
             bool staysStill = orders.Ai == FamiliarAi.Wait || (actor == _familiarActor && _familiarWaiting);
             bool isLost = IsFamiliarLost(actor);

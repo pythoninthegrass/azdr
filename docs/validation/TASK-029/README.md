@@ -22,4 +22,10 @@ Red-phase notes: Golem 17 versus expected 156; Killer not-psyched crits 1019 of 
 
 ## AC #3 (Stealth +0xA6 trace)
 
-Traced in the decompiled C only; the DUNGEON.BIN overlays were not scanned. The C has more writers of `unk_A4.halves.high` than the 2026-12-11 note says. Stealth-specific ones are the fade-out and fade-in. Generic ones zero it in `actor/begin_actor_attack.c:24` and `player/position/begin_front_tile_attack.c:69`, in the player command path; many other species and effects use the same halfword as an unrelated timer. Nothing found routes a monster Stealth attack through the generic ones, but that is read from the C.
+Scanned DUNGEON.BIN for MIPS stores at offsets 0xA4 to 0xA7 (1,551 candidates, 1,510 inside code rows already matched to C; the rest sit in data rows). The Stealth overlay has nine, and each maps to a known site: spawn setup, the fade-in in `update_entity_callbacks_and_floor`, the fade-out in `start_actor_reaction_step`, and the shared-counter decrement in `advance_selected_motion_and_recover` (the player record). The 24-entry Stealth callback table (DUNGEON.BIN 0xF2C590) points at Stealth overlay functions plus a resident no-op and `fade_out_and_remove_actor` (no +0xA6 write), and every Stealth handler returns to `stealth_behavior_entry`, so the generic command path that zeroes +0xA6 in `actor/begin_actor_attack.c:24` and `player/position/begin_front_tile_attack.c:69` is never installed on a Stealth. `prepare_actor_directional_action.c` writes +0xA6 of `dungeon_actor_ring_anchor`, which is the player record, not the actor that acts.
+
+Limits: no per-instruction base-register proof for the other stores, and the resident dungeon module's file offset was not located, so its stores were matched through the decompiled C only. The resident SLUS image has four such stores, all in UI and camera code.
+
+## Familiar Tyrant Berserk
+
+`FamiliarBerserkTests` (5 tests; full run `task test TAG=t029-full2`: 773 total, 771 passed, 0 failed, 2 Inconclusive). Not run live.
