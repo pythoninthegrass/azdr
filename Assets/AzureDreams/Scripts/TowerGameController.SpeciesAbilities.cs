@@ -662,9 +662,8 @@ namespace AzureDreamsReimagined
         // The elemental affinity of the original mask was not ported.
         private void HitWithIceBoulder(ActorRecord caster, ActorRecord target) => HitWithProjectile(caster, target, Element.Water);
 
-        private void HitWithProjectile(ActorRecord caster, ActorRecord target, int element)
+        private int IceBoulderDamage(ActorRecord caster, ActorRecord target)
         {
-            if (BlocksDamage(target)) return;
             byte oldDefense = target.CurrentDefense, oldDefenseBonus = target.DefenseEquipBase;
             var oldShield = target.Shield;
             int defense;
@@ -679,7 +678,15 @@ namespace AzureDreamsReimagined
                 target.DefenseEquipBase = oldDefenseBonus;
                 target.Shield = oldShield;
             }
-            int damage = Mathf.Max(1, ((7 + caster.Level) * 2 - defense) / 2);
+            return Mathf.Max(1, ((7 + caster.Level) * 2 - defense) / 2);
+        }
+
+        // A null damage uses the ice-boulder formula; a caller with its own resolver passes the result in.
+        private void HitWithProjectile(ActorRecord caster, ActorRecord target, int element, int? resolvedDamage = null)
+        {
+            if (BlocksDamage(target)) return;
+            int damage = resolvedDamage ?? IceBoulderDamage(caster, target);
+            if (damage <= 0) return;
             RevertManoevaDisguise(target);
             int enemy = CreatureIndexOf(target);
             if (enemy >= 0)

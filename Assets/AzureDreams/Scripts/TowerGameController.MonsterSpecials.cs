@@ -108,6 +108,7 @@ namespace AzureDreamsReimagined
         private void ResolveGolemPunch(ActorRecord caster, Vector2Int direction)
         {
             if (!TryActorCell(caster, out var cell)) return;
+            var origin = cell;
             bool wild = CreatureIndexOf(caster) >= 0;
             string name = TowerCombatName(caster);
             AddSpeciesMessage($"{name} fired a rocket punch.");
@@ -118,7 +119,9 @@ namespace AzureDreamsReimagined
                 if ((CreatureIndexOf(victim) < 0) == wild && !IsSubmerged(victim) && !(wild && IsSacredTile(cell)))
                 {
                     PlayRetailSound((RetailSfx)0x80B);
-                    HitWithProjectile(caster, victim, UnitElement(caster));
+                    int attack = caster == _familiarActor ? FamiliarWeaponDamage() : caster.CurrentAttack;
+                    HitWithProjectile(caster, victim, UnitElement(caster),
+                        WithItemCombatEffects(caster, attack, victim, origin, cell));
                 }
                 break;
             }
