@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.1168071">
+  <test-suite type="TestSuite" id="1000" name="Azure Dreams" fullname="Azure Dreams" runstate="Runnable" testcasecount="748" result="Failed" site="Child" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.116807" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1895" name="AzureDreams.Reimagined.EditorTests.dll" fullname="/Users/lance/git/azdr/Library/ScriptAssemblies/AzureDreams.Reimagined.EditorTests.dll" runstate="Runnable" testcasecount="441" result="Failed" site="Child" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.104725" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="27458" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1896" name="AzureDreamsReimagined" fullname="AzureDreamsReimagined" runstate="Runnable" testcasecount="99" result="Failed" site="Child" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.101673" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1898" name="Tests" fullname="AzureDreamsReimagined.Tests" runstate="Runnable" testcasecount="94" result="Failed" site="Child" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.101069" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1586" name="SpeciesAiRollTests" fullname="AzureDreamsReimagined.Tests.SpeciesAiRollTests" classname="AzureDreamsReimagined.Tests.SpeciesAiRollTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.099233" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1588" name="AFailedRollCanSucceedOnALaterTurn" fullname="AzureDreamsReimagined.Tests.SpeciesAiRollTests.AFailedRollCanSucceedOnALaterTurn" methodname="AFailedRollCanSucceedOnALaterTurn" classname="AzureDreamsReimagined.Tests.SpeciesAiRollTests" runstate="Runnable" seed="1396599364" result="Failed" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.087017" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the player turn cleared flags14 & 0x8000, so the actor rolls again.
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at AzureDreamsReimagined.Tests.SpeciesAiRollTests.AFailedRollCanSucceedOnALaterTurn () [0x0003f] in /Users/lance/git/azdr/Assets/Tests/Editor/SpeciesAiRollTests.cs:69
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1589" name="APassedRollCanFailOnALaterTurn" fullname="AzureDreamsReimagined.Tests.SpeciesAiRollTests.APassedRollCanFailOnALaterTurn" methodname="APassedRollCanFailOnALaterTurn" classname="AzureDreamsReimagined.Tests.SpeciesAiRollTests" runstate="Runnable" seed="1538027290" result="Failed" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.002043" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  roll_actor_flag_once clears action_state_flags 0x100 on a failed redraw.
+  Expected: False
+  But was:  True
+]]></message>
+                <stack-trace><![CDATA[at AzureDreamsReimagined.Tests.SpeciesAiRollTests.APassedRollCanFailOnALaterTurn () [0x0003f] in /Users/lance/git/azdr/Assets/Tests/Editor/SpeciesAiRollTests.cs:82
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1587" name="ARollRepeatsItsResultWithinOneTurn" fullname="AzureDreamsReimagined.Tests.SpeciesAiRollTests.ARollRepeatsItsResultWithinOneTurn" methodname="ARollRepeatsItsResultWithinOneTurn" classname="AzureDreamsReimagined.Tests.SpeciesAiRollTests" runstate="Runnable" seed="914590947" result="Passed" start-time="2026-12-16 22:10:54Z" end-time="2026-12-16 22:10:54Z" duration="0.002491" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /Users/lance/Library/Application Support/Bravini Games/Azure Dreams/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
