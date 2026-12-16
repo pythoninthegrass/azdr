@@ -60,8 +60,17 @@ After rebuilding floor 2, the same setup with a level-19 spawn produced [“Mano
 
 Both sessions were closed after capture. Each console reported the known demo-floor `SphereCollider` error and one resource 404.
 
-### Raw `Flags14` exclusion
+### Raw `Flags14` exclusion — verified
 
 EditMode verifies that a hostile Manoeva with `ActorRecord.Flags14 & 0x20000000` skips copying. The fork's disguise path records state in `_manoevaDisguised` without setting the bit. The item-effect path that writes this mask is restricted to party familiars, and brainwash does not move one into the wild creature list that runs hostile copy logic.
 
 In Web-Dev, `set_manoeva_flags14_bit {"cell":[31,54]}` finds the living hostile Manoeva at that exact cell, sets only `0x20000000`, and returns `cell`, `flags14Before`, and `flags14After`. It does not advance a turn. The command refuses a cell without a living hostile Manoeva. Run the control on a fresh floor with the same positions and seed, omitting the command.
+
+`task build:dev TAG=t05406-flags` succeeded with zero C# warnings. The export ran in the isolated headless harness on loopback port 62926. For both runs, rebuild floor 2 with seed 173, keep Kewne in the bag, and use a Holy Scroll under Koh at `[32,54]`. Spawn level-1 Pulunpa at `[31,55]` and level-20 Manoeva at `[31,54]`. Send `seed {"seed":8}` immediately before the evaluation turn, then `attack {"dir":"down"}`. Both swings targeted the empty `[32,53]` and returned `creaturePresent: false`, `targetFound: false`, and `consumed: true`.
+
+| Run | Observation |
+| --- | --- |
+| Bit clear | The HUD said [“Manoeva copies Pulunpa!”](flags14-clear-control.png). |
+| Bit set | The command returned `{"cell":[31,54],"flags14Before":16384,"flags14After":536887296}` (`0x00004000` → `0x20004000`). On the same turn setup, [Manoeva stayed in its original pose with no copy message](flags14-set-no-copy.png). |
+
+The fixture also refused Pulunpa's cell `[31,55]`. The browser console reported the known demo-floor `SphereCollider` error and one resource 404. `close_build` returned `{"closed":true}` after capture.
