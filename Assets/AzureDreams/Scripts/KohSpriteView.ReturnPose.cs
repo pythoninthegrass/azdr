@@ -3,6 +3,18 @@ namespace AzureDreamsReimagined
 {
     public sealed partial class KohSpriteView
     {
+        private const int ReturnPoseColumns = 6;
+        private const float ReturnPoseDefaultPivotY = 11f;
+        // Lowest pixel with alpha >= 32, measured from the bottom of each extracted cel.
+        private static readonly int[,] ReturnPoseSupportRows =
+        {
+            { 1, 0, 2, 19, 11, 9 },
+            { 5, 5, 6, 17, 11, 9 },
+            { 6, 6, 7, 17, 10, 9 },
+            { 4, 9, 8, 12, 9, 9 },
+            { 4, 7, 9, 13, 9, 9 },
+        };
+
         private Sprite[] _returnPoseFrames;
         private int _returnPoseTick = -1, _returnPoseOctant = 4;
         // DUNGEON.BIN return_magic_frames (0x800DD0F8): groups54..58,
@@ -20,20 +32,37 @@ namespace AzureDreamsReimagined
         private bool PresentReturnPoseFrame(int octant)
         {
             if (_returnPoseTick < 0) return false;
+            int column = _returnPoseTick < 2 ? 0 : _returnPoseTick < 6 ? 1 : _returnPoseTick < 18 ? 2 :
+                _returnPoseTick < 20 ? 3 : _returnPoseTick < 22 ? 4 : 5;
+            return PresentReturnPoseCel(octant, column);
+        }
+
+        private bool PresentReturnPoseCel(int octant, int column)
+        {
             if (_returnPoseFrames == null)
             {
                 var atlas = AssetMode.Load<Texture2D>("Tower/KohReturnPose");
-                if (!atlas || atlas.width != 384 || atlas.height != 320) return false;
-                _returnPoseFrames = new Sprite[30];
-                for (int row=0;row<5;row++) for(int col=0;col<6;col++)
-                    _returnPoseFrames[row*6+col]=Sprite.Create(atlas,new Rect(col*64,(4-row)*64,64,64),
-                        new Vector2(.5f,11f/64f),48f,0,SpriteMeshType.FullRect);
+                if (!atlas || atlas.width != ReturnPoseColumns * CellSize || atlas.height != AtlasRows * CellSize)
+                    return false;
+
+                _returnPoseFrames = new Sprite[AtlasRows * ReturnPoseColumns];
+                for (int row = 0; row < AtlasRows; row++)
+                for (int col = 0; col < ReturnPoseColumns; col++)
+                {
+                    var rect = new Rect(col * CellSize, (AtlasRows - 1 - row) * CellSize, CellSize, CellSize);
+                    // Clear the floor without pulling cels already above the old anchor downward.
+                    float pivotY = Mathf.Clamp(ReturnPoseSupportRows[row, col] - 0.25f, 0f, ReturnPoseDefaultPivotY);
+                    var pivot = new Vector2(0.5f, pivotY / CellSize);
+                    _returnPoseFrames[row * ReturnPoseColumns + col] =
+                        Sprite.Create(atlas, rect, pivot, RetailPixelsPerUnit, 0, SpriteMeshType.FullRect);
+                }
             }
-            int colIndex = _returnPoseTick < 2 ? 0 : _returnPoseTick < 6 ? 1 : _returnPoseTick < 18 ? 2 :
-                _returnPoseTick < 20 ? 3 : _returnPoseTick < 22 ? 4 : 5;
-            int index=AtlasRowByOctant[octant]*6+colIndex;
-            _renderer.sprite=HdPoseFrame("return",index,6,5,64,48f,new Vector2(32,11)) ?? _returnPoseFrames[index];
-            _renderer.flipX=octant is >=1 and <=3;
+
+            int index = AtlasRowByOctant[octant] * ReturnPoseColumns + column;
+            _renderer.sprite = HdPoseFrame("return", index, ReturnPoseColumns, AtlasRows, CellSize,
+                RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, ReturnPoseDefaultPivotY), _returnPoseFrames) ??
+                _returnPoseFrames[index];
+            _renderer.flipX = octant is >= 1 and <= 3;
             return true;
         }
         private void ReleaseReturnPoseFrames()

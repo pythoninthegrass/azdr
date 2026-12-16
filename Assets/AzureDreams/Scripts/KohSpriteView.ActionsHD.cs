@@ -40,10 +40,14 @@ namespace AzureDreamsReimagined
                 {
                     int frameIndex = row * columns + column;
                     var rect = new Rect(column * cell, (rows - row - 1) * cell, cell, cell);
-                    var sprite = Sprite.Create(atlas, rect, pivot, ppu, 0, SpriteMeshType.FullRect);
+                    var grounding = groundingFrames != null && frameIndex < groundingFrames.Length
+                        ? groundingFrames[frameIndex] : null;
+                    var framePivot = pivot;
+                    if (bank == "return" && grounding)
+                        framePivot.y = grounding.pivot.y / grounding.rect.height;
+                    var sprite = Sprite.Create(atlas, rect, framePivot, ppu, 0, SpriteMeshType.FullRect);
                     sprite.name = "Koh " + bank + " HD " + frameIndex;
-                    if (groundingFrames != null && frameIndex < groundingFrames.Length &&
-                        groundingFrames[frameIndex] && _soleClearances.TryGetValue(groundingFrames[frameIndex], out float clearance))
+                    if (grounding && _soleClearances.TryGetValue(grounding, out float clearance))
                         _soleClearances[sprite] = clearance;
                     frames[frameIndex] = sprite;
                 }

@@ -458,11 +458,30 @@ namespace AzureDreamsReimagined
             }
         }
 
-        // Camera-relative steps for a celebration in place, using the retail body atlas.
-        private static readonly int[] LevelUpDirections = { 4, 3, 2, 3, 4, 5, 6, 5, 4, 4, 4, 4 };
-        private float _levelUpProgress = -1f;
+        // Upstream inference: two standing frames, then one 16-frame hop at 30 Hz.
+        private const float LevelUpPoseRate = 30f;
+        private const int LevelUpTakeoffFrame = 2;
+        private const int LevelUpHopFrames = 16;
+        private const float LevelUpHopHeight = 0.28f;
+        private float _levelUpElapsed = -1f;
+        private int _levelUpOctant;
 
-        internal void PresentLevelUp(float progress) => _levelUpProgress = progress;
+        internal void PresentLevelUp(float elapsed)
+        {
+            // begin_selected_target_level_up selects the camera-relative direction once.
+            if (elapsed >= 0f && _levelUpElapsed < 0f)
+                _levelUpOctant = FacingOctant();
+            _levelUpElapsed = elapsed;
+        }
+
+        private int FacingOctant()
+        {
+            float angle = Mathf.Atan2(_facing.x, _facing.y) * Mathf.Rad2Deg;
+            if (_gameplayCamera) angle -= _gameplayCamera.transform.eulerAngles.y;
+            return Mathf.FloorToInt(angle / 45f + 0.5f) & 7;
+        }
+
+        private float LevelUpHopProgress => (_levelUpElapsed * LevelUpPoseRate - LevelUpTakeoffFrame) / LevelUpHopFrames;
 
         private float _attackProgress = -1f;
         private float _pushEffort;
@@ -642,7 +661,7 @@ namespace AzureDreamsReimagined
         private bool UsesReimaginedGait => AssetMode.IsReimagined && _reimaginedLocomotionFrames != null &&
             _reimaginedLocomotionLayout != null && !_wearingSwimsuit && !_swimming && !_lifting &&
             !_sleeping && !_dining && !_ridingBike && !_bathPose && !_bagPose && _warmingPhase < 0 &&
-            _pushEffort == 0f && _attackProgress < 0f && _levelUpProgress < 0f;
+            _pushEffort == 0f && _attackProgress < 0f && _levelUpElapsed < 0f;
 
         private Sprite LocomotionFrame(int index, int octant = 4)
         {
@@ -866,7 +885,8 @@ namespace AzureDreamsReimagined
             float depth = Vector3.Dot(facing, forward);
             float stride = walking ? Mathf.Sin(_clock * (2f * Mathf.PI / FramesPerCycle)) : 0f;
             float swing = _attackProgress < 0f ? 0f : Mathf.Sin(_attackProgress * Mathf.PI);
-            bool handsFree = _returnPoseTick < 0 && !_ridingBike && !_wearingSwimsuit && !_sleeping && !_bathPose && _warmingPhase < 0 && !_bagPose && _pushEffort == 0f && !_swimming && !_dining;
+            bool handsFree = _returnPoseTick < 0 && _levelUpElapsed < 0f && !_ridingBike && !_wearingSwimsuit &&
+                !_sleeping && !_bathPose && _warmingPhase < 0 && !_bagPose && _pushEffort == 0f && !_swimming && !_dining;
             int facingRow = AtlasRowByOctant[octant];
             int wandIndex = WandEquipmentIndex(facingRow, walking, running);
             var wandFrame = WandEquipmentFrame(wandIndex);
@@ -971,7 +991,7 @@ namespace AzureDreamsReimagined
             // from the pivot - chest and head - which reads as breathing rather than a
             // body-wide bounce. ~2.5% stretch, slow (~0.9s half-cycle) pace.
             bool breathing = !_swimming && !_dining && !_sleeping && !_paralyzed && !walking &&
-                !_airborne && !_lifting && _pushEffort == 0f && _attackProgress < 0f && _levelUpProgress < 0f;
+                !_airborne && !_lifting && _pushEffort == 0f && _attackProgress < 0f && _levelUpElapsed < 0f;
             float breathScale = breathing ? 1f + Mathf.Sin(Time.time * PlaybackSpeed * 1.3f) * 0.012f : 1f;
             if (_baseVisualScale.HasValue)
             {
@@ -1002,16 +1022,13 @@ namespace AzureDreamsReimagined
             }
             int octant = Mathf.RoundToInt(angle / 45f) & 7;
             float jump = 0f;
-            if (_levelUpProgress >= 0f)
+            if (_levelUpElapsed >= 0f)
             {
-                int step = Mathf.Min(LevelUpDirections.Length - 1, (int)(_levelUpProgress * LevelUpDirections.Length));
-                octant = LevelUpDirections[step];
-                float heading = (octant * 45f + (camera ? camera.transform.eulerAngles.y : 0f)) * Mathf.Deg2Rad;
-                facing = new Vector3(Mathf.Sin(heading), 0f, Mathf.Cos(heading));
+                octant = _levelUpOctant;
                 walking = running = false;
                 idleBob = 0f;
-                if (_levelUpProgress < 0.9f)
-                    jump = Mathf.Abs(Mathf.Sin(_levelUpProgress / 0.9f * Mathf.PI * 3f)) * 0.26f;
+                float hop = Mathf.Clamp01(LevelUpHopProgress);
+                jump = 4f * hop * (1f - hop) * LevelUpHopHeight;
             }
             PresentBody(octant, walking, running);
             var poseOffset = facing.normalized * (_pushEffort * 0.14f) + Vector3.up * (idleBob + jump - WadeDepth);
@@ -1035,6 +1052,12 @@ namespace AzureDreamsReimagined
         {
             _returnPoseOctant=octant;
             if(PresentReturnPoseFrame(octant)) return;
+            if (_levelUpElapsed >= 0f)
+            {
+                float hop = LevelUpHopProgress;
+                int cel = hop >= 0f && hop < 1f ? 4 : 5;
+                if (PresentReturnPoseCel(octant, cel)) return;
+            }
             if (_bathPose)
             {
                 _renderer.sprite = _bathPoseIndex >= 0
@@ -1107,13 +1130,6 @@ namespace AzureDreamsReimagined
                     return;
                 }
             }
-            if (_levelUpProgress >= 0f && _retailFrames != null)
-            {
-                int pose = _levelUpProgress >= 0.9f ? 0 : 1 + (int)(_levelUpProgress * 24f) % FramesPerCycle;
-                _renderer.flipX = octant is >= 1 and <= 3;
-                _renderer.sprite = LocomotionFrame(AtlasRowByOctant[octant] * AtlasColumns + pose, octant);
-                return;
-            }
             if (_bagPose && _retailFrames != null)
             {
                 _renderer.sprite = _bagPoseHdIndex >= 0
@@ -1134,8 +1150,10 @@ namespace AzureDreamsReimagined
                     int columnWhileLifting = lift < 1f ? (int)(lift * HeldIdleColumn) :
                         walking ? HeldWalkColumns[HeldWalkStride] : HeldIdleColumn;
                     int index = AtlasRowByOctant[octant] * LiftColumns + columnWhileLifting;
+                    // Classic repeats native passing cels 8–10 in place of the HD-only second stride.
+                    int classicIndex = columnWhileLifting is >= 12 and <= 14 ? index - 4 : index;
                     _renderer.sprite = HdPoseFrame("lift", index, LiftColumns, AtlasRows, CellSize,
-                        RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _liftFrames) ?? _liftFrames[index];
+                        RetailPixelsPerUnit, new Vector2(CellSize * 0.5f, 11f), _liftFrames) ?? _liftFrames[classicIndex];
                     return;
                 }
                 if (_pushEffort > 0f && _liftFrames != null)

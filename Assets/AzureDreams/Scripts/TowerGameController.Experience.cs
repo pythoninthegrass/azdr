@@ -58,7 +58,7 @@ namespace AzureDreamsReimagined
             if (_levelUpCelebrationElapsed >= LevelUpCelebrationDuration)
                 ResetLevelUpCelebration();
             else if (_kohSprite)
-                _kohSprite.PresentLevelUp(_levelUpCelebrationElapsed / LevelUpCelebrationDuration);
+                _kohSprite.PresentLevelUp(_levelUpCelebrationElapsed);
             return true;
         }
 
