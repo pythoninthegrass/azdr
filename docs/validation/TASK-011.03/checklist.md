@@ -52,3 +52,7 @@ The gourd was fixed by TASK-053 (8972fe0d, e9c2e4a2) and is not present on `011.
 ## Observed versus taken from earlier notes
 
 Everything marked observed above comes from this session's screenshots. Cited from earlier tasks and not re-observed: the Victory branch screenshots (TASK-040.06), Classic Never branch (TASK-040.06 `classic-07-never-branch-prompt-returns.png`).
+
+## 2026-12-17 burst re-run
+
+The owner accepted the mapping of the "3 original lines" to the first three floor 40 Introduction pages. Both art modes now have screenshots of those pages and of the 18 pictures, plus the fusion, seal break burst, duel and Rescue frames. See [burst-rerun-2026-12-17.md](burst-rerun-2026-12-17.md). Still unproven: the per-blink sword frames, the sword-summon pose as its own frame, the idle laugh in Classic, the Classic Rescue separation frames and audibility.
