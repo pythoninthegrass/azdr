@@ -1,10 +1,10 @@
 ---
 id: TASK-011.03
 title: Verify the Beldo confrontation on floors 31 and 40
-status: In Progress
+status: To Do
 assignee: []
 created_date: '2026-12-06T00:46:00Z'
-updated_date: '2026-12-17T00:04:27Z'
+updated_date: '2026-12-17T00:06:35Z'
 labels:
   - verification
   - tower
@@ -40,7 +40,6 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 - [x] #3 Visual checks run against a CLI-built WebGL export on a throwaway port or in an owner confirmation session
 - [x] #4 Evidence such as screenshots logs and captures is saved under docs/validation for the task
 - [x] #5 Changes are committed with conventional commits and no attribution trailer
-- [ ] #6 Covered HANDOFF.md [needs test] entries move to Done recently with a date
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,4 +61,6 @@ Evidence: docs/validation/TASK-011.03/ (checklist.md, run-log.md, about 100 scre
 2026-12-16 audio re-run (docs/validation/TASK-011.03/audio-rerun.md, build WebGL-dev-011.03a, Classic, azdr-mcp audio_log added after the 2026-12-10 run). All six Beldo voices logged a start (Voice1 to Voice4 in the Introduction, Voice5 and Voice6 in the Rescue), SFX 601 once, 602 three times, 605 once, and the blink cue 818 eleven times; no skip event. A start line proves the game began the clip, not that it was audible. AC #2 stays open: the 3 original lines are still unmapped, Redesigned audio and audibility were not checked, and Redesigned floor 31 lines were only partial. AC #3 unchanged. One Classic frame after the Introduction showed Beldo as a blue-haired sprite with a sword arm, not the teal gourd mesh seen on 2026-12-10; one frame is not a duel-sprite check.
 
 2026-12-16, owner decision: AC #2 narrowed so the voices and SFX 601/602/605 are met by audio_log start events (done, audio-rerun.md); audibility moves to an owner listening session. AC #2 stays open only for the 3 original lines (unmapped) and Redesigned floor 31 lines (partial).
+
+2026-12-16, status moved to To Do by the owner. DoD #6 dropped: HANDOFF.md does not exist, so there are no entries to move. AC #2 stays open for the 3 original lines (unmapped) and the Redesigned floor 31 lines (partial); the voices and SFX 601/602/605 are met by audio_log start events (audio-rerun.md), with audibility left to an owner listening session. AC #3 is unchanged, with one lead: a Classic frame after the Introduction showed Beldo as a sprite, not the teal gourd mesh, so a Redesigned duel run on build 011.03a or later could settle the duel sprites. Remaining work: map the 3 original lines, re-run Redesigned floor 31 and the floor 40 duel, and catch the seal circle, egg height and blink visual before the seal break.
 <!-- SECTION:NOTES:END -->
