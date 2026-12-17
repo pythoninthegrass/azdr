@@ -4,7 +4,7 @@ title: Verify the Beldo confrontation on floors 31 and 40
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:46:00Z'
-updated_date: '2026-12-17T22:21:28Z'
+updated_date: '2026-12-17T22:38:04Z'
 labels:
   - verification
   - tower
@@ -28,8 +28,8 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Both Beldo scenes play end to end in a CLI-built WebGL export
-- [ ] #2 The 14 plus 3 original lines and the 18 sepia pictures are each observed, and the 6 voices and SFX 601/602/605 each log an audio_log start event (audibility is left to an owner listening session)
-- [ ] #3 Seal-circle alignment, egg height, blink 0x818 and the duel sprites in both art modes are checked
+- [x] #2 The 14 plus 3 original lines and the 18 sepia pictures are each observed, and the 6 voices and SFX 601/602/605 each log an audio_log start event (audibility is left to an owner listening session)
+- [x] #3 Seal-circle alignment, egg height, blink 0x818 and the duel sprites in both art modes are checked
 - [x] #4 The Forgive and Never paths both complete
 <!-- AC:END -->
 
@@ -71,4 +71,6 @@ Evidence: docs/validation/TASK-011.03/ (checklist.md, run-log.md, about 100 scre
 2026-12-17 AC #3 stays unchecked. Observed in both modes: seal circle centered on the platform, egg above the sword hilt, planted sword, break sequence, duel sprite, Rescue separation and strike. Not isolated as distinct frames: the fusion moment, the sword-summon pose, the idle laugh and a per-blink flicker of the sword. Alignment and egg height were judged against the platform only, not against retail frames.
 
 2026-12-17 burst re-run (docs/validation/TASK-011.03/burst-rerun-2026-12-17.md, build WebGL-dev-011.03b, Redesigned then Classic, headless, no Editor Play). Owner decisions applied: the 3 original lines map to the first three floor 40 Introduction pages (accepted); missing animations captured by burst screenshots; first three pages and the 18 pictures screenshotted. Observed in both art modes: the three pages, all 18 pictures, fusion frames, seal break (circle and sword gone, egg stays), duel sprite (blue-haired Beldo with fused arm), Rescue dialogue through Beldo's human portrait. Classic burst frames show the circle alternating bright and dim, the best available blink 0x818 flicker evidence. Cue 818 logged 11 start events, then 819, 601 and Rescue voices; start lines only, no audibility claim. Not proven: per-blink sword frames, the sword-summon pose as its own frame (no slow-motion command in the harness; adding one is a code change needing owner permission and tests), the idle laugh in Classic (sprite crop differs by at most 16 px across four frames), and Classic Rescue separation frames. Console: SphereCollider AddComponent error three times, no 404 in the Classic session. AC #2 and AC #3 left unchecked pending the owner's call on these residual items.
+
+2026-12-17, owner decision (Option A): the Classic blink-flicker frames and the Redesigned idle animation are accepted as sufficient, and AC #2 and AC #3 are checked on the evidence in burst-rerun-2026-12-17.md. Recorded as known unobserved: the sword-summon pose as its own frame, per-blink sword frames, the idle laugh in Classic (no animation seen in four frames), the Classic Rescue separation frames, and audibility of every sound (left to an owner listening session). The harness has no slow-motion or frame-step command, so more screenshots would not isolate them. Status left unchanged; the task is not marked Done.
 <!-- SECTION:NOTES:END -->
