@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.6.0](https://github.com/pythoninthegrass/azdr/compare/v0.5.0...v0.6.0) (2026-12-17)
+
+
+### Features
+
+* **harness:** add a levelup command to drive the level-up popup in a run ([367ae89](https://github.com/pythoninthegrass/azdr/commit/367ae89f94d8fc69866532739640f333b3a2c1ef))
+* **harness:** add a raw Manoeva flag fixture ([c700ee6](https://github.com/pythoninthegrass/azdr/commit/c700ee6ebe55f4ce9949a26c7b95a8f2dbe555ce))
+* **harness:** add a raw set_monster_mp fixture ([12c3981](https://github.com/pythoninthegrass/azdr/commit/12c398105abc6030c97f4a8465c2d9e42d53c4b8))
+* **tower:** add the retail level-up value popup over units that gain a level ([444777b](https://github.com/pythoninthegrass/azdr/commit/444777b22e5244909108091f564ec7e5e0e7b001))
+* **tower:** give the familiar Tyrant the timed berserk state ([3fc3636](https://github.com/pythoninthegrass/azdr/commit/3fc3636fcf309aff02b5adb7c294cdcda57cc8d6))
+* **tower:** port retail diagonal side-height rule for steps and strikes ([f839702](https://github.com/pythoninthegrass/azdr/commit/f8397029f3a6f25b71b5543a8f970c635379d7af))
+* **tower:** replace the Tyrant per-strike berserk multiplier with a timed berserk state ([7a702c0](https://github.com/pythoninthegrass/azdr/commit/7a702c0ebb2ce7fe02d881e279d31017bd43cbae))
+
+
+### Bug Fixes
+
+* **tower:** align hostile Manoeva copy with retail ([6dffa9f](https://github.com/pythoninthegrass/azdr/commit/6dffa9f85a5fcab8bb949de689742a3d8a978cf4))
+* **tower:** port retail terrain trap patches ([297c18c](https://github.com/pythoninthegrass/azdr/commit/297c18cea0a2cecc47091322003f90f200a4bff0))
+* **tower:** port the Killer psyched-up strike luck, accuracy and critical rules ([67b32b7](https://github.com/pythoninthegrass/azdr/commit/67b32b734c3279f8e7edc44d3930604d8f39a410))
+* **tower:** redraw the species AI roll cache every player turn ([e68e996](https://github.com/pythoninthegrass/azdr/commit/e68e996ef82cee2b8f541571f7eccc7c350bf55f))
+* **tower:** replace Koh's level-up spin with a latched hop ([98f3173](https://github.com/pythoninthegrass/azdr/commit/98f3173565211d51f8ee009921fade3db8245b21))
+* **tower:** resolve the Golem rocket punch through the shared damage function ([94bef75](https://github.com/pythoninthegrass/azdr/commit/94bef7519de7037d30bd411d98b40ace52648317))
+* **tower:** resolve the submerged U-Boat strike in the surfacing turn ([4fe6c9b](https://github.com/pythoninthegrass/azdr/commit/4fe6c9b03f172428889b6a2e8e180abb9beb6dcf))
+* **tower:** reveal a Stealth only through the monster-reveal flag ([96ada11](https://github.com/pythoninthegrass/azdr/commit/96ada115d4658caace478440b04257644dfcf18a))
+
 ## [0.5.0](https://github.com/pythoninthegrass/azdr/compare/v0.4.0...v0.5.0) (2026-12-13)
 
 
