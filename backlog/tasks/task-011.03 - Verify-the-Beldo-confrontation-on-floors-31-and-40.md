@@ -4,7 +4,7 @@ title: Verify the Beldo confrontation on floors 31 and 40
 status: In Progress
 assignee: []
 created_date: '2026-12-06T00:46:00Z'
-updated_date: '2026-12-11T04:07:12Z'
+updated_date: '2026-12-17T00:04:27Z'
 labels:
   - verification
   - tower
@@ -28,7 +28,7 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Both Beldo scenes play end to end in a CLI-built WebGL export
-- [ ] #2 The 14 plus 3 original lines, the 18 sepia pictures, the 6 voices and SFX 601/602/605 are each observed
+- [ ] #2 The 14 plus 3 original lines and the 18 sepia pictures are each observed, and the 6 voices and SFX 601/602/605 each log an audio_log start event (audibility is left to an owner listening session)
 - [ ] #3 Seal-circle alignment, egg height, blink 0x818 and the duel sprites in both art modes are checked
 - [x] #4 The Forgive and Never paths both complete
 <!-- AC:END -->
@@ -58,4 +58,8 @@ Part of the upstream [needs test] inheritance (HANDOFF.md entries 2026-11-26 thr
 
 <!-- SECTION:NOTES:BEGIN -->
 Evidence: docs/validation/TASK-011.03/ (checklist.md, run-log.md, about 100 screenshots, editmode-results.xml), committed in 6dae17b6. Dev export Build/WebGL-dev-011.03, zero `warning CS`. AC1 observed: floor 31 apparition (Classic 14 of 14 lines, Redesigned partial) and the floor 40 Introduction and Rescue, both art modes, unskipped. AC4 observed: Forgive in Classic, Never in Redesigned, both reach the rainy homecoming. AC2 not met: 18 pictures observed (Classic all 18); voices and SFX 601/602/605 not observable headless (agreed); the "3 original lines" are unmapped. AC3 not met: seal alignment, egg height, planted sword and blink 0x818 are off camera during the cutscene and gone after the break; duel sprites are NOT observable because Beldo renders as a large teal gourd-shaped mesh in both art modes and on floor 31 (possible defect; predates this build, also visible in TASK-040.02 and TASK-040.06 captures). Console shows `SphereCollider` AddComponent errors (3) and one 404 in WebGL. No fix attempted; awaiting Lance. Tests: `task test` EditMode 598 total, 596 passed, 0 failed, 2 Inconclusive (AssetImportValidationTests audio tests), identical non-passing set to docs/validation/TASK-046.07/editmode-results-stairs.xml; the task wrapper nonetheless exited non-zero ("Unity process exited with code 2"), cause not investigated. DoD #6 left unchecked: HANDOFF.md does not exist, location of the entries unknown.
+
+2026-12-16 audio re-run (docs/validation/TASK-011.03/audio-rerun.md, build WebGL-dev-011.03a, Classic, azdr-mcp audio_log added after the 2026-12-10 run). All six Beldo voices logged a start (Voice1 to Voice4 in the Introduction, Voice5 and Voice6 in the Rescue), SFX 601 once, 602 three times, 605 once, and the blink cue 818 eleven times; no skip event. A start line proves the game began the clip, not that it was audible. AC #2 stays open: the 3 original lines are still unmapped, Redesigned audio and audibility were not checked, and Redesigned floor 31 lines were only partial. AC #3 unchanged. One Classic frame after the Introduction showed Beldo as a blue-haired sprite with a sword arm, not the teal gourd mesh seen on 2026-12-10; one frame is not a duel-sprite check.
+
+2026-12-16, owner decision: AC #2 narrowed so the voices and SFX 601/602/605 are met by audio_log start events (done, audio-rerun.md); audibility moves to an owner listening session. AC #2 stays open only for the 3 original lines (unmapped) and Redesigned floor 31 lines (partial).
 <!-- SECTION:NOTES:END -->
