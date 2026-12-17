@@ -4,7 +4,7 @@ title: Verify the Beldo confrontation on floors 31 and 40
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:46:00Z'
-updated_date: '2026-12-17T00:06:35Z'
+updated_date: '2026-12-17T20:41:28Z'
 labels:
   - verification
   - tower
@@ -63,4 +63,10 @@ Evidence: docs/validation/TASK-011.03/ (checklist.md, run-log.md, about 100 scre
 2026-12-16, owner decision: AC #2 narrowed so the voices and SFX 601/602/605 are met by audio_log start events (done, audio-rerun.md); audibility moves to an owner listening session. AC #2 stays open only for the 3 original lines (unmapped) and Redesigned floor 31 lines (partial).
 
 2026-12-16, status moved to To Do by the owner. DoD #6 dropped: HANDOFF.md does not exist, so there are no entries to move. AC #2 stays open for the 3 original lines (unmapped) and the Redesigned floor 31 lines (partial); the voices and SFX 601/602/605 are met by audio_log start events (audio-rerun.md), with audibility left to an owner listening session. AC #3 is unchanged, with one lead: a Classic frame after the Introduction showed Beldo as a sprite, not the teal gourd mesh, so a Redesigned duel run on build 011.03a or later could settle the duel sprites. Remaining work: map the 3 original lines, re-run Redesigned floor 31 and the floor 40 duel, and catch the seal circle, egg height and blink visual before the seal break.
+
+2026-12-17 visual re-run (docs/validation/TASK-011.03/visual-rerun-2026-12-17.md, build WebGL-dev-011.03b from clean d26a9fa8, zero `warning CS`, Redesigned then a fresh Classic session, headless, no Editor Play). Re-derived: all 14 floor 31 lines in Redesigned, one screenshot each, text matching BeldoScript.cs 28 to 41, control returned. The 2026-12-10 note that the cutscene camera stays on Koh was wrong: FrameBeldoScene focuses on Beldo, so the seal circle, egg and planted sword are in frame at the start of the Introduction in both art modes, and three back-to-back screenshots after the E on 'Break this spell!' caught the break in both modes (circle fades, sword gone, egg stays, camera pans toward the seal and back). Cue 818 logged 11 start events in each mode. Duel sprites: Beldo is the retail blue-haired sprite with the fused Kewne arm in the duel and human form after the Rescue separation, in both modes; floor 31 shows a retail sprite (green armored with blade arms in Redesigned, blue hair behind Koh in Classic). The 2026-12-10 gourd mesh no longer appears, consistent with the TASK-053 fix. Console: SphereCollider AddComponent error three times in both sessions (TASK-053 attributes them to floor 1 item markers), one 404 in the Redesigned session only.
+
+2026-12-17 mapping of the 3 original lines: docs/development.md (2026-12-01, 'Beldo scenes as in the original') says '40F: 3 opening lines that were missing'. That matches the first three Introduction pages at BeldoScript.cs 65 to 67 (Beldo 'Well done...', Koh '[?????]', Beldo '...this guy is a part of me!'), observed in Classic on 2026-12-10 (relayed, not re-screenshotted today). This is an inference and awaits owner confirmation. AC #2 stays unchecked for that reason; if the mapping is accepted, the remaining AC #2 items are observed or met by audio_log start events (the 18 pictures in Classic only, 2026-12-10).
+
+2026-12-17 AC #3 stays unchecked. Observed in both modes: seal circle centered on the platform, egg above the sword hilt, planted sword, break sequence, duel sprite, Rescue separation and strike. Not isolated as distinct frames: the fusion moment, the sword-summon pose, the idle laugh and a per-blink flicker of the sword. Alignment and egg height were judged against the platform only, not against retail frames.
 <!-- SECTION:NOTES:END -->
