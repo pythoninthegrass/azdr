@@ -4,7 +4,7 @@ title: Verify the Beldo confrontation on floors 31 and 40
 status: To Do
 assignee: []
 created_date: '2026-12-06T00:46:00Z'
-updated_date: '2026-12-17T20:41:28Z'
+updated_date: '2026-12-17T22:21:28Z'
 labels:
   - verification
   - tower
@@ -69,4 +69,6 @@ Evidence: docs/validation/TASK-011.03/ (checklist.md, run-log.md, about 100 scre
 2026-12-17 mapping of the 3 original lines: docs/development.md (2026-12-01, 'Beldo scenes as in the original') says '40F: 3 opening lines that were missing'. That matches the first three Introduction pages at BeldoScript.cs 65 to 67 (Beldo 'Well done...', Koh '[?????]', Beldo '...this guy is a part of me!'), observed in Classic on 2026-12-10 (relayed, not re-screenshotted today). This is an inference and awaits owner confirmation. AC #2 stays unchecked for that reason; if the mapping is accepted, the remaining AC #2 items are observed or met by audio_log start events (the 18 pictures in Classic only, 2026-12-10).
 
 2026-12-17 AC #3 stays unchecked. Observed in both modes: seal circle centered on the platform, egg above the sword hilt, planted sword, break sequence, duel sprite, Rescue separation and strike. Not isolated as distinct frames: the fusion moment, the sword-summon pose, the idle laugh and a per-blink flicker of the sword. Alignment and egg height were judged against the platform only, not against retail frames.
+
+2026-12-17 burst re-run (docs/validation/TASK-011.03/burst-rerun-2026-12-17.md, build WebGL-dev-011.03b, Redesigned then Classic, headless, no Editor Play). Owner decisions applied: the 3 original lines map to the first three floor 40 Introduction pages (accepted); missing animations captured by burst screenshots; first three pages and the 18 pictures screenshotted. Observed in both art modes: the three pages, all 18 pictures, fusion frames, seal break (circle and sword gone, egg stays), duel sprite (blue-haired Beldo with fused arm), Rescue dialogue through Beldo's human portrait. Classic burst frames show the circle alternating bright and dim, the best available blink 0x818 flicker evidence. Cue 818 logged 11 start events, then 819, 601 and Rescue voices; start lines only, no audibility claim. Not proven: per-blink sword frames, the sword-summon pose as its own frame (no slow-motion command in the harness; adding one is a code change needing owner permission and tests), the idle laugh in Classic (sprite crop differs by at most 16 px across four frames), and Classic Rescue separation frames. Console: SphereCollider AddComponent error three times, no 404 in the Classic session. AC #2 and AC #3 left unchecked pending the owner's call on these residual items.
 <!-- SECTION:NOTES:END -->
